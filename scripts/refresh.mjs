@@ -156,12 +156,15 @@ for (const name of new Set(list.map(primary))) {
 const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
 const latin = a => { const m = a.match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; };
 const qTitle = (t, artist) => t.replace(/\s*\((10 Year|10th|Collector|Red|Soundtrack|Version|Kish).*?\)\s*/gi, ' ').replace(/\s+–\s+.*$/, '').replace(/^LateNightTales:.*/, 'LateNightTales ' + artist).trim();
+// Versions that aren't the album itself, unless the record's own title says so.
+const VARIANT = /instrumental|remix|remixed|live\b|karaoke|a cappella|acapella|acoustic|demo|reprise|8-bit|lullaby|tribute|made famous|piano version|orchestral|chopped|slowed|sped up|re-?recorded|commentary/i;
+const variantPenalty = (name, title) => VARIANT.test(name) && !VARIANT.test(title) ? 4 : 0;
 const key = r => (r.title.replace(/\s*\(.*?\)\s*/g, '') + '|' + r.artist).toLowerCase();
 const copies = {}; list.forEach(r => { const o = { ...r, ...overrides.releases?.[r.id] }; copies[key(o)] = (copies[key(o)] || 0) + 1; });
 let looked = 0;
 for (const r0 of list) {
   const r = { ...r0, ...overrides.releases?.[r0.id] };
-  if (apple[r.id]?.url || apple[r.id]?.searched) continue;
+  if ((apple[r.id]?.url && apple[r.id]?.n) || (apple[r.id]?.searched && apple[r.id]?.v2)) continue;
   // Duplicates and special covers keep their own Discogs image; Apple is still used to find the album on Spotify.
   const ownCover = copies[key(r)] > 1 || /alt|alternate|variant|edition|cover|signed|picture|anniversary/i.test((r.note || '') + ' ' + r.title);
   const artist = r.artist.split(' / ').map(latin).join(' '), T = norm(qTitle(r.title, r.artist)), A = norm(latin(r.artist.split(' / ')[0]));
@@ -173,10 +176,10 @@ for (const r0 of list) {
       const t = norm(x.collectionName || ''), a = norm(x.artistName || '');
       let s = t === T ? 3 : (t.startsWith(T) || T.startsWith(t)) ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
       if (A && (a.includes(A) || A.includes(a))) s += 2;
-      if (/karaoke|tribute|made famous/i.test(x.collectionName)) s -= 5;
+      s -= variantPenalty(x.collectionName || '', r.title);
       if (s > bs) { bs = s; best = x; }
     }
-    apple[r.id] = best && bs >= 4 ? { ...(ownCover ? {} : { art: best.artworkUrl100.replace('100x100bb', '600x600bb') }), url: best.collectionViewUrl } : { searched: true };
+    apple[r.id] = best && bs >= 4 ? { ...(ownCover ? {} : { art: best.artworkUrl100.replace('100x100bb', '600x600bb') }), url: best.collectionViewUrl, n: best.collectionName } : { searched: true, v2: 1 };
     looked++;
     if (looked % 25 === 0) write('cache/apple.json', apple); // save progress as we go
   } catch { /* try again next run */ }
@@ -216,7 +219,7 @@ if (SP_ID && SP_SECRET) {
       const tight = t => t.replace(/ /g, '');
       const artistOk = x => various || (x.artists || []).some(y => { const a = n2(y.name); return [...names].some(n => a === n || a.includes(n) || n.includes(a) || tight(a) === tight(n)); });
       const score = x => { const t = n2(x.name), tt = tight(t), TT = tight(T); let s = t === T || tt === TT || (TA && t === TA) ? 3 : (t.startsWith(T) || T.startsWith(t) || tt.startsWith(TT) || TT.startsWith(tt)) ? 2.5 : overlap(t, T) >= .8 ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
-        if (artistOk(x)) s += 2; if (/karaoke|tribute|made famous|8-bit|lullaby/i.test(x.name)) s -= 5; return s; };
+        if (artistOk(x)) s += 2; s -= variantPenalty(x.name, r.title); return s; };
       const artistQ = various ? '' : latin(parts[0]).replace(/\./g, '');
       const queries = [various ? `album:"${rawTitle}"` : `album:"${rawTitle}" artist:"${artistQ}"`, `${artistQ} ${rawTitle}`.trim(), ...[...names].filter(n => n !== n2(artistQ)).map(n => `${n} ${rawTitle}`), ...(alt ? [`${artistQ} ${alt}`] : []), rawTitle.replace(/^LateNightTales\b/i, 'Late Night Tales'), rawTitle];
       let best = null, bs = 0;
@@ -230,15 +233,20 @@ if (SP_ID && SP_SECRET) {
       await sleep(250);
     }
     // Tracklists for matched albums, 20 per request.
-    const need = [...new Set(Object.values(spotify).filter(id => id && !spAlbums[id]))];
-    for (let i = 0; i < need.length; i += 20) {
-      const res = await fetch('https://api.spotify.com/v1/albums?market=CA&ids=' + need.slice(i, i + 20).join(','), { headers: { Authorization: 'Bearer ' + tok.access_token } });
-      if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); i -= 20; continue; }
-      if (!res.ok) break;
-      for (const a of (await res.json()).albums || []) if (a) spAlbums[a.id] = { d: a.release_date, l: a.label, t: (a.tracks?.items || []).map(t => [t.disc_number, t.track_number, t.name, t.duration_ms, t.id]) };
-      await sleep(300);
+    const need = [...new Set(Object.values(spotify).filter(id => id && (!spAlbums[id] || !spAlbums[id].n || spAlbums[id].i === undefined)))];
+    let got = 0;
+    for (let i = 0; i < need.length; i++) {
+      const res = await fetch(`https://api.spotify.com/v1/albums/${need[i]}?market=CA`, { headers: { Authorization: 'Bearer ' + tok.access_token } });
+      if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); i--; continue; }
+      if (!res.ok) { log(`  Spotify album ${need[i]}: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`); if (res.status === 401 || res.status === 403) break; continue; }
+      const a = await res.json();
+      spAlbums[a.id] = { n: a.name, i: a.images?.[0]?.url || '', d: a.release_date, l: a.label, t: (a.tracks?.items || []).map(t => [t.disc_number, t.track_number, t.name, t.duration_ms, t.id]) };
+      got++; if (got % 50 === 0) write('cache/spotify-albums.json', spAlbums);
+      await sleep(150);
     }
-    log(`Spotify: ${need.length} tracklists fetched`);
+    log(`Spotify: ${got} of ${need.length} tracklists fetched`);
+    // A match that turned out to be an instrumental, live or remix version is redone next run.
+    for (const r0 of list) { const a = spAlbums[spotify[r0.id]], t = overrides.releases?.[r0.id]?.title || r0.title; if (a?.n && variantPenalty(a.n, t)) { log(`  dropping variant match for ${t}: ${a.n}`); spotify[r0.id] = ''; } }
   }
 } else {
   const until = Date.now() + (+process.env.SPOTIFY_MINUTES || 20) * 60000;

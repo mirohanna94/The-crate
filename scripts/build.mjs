@@ -31,14 +31,33 @@ function group(b) {
 }
 
 let missing = 0;
+// Records whose own Discogs cover should be kept: duplicates and special editions.
+const ckey = r => (r.title.replace(/\s*\(.*?\)\s*/g, '') + '|' + r.artist).toLowerCase();
+const copies = {}; collection.forEach(r => { const o = { ...r, ...ov.releases?.[r.id] }; copies[ckey(o)] = (copies[ckey(o)] || 0) + 1; });
+const ownCover = r => copies[ckey(r)] > 1 || /alt|alternate|variant|edition|cover|signed|picture|anniversary/i.test((r.note || '') + ' ' + r.title);
+// One vinyl description per disc, so double and triple LPs can show each disc's colour.
+const COLOURWORD = /red|blue|green|yellow|orange|pink|purple|white|black|clear|gold|silver|grey|gray|brown|galaxy|apricot|magenta|teal|cream|bone|smoke|mint|tan/i;
+function discNotes(r, b, note) {
+  const vin = (b?.formats || []).filter(f => f.name === 'Vinyl');
+  let n = vin.reduce((s, f) => s + (+f.qty || 1), 0);
+  if (!n) n = (String(r.fmt).match(/(\d+) x Vinyl/) || [0, 1])[1] * 1 || 1;
+  n = Math.min(4, Math.max(1, n));
+  if (n === 1) return null;
+  if (vin.length > 1) { const out = vin.flatMap(f => Array(Math.min(4, +f.qty || 1)).fill(f.text || '')); return out.some(Boolean) ? out.slice(0, 4) : Array(n).fill(note); }
+  const t = (vin[0]?.text || note || '').split(',')[0];
+  const parts = t.split(/\s*(?:&|\/|\+)\s*/);
+  if (parts.length === n && !/marbl|splatter|swirl|w\/|with/i.test(t) && parts.every(x => COLOURWORD.test(x))) return parts;
+  return Array(n).fill(note);
+}
 const rows = collection.map(r => {
   const o = ov.releases?.[r.id] || {}, b = discogs[r.id];
   const pressYear = +(String(r.press).match(/^\d{4}/) || [0])[0];
   const year = o.year || masters[b?.master_id] || b?.year || pressYear || 0;
-  const img = o.cover || apple[r.id]?.art || r.thumb || b?.images?.[0]?.uri || '';
+  const rr = { ...r, ...o }, sa = spAlbums[ov.spotify?.[r.id] || spotify[r.id]];
+  const img = o.cover || (ownCover(rr) ? '' : apple[r.id]?.art || sa?.i) || r.thumb || b?.images?.[0]?.uri || '';
   if (!img) missing++;
   return [r.id, o.title || r.title, o.artist || r.artist, r.press, r.fmt, o.note ?? r.note, r.label, img, year,
-    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || ''];
+    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || '', discNotes(r, b, o.note ?? r.note)];
 });
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
 const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
