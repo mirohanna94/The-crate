@@ -200,24 +200,30 @@ if (SP_ID && SP_SECRET) {
       }
       return [];
     };
+    // Names Spotify lists differently from Discogs.
+    const ALIASES = { 'mos def': ['yasiin bey'], 'black star': ['yasiin bey', 'mos def', 'talib kweli'], 'mf doom': ['mf doom', 'doom'], 'nu guinea': ['nu genea'], 'k os': ['k os', 'kos'], 'the weeknd': ['the weeknd'], 'ziggy marley and the melody makers': ['ziggy marley', 'ziggy marley the melody makers'] };
+    const n2 = s => norm(String(s).replace(/(\w)\.(?=\w)/g, '$1').replace(/&/g, ' and ')).replace(/^the /, '');
+    const words = s => new Set(n2(s).split(' ').filter(w => w.length > 1));
+    const overlap = (a, b) => { const A = words(a), B = words(b); if (!A.size || !B.size) return 0; let k = 0; A.forEach(w => B.has(w) && k++); return k / Math.min(A.size, B.size); };
     for (const r0 of list) {
       if (r0.id in spotify && spotify[r0.id] !== '' || overrides.spotify?.[r0.id]) continue;
       const r = { ...r0, ...overrides.releases?.[r0.id] };
-      const artist = latin(r.artist.split(' / ')[0]), title = qTitle(r.title, r.artist), T = norm(title), A = norm(artist);
+      const parts = r.artist.split(' / '), various = parts[0] === 'Various';
+      const names = new Set(parts.flatMap(p => { const raw = p.replace(/\s*\(([^)]+)\)$/, ''), lat = latin(p); return [n2(lat), n2(raw), ...(ALIASES[n2(lat)] || []).map(n2)]; }).filter(Boolean));
+      const title = qTitle(r.title, r.artist).replace(/"/g, ''), rawTitle = title.replace(/\s*\(.*?\)\s*/g, ' ').trim(), T = n2(rawTitle);
+      const artistOk = x => various || (x.artists || []).some(y => { const a = n2(y.name); return [...names].some(n => a === n || a.includes(n) || n.includes(a)); });
+      const score = x => { const t = n2(x.name); let s = t === T ? 3 : (t.startsWith(T) || T.startsWith(t)) ? 2.5 : overlap(t, T) >= .8 ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
+        if (artistOk(x)) s += 2; if (/karaoke|tribute|made famous|8-bit|lullaby/i.test(x.name)) s -= 5; return s; };
+      const artistQ = various ? '' : latin(parts[0]).replace(/\./g, '');
+      const queries = [various ? `album:"${rawTitle}"` : `album:"${rawTitle}" artist:"${artistQ}"`, `${artistQ} ${rawTitle}`.trim(), ...[...names].filter(n => n !== n2(artistQ)).map(n => `${n} ${rawTitle}`), rawTitle];
       let best = null, bs = 0;
-      for (const q of [artist === 'Various' ? `album:"${title}"` : `album:"${title}" artist:"${artist}"`, (artist === 'Various' ? '' : artist + ' ') + title]) {
-        for (const x of await sp(q)) {
-          const t = norm(x.name), a = (x.artists || []).map(y => norm(y.name)).join(' ');
-          let s = t === T ? 3 : (t.startsWith(T) || T.startsWith(t)) ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
-          if (artist === 'Various' || (A && (a.includes(A) || A.includes(a)))) s += 2;
-          if (/karaoke|tribute|made famous/i.test(x.name)) s -= 5;
-          if (s > bs) { bs = s; best = x; }
-        }
-        if (bs >= 4) break;
+      for (const q of [...new Set(queries)]) {
+        for (const x of await sp(q)) { const s2 = score(x); if (s2 > bs) { bs = s2; best = x; } }
+        if (bs >= 5) break;
         await sleep(250);
       }
       spotify[r0.id] = best && bs >= 4 ? best.id : '';
-      if (spotify[r0.id]) linked++; else log(`  no Spotify match: ${r.artist} – ${r.title}`);
+      if (spotify[r0.id]) linked++; else log(`  no Spotify match: ${r.artist} – ${r.title}${best ? ` (closest: ${best.artists?.[0]?.name} – ${best.name})` : ''}`);
       await sleep(250);
     }
   }
