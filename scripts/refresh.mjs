@@ -184,19 +184,24 @@ for (const r0 of list) {
 log(`Apple: ${looked} new cover lookups`);
 
 /* ---------- 5. the matching Spotify album (via song.link) ---------- */
-let linked = 0;
+// song.link allows about 10 lookups a minute without a key. Each run spends at most
+// SPOTIFY_MINUTES on it and saves what it found, so big backlogs finish over a few runs.
+let linked = 0, left = 0;
+const until = Date.now() + (+process.env.SPOTIFY_MINUTES || 20) * 60000;
 for (const r of list) {
   const url = apple[r.id]?.url;
   if (!url || r.id in spotify || overrides.spotify?.[r.id]) continue;
-  try {
-    const d = await get('https://api.song.link/v1-alpha.1/links?userCountry=CA&url=' + encodeURIComponent(url), { tries: 3 });
+  if (Date.now() > until) { left++; continue; }
+  const res = await fetch('https://api.song.link/v1-alpha.1/links?userCountry=CA&url=' + encodeURIComponent(url), { headers: { 'User-Agent': UA } }).catch(() => null);
+  if (res?.status === 429) { log('  song.link says slow down, waiting a minute'); await sleep(61000); left++; continue; }
+  if (res?.ok) {
+    const d = await res.json();
     spotify[r.id] = (d?.linksByPlatform?.spotify?.url || '').match(/album\/([A-Za-z0-9]{22})/)?.[1] || '';
     linked++;
-    if (linked % 20 === 0) write('cache/spotify.json', spotify);
-  } catch { /* try again next run */ }
-  await sleep(6500); // song.link allows about 10 lookups a minute
+  } else if (res?.status === 404 || res?.status === 400) spotify[r.id] = '';
+  await sleep(7000);
 }
-log(`Spotify: ${linked} new album matches`);
+log(`Spotify: ${linked} new album matches${left ? `, ${left} still to do (run again to continue)` : ''}`);
 
 /* ---------- save ---------- */
 write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
