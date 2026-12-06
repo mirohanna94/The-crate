@@ -666,7 +666,7 @@ async function spotifyId(r){
 const SP_CLIENT='__SPOTIFY_CLIENT_ID__',REDIRECT=location.origin+location.pathname,SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
 const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const PLAY_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',PAUSE_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
+let lastOpen=0,pendingPlay=null,np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
 const wait=ms=>new Promise(z=>setTimeout(z,ms));
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function login(){
@@ -752,7 +752,9 @@ async function play(r,track,pos){
     const res=await api('/me/player/play?device_id='+dev,{method:'PUT',body:JSON.stringify(body)});
     if(res.status===403){const e=await res.json().catch(()=>({}));return /premium/i.test(JSON.stringify(e))?'premium':'forbidden'}
     return res.ok||res.status===202||res.status===204?'ok':'fail'};
-  let out=await go();if(out==='nodev'&&!MOBILE){initSDK();for(let i=0;i<16&&!sdkDev;i++)await wait(500);out=await go()}
+  let out=await go();
+  if(out==='nodev'&&MOBILE&&Date.now()-lastOpen>60000){lastOpen=Date.now();pendingPlay={r,track,pos};msg('Opening Spotify… Come back here and it will start playing.');location.href='spotify:album:'+id;return}
+  if(out==='nodev'&&!MOBILE){initSDK();for(let i=0;i<16&&!sdkDev;i++)await wait(500);out=await go()}
   if(out==='ok'){setTimeout(pollConnect,900);return}
   setSpin(false);
   msg(out==='nodev'?(MOBILE?'Open the Spotify app on this phone for a second, then press play again. The music plays through your Spotify app.':'Couldn\'t start the player in this browser. Try Chrome or Safari on a computer, or open the Spotify app.')
@@ -772,6 +774,8 @@ $('#npFull').hidden=!document.documentElement.requestFullscreen;
 $('#npFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#np').requestFullscreen().catch(()=>{});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#np').hidden&&!document.fullscreenElement)closeNP();if(e.key===' '&&!$('#np').hidden&&e.target===document.body){e.preventDefault();toggle()}});
 $('#npPlay').innerHTML=$('#dockPlay').innerHTML=PLAY_I;
+// Back from the Spotify app: the phone is now a live Spotify device, so start the record.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&pendingPlay){const p=pendingPlay;pendingPlay=null;setTimeout(()=>play(p.r,p.track,p.pos),600)}});
 handleRedirect().then(p=>{if(!p)return;initSDK();if(p.err){openNP();msg('Spotify sign-in didn\'t finish: '+p.err);return}if(p.id&&byId.get(p.id))play(byId.get(p.id),p.track)});
 initSDK();
 
