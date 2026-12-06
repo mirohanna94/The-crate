@@ -413,7 +413,7 @@ const R=RAW.map((a,i)=>{
   const primary=a[2].split(' / ')[0];const p=PLACES[primary]||null;
   const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
     city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
-  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=!['black'].includes(r.look.kind);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
+  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.sortName=r.artist.replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=!['black'].includes(r.look.kind);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
 const byId=new Map(R.map(r=>[r.id,r]));
 const dupKey=r=>(r.title.replace(/\s*\(.*?\)\s*/g,'')+'|'+r.artist).toLowerCase();
 const COPIES={};R.forEach(r=>(COPIES[dupKey(r)]??=[]).push(r));
@@ -444,7 +444,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c
 
 /* ---------- cover flow ---------- */
 let FL=[],fi=0;const cf=$('#cf');
-const sorters={added:(a,b)=>a.added-b.added,artist:(a,b)=>a.artist.localeCompare(b.artist)||a.year-b.year,year:(a,b)=>a.year-b.year||a.artist.localeCompare(b.artist),genre:(a,b)=>GEN[a.g][0].localeCompare(GEN[b.g][0])||a.artist.localeCompare(b.artist),place:(a,b)=>(a.country+a.city).localeCompare(b.country+b.city)};
+const sorters={added:(a,b)=>a.added-b.added,artist:(a,b)=>a.sortName.localeCompare(b.sortName,undefined,{sensitivity:'base'})||a.year-b.year,year:(a,b)=>a.year-b.year||a.artist.localeCompare(b.artist),genre:(a,b)=>GEN[a.g][0].localeCompare(GEN[b.g][0])||a.artist.localeCompare(b.artist),place:(a,b)=>(a.country+a.city).localeCompare(b.country+b.city)};
 function buildFlow(){const cur=FL[fi];FL=filtered().sort(sorters[$('#sort').value]);fi=Math.max(0,FL.indexOf(cur));$('#cfr').max=Math.max(0,FL.length-1);drawFlow()}
 function drawFlow(){
   if(!FL.length){cf.innerHTML='<p class="empty">No records match these filters.</p>';$('#cfcap').innerHTML='';return}
