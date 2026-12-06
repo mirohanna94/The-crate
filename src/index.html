@@ -95,7 +95,6 @@ body:not(.v-shelf) .filters{display:none}
       <button class="tab" role="tab" data-v="shelf">Browse</button>
       <button class="tab" role="tab" data-v="map">Map</button>
       <button class="tab" role="tab" data-v="timeline">Timeline</button>
-      <button class="tab" role="tab" data-v="colours"><span class="lng">Coloured vinyl</span><span class="sht">Colours</span></button>
     </nav>
     <div class="filters">
       <div class="chips" id="genres"></div>
@@ -158,7 +157,7 @@ body:not(.v-shelf) .filters{display:none}
 .vh{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 </style>
 <section class="view" id="v-shelf">
-  <div class="vh">Group by <select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Home country</option><option value="city">Home city</option><option value="label">Label</option></select></div>
+  <div class="vh">Group by <select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Home country</option><option value="city">Home city</option><option value="label">Label</option><option value="colour">Vinyl colour</option></select></div>
   <div id="shelf"></div>
 </section>
 
@@ -230,10 +229,6 @@ body:not(.v-shelf) .filters{display:none}
 .cv small{display:block;font-size:12px;color:var(--acc);margin-top:2px}
 .lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
 </style>
-<section class="view" id="v-colours">
-  <p class="lead" id="colLead"></p>
-  <div class="cgrid" id="cgrid"></div>
-</section>
 </main>
 
 <style>
@@ -501,6 +496,7 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if
 /* ---------- browse ---------- */
 const groupers={decade:r=>Math.floor(r.year/10)*10+'s',year:r=>r.year,genre:r=>GEN[r.g][0],country:r=>r.country||'Various artists',city:r=>r.city?(r.city+', '+r.country):'Various artists',label:r=>r.label||'Unknown label'};
 function buildShelf(){
+  if($('#groupBy').value==='colour'){buildColours();return}
   const k=$('#groupBy').value,list=filtered(),g={};list.forEach(r=>(g[groupers[k](r)]??=[]).push(r));
   let keys=Object.keys(g);keys.sort(k==='decade'||k==='year'?(a,b)=>parseInt(a)-parseInt(b):(a,b)=>g[b].length-g[a].length||a.localeCompare(b));
   $('#shelf').innerHTML=keys.length?keys.map(x=>`<div class="grp"><h3>${esc(x)} <small>${g[x].length} record${g[x].length>1?'s':''}</small></h3><div class="grid">${g[x].sort((a,b)=>a.year-b.year).map(card).join('')}</div></div>`).join(''):'<p class="empty">No records match these filters.</p>';
@@ -621,13 +617,14 @@ $('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-y]');con
 function buildColours(){
   const list=filtered().filter(r=>r.coloured);const hue=r=>{const n=parseInt(r.look.cols[0].slice(1),16),R1=(n>>16)/255,G=(n>>8&255)/255,B=(n&255)/255,mx=Math.max(R1,G,B),mn=Math.min(R1,G,B);if(mx-mn<.08)return 400+mx;let h=mx===R1?(G-B)/(mx-mn):mx===G?2+(B-R1)/(mx-mn):4+(R1-G)/(mx-mn);return(h*60+360)%360};
   list.sort((a,b)=>hue(a)-hue(b));
+  $('#shelf').innerHTML='<p class="lead" id="colLead"></p><div class="cgrid" id="cgrid"></div>';
   $('#colLead').textContent=`${list.length} of your records are pressed on something other than plain black, sorted here by colour. Each disc is drawn from its Discogs description: marbled, splattered, translucent and glitter all show.`;
   $('#cgrid').innerHTML=list.map(r=>`<button class="cv" data-id="${r.id}">${disc(r)}<b>${esc(r.title)}</b><span>${esc(r.artist)}</span><small>${esc(r.look.name||'Coloured')}</small></button>`).join('')||'<p class="empty">No coloured vinyl matches these filters.</p>';
 }
 
 /* ---------- views ---------- */
 let view='flow';const builders={flow:buildFlow,shelf:buildShelf,map:buildMap,timeline:buildTimeline,colours:buildColours};
-function show(v){if(!builders[v])v='flow';view=v;document.body.className='v-'+v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+function show(v){if(v==='colours'){$('#groupBy').value='colour';v='shelf'}if(!builders[v])v='flow';view=v;document.body.className='v-'+v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 function render(){builders[view]()}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
