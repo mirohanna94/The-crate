@@ -1,5 +1,7 @@
 {
- "204021": {},
+ "204021": {
+  "searched": true
+ },
  "218471": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/speakerboxxx-the-love-below/1774798661?uo=4"
@@ -12,31 +14,49 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/37/52/4a/37524afd-9ebf-2ff7-086c-845bd199aaa6/00602498611197.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-black-album/1440632265?uo=4"
  },
- "368761": {},
- "370444": {},
+ "368761": {
+  "searched": true
+ },
+ "370444": {
+  "searched": true
+ },
  "513538": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/03/19/c703193e-4e6a-8208-3665-b92f8ead9c4e/mzi.jrrodvik.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/duke-2007-remaster/393789536?uo=4"
  },
- "608680": {},
- "654018": {},
- "667892": {},
+ "608680": {
+  "searched": true
+ },
+ "654018": {
+  "searched": true
+ },
+ "667892": {
+  "searched": true
+ },
  "697516": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/1f/b2/97/1fb29716-bbd6-f4dc-6b67-738b827894de/00602567822240.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-getaway/1435501302?uo=4"
  },
- "1017626": {},
+ "1017626": {
+  "url": "https://music.apple.com/ca/album/business-as-usual/282960957?uo=4"
+ },
  "1051946": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/48/63/07/486307a6-68ef-860d-35ef-39b98e1f545f/075596298865.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/white-people-instrumental-version/1604621796?uo=4"
  },
- "1143567": {},
+ "1143567": {
+  "searched": true
+ },
  "1349313": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ab/ef/cd/abefcd72-8dfb-cdee-5e99-a6cfebe85e89/888880071040.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/about-face/323420860?uo=4"
  },
- "1358226": {},
- "1361007": {},
+ "1358226": {
+  "searched": true
+ },
+ "1361007": {
+  "searched": true
+ },
  "1361531": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d5/24/1e/d5241e0a-37ee-2688-83fc-7aabbc2dea90/dj.wymgolwv.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-pros-and-cons-of-hitch-hiking/180100455?uo=4"
@@ -45,12 +65,16 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9a/87/d3/9a87d3db-cc00-cd0d-e3c8-ccc2ece52d6f/5060107723931_cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/nights-out/304612012?uo=4"
  },
- "1482207": {},
+ "1482207": {
+  "searched": true
+ },
  "1608688": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f3/61/19/f36119b9-4d88-05eb-4306-2ae0e7decf88/08UMGIM26559.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/808s-heartbreak-exclusive-edition/1609149054?uo=4"
  },
- "1908049": {},
+ "1908049": {
+  "searched": true
+ },
  "1935801": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/20/1f/8c201f03-7617-2d8b-3d8d-e0ba2d55041b/196872123784.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/enter-the-wu-tang-36-chambers/1746566237?uo=4"
@@ -59,7 +83,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/e6/20/cf/e620cfeb-eb74-4ef1-00c1-fd38aac6c3d7/00858786005470.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-blueprint-3/1440932009?uo=4"
  },
- "1979906": {},
+ "1979906": {
+  "searched": true
+ },
  "2111843": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d2/0c/e5/d20ce58d-27dc-a429-a4c2-41096d901ee6/mzi.ixtppvys.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/teen-dream-bonus-track-version/349535407?uo=4"
@@ -92,7 +118,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/6b/48/ec6b48c8-f8df-5995-b6be-a29907c5ae4a/10UMGIM27686.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/man-on-the-moon-ii-the-legend-of-mr-rager/6817158800?uo=4"
  },
- "2632949": {},
+ "2632949": {
+  "searched": true
+ },
  "2782457": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8a/90/df/8a90dff0-73c6-c483-ab79-6810308414a2/884977195552.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/angles/581797918?uo=4"
@@ -101,12 +129,16 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/23/e1/c1/23e1c159-654d-1c66-f0cf-e4ca6bc9932d/mzi.kfuzglya.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/suck-it-and-see-single/470958534?uo=4"
  },
- "2940876": {},
+ "2940876": {
+  "searched": true
+ },
  "2988019": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/73/75/56/7375561b-6dc1-b5b4-0430-513c7e4590c2/195497632312.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/nothin-but-the-blues-live-live/1562019780?uo=4"
  },
- "3022014": {},
+ "3022014": {
+  "searched": true
+ },
  "3274484": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ae/35/0c/ae350c2a-2620-dc50-f776-b658fb5fb14f/00602527831671.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/superheavy-deluxe-edition-with-mick-jagger-dave/1443092183?uo=4"
@@ -123,7 +155,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1b/b9/16/1bb9167c-e0eb-5418-960d-e9adb61d0fdd/mzi.kqpazwnw.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/just-as-i-am/293521570?uo=4"
  },
- "3726667": {},
+ "3726667": {
+  "searched": true
+ },
  "3829467": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a0/da/6f/a0da6f0f-7184-4096-efd0-8a9665555ffe/Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/thinking-in-textures/526770093?uo=4"
@@ -136,8 +170,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/86/e3/08/86e30814-4d01-5861-d807-c7e7ce5b7f91/889176735721.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/belly-dance-navel-academy-feat-mohammed-el-akkad/977576122?uo=4"
  },
- "4030837": {},
- "4040578": {},
+ "4030837": {
+  "searched": true
+ },
+ "4040578": {
+  "searched": true
+ },
  "4054257": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/9a/f5/da/9af5da61-734a-c9ef-9420-af547ad0925d/06UMGIM13264.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/to-love-again-expanded-edition/1447555813?uo=4"
@@ -150,7 +188,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a8/f7/78/a8f778f0-0137-32a9-957a-37d085c3c7b4/193483917511.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/fats-domino-live/1473646207?uo=4"
  },
- "4329406": {},
+ "4329406": {
+  "searched": true
+ },
  "4412919": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9c/ae/7a/9cae7a72-29ed-08aa-1b42-913776bbb6ec/886443855571.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/comedown-machine/601140186?uo=4"
@@ -175,13 +215,19 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/eb/17/49/eb1749a8-29a1-83ef-5d0e-ec3394d3d057/075678279669.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/agent-provocateur/216663946?uo=4"
  },
- "5455448": {},
+ "5455448": {
+  "searched": true
+ },
  "5495019": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/47/43/80/47438060-5bc3-6068-9117-93613414aec9/652637340259.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/singles/791124020?uo=4"
  },
- "5572189": {},
- "5610164": {},
+ "5572189": {
+  "searched": true
+ },
+ "5610164": {
+  "searched": true
+ },
  "5615168": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f9/37/7e/f9377e37-bad1-6aee-c672-a9a0bf37cdd4/081227847562.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/curtis-expanded-edition/29168201?uo=4"
@@ -194,15 +240,25 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/8d/ab/288dabdd-f8de-80f6-1aab-40a24cb1b33f/00892038002190_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/wolfgang-amadeus-phoenix/1771710012?uo=4"
  },
- "6070930": {},
+ "6070930": {
+  "url": "https://music.apple.com/ca/album/picture-you-staring/885012861?uo=4"
+ },
  "6194329": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/c0/0b/b7c00baf-9851-c684-6671-8901a2f5bb99/0801061013332.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/in-a-space-outta-sound/282007471?uo=4"
  },
- "6386563": {},
- "6546849": {},
- "6681488": {},
- "6736271": {},
+ "6386563": {
+  "searched": true
+ },
+ "6546849": {
+  "searched": true
+ },
+ "6681488": {
+  "searched": true
+ },
+ "6736271": {
+  "searched": true
+ },
  "6857083": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/63/2d/ec/632dec1f-2e14-5480-9942-93f991bc0a51/dj.jpzmzjbn.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/a-lesson-unlearnt/920069502?uo=4"
@@ -219,16 +275,28 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/ed/cf/a2/edcfa2bc-4a9a-75f6-80b5-6576d826742c/dj.romspvqk.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/moon-safari/697240234?uo=4"
  },
- "7378029": {},
- "7380126": {},
- "7837449": {},
- "7926540": {},
- "8028975": {},
+ "7378029": {
+  "searched": true
+ },
+ "7380126": {
+  "searched": true
+ },
+ "7837449": {
+  "searched": true
+ },
+ "7926540": {
+  "url": "https://music.apple.com/ca/album/peoples-instinctive-travels-and-the-paths-of/1806751228?uo=4"
+ },
+ "8028975": {
+  "searched": true
+ },
  "8131475": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5f/ad/2a/5fad2aca-d998-701d-7b27-c074339d5fd0/886972262628.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-best-of-sade/604770232?uo=4"
  },
- "8540532": {},
+ "8540532": {
+  "searched": true
+ },
  "8566870": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/60/68/5b/60685bdb-5f89-b56f-ad14-06a92d4f6fac/16UMGIM10771.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/untitled-unmastered/1440832945?uo=4"
@@ -241,7 +309,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/04/eb/e004eb2b-754f-4a76-9ecc-87d4eea2a327/cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/salad-days/6789834398?uo=4"
  },
- "8668071": {},
+ "8668071": {
+  "searched": true
+ },
  "8750122": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fa/a6/00/faa60001-c7aa-d51e-70a8-0b092f810d24/mzi.iylunwbj.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/submarine-ep/422325910?uo=4"
@@ -254,7 +324,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0e/90/3c/0e903c43-9d81-f91b-90f1-727a58f7fb2c/00602498824030.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/late-registration/1440763821?uo=4"
  },
- "8822322": {},
+ "8822322": {
+  "searched": true
+ },
  "8946186": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/69/b0/c3/69b0c397-dc3c-381f-386e-f7f4a3d9f754/Skiptracing.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/skiptracing/1110226847?uo=4"
@@ -263,7 +335,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/e0/ab/aae0ab6a-d906-a189-81bf-70b56aa43f7a/886445635843.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/wish-you-were-here/1065973975?uo=4"
  },
- "9220498": {},
+ "9220498": {
+  "searched": true
+ },
  "9252528": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/f5/87/95f587f7-21c3-d5f9-d81a-4350f9caa020/16UMGIM27643.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/views/1440842556?uo=4"
@@ -300,17 +374,23 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/68/86/23/68862316-f33d-e670-fbca-995d4188ff89/00602547223661.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/lady-sings-the-blues-original-motion-picture-soundtrack/1442869634?uo=4"
  },
- "10224127": {},
+ "10224127": {
+  "searched": true
+ },
  "10296685": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/thriller/269572838?uo=4"
  },
- "10601632": {},
+ "10601632": {
+  "searched": true
+ },
  "10659564": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/aa/42/31/aa4231b5-059f-a29b-206d-244c496bd3b5/00827590139152.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/mister-mellow/1440931493?uo=4"
  },
- "10740036": {},
+ "10740036": {
+  "searched": true
+ },
  "10841136": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fa/86/fc/fa86fc7e-e36f-3227-16dc-3ceb58520cd3/859748128602_cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/mr-brown-eyed-soul/6819907593?uo=4"
@@ -335,11 +415,21 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e5/43/94/e5439435-7d21-9e23-054f-686c515bf625/656605232263.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/sex-food/1334720786?uo=4"
  },
- "11978254": {},
- "12097296": {},
- "12275185": {},
- "12339557": {},
- "12363807": {},
+ "11978254": {
+  "searched": true
+ },
+ "12097296": {
+  "searched": true
+ },
+ "12275185": {
+  "searched": true
+ },
+ "12339557": {
+  "searched": true
+ },
+ "12363807": {
+  "searched": true
+ },
  "12372055": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/b7/69/16b769cf-e52f-b95a-c93b-e0e80e0d89d7/5060899070893_cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-english-riviera-10th-anniversary/1556212966?uo=4"
@@ -376,7 +466,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/7a/35/1e7a3530-4db3-d105-f4fa-8d09e1580dcd/656605147765.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/american-love-call/1443601998?uo=4"
  },
- "13376648": {},
+ "13376648": {
+  "searched": true
+ },
  "13405575": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cf/c8/e1/cfc8e136-02c9-f070-6ef4-6faf90408b23/195497460427.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/punk/1550776074?uo=4"
@@ -385,7 +477,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/04/8e/6a/048e6ae8-8777-a19a-e743-792680a3e7d6/886446283968.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/melodys-echo-chamber/1194793478?uo=4"
  },
- "13690914": {},
+ "13690914": {
+  "searched": true
+ },
  "13777656": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/be/00/41/be00414f-e15d-a689-fe2b-89b156cc66e0/00602577391231.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/assume-form/1447513857?uo=4"
@@ -406,19 +500,29 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b3/84/c8/b384c84d-b4a8-8f05-a37e-8aab02ba698d/075597924053.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/ma/1466693938?uo=4"
  },
- "14270021": {},
+ "14270021": {
+  "searched": true
+ },
  "14299564": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/ce/70/93ce70cb-6d52-2731-fa4b-775a4b347f98/887158475511.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/watching-movies-with-the-sound-off/1848241290?uo=4"
  },
- "14346668": {},
- "14592057": {},
+ "14346668": {
+  "searched": true
+ },
+ "14592057": {
+  "searched": true
+ },
  "14970948": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/70/46/b4/7046b4a9-14aa-af8f-e273-07b4d45a0c0a/cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/%D1%8D%D1%82%D0%B0%D0%B6%D0%B8/1492386136?uo=4"
  },
- "15063478": {},
- "15171776": {},
+ "15063478": {
+  "searched": true
+ },
+ "15171776": {
+  "searched": true
+ },
  "15208381": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/43/96/4f/43964fdd-81c9-37af-660b-2ba2e1d7ba7c/349223009033.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/adult-themes/1497327175?uo=4"
@@ -459,8 +563,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/a8/b3/8ba8b36f-cd72-e7c1-20bb-cb48eb998beb/4062851919838_HijosDelSolCoverDiscosG.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/hijos-del-sol/1743222540?uo=4"
  },
- "16207366": {},
- "16472397": {},
+ "16207366": {
+  "searched": true
+ },
+ "16472397": {
+  "searched": true
+ },
  "17043912": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e6/a3/06/e6a3061c-e6b2-1da8-b793-10e541537f3b/190296902970.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/ventura/1456175798?uo=4"
@@ -469,9 +577,15 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/64/4f/c7644f59-5d3c-459b-e716-02256550a333/mzi.viarkgrc.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/madvillainy-2-the-madlib-remix/290330536?uo=4"
  },
- "17353684": {},
- "17628673": {},
- "17724004": {},
+ "17353684": {
+  "searched": true
+ },
+ "17628673": {
+  "searched": true
+ },
+ "17724004": {
+  "searched": true
+ },
  "17975506": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6b/0c/69/6b0c69ca-6474-28f2-719b-baf4908251d8/30300.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/yeti-season-deluxe-version/1608057192?uo=4"
@@ -480,7 +594,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fb/1a/a0/fb1aa0c5-9f37-0a77-4044-9b1bd165660e/730082603225.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/atliens/298566410?uo=4"
  },
- "18456757": {},
+ "18456757": {
+  "searched": true
+ },
  "18730927": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/9a/3a/26/9a3a2608-29a7-5585-f990-cdfeb10b7394/075679955005.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/riot/604804755?uo=4"
@@ -489,7 +605,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/05/be/e6/05bee654-fa98-8fd3-c69a-74a29038a550/880882359850_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/black-pumas/1458931621?uo=4"
  },
- "19622653": {},
+ "19622653": {
+  "searched": true
+ },
  "19835347": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a8/e5/70/a8e57067-722d-341f-402f-94276f1b5475/36435.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/ekundayo-inversions-instrumentals/1612844970?uo=4"
@@ -498,7 +616,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/53/93/78/539378cb-4635-e96d-96d1-64a57abb1fc4/17546.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/refuge/1570276853?uo=4"
  },
- "20362099": {},
+ "20362099": {
+  "searched": true
+ },
  "20514667": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/14/e9/20/14e9209b-2c90-507d-a06c-942d01b51692/21UMGIM64692.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/friends-that-break-your-heart/1576612480?uo=4"
@@ -539,8 +659,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/56/7b/7b/567b7bb8-70b8-0205-9473-6af9de2b523a/28599.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/texas-moon-ep/1594718556?uo=4"
  },
- "22319398": {},
- "22353862": {},
+ "22319398": {
+  "searched": true
+ },
+ "22353862": {
+  "searched": true
+ },
  "22431214": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/88/33/b78833e4-30eb-739b-d5de-09d2d7db84b3/06UMGIM19420.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/konvicted/1444055616?uo=4"
@@ -553,12 +677,16 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/7c/1b/507c1b1a-0af1-aa25-1544-ed3e44303842/15567.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/mother-earths-plantasia/1454691596?uo=4"
  },
- "22884917": {},
+ "22884917": {
+  "searched": true
+ },
  "22948928": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6b/59/46/6b5946b3-821b-32d1-8586-1b12b3c9d3ed/0044003173453_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/because-the-internet/1771703948?uo=4"
  },
- "22972040": {},
+ "22972040": {
+  "searched": true
+ },
  "23000420": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/92/14/e3/9214e352-3322-3708-4903-cf5059c4985f/21UM1IM58861.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/dawn-fm/1603164027?uo=4"
@@ -603,7 +731,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/78/ec/6d/78ec6d1a-0eb5-5e57-91bc-5d7fc38c1d6a/859746817737_cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/mr-brown-eyed-soul-vol-2/6814295670?uo=4"
  },
- "23776118": {},
+ "23776118": {
+  "searched": true
+ },
  "23876306": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/56/58/74/56587425-b3fa-26b2-402c-75d700040d33/16UMGIM77685.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/passion-pain-demon-slayin/1443108737?uo=4"
@@ -636,7 +766,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/21/2b/b6/212bb692-7772-7b26-220c-144dd3cc2e97/22UMGIM43682.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/its-almost-dry/1620072483?uo=4"
  },
- "24822524": {},
+ "24822524": {
+  "searched": true
+ },
  "24900449": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/cf/448ecfff-7f7d-286c-8a4a-b631eeeefedb/887828045563.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-car/1639369016?uo=4"
@@ -645,18 +777,26 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c9/f9/e0/c9f9e0a8-09af-5a33-68b1-161641776238/22CRGIM32783.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/el-bueno-y-el-malo/1632317760?uo=4"
  },
- "24961471": {},
+ "24961471": {
+  "searched": true
+ },
  "25219408": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0a/6c/2d/0a6c2db7-f5aa-a54e-5d91-d4a30058c9a0/659457001117_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/low-budget-high-fi-music/1705350428?uo=4"
  },
- "25329265": {},
+ "25329265": {
+  "url": "https://music.apple.com/ca/album/nocturne/6789835065?uo=4"
+ },
  "25338562": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/93/8b/8b/938b8b5d-1022-414f-995e-a25608fc68c3/17251.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/jubilee/1553364590?uo=4"
  },
- "25341883": {},
- "25541230": {},
+ "25341883": {
+  "searched": true
+ },
+ "25541230": {
+  "url": "https://music.apple.com/ca/album/the-house-is-burning/1577158260?uo=4"
+ },
  "25683820": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ab/16/ef/ab16efe9-e7f1-66ec-021c-5592a23f0f9e/17UMGIM88793.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/damn/1440881722?uo=4"
@@ -665,7 +805,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/44/8e/28448e14-19be-438b-bc9b-8c1d3f68f578/609008295069.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/xx/1850810462?uo=4"
  },
- "25829341": {},
+ "25829341": {
+  "searched": true
+ },
  "25842016": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/fb/c2/21/fbc22164-808c-6366-9c11-9fe1272ba9b3/43016.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/ii-10-year-anniversary-edition/1714685667?uo=4"
@@ -714,7 +856,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/82/f7/2b/82f72ba4-524c-fc9d-cb8c-5a96d2ddf536/22UM1IM35267.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/heroes-villains/1657583857?uo=4"
  },
- "26686562": {},
+ "26686562": {
+  "searched": true
+ },
  "26706254": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8b/b7/08/8bb7086b-cdb5-1ffe-926b-e7637bda6a0d/BeachHouse_Bloom_iTunes.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/bloom/509665145?uo=4"
@@ -727,8 +871,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f7/47/ec/f747ecf4-6520-e39b-7f58-b56b8e5446e0/191400056671.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/first-two-pages-of-frankenstein/1660282625?uo=4"
  },
- "27031743": {},
- "27261024": {},
+ "27031743": {
+  "url": "https://music.apple.com/ca/album/random-access-memories/617154241?uo=4"
+ },
+ "27261024": {
+  "searched": true
+ },
  "27299628": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/af/4d/a5/af4da557-480f-7b38-3cb0-c8811eaabe71/810098506076.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/stakes-is-high/1674203676?uo=4"
@@ -745,7 +893,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/1a/5a/071a5aee-6e42-060c-35b9-6a6e45b9ea59/06UMGIM10441.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/hot-fuss/1526194184?uo=4"
  },
- "27608577": {},
+ "27608577": {
+  "searched": true
+ },
  "27916194": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ca/85/ca/ca85cad0-4870-26fd-d68e-46455c5b767f/38955.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/r%C3%AAverie/1683207365?uo=4"
@@ -754,8 +904,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/90/32/c1/9032c1b4-65d7-9a7a-5b39-b986260dd52d/093624875758.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/sick/1605070128?uo=4"
  },
- "28153300": {},
- "28210741": {},
+ "28153300": {
+  "searched": true
+ },
+ "28210741": {
+  "searched": true
+ },
  "28354558": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ce/2f/80/ce2f8070-8267-8763-a281-4b7062872d9a/4050538925289.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/tension-deluxe/1693600093?uo=4"
@@ -764,8 +918,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ac/df/31/acdf31ba-ed8c-36c8-55fa-4fea81cf8395/23UMGIM73095.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/playing-robots-into-heaven/1694554543?uo=4"
  },
- "28504483": {},
- "28641277": {},
+ "28504483": {
+  "searched": true
+ },
+ "28641277": {
+  "searched": true
+ },
  "28669501": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/85/92/21/8592211c-87d8-1410-0bef-3d19cb94b9af/889326312123_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/regulate-g-funk-era-pt-ii-ep/1020512625?uo=4"
@@ -774,28 +932,40 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/bd/25/4dbd25c1-fcbe-eca5-ef08-9df43737d85c/00880882584726_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/chronicles-of-a-diamond/1811978817?uo=4"
  },
- "28771843": {},
+ "28771843": {
+  "url": "https://music.apple.com/ca/album/the-earth-is-not-a-cold-dead-place/318951781?uo=4"
+ },
  "29056207": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/ae/45/d0ae45b8-edda-0a7b-56e2-fcf31dcebf01/184923135169_cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/flying-wig/1777786905?uo=4"
  },
- "29065525": {},
+ "29065525": {
+  "searched": true
+ },
  "29082730": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/20/16/67/20166743-95fc-5966-fd08-0586d94dab73/23UMGIM89664.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/old-soul/1702576337?uo=4"
  },
- "29208547": {},
- "29277010": {},
+ "29208547": {
+  "searched": true
+ },
+ "29277010": {
+  "url": "https://music.apple.com/ca/album/discovery/697194953?uo=4"
+ },
  "29291818": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/8f/d7/488fd726-fd47-4f34-d8b4-84b088458e3a/808391203716.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/good-people/6827329359?uo=4"
  },
- "29353852": {},
+ "29353852": {
+  "searched": true
+ },
  "29468176": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0e/48/dd/0e48dd9a-07c9-46de-a838-b4ddb4e508a7/886448814191.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/aquemini/1536669507?uo=4"
  },
- "29573158": {},
+ "29573158": {
+  "url": "https://music.apple.com/ca/album/hoy-como-ayer/1743219940?uo=4"
+ },
  "29592508": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7f/eb/70/7feb70b4-e352-cc3c-e64c-44c74d5ddcb8/191400062177.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/people-who-arent-there-anymore/1710447164?uo=4"
@@ -804,8 +974,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/04/33/d3/0433d322-641d-8cf4-910c-08019f3d0667/886443413139.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/blunderbuss/519241047?uo=4"
  },
- "29797234": {},
- "29896600": {},
+ "29797234": {
+  "searched": true
+ },
+ "29896600": {
+  "searched": true
+ },
  "29979328": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/4b/82/45/4b82450e-4547-166f-aced-7d7f85b67d4b/43543.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/a-la-sala/1721004325?uo=4"
@@ -842,38 +1016,62 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c3/07/d9/c307d909-bb9f-1743-7661-e7c3f021e386/45083.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/into-the-blue/1735994394?uo=4"
  },
- "31093862": {},
- "31154351": {},
+ "31093862": {
+  "url": "https://music.apple.com/ca/album/we-dont-trust-you/1737320962?uo=4"
+ },
+ "31154351": {
+  "url": "https://music.apple.com/ca/album/we-still-dont-trust-you/1742292297?uo=4"
+ },
  "31436150": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/ea/64/55ea64e9-c4d6-c49b-94df-8482cfd4aa59/24UMGIM53340.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/dark-times/1747068547?uo=4"
  },
- "31696889": {},
+ "31696889": {
+  "searched": true
+ },
  "31721009": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/67/1e/5d671e2a-5130-5296-69ac-0457c8a8ed94/191404137574.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/i-hear-you/1735512900?uo=4"
  },
- "31761170": {},
+ "31761170": {
+  "searched": true
+ },
  "31870694": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/98/33/c0/9833c0fe-87e6-f084-b0bb-170a6a6bd0b2/107898.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/got-a-story-to-tell/1749131359?uo=4"
  },
- "31925812": {},
- "32023952": {},
- "32310981": {},
- "32800803": {},
- "33005256": {},
+ "31925812": {
+  "searched": true
+ },
+ "32023952": {
+  "searched": true
+ },
+ "32310981": {
+  "searched": true
+ },
+ "32800803": {
+  "searched": true
+ },
+ "33005256": {
+  "url": "https://music.apple.com/ca/album/hurry-up-tomorrow/1793702595?uo=4"
+ },
  "33052227": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/28/14/54281424-eece-0935-299d-fdd2ab403f92/24UM1IM28978.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/gnx/1781316864?uo=4"
  },
- "33055905": {},
+ "33055905": {
+  "url": "https://music.apple.com/ca/album/hurry-up-tomorrow/1793702595?uo=4"
+ },
  "33141441": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1c/a4/25/1ca42546-5cc4-71b9-067c-81b6b5dbd0e0/106957.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/heartache-in-room-14/1767283029?uo=4"
  },
- "33439859": {},
- "33584613": {},
+ "33439859": {
+  "searched": true
+ },
+ "33584613": {
+  "searched": true
+ },
  "33598887": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d4/39/bb/d439bb71-d7ca-ac11-4abe-257286f61c6a/880882455514_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-return-of-pachyman/1567510997?uo=4"
@@ -886,11 +1084,21 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0b/ef/8c/0bef8cfd-a842-4c6a-c658-281647ba5a8b/098787163568.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/adagio/1776991629?uo=4"
  },
- "33914499": {},
- "33943905": {},
- "34034922": {},
- "34106782": {},
- "34223215": {},
+ "33914499": {
+  "searched": true
+ },
+ "33943905": {
+  "url": "https://music.apple.com/ca/album/hurry-up-tomorrow/1793702595?uo=4"
+ },
+ "34034922": {
+  "searched": true
+ },
+ "34106782": {
+  "searched": true
+ },
+ "34223215": {
+  "searched": true
+ },
  "34766183": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3c/34/77/3c3477de-22db-da15-66ab-abc7fed72d52/00731458960621.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/verve-remixed/1440932824?uo=4"
@@ -899,20 +1107,32 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/86/20/8486206b-3d8e-d1c0-3419-efcbec22e4bb/54896.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/24-hr-sports/1816303048?uo=4"
  },
- "35130419": {},
- "35462740": {},
- "35586067": {},
+ "35130419": {
+  "url": "https://music.apple.com/ca/album/let-god-sort-em-out/1825917340?uo=4"
+ },
+ "35462740": {
+  "searched": true
+ },
+ "35586067": {
+  "searched": true
+ },
  "35783581": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/a0/4e/a9a04ef7-ccea-e8be-f1fc-bf1b61d24403/59334.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-universe-smiles-upon-you-ii/1845322228?uo=4"
  },
- "35822311": {},
+ "35822311": {
+  "searched": true
+ },
  "35919517": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/32/de/f032de08-dbff-3faf-bf7b-6093de321876/887828054169.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/unclouded/1836212778?uo=4"
  },
- "35927683": {},
- "36016123": {},
+ "35927683": {
+  "searched": true
+ },
+ "36016123": {
+  "searched": true
+ },
  "36494899": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/13/76/02/1376023a-8ac6-b041-f16b-6670008124f5/ticket.crmdtmqc.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/everybodys-gotta-learn-sometime/1871606164?uo=4"
@@ -921,7 +1141,9 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/3e/fd/b9/mzi.ssjwnjlp.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/til-the-casket-drops/339557362?uo=4"
  },
- "36704566": {},
+ "36704566": {
+  "searched": true
+ },
  "36766081": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c5/00/19/c500197f-a99c-c3aa-65f2-2a3a78b90630/00198704897481_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/trying-times/1880811313?uo=4"
@@ -938,8 +1160,12 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/eb/aa/27/ebaa27e4-37e4-f2ba-3364-433fe2d367d1/dj.oauweqoj.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/united/696669435?uo=4"
  },
- "37545777": {},
- "37548240": {},
+ "37545777": {
+  "searched": true
+ },
+ "37548240": {
+  "url": "https://music.apple.com/ca/album/maxwells-urban-hang-suite/308873887?uo=4"
+ },
  "37616277": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9a/c9/0f/9ac90f44-ddac-b2c5-17e8-9ba455c13ba3/5056818807596.png/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/in-a-space-outta-dub/1869397356?uo=4"
@@ -952,21 +1178,31 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/05/39/c1/mzi.dlxwztjl.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/%E8%B5%B7%E6%89%BF%E8%BB%A2%E7%B5%90/303858158?uo=4"
  },
- "37952025": {},
- "38021151": {},
+ "37952025": {
+  "searched": true
+ },
+ "38021151": {
+  "searched": true
+ },
  "38531838": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/44/d2/7344d214-ff32-73fd-06af-eddf991ed7d8/26CRGIM54925.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/los-ojos-del-c%C3%B3ndor/6768765527?uo=4"
  },
- "38742681": {},
+ "38742681": {
+  "searched": true
+ },
  "38812440": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/56/a9/eb56a93b-fa8c-20d6-f33a-525084301407/06UMGIM07325.rgb.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/celebrity-skin/1440905650?uo=4"
  },
- "39072245": {},
+ "39072245": {
+  "searched": true
+ },
  "39200067": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e9/02/4a/e9024abc-af18-610d-7fe5-6a975e75c436/823375399421_Cover.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/down-to-earth/6804860027?uo=4"
  },
- "39240807": {}
+ "39240807": {
+  "searched": true
+ }
 }
