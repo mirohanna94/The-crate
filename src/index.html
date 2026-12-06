@@ -268,7 +268,8 @@ dt{color:var(--mute)}dd{margin:0}
 .cvp button.on img{border-color:var(--acc)}.cvp button.on{color:var(--ink)}
 .copies{display:flex;gap:10px;flex-wrap:wrap}.copies button{width:76px;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:var(--mute)}.copies img,.copies .ph{width:76px;height:76px;object-fit:cover;border-radius:3px;display:block;border:2px solid transparent}.copies .me img,.copies .me .ph{border-color:var(--acc)}.copies .ph{font-size:0;overflow:hidden}.copies small{display:block;font-size:12px;line-height:1.2;margin-top:4px}
 .card .cp{position:absolute;top:6px;right:6px;z-index:2;background:var(--acc);color:#16100e;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
-@media(max-width:720px){.dt{grid-template-columns:1fr;padding:20px}.sleeve{max-width:300px}}
+@media(max-width:720px){.dt{grid-template-columns:1fr;padding:20px}.sleeve{max-width:min(300px,62vw)}dialog[open] .sleeve.out .disc{transform:translateX(calc(30% + var(--i,0) * 12%)) rotate(0)}}
+dialog{overflow-x:hidden}.dt>div{min-width:0}
 
 /* turntable dock */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,#0a0c0f 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
@@ -276,7 +277,7 @@ dt{color:var(--mute)}dd{margin:0}
 .dk{--ds:78px}.dk .disc{--s:var(--ds);cursor:pointer}
 .dk .tonearm{position:relative}
 .dk .tonearm::after{content:"";position:absolute;right:calc(var(--ds) * -.1);top:calc(var(--ds) * .03);width:4px;height:calc(var(--ds) * .59);background:linear-gradient(#c9ccd1,#8a8f96);border-radius:2px;transform-origin:top center;transform:rotate(var(--darm,-3deg));transition:transform .8s;box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.dk .info{flex:1;min-width:0}
+.dk .info{flex:1;min-width:0;padding-left:10px}
 .dk .info b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .info span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .msg{font-size:13px;color:var(--acc)}
