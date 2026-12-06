@@ -266,10 +266,9 @@ dt{color:var(--mute)}dd{margin:0}
 /* turntable dock */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,#0a0c0f 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .dk{display:flex;align-items:center;gap:16px;height:96px}
-.dk .disc{--s:78px;cursor:pointer}
+.dk{--ds:78px}.dk .disc{--s:var(--ds);cursor:pointer}
 .dk .tonearm{position:relative}
-.dk .tonearm::after{content:"";position:absolute;right:-8px;top:2px;width:4px;height:46px;background:linear-gradient(#c9ccd1,#8a8f96);border-radius:2px;transform-origin:top center;transform:rotate(28deg);transition:transform .6s;box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.dk .tonearm.on::after{transform:rotate(8deg)}
+.dk .tonearm::after{content:"";position:absolute;right:calc(var(--ds) * -.1);top:calc(var(--ds) * .03);width:4px;height:calc(var(--ds) * .59);background:linear-gradient(#c9ccd1,#8a8f96);border-radius:2px;transform-origin:top center;transform:rotate(var(--darm,-10deg));transition:transform .8s;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .dk .info{flex:1;min-width:0}
 .dk .info b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .info span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -307,7 +306,7 @@ dt{color:var(--mute)}dd{margin:0}
 .np .tl button{border-bottom-color:rgba(255,255,255,.08)}
 .np .tl button:hover{background:rgba(255,255,255,.06)}
 @media(max-width:860px){.np{overflow:auto}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{width:min(86vw,46vh)}.npside{max-height:none}.np .tl{overflow:visible}}
-@media(max-width:600px){.dk{gap:10px}.dk .disc{--s:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
+@media(max-width:600px){.dk{gap:10px;--ds:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
 </style>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -464,7 +463,7 @@ cf.addEventListener('pointerdown',e=>{px=e.clientX;moved=false;cf.setPointerCapt
 cf.addEventListener('pointermove',e=>{if(px===null)return;const W=parseFloat(cf.style.getPropertyValue('--w'))||200;const dx=e.clientX-px;if(Math.abs(dx)>W*.28){go(fi-Math.sign(dx));px=e.clientX;moved=true}});
 cf.addEventListener('pointerup',e=>{cf.classList.remove('drag');const wasMoved=moved;px=null;if(wasMoved)return;const it=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest('.cf-item')).find(Boolean);if(!it)return;const i=+it.dataset.i;if(i===fi)openRec(FL[fi].id);else go(i)});
 addEventListener('resize',()=>{if(view==='flow')drawFlow()});
-document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.stopPropagation();play(byId.get(+p.dataset.play),p.dataset.track)}},true);
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.stopPropagation();play(byId.get(+p.dataset.play),p.dataset.track,p.dataset.pos)}},true);
 
 /* ---------- browse ---------- */
 const groupers={decade:r=>Math.floor(r.year/10)*10+'s',year:r=>r.year,genre:r=>GEN[r.g][0],country:r=>r.country||'Various artists',city:r=>r.city?(r.city+', '+r.country):'Various artists',label:r=>r.label||'Unknown label'};
@@ -627,7 +626,7 @@ let DET=null;
 async function loadDetails(r){
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const d=DET[r.id],box=$('#more');if(!box||cur!==r)return;if(!d){box.remove();return}
-  const tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map(t=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol></div>`:'';
+  const sp=!!r.sp||!!store.get('sp:'+r.id),tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map((t,k)=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol></div>`:'';
   const credits=d.c?`<div><h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl></div>`:'';
   box.innerHTML=tracks+credits;markTrack();
 }
@@ -684,7 +683,7 @@ function msg(t,withLogin){$('#npMsg').innerHTML=esc(t)+(withLogin?'<br><button c
 function setState(s){st={...st,...s,at:performance.now()};setSpin(!st.paused);if(st.track&&st.track!==npTrack){npTrack=st.track;markTrack()}
   $('#npPlay').innerHTML=$('#dockPlay').innerHTML=st.paused?PLAY_I:PAUSE_I;tick()}
 // Needle: moves from the outer edge to the label across the whole album, by time.
-const ARM_REST=-12,ARM_OUT=3.5,ARM_IN=29;let LENS=[];
+const ARM_REST=-12,ARM_OUT=3.5,ARM_IN=29,DARM_REST=-10,DARM_OUT=11,DARM_IN=35;let LENS=[];
 const secs=t=>{const m=String(t).split(':').map(Number);return m.length===2&&!m.some(isNaN)?m[0]*60+m[1]:0};
 let npIdx=0;
 function albumFrac(pos){const t=DET?.[np?.id]?.t||[],i=t.findIndex(x=>x[3]&&x[3]===npTrack),tot=LENS.reduce((a,b)=>a+b,0);if(i<0||!tot)return null;return Math.min(1,(LENS.slice(0,i).reduce((a,b)=>a+b,0)+pos/1000)/tot)}
@@ -694,10 +693,12 @@ function drawDisc(i){if(!np)return;npIdx=i;const c=spinning?'playing':'';$('#npD
   if(tot&&LENS.every(Boolean))LENS.slice(0,-1).forEach(l=>{acc+=l;if(acc>a0&&acc<a1){const rr=97-(97-36)*(acc-a0)/(a1-a0);rings+=`<circle r="${rr.toFixed(2)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".55"/><circle r="${(rr-.6).toFixed(2)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>`}});
   $('#npGaps').innerHTML=rings}
 function moveArm(pos){const f=st.track?albumFrac(pos):null,n=np?.nd||1;
-  if(f!=null){const i=Math.min(n-1,Math.floor(f*n));if(i!==npIdx)drawDisc(i);const fd=Math.min(1,f*n-i);$('#npArm').style.setProperty('--arm',(ARM_OUT+(ARM_IN-ARM_OUT)*fd)+'deg');return}
-  $('#npArm').style.setProperty('--arm',(st.track&&!st.paused?ARM_OUT:ARM_REST)+'deg')}
+  let fd=null;if(f!=null){const i=Math.min(n-1,Math.floor(f*n));if(i!==npIdx)drawDisc(i);fd=Math.min(1,f*n-i)}
+  const on=fd!=null||(st.track&&!st.paused);
+  $('#npArm').style.setProperty('--arm',(on?ARM_OUT+(ARM_IN-ARM_OUT)*(fd||0):ARM_REST)+'deg');
+  $('#arm').style.setProperty('--darm',(on?DARM_OUT+(DARM_IN-DARM_OUT)*(fd||0):DARM_REST)+'deg')}
 function tick(){const pos=Math.min(st.dur,st.pos+(st.paused?0:performance.now()-st.at));moveArm(pos);$('#npPos').textContent=mmss(pos);$('#npDur').textContent=mmss(st.dur);if(!seeking)$('#npSeek').value=st.dur?Math.round(pos/st.dur*1000):0}
-setInterval(()=>{if(np&&!st.paused)tick()},500);
+setInterval(()=>{if(np&&!st.paused)tick()},1000);
 async function pollConnect(){if(sdkDev&&!MOBILE)return;if(!store.get('auth'))return;try{const r=await api('/me/player');if(r.status===204){setState({paused:true});return}const d=await r.json();setState({paused:!d.is_playing,pos:d.progress_ms||0,dur:d.item?.duration_ms||0,track:d.item?.id||null})}catch(e){}}
 function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,#npDisc .disc').forEach(d=>d.classList.toggle('playing',on));$('#arm').classList.toggle('on',on);$('#deck').classList.toggle('on',on)}
 async function renderNP(r){
@@ -706,7 +707,7 @@ async function renderNP(r){
   $('#npVinyl').innerHTML=r.coloured?`<i style="--c:${r.look.cols[0]}"></i>${esc(r.look.name)}`:'';
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));drawDisc(0);
-  $('#npTracks').innerHTML=t.map(x=>`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:'disabled'}><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`).join('');markTrack();
+  const sp=!!r.sp||!!store.get('sp:'+r.id);$('#npTracks').innerHTML=t.map((x,k)=>`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'}><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`).join('');markTrack();
 }
 function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';clearInterval(poll);poll=setInterval(pollConnect,MOBILE?2000:5000);pollConnect()}
 function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -718,7 +719,7 @@ async function pullOut(r){
   el.classList.add('pull');el.querySelector('.disc')?.classList.add('playing');await wait(950);
   if(dlg.open)dlg.close();setTimeout(()=>{el.classList.remove('pull');el.querySelector('.disc')?.classList.remove('playing')},400);
 }
-async function play(r,track){
+async function play(r,track,pos){
   if(!r)return;
   const same=np===r;np=r;npTrack=track||null;
   const ready=(async()=>{if(!same)await renderNP(r)})();
@@ -734,7 +735,7 @@ async function play(r,track){
   const go=async()=>{let dev=sdkDev;
     if(!dev){const d=await api('/me/player/devices').then(x=>x.json()).catch(()=>({devices:[]}));const ds=d.devices||[];dev=(ds.find(x=>x.is_active)||ds.find(x=>/smartphone|computer/i.test(x.type))||ds[0])?.id}
     if(!dev)return 'nodev';
-    const body={context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:{})};
+    const body={context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:pos!=null?{offset:{position:+pos}}:{})};
     const res=await api('/me/player/play?device_id='+dev,{method:'PUT',body:JSON.stringify(body)});
     if(res.status===403){const e=await res.json().catch(()=>({}));return /premium/i.test(JSON.stringify(e))?'premium':'forbidden'}
     return res.ok||res.status===202||res.status===204?'ok':'fail'};
