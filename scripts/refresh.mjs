@@ -28,6 +28,7 @@ const masters = read('cache/masters.json', {});   // master id -> original year
 const apple = read('cache/apple.json', {});       // release id -> { art, url } or {}
 const places = read('cache/places.json', {});     // artist -> [city, country, lat, lon, 0] or null
 const spotify = read('cache/spotify.json', {});   // release id -> Spotify album id, or '' if no match
+const spAlbums = read('cache/spotify-albums.json', {}); // Spotify album id -> { d: date, l: label, t: [[disc, no, name, ms, track id]] }
 
 async function get(url, { json = true, headers = {}, tries = 4 } = {}) {
   for (let i = 0; i < tries; i++) {
@@ -123,10 +124,10 @@ for (const item of list) {
   const b = discogs[item.id];
   if (b) Object.assign(item, fromRelease(item.id, { ...b, cover_image: b.images?.[0]?.uri || '', thumb: b.thumb }));
 }
-// Genres, styles and the original release year, for records without a hand edit.
+// Full release details (genres, styles, tracklist, credits) for every record, and the original year.
 for (const r of list) {
-  if (overrides.releases?.[r.id]) continue;
-  if (!discogs[r.id]) { discogs[r.id] = await dget('/releases/' + r.id); fresh++; await sleep(DISCOGS_GAP); }
+  if (!discogs[r.id] || !discogs[r.id].v2) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1 }; fresh++; await sleep(DISCOGS_GAP); }
+  if (overrides.releases?.[r.id]?.year) continue;
   const m = discogs[r.id]?.master_id;
   if (m && masters[m] === undefined) { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; await sleep(DISCOGS_GAP); }
 }
@@ -228,6 +229,16 @@ if (SP_ID && SP_SECRET) {
       if (spotify[r0.id]) linked++; else log(`  no Spotify match: ${r.artist} – ${r.title}${best ? ` (closest: ${best.artists?.[0]?.name} – ${best.name})` : ''}`);
       await sleep(250);
     }
+    // Tracklists for matched albums, 20 per request.
+    const need = [...new Set(Object.values(spotify).filter(id => id && !spAlbums[id]))];
+    for (let i = 0; i < need.length; i += 20) {
+      const res = await fetch('https://api.spotify.com/v1/albums?market=CA&ids=' + need.slice(i, i + 20).join(','), { headers: { Authorization: 'Bearer ' + tok.access_token } });
+      if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); i -= 20; continue; }
+      if (!res.ok) break;
+      for (const a of (await res.json()).albums || []) if (a) spAlbums[a.id] = { d: a.release_date, l: a.label, t: (a.tracks?.items || []).map(t => [t.disc_number, t.track_number, t.name, t.duration_ms, t.id]) };
+      await sleep(300);
+    }
+    log(`Spotify: ${need.length} tracklists fetched`);
   }
 } else {
   const until = Date.now() + (+process.env.SPOTIFY_MINUTES || 20) * 60000;
@@ -245,7 +256,10 @@ log(`Spotify: ${linked} new album matches${left ? `, ${left} still to do (run ag
 
 /* ---------- save ---------- */
 write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
-write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })) }])));
+const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}) }));
+write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
+  extraartists: crew(b.extraartists), tracklist: (b.tracklist || []).filter(t => t.type_ !== 'heading').map(t => ({ position: t.position, title: t.title, duration: t.duration, ...(t.extraartists?.length ? { extraartists: crew(t.extraartists) } : {}) })) }])));
+write('cache/spotify-albums.json', spAlbums);
 write('cache/masters.json', masters);
 write('cache/apple.json', apple);
 write('cache/places.json', places);

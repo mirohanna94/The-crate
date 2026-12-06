@@ -160,7 +160,8 @@ body:not(.v-shelf) .filters{display:none}
 #msvg:active{cursor:grabbing}
 .mbg{fill:#0b0e12}.sea{fill:url(#ocean)}.rim{fill:none;stroke:#3fb8cc;stroke-opacity:.25;stroke-width:1.2}.grat{fill:none;stroke:#ffffff;stroke-opacity:.06;stroke-width:.6}
 .land path{stroke:#0b0e12;stroke-width:.7;stroke-linejoin:round;transition:filter .15s}
-.states{fill:none;stroke:#0b0e12;stroke-opacity:.55;stroke-width:.6;stroke-dasharray:2 2}
+.regs path{stroke:#0b0e12;stroke-opacity:.7;stroke-width:.6;stroke-linejoin:round}.regs path:hover{filter:brightness(1.2)}
+.rlab{fill:#e4e8ee;fill-opacity:.7;font-size:10px;font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0b0e12;stroke-width:2.5px;stroke-opacity:.6}
 .land path.has{stroke:#f1ebe2;stroke-opacity:.35}
 .land path:hover{filter:brightness(1.25)}
 .clab{fill:#c9cfd8;fill-opacity:.55;font-size:10px;font-weight:600;text-anchor:middle;pointer-events:none;letter-spacing:.02em;paint-order:stroke;stroke:#0b0e12;stroke-width:2.5px;stroke-opacity:.6}
@@ -228,12 +229,26 @@ body:not(.v-shelf) .filters{display:none}
 <style>
 /* record detail */
 dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:18px;width:min(920px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(5,6,8,.72);backdrop-filter:blur(4px)}
+dialog[open]{position:fixed;inset:16px 0 auto;margin:0 auto;z-index:58;max-height:calc(100dvh - var(--dockH,97px) - 32px)}
+.scrim{position:fixed;inset:0;z-index:57;background:rgba(5,6,8,.72);backdrop-filter:blur(4px)}
+.more{padding:0 28px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.more h3{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:42px;padding:6px 8px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:15px}
+.tl button:hover{background:var(--panel2)}.tl button:disabled{cursor:default;background:none}
+.tl em{font-style:normal;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.tl i{font-style:normal;color:var(--mute);font-size:13px;text-align:right}
+.tl button.on{color:var(--acc)}.tl button.on i,.tl button.on em{color:var(--acc)}
+.cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;margin:0}
+.cr dt{color:var(--mute)}.cr dd{margin:0}
+@media(max-width:720px){.more{grid-template-columns:1fr;padding:0 20px 20px}}
 .dt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:28px}
 .sleeve{position:relative;aspect-ratio:1;margin-right:22%}
 .sleeve img,.sleeve .ph{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:block}
 .sleeve .disc{position:absolute;top:3%;left:3%;--s:94%;z-index:1;transform:translateX(0) rotate(-40deg);transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
 dialog[open] .sleeve.out .disc{transform:translateX(36%) rotate(0)}
+dialog[open] .sleeve.pull .disc{transform:translateX(112%) rotate(0);transition-duration:.7s;transition-delay:0s}
+.cf-item.pull .disc{transform:translateX(105%)!important;transition-duration:.7s}
 .dt h2{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.08;font-weight:850;font-stretch:108%;text-wrap:balance}
 .dt .by{margin:6px 0 16px;color:var(--mute);font-size:18px}
 dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;margin:0 0 18px;font-size:15px}
@@ -259,25 +274,72 @@ dt{color:var(--mute)}dd{margin:0}
 .dk .info b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .info span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .msg{font-size:13px;color:var(--acc)}
-.player{display:none;padding:10px 0 0}
-.player.on{display:block}
-#spEmbed,#spEmbed iframe{width:100%;border:0;border-radius:12px;min-height:80px}
+.dk .pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.dk .info{cursor:pointer}
+/* now playing */
+.np{position:fixed;inset:0;z-index:70;background:radial-gradient(120% 90% at 30% 40%,var(--tint,#1b2a38) 0%,transparent 62%),#07090b;display:flex;flex-direction:column;animation:npIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes npIn{from{transform:translateY(6%);opacity:0}}
+.np[hidden]{display:none}
+.npbar{display:flex;align-items:center;gap:10px;padding:14px max(4vw,16px)}
+.npbar .t{flex:1;font-size:14px;color:var(--mute)}
+.npbar .ib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.npmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:0 max(4vw,16px) 28px;max-width:1320px;width:100%;margin:0 auto}
+.deck{position:relative;justify-self:center;width:min(100%,72vh,620px);aspect-ratio:1}
+.deck .plat{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#1a1c20 0 66%,#0e0f12 67%,#24272c 69%,#0c0d10 71%);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.deck #npDisc{position:absolute;inset:3%}
+.deck .disc{width:100%;--s:100%}
+.deck .arm{position:absolute;right:-2%;top:-4%;width:9%;height:62%;transform-origin:50% 8%;transform:rotate(var(--arm,-12deg));transition:transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none;z-index:2}
+.deck .gaps{position:absolute;inset:3%;pointer-events:none}
+.deck .arm::before{content:"";position:absolute;left:50%;top:0;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d8dbe0,#7f848b);transform:translateX(-50%);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.deck .arm::after{content:"";position:absolute;left:calc(50% - 4px);top:8%;width:8px;height:92%;border-radius:4px;background:linear-gradient(90deg,#9aa0a7,#e9ecef,#8b9096);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+.npside{display:flex;flex-direction:column;min-height:0;max-height:100%}
+.npside h2{margin:0;font-size:clamp(26px,3.4vw,44px);line-height:1.05;font-weight:850;font-stretch:108%;text-wrap:balance}
+.npside .by{margin:6px 0 4px;color:var(--mute);font-size:18px}
+.npside .vn{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}.npside .vn i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ctl{display:flex;align-items:center;gap:14px;margin:18px 0 10px}
+.ctl .big{width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer}
+.ctl .ib{width:48px;height:48px;background:rgba(255,255,255,.06)}
+.prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.prog input{flex:1;accent-color:var(--acc);height:28px}
+.npmsg{font-size:14px;color:var(--acc);margin:6px 0 0;min-height:1.2em}
+.npmsg .btn{margin-top:10px}
+.np .tl{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top-color:rgba(255,255,255,.1)}
+.np .tl button{border-bottom-color:rgba(255,255,255,.08)}
+.np .tl button:hover{background:rgba(255,255,255,.06)}
+@media(max-width:860px){.np{overflow:auto}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{width:min(86vw,46vh)}.npside{max-height:none}.np .tl{overflow:visible}}
 @media(max-width:600px){.dk{gap:10px}.dk .disc{--s:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
 </style>
 
+<div class="scrim" id="scrim" hidden></div>
 <dialog id="dlg"></dialog>
 
 <div class="dock" id="dock">
   <div class="wrap">
-    <div class="player" id="player"><div id="spEmbed"></div></div>
     <div class="dk">
       <div class="tonearm" id="arm"><div id="dockDisc"></div></div>
-      <div class="info" id="dockInfo"><b>Pick a record</b><span>Open any record and press Play to spin it here</span></div>
-      <button class="ib hide-s" id="dockOpen" aria-label="Show this record's details" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
-      <button class="ib" id="dockToggle" aria-label="Show or hide the Spotify player" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button>
+      <div class="info" id="dockInfo"><b>Pick a record</b><span>Press Play on any record to spin it here</span></div>
+      <button class="pp" id="dockPlay" aria-label="Play or pause" hidden></button>
+      <button class="ib" id="dockOpen" aria-label="Open the full-screen player" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button>
     </div>
   </div>
 </div>
+
+<section class="np" id="np" hidden aria-label="Now playing">
+  <div class="npbar"><button class="ib" id="npClose" aria-label="Close the full-screen player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button><span class="t">Now playing</span>
+    <button class="ib" id="npFull" aria-label="Fill the screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="npmain">
+    <div class="deck" id="deck"><div class="plat"></div><div id="npDisc"></div><svg class="gaps" id="npGaps" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="arm" id="npArm"></div></div>
+    <div class="npside">
+      <h2 id="npTitle"></h2><p class="by" id="npBy"></p><div class="vn" id="npVinyl"></div>
+      <div class="ctl"><button class="ib" id="npPrev" aria-label="Previous track"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="big" id="npPlay" aria-label="Play or pause"></button>
+        <button class="ib" id="npNext" aria-label="Next track"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="prog"><span id="npPos">0:00</span><input type="range" id="npSeek" min="0" max="1000" value="0" aria-label="Position in track"><span id="npDur">0:00</span></div>
+      <p class="npmsg" id="npMsg"></p>
+      <ol class="tl" id="npTracks"></ol>
+    </div>
+  </div>
+</section>
 
 <script>/*__DATA__*/</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -401,7 +463,7 @@ cf.addEventListener('pointerdown',e=>{px=e.clientX;moved=false;cf.setPointerCapt
 cf.addEventListener('pointermove',e=>{if(px===null)return;const W=parseFloat(cf.style.getPropertyValue('--w'))||200;const dx=e.clientX-px;if(Math.abs(dx)>W*.28){go(fi-Math.sign(dx));px=e.clientX;moved=true}});
 cf.addEventListener('pointerup',e=>{cf.classList.remove('drag');const wasMoved=moved;px=null;if(wasMoved)return;const it=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest('.cf-item')).find(Boolean);if(!it)return;const i=+it.dataset.i;if(i===fi)openRec(FL[fi].id);else go(i)});
 addEventListener('resize',()=>{if(view==='flow')drawFlow()});
-document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.stopPropagation();play(byId.get(+p.dataset.play))}},true);
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.stopPropagation();play(byId.get(+p.dataset.play),p.dataset.track)}},true);
 
 /* ---------- browse ---------- */
 const groupers={decade:r=>Math.floor(r.year/10)*10+'s',year:r=>r.year,genre:r=>GEN[r.g][0],country:r=>r.country||'Various artists',city:r=>r.city?(r.city+', '+r.country):'Various artists',label:r=>r.label||'Unknown label'};
@@ -413,7 +475,7 @@ function buildShelf(){
 $('#groupBy').onchange=buildShelf;
 
 /* ---------- map ---------- */
-const WORLD='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',WORLD50='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json',STATES='https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json';
+const WORLD='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',WORLD50='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json',REGIONS='regions.json';
 const ALIAS={'USA':'United States of America','United States':'United States of America','UK':'United Kingdom','Czech Republic':'Czechia'};
 const TONES=['#34404f','#3d4a3c','#4a3f3a','#433c50','#2f4a4d','#4b4632','#3b3f4a'];
 const LIGHT=c=>d3.color(c).brighter(.75).formatHex();
@@ -421,8 +483,15 @@ let M=null;
 function prepFeats(world,known){const geoms=world.objects.countries.geometries,feats=topojson.feature(world,world.objects.countries).features,nb=topojson.neighbors(geoms),tone=[];
   feats.forEach((f,i)=>{const k=known&&known[f.properties.name];if(k!=null){tone[i]=k;return}const used=new Set(nb[i].map(j=>tone[j]).filter(x=>x!=null));let t=i%TONES.length;for(let c=0;c<TONES.length;c++){const x=(i+c)%TONES.length;if(!used.has(x)){t=x;break}}tone[i]=t});
   feats.forEach((f,i)=>{f.ti=tone[i];f.tone=TONES[tone[i]];f.cen=d3.geoCentroid(f);f.area=d3.geoArea(f);f.name=f.properties.name});return feats}
-function loadDetail(){if(M.detailP)return;M.detailP=Promise.all([fetch(WORLD50).then(r=>r.json()),fetch(STATES).then(r=>r.json())]).then(([w,us])=>{
-  const known=Object.fromEntries(M.feats.map(f=>[f.name,f.ti]));M.hi=prepFeats(w,known);M.states=topojson.mesh(us,us.objects.states,(a,b)=>a!==b);renderMap()}).catch(()=>{})}
+function loadDetail(){if(M.detailP)return;M.detailP=Promise.all([fetch(WORLD50).then(r=>r.json()),fetch(REGIONS).then(r=>r.json())]).then(([w,rg])=>{
+  const known=Object.fromEntries(M.feats.map(f=>[f.name,f.ti]));M.hi=prepFeats(w,known);
+  const obj=rg.objects[Object.keys(rg.objects)[0]],feats=topojson.feature(rg,obj).features,nb=topojson.neighbors(obj.geometries),shade=[];
+  feats.forEach((f,i)=>{const used=new Set(nb[i].map(j=>shade[j]).filter(x=>x!=null));let t=0;while(used.has(t))t++;shade[i]=t%4;f.name=f.properties.n;f.country=f.properties.c;f.cen=d3.geoCentroid(f);f.area=d3.geoArea(f)});
+  M.regions=feats;M.regShade=shade;bindRegions();renderMap()}).catch(()=>{})}
+function bindRegions(){if(!M.regions)return;const base=Object.fromEntries(M.feats.map(f=>[f.name,M.cc[f.name]?LIGHT(f.tone):f.tone])),ADJ=[0,.35,-.3,.65];
+  M.svg.select('.regs').selectAll('path').data(M.regions).join('path').attr('fill',(f,i)=>{const c=d3.color(base[f.country]||'#3a4250');return(ADJ[M.regShade[i]]>=0?c.brighter(ADJ[M.regShade[i]]):c.darker(-ADJ[M.regShade[i]])).formatHex()})
+    .selectAll('title').data(f=>[f]).join('title').text(f=>f.name+', '+f.country.replace('United States of America','United States'));
+  M.svg.select('.rlabs').selectAll('text').data(M.regions).join('text').attr('class','rlab').text(f=>f.name)}
 function bindLand(feats){M.cur=feats;
   M.svg.select('.land').selectAll('path').data(feats,f=>f.name).join('path').attr('fill',f=>M.cc[f.name]?LIGHT(f.tone):f.tone).attr('class',f=>M.cc[f.name]?'has':'')
     .selectAll('title').data(f=>[f]).join('title').text(f=>f.name+(M.cc[f.name]?` · ${M.cc[f.name]} record${M.cc[f.name]>1?'s':''}`:''));
@@ -433,7 +502,7 @@ async function buildMap(){
     if(!window.d3||!window.topojson){el.innerHTML='<p class="empty">The map needs an internet connection to load.</p>';return}
     el.innerHTML=`<svg id="msvg"><defs><radialGradient id="ocean" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#1b2a38"/><stop offset="1" stop-color="#0b1219"/></radialGradient>
       <radialGradient id="glow"><stop offset="78%" stop-color="#3fb8cc" stop-opacity=".16"/><stop offset="100%" stop-color="#3fb8cc" stop-opacity="0"/></radialGradient></defs>
-      <rect class="mbg" width="100%" height="100%"></rect><circle class="glow" fill="url(#glow)"></circle><path class="sea"></path><path class="grat"></path><g class="land"></g><path class="states"></path><path class="rim"></path><g class="clabs"></g><g class="pins"></g><g class="labs"></g></svg>
+      <rect class="mbg" width="100%" height="100%"></rect><circle class="glow" fill="url(#glow)"></circle><path class="sea"></path><path class="grat"></path><g class="land"></g><g class="regs"></g><path class="rim"></path><g class="clabs"></g><g class="rlabs"></g><g class="pins"></g><g class="labs"></g></svg>
       <div class="mctl"><button class="ib" data-z="in" aria-label="Zoom in">+</button><button class="ib" data-z="out" aria-label="Zoom out">−</button><button class="ib" data-z="home" aria-label="Show the whole globe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button></div>
       <div class="pop" id="mpop" hidden></div>`;
     let world;try{world=await fetch(WORLD).then(r=>r.json())}catch(e){el.innerHTML='<p class="empty">Couldn\'t load the world map. Check your connection and reload.</p>';M=null;return}
@@ -465,7 +534,7 @@ function drawMap(){
     .on('click',(e,d)=>{e.stopPropagation();stopSpin();showPop(d,e.currentTarget)})
     .selectAll('title').data(d=>[d]).join('title').text(d=>`${d.city} · ${d.n} record${d.n>1?'s':''}`);
   M.svg.select('.labs').selectAll('text').data(M.pins,d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0]);
-  bindLand(M.k>2.5&&M.hi?M.hi:M.feats);
+  bindLand(M.k>2.5&&M.hi?M.hi:M.feats);bindRegions();
   renderMap();
   const c2=count(list,r=>r.country),mx=Math.max(1,...Object.values(c2));
   $('#placeList').innerHTML=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${c2[c]}</em><span class="bar2"><i style="width:${c2[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
@@ -480,8 +549,10 @@ function renderNow(){
   M.svg.select('.sea').attr('d',path({type:'Sphere'}));M.svg.select('.rim').attr('d',path({type:'Sphere'}));
   M.svg.select('.grat').attr('d',path(d3.geoGraticule10()));
   M.svg.select('.land').selectAll('path').attr('d',path);
-  M.svg.select('.states').attr('d',M.states&&M.k>2.5?path(M.states):null);
-  M.svg.select('.clabs').selectAll('text').each(function(f){const show=vis(f.cen)&&f.area*R*R>(M.cc[f.name]?700:2600)&&f.area*R*R<4e6;const p=show&&proj(f.cen);
+  const showReg=M.regions&&M.k>2.5;M.svg.select('.regs').style('display',showReg?'':'none');M.svg.select('.rlabs').style('display',showReg?'':'none');
+  if(showReg){M.svg.select('.regs').selectAll('path').attr('d',path);
+    M.svg.select('.rlabs').selectAll('text').each(function(f){const p=vis(f.cen)&&f.area*R*R>1800&&proj(f.cen);this.style.display=p?'':'none';if(p){this.setAttribute('x',p[0]);this.setAttribute('y',p[1])}})}
+  M.svg.select('.clabs').selectAll('text').each(function(f){const show=vis(f.cen)&&f.area*R*R>(M.cc[f.name]?700:2600)&&f.area*R*R<4e6&&!(showReg&&/^(United States of America|Canada|Australia)$/.test(f.name));const p=show&&proj(f.cen);
     this.style.display=p?'':'none';if(p){this.setAttribute('x',p[0]);this.setAttribute('y',p[1]+(M.cc[f.name]?-10:3))}});
   const pr=d=>Math.max(3.5,d.r/Math.max(1,M.k**.3));
   M.svg.select('.pins').selectAll('circle').each(function(d){const p=vis(d.ll)&&proj(d.ll);this.style.display=p?'':'none';if(p){this.setAttribute('cx',p[0]);this.setAttribute('cy',p[1]);this.setAttribute('r',pr(d))}});
@@ -541,12 +612,25 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
    <div class="acts"><button class="btn" data-play="${r.id}">▶ Play on Spotify</button><a class="btn ghost" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">Discogs</a></div>
    <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details>
   </div></div>`;
-  if(!dlg.open)dlg.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
+  dlg.insertAdjacentHTML('beforeend','<div class="more" id="more"></div>');loadDetails(r);
+  if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
   $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
   const it=store.get('it:'+r.id);if(!r.ownArt&&it&&it.art){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}else upgradeArt(r);
 }
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
+$('#scrim').onclick=()=>dlg.close();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--dockH',$('#dock').offsetHeight+'px')).observe($('#dock'));
+let DET=null;
+async function loadDetails(r){
+  try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+  const d=DET[r.id],box=$('#more');if(!box||cur!==r)return;if(!d){box.remove();return}
+  const tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map(t=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol></div>`:'';
+  const credits=d.c?`<div><h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl></div>`:'';
+  box.innerHTML=tracks+credits;markTrack();
+}
+function markTrack(){document.querySelectorAll('.tl button').forEach(b=>b.classList.toggle('on',!!npTrack&&b.dataset.track===npTrack))}
 
 /* ---------- Apple lookup (high-res art + link) and Spotify ---------- */
 function jsonp(url){return new Promise((res,rej)=>{const cb='itcb'+Math.random().toString(36).slice(2),s=document.createElement('script');const done=()=>{clearTimeout(t);delete window[cb];s.remove()};const t=setTimeout(()=>{done();rej('timeout')},9000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej('err')};s.src=url+'&callback='+cb;document.head.appendChild(s)})}
@@ -565,27 +649,111 @@ async function spotifyId(r){
   const o=store.get('sp:'+r.id)||r.sp;if(o)return o;
   return null; // matches are worked out when the site is built
 }
-let apiP=null,ctl=null,np=null,spinning=false;
-function spApi(){return apiP??=new Promise(res=>{window.onSpotifyIframeApiReady=res;const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.appendChild(s)})}
-function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,dialog .sleeve .disc').forEach(d=>d.classList.toggle('playing',on&&(!d.closest('dialog')||cur===np)));$('#arm').classList.toggle('on',on)}
-async function embed(id){
-  const uri='spotify:album:'+id;$('#player').classList.add('on');$('#dockToggle').hidden=false;
-  if(ctl){ctl.loadUri(uri);setTimeout(()=>{try{ctl.play()}catch(e){}},400);return}
-  const fallback=setTimeout(()=>{if(!ctl){$('#spEmbed').innerHTML=`<iframe src="https://open.spotify.com/embed/album/${id}" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;setSpin(true)}},7000);
-  const API=await spApi();clearTimeout(fallback);if(ctl)return;const host=document.createElement('div');$('#spEmbed').replaceChildren(host);
-  API.createController(host,{uri,width:'100%',height:152},c=>{ctl=c;c.addListener('ready',()=>{try{c.play()}catch(e){}});c.addListener('playback_update',e=>setSpin(!e.data.isPaused))});
+/* ---------- Spotify player (Premium): Web Playback SDK on computers, remote control of the Spotify app on phones ---------- */
+const SP_CLIENT='__SPOTIFY_CLIENT_ID__',REDIRECT=location.origin+location.pathname,SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
+const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const PLAY_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',PAUSE_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+let np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
+const wait=ms=>new Promise(z=>setTimeout(z,ms));
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function login(){
+  const v=b64u(crypto.getRandomValues(new Uint8Array(48))),ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  store.set('pkce',{v,hash:location.hash,pending:np?{id:np.id,track:npTrack}:null});
+  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SP_CLIENT,response_type:'code',redirect_uri:REDIRECT,code_challenge_method:'S256',code_challenge:ch,scope:SCOPES});
 }
-async function play(r){
-  if(!r)return;np=r;$('#dockDisc').innerHTML=disc(r);$('#dockOpen').hidden=false;
-  const info=$('#dockInfo');info.innerHTML=`<b>${esc(r.title)}</b><span>${esc(r.artist)}${r.coloured?' · '+esc(r.look.name):''}</span><span class="msg">Finding it on Spotify…</span>`;
-  const id=await spotifyId(r);if(np!==r)return;
-  const q=encodeURIComponent(cleanA(r.artist.split(' / ')[0])+' '+qTitle(r));
-  if(id){info.querySelector('.msg').innerHTML=`<a href="https://open.spotify.com/album/${id}" target="_blank" rel="noopener">Open in Spotify app</a>`;embed(id)}
-  else{info.querySelector('.msg').innerHTML=`Not matched on Spotify yet. <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Search Spotify</a>, then paste the album link in the record's details.`;setSpin(false)}
+async function tokenReq(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:SP_CLIENT,...body})});const d=await r.json();if(!d.access_token)throw new Error(d.error_description||d.error||'Spotify sign-in failed');
+  const a={at:d.access_token,rt:d.refresh_token||store.get('auth')?.rt,exp:Date.now()+d.expires_in*1000};store.set('auth',a);return a}
+async function handleRedirect(){const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return null;const p=store.get('pkce')||{};
+  history.replaceState(null,'',REDIRECT+(p.hash||''));if(q.has('error'))return null;
+  try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIRECT,code_verifier:p.v});store.set('pkce',null);return p.pending||{}}catch(e){return {err:e.message}}}
+async function token(){let a=store.get('auth');if(!a)return null;if(Date.now()>a.exp-60000){try{a=await tokenReq({grant_type:'refresh_token',refresh_token:a.rt})}catch(e){store.set('auth',null);return null}}return a.at}
+async function api(path,opt={}){const t=await token();if(!t)throw new Error('login');return fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}})}
+function initSDK(){if(MOBILE||sdk||window.onSpotifyWebPlaybackSDKReady||!store.get('auth'))return;
+  window.onSpotifyWebPlaybackSDKReady=()=>{sdk=new Spotify.Player({name:'The Crate',getOAuthToken:async cb=>cb(await token()),volume:.85});
+    sdk.addListener('ready',({device_id})=>{sdkDev=device_id});
+    sdk.addListener('not_ready',()=>{sdkDev=null});
+    sdk.addListener('player_state_changed',s=>{if(!s)return;setState({paused:s.paused,pos:s.position,dur:s.duration,track:s.track_window.current_track?.id||null})});
+    sdk.addListener('account_error',()=>msg('Spotify says this account can\'t stream here. Playing in the browser needs Premium.'));
+    sdk.addListener('authentication_error',()=>{store.set('auth',null);msg('Spotify signed you out. Log in again to keep playing.',true)});
+    sdk.connect()};
+  const s=document.createElement('script');s.src='https://sdk.scdn.co/spotify-player.js';document.body.appendChild(s)}
+const mmss=ms=>`${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}`;
+function msg(t,withLogin){$('#npMsg').innerHTML=esc(t)+(withLogin?'<br><button class="btn" id="npLogin">Log in with Spotify</button>':'');const l=$('#npLogin');if(l)l.onclick=login;
+  const m=$('#dockInfo .msg');if(m)m.textContent=t}
+function setState(s){st={...st,...s,at:performance.now()};setSpin(!st.paused);if(st.track&&st.track!==npTrack){npTrack=st.track;markTrack()}
+  $('#npPlay').innerHTML=$('#dockPlay').innerHTML=st.paused?PLAY_I:PAUSE_I;tick()}
+// Needle: moves from the outer edge to the label across the whole album, by time.
+const ARM_REST=-12,ARM_OUT=3.5,ARM_IN=29;let LENS=[];
+const secs=t=>{const m=String(t).split(':').map(Number);return m.length===2&&!m.some(isNaN)?m[0]*60+m[1]:0};
+function albumFrac(pos){const t=DET?.[np?.id]?.t||[],i=t.findIndex(x=>x[3]&&x[3]===npTrack),tot=LENS.reduce((a,b)=>a+b,0);if(i<0||!tot)return null;return Math.min(1,(LENS.slice(0,i).reduce((a,b)=>a+b,0)+pos/1000)/tot)}
+function moveArm(pos){const f=st.track?albumFrac(pos):null;$('#npArm').style.setProperty('--arm',(f==null?(st.track&&!st.paused?ARM_OUT:ARM_REST):ARM_OUT+(ARM_IN-ARM_OUT)*f)+'deg')}
+function tick(){const pos=Math.min(st.dur,st.pos+(st.paused?0:performance.now()-st.at));moveArm(pos);$('#npPos').textContent=mmss(pos);$('#npDur').textContent=mmss(st.dur);if(!seeking)$('#npSeek').value=st.dur?Math.round(pos/st.dur*1000):0}
+setInterval(()=>{if(np&&!st.paused)tick()},500);
+async function pollConnect(){if(sdkDev&&!MOBILE)return;if(!store.get('auth'))return;try{const r=await api('/me/player');if(r.status===204){setState({paused:true});return}const d=await r.json();setState({paused:!d.is_playing,pos:d.progress_ms||0,dur:d.item?.duration_ms||0,track:d.item?.id||null})}catch(e){}}
+function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,#npDisc .disc').forEach(d=>d.classList.toggle('playing',on));$('#arm').classList.toggle('on',on);$('#deck').classList.toggle('on',on)}
+async function renderNP(r){
+  document.documentElement.style.setProperty('--tint',r.coloured?hexA(r.look.cols[0],.55):'rgba(40,52,66,.8)');
+  $('#npDisc').innerHTML=disc(r,spinning?'playing':'');$('#npTitle').textContent=r.title;$('#npBy').textContent=`${r.artist} · ${r.year}`;
+  $('#npVinyl').innerHTML=r.coloured?`<i style="--c:${r.look.cols[0]}"></i>${esc(r.look.name)}`:'';
+  try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+  const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));const tot=LENS.reduce((a,b)=>a+b,0);let acc=0,rings='';
+  // Faint gaps between tracks, spaced by song length from the outer edge (r 97) to the label (r 36).
+  if(tot&&LENS.every(Boolean))LENS.slice(0,-1).forEach(l=>{acc+=l;const rr=97-(97-36)*acc/tot;rings+=`<circle r="${rr.toFixed(2)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".55"/><circle r="${(rr-.6).toFixed(2)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>`});
+  $('#npGaps').innerHTML=rings;
+  $('#npTracks').innerHTML=t.map(x=>`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:'disabled'}><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`).join('');markTrack();
 }
-$('#dockDisc').onclick=()=>{if(np)setSpin(!spinning)};
-$('#dockOpen').onclick=()=>np&&openRec(np.id);
-$('#dockToggle').onclick=()=>$('#player').classList.toggle('on');
+function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';clearInterval(poll);poll=setInterval(pollConnect,MOBILE?2000:5000);pollConnect()}
+function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+// Pull the record out of its sleeve and set it spinning before the player opens.
+async function pullOut(r){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sl=dlg.open&&cur===r?dlg.querySelector('.sleeve'):null,cfi=!sl&&view==='flow'&&$('#np').hidden?document.querySelector(`.cf-item.mid[data-id="${r.id}"]`):null;
+  const el=sl||cfi;if(!el||reduce){if(dlg.open)dlg.close();return}
+  el.classList.add('pull');el.querySelector('.disc')?.classList.add('playing');await wait(950);
+  if(dlg.open)dlg.close();setTimeout(()=>{el.classList.remove('pull');el.querySelector('.disc')?.classList.remove('playing')},400);
+}
+async function play(r,track){
+  if(!r)return;
+  const same=np===r;np=r;npTrack=track||null;
+  const ready=(async()=>{if(!same)await renderNP(r)})();
+  if($('#np').hidden)await pullOut(r);else if(dlg.open)dlg.close();
+  $('#dockDisc').innerHTML=disc(r,spinning?'playing':'');$('#dockOpen').hidden=$('#dockPlay').hidden=false;
+  $('#dockInfo').innerHTML=`<b>${esc(r.title)}</b><span>${esc(r.artist)}</span><span class="msg"></span>`;
+  await ready;openNP();markTrack();msg('');setSpin(true);
+  const id=await spotifyId(r);
+  if(!SP_CLIENT||SP_CLIENT.startsWith('__')){setSpin(false);msg('Spotify isn\'t set up for this site yet.');return}
+  if(!id){setSpin(false);msg('This record isn\'t on Spotify.');return}
+  if(!(await token())){setSpin(false);msg('Log in once on this device to play your records.',true);return}
+  sdk?.activateElement?.();
+  const go=async()=>{let dev=sdkDev;
+    if(!dev){const d=await api('/me/player/devices').then(x=>x.json()).catch(()=>({devices:[]}));const ds=d.devices||[];dev=(ds.find(x=>x.is_active)||ds.find(x=>/smartphone|computer/i.test(x.type))||ds[0])?.id}
+    if(!dev)return 'nodev';
+    const body={context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:{})};
+    const res=await api('/me/player/play?device_id='+dev,{method:'PUT',body:JSON.stringify(body)});
+    if(res.status===403){const e=await res.json().catch(()=>({}));return /premium/i.test(JSON.stringify(e))?'premium':'forbidden'}
+    return res.ok||res.status===202||res.status===204?'ok':'fail'};
+  let out=await go();if(out==='nodev'&&!MOBILE){initSDK();for(let i=0;i<16&&!sdkDev;i++)await wait(500);out=await go()}
+  if(out==='ok'){setTimeout(pollConnect,900);return}
+  setSpin(false);
+  msg(out==='nodev'?(MOBILE?'Open the Spotify app on this phone for a second, then press play again. The music plays through your Spotify app.':'Couldn\'t start the player in this browser. Try Chrome or Safari on a computer, or open the Spotify app.')
+    :out==='premium'?'Spotify needs Premium to play from here.':out==='forbidden'?'Spotify refused. Add your Spotify account under User Management in your Spotify developer app, then try again.':'Spotify didn\'t start playing. Try again.');
+}
+async function toggle(){if(!np)return;if(!(await token())){openNP();msg('Log in once on this device to play your records.',true);return}
+  if(sdk&&sdkDev&&!MOBILE&&st.track){sdk.activateElement?.();sdk.togglePlay();return}
+  if(st.paused&&!st.track){play(np,npTrack);return}
+  await api('/me/player/'+(st.paused?'play':'pause'),{method:'PUT'}).catch(()=>{});setState({paused:!st.paused})}
+const skip=dir=>sdk&&sdkDev&&!MOBILE?(dir>0?sdk.nextTrack():sdk.previousTrack()):api('/me/player/'+(dir>0?'next':'previous'),{method:'POST'}).then(()=>setTimeout(pollConnect,600)).catch(()=>{});
+$('#npPlay').onclick=$('#dockPlay').onclick=toggle;
+$('#npNext').onclick=()=>skip(1);$('#npPrev').onclick=()=>skip(-1);
+$('#npSeek').oninput=()=>{seeking=true};
+$('#npSeek').onchange=e=>{seeking=false;const ms=Math.round(e.target.value/1000*st.dur);if(sdk&&sdkDev&&!MOBILE)sdk.seek(ms);else api('/me/player/seek?position_ms='+ms,{method:'PUT'}).catch(()=>{});setState({pos:ms})};
+$('#npClose').onclick=closeNP;$('#dockOpen').onclick=$('#dockInfo').onclick=$('#dockDisc').onclick=()=>{if(np)openNP()};
+$('#npFull').hidden=!document.documentElement.requestFullscreen;
+$('#npFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#np').requestFullscreen().catch(()=>{});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#np').hidden&&!document.fullscreenElement)closeNP();if(e.key===' '&&!$('#np').hidden&&e.target===document.body){e.preventDefault();toggle()}});
+$('#npPlay').innerHTML=$('#dockPlay').innerHTML=PLAY_I;
+handleRedirect().then(p=>{if(!p)return;initSDK();if(p.err){openNP();msg('Spotify sign-in didn\'t finish: '+p.err);return}if(p.id&&byId.get(p.id))play(byId.get(p.id),p.track)});
+initSDK();
 
 /* go */
 $('#dockDisc').innerHTML=disc({id:1,img:'',look:{kind:'black',cols:['#121212']}});
