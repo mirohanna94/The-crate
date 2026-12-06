@@ -283,12 +283,12 @@ dt{color:var(--mute)}dd{margin:0}
 .npbar .t{flex:1;font-size:14px;color:var(--mute)}
 .npbar .ib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
 .npmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:0 max(4vw,16px) 28px;max-width:1320px;width:100%;margin:0 auto}
-.deck{position:relative;justify-self:center;width:min(100%,72vh,620px);aspect-ratio:1}
+.deck{--dk:min(42vw,72vh,620px);position:relative;justify-self:center;width:var(--dk);height:var(--dk);flex:none}
 .deck .plat{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#1a1c20 0 66%,#0e0f12 67%,#24272c 69%,#0c0d10 71%);box-shadow:0 40px 80px rgba(0,0,0,.6)}
-.deck #npDisc{position:absolute;inset:3%}
-.deck .disc{width:100%;--s:100%}
+.deck #npDisc{position:absolute;left:3%;top:3%;width:94%;height:94%}
+.deck .disc{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .deck .arm{position:absolute;right:-2%;top:-4%;width:9%;height:62%;transform-origin:50% 8%;transform:rotate(var(--arm,-12deg));transition:transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none;z-index:2}
-.deck .gaps{position:absolute;inset:3%;pointer-events:none}
+.deck .gaps{position:absolute;left:3%;top:3%;width:94%;height:94%;pointer-events:none}
 .deck .arm::before{content:"";position:absolute;left:50%;top:0;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d8dbe0,#7f848b);transform:translateX(-50%);box-shadow:0 4px 10px rgba(0,0,0,.6)}
 .deck .arm::after{content:"";position:absolute;left:calc(50% - 4px);top:8%;width:8px;height:92%;border-radius:4px;background:linear-gradient(90deg,#9aa0a7,#e9ecef,#8b9096);box-shadow:0 6px 12px rgba(0,0,0,.5)}
 .npside{display:flex;flex-direction:column;min-height:0;max-height:100%}
@@ -305,7 +305,7 @@ dt{color:var(--mute)}dd{margin:0}
 .np .tl{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top-color:rgba(255,255,255,.1)}
 .np .tl button{border-bottom-color:rgba(255,255,255,.08)}
 .np .tl button:hover{background:rgba(255,255,255,.06)}
-@media(max-width:860px){.np{overflow:auto}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{width:min(86vw,46vh)}.npside{max-height:none}.np .tl{overflow:visible}}
+@media(max-width:860px){.np{overflow:auto}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{--dk:min(86vw,46vh)}.npside{max-height:none}.np .tl{overflow:visible}}
 @media(max-width:600px){.dk{gap:10px;--ds:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
 </style>
 
