@@ -259,6 +259,13 @@ dt{color:var(--mute)}dd{margin:0}
 .fix form{display:flex;gap:8px;margin-top:8px}
 .fix input{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 .x{position:absolute;top:12px;right:12px;z-index:3}
+.dlink{display:inline-block;margin-top:14px;font-size:13px;color:var(--mute);text-decoration:none}.dlink:hover{color:var(--ink);text-decoration:underline}
+.cvp{margin-top:16px;margin-right:22%;font-size:13px;color:var(--mute)}
+.cvp summary{cursor:pointer;padding:4px 0}
+.cvp .opts{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.cvp button{width:84px;padding:0;border:0;background:none;cursor:pointer;color:var(--mute);text-align:left;font-size:12px}
+.cvp img{width:84px;height:84px;object-fit:cover;border-radius:3px;display:block;border:2px solid transparent;margin-bottom:4px}
+.cvp button.on img{border-color:var(--acc)}.cvp button.on{color:var(--ink)}
 .copies{display:flex;gap:10px;flex-wrap:wrap}.copies button{width:76px;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:var(--mute)}.copies img,.copies .ph{width:76px;height:76px;object-fit:cover;border-radius:3px;display:block;border:2px solid transparent}.copies .me img,.copies .me .ph{border-color:var(--acc)}.copies .ph{font-size:0;overflow:hidden}.copies small{display:block;font-size:12px;line-height:1.2;margin-top:4px}
 .card .cp{position:absolute;top:6px;right:6px;z-index:2;background:var(--acc);color:#16100e;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
 @media(max-width:720px){.dt{grid-template-columns:1fr;padding:20px}.sleeve{max-width:300px}}
@@ -268,7 +275,7 @@ dt{color:var(--mute)}dd{margin:0}
 .dk{display:flex;align-items:center;gap:16px;height:96px}
 .dk{--ds:78px}.dk .disc{--s:var(--ds);cursor:pointer}
 .dk .tonearm{position:relative}
-.dk .tonearm::after{content:"";position:absolute;right:calc(var(--ds) * -.1);top:calc(var(--ds) * .03);width:4px;height:calc(var(--ds) * .59);background:linear-gradient(#c9ccd1,#8a8f96);border-radius:2px;transform-origin:top center;transform:rotate(var(--darm,-10deg));transition:transform .8s;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.dk .tonearm::after{content:"";position:absolute;right:calc(var(--ds) * -.1);top:calc(var(--ds) * .03);width:4px;height:calc(var(--ds) * .59);background:linear-gradient(#c9ccd1,#8a8f96);border-radius:2px;transform-origin:top center;transform:rotate(var(--darm,-3deg));transition:transform .8s;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .dk .info{flex:1;min-width:0}
 .dk .info b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk .info span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -405,7 +412,7 @@ const R=RAW.map((a,i)=>{
   const primary=a[2].split(' / ')[0];const p=PLACES[primary]||null;
   const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
     city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
-  r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=!['black'].includes(r.look.kind);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
+  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=!['black'].includes(r.look.kind);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
 const byId=new Map(R.map(r=>[r.id,r]));
 const dupKey=r=>(r.title.replace(/\s*\(.*?\)\s*/g,'')+'|'+r.artist).toLowerCase();
 const COPIES={};R.forEach(r=>(COPIES[dupKey(r)]??=[]).push(r));
@@ -603,20 +610,21 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 const dlg=$('#dlg');let cur=null;
 function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
   const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
-  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv">${discs(r)}${cover(r)}</div></div><div>
+  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv">${discs(r)}${cover(r)}</div><div id="cvpick"></div></div><div>
    <h2>${esc(r.title)}</h2><p class="by">${esc(r.artist)}</p>
    <dl><dt>Released</dt><dd>${r.year}</dd><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black'}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
-   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><a class="btn ghost" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">Discogs</a></div>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button></div>
+   <a class="dlink" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">View on Discogs ↗</a>
    <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details>
   </div></div>`;
   dlg.insertAdjacentHTML('beforeend','<div class="more" id="more"></div>');loadDetails(r);
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
   $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
-  const it=store.get('it:'+r.id);if(!r.ownArt&&it&&it.art){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}else upgradeArt(r);
+  const it=store.get('it:'+r.id);if(!r.ownArt&&!store.get('cover:'+r.id)&&!/mzstatic/.test(r.img)&&it&&it.art){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}else upgradeArt(r);
 }
 dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
 $('#scrim').onclick=()=>dlg.close();
@@ -629,7 +637,13 @@ async function loadDetails(r){
   const sp=!!r.sp||!!store.get('sp:'+r.id),tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map((t,k)=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol></div>`:'';
   const credits=d.c?`<div><h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl></div>`:'';
   box.innerHTML=tracks+credits;markTrack();
+  if(d.cv){const cur0=r.img;$('#cvpick').innerHTML=`<details class="cvp" ${d.u?'open':''}><summary>${d.u?'Not sure about this cover. Pick the one that matches your copy:':'Other covers'}</summary><div class="opts">${d.cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===cur0?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`;
+    $('#cvpick').onclick=e=>{const b=e.target.closest('[data-cover]');if(!b)return;setCover(r,b.dataset.cover);$('#cvpick').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 }
+// A cover picked by hand is remembered in this browser and wins over the built-in choice.
+function setCover(r,u){r.img=u;store.set('cover:'+r.id,u);const p=r.copies?0:0;
+  document.querySelectorAll(`[data-id="${r.id}"] img, .cf-item[data-id="${r.id}"] img`).forEach(im=>{if(!im.closest('.cvp'))im.src=u});
+  const sl=dlg.querySelector('.sleeve img');if(sl&&cur===r)sl.src=u}
 function markTrack(){document.querySelectorAll('.tl button').forEach(b=>b.classList.toggle('on',!!npTrack&&b.dataset.track===npTrack))}
 
 /* ---------- Apple lookup (high-res art + link) and Spotify ---------- */
@@ -644,7 +658,7 @@ async function itunes(r){
     (d.results||[]).forEach(x=>{const t=norm(x.collectionName),a=norm(x.artistName);let s=0;if(t===T)s+=3;else if(t.startsWith(T)||T.startsWith(t))s+=2;else if(t.includes(T)||T.includes(t))s+=1;if(a.includes(A)||A.includes(a))s+=2;if(/karaoke|tribute|made famous/i.test(x.collectionName))s-=5;if(s>bs){bs=s;best=x}});
     const v=best&&bs>=3?{art:best.artworkUrl100.replace('100x100bb','600x600bb'),url:best.collectionViewUrl}:{};store.set('it:'+r.id,v);return v}catch(e){return {}}
 }
-async function upgradeArt(r){if(r.ownArt||/mzstatic/.test(r.img))return;const it=await itunes(r);if(!it.art)return;document.querySelectorAll(`.cf-item[data-id="${r.id}"] img`).forEach(im=>im.src=it.art);if(cur===r&&dlg.open){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}}
+async function upgradeArt(r){if(r.ownArt||/mzstatic/.test(r.img)||store.get('cover:'+r.id))return;const it=await itunes(r);if(!it.art)return;document.querySelectorAll(`.cf-item[data-id="${r.id}"] img`).forEach(im=>im.src=it.art);if(cur===r&&dlg.open){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}}
 async function spotifyId(r){
   const o=store.get('sp:'+r.id)||r.sp;if(o)return o;
   return null; // matches are worked out when the site is built
@@ -683,7 +697,7 @@ function msg(t,withLogin){$('#npMsg').innerHTML=esc(t)+(withLogin?'<br><button c
 function setState(s){st={...st,...s,at:performance.now()};setSpin(!st.paused);if(st.track&&st.track!==npTrack){npTrack=st.track;markTrack()}
   $('#npPlay').innerHTML=$('#dockPlay').innerHTML=st.paused?PLAY_I:PAUSE_I;tick()}
 // Needle: moves from the outer edge to the label across the whole album, by time.
-const ARM_REST=-12,ARM_OUT=3.5,ARM_IN=29,DARM_REST=-10,DARM_OUT=11,DARM_IN=35;let LENS=[];
+const ARM_REST=-12,ARM_OUT=3.5,ARM_IN=29,DARM_REST=-3,DARM_OUT=11,DARM_IN=35;let LENS=[];
 const secs=t=>{const m=String(t).split(':').map(Number);return m.length===2&&!m.some(isNaN)?m[0]*60+m[1]:0};
 let npIdx=0;
 function albumFrac(pos){const t=DET?.[np?.id]?.t||[],i=t.findIndex(x=>x[3]&&x[3]===npTrack),tot=LENS.reduce((a,b)=>a+b,0);if(i<0||!tot)return null;return Math.min(1,(LENS.slice(0,i).reduce((a,b)=>a+b,0)+pos/1000)/tot)}

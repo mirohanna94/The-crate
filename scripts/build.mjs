@@ -83,6 +83,14 @@ for (const row of rows) {
   (b?.tracklist || []).forEach(t => (t.extraartists || []).forEach(a => add(a.role, a.name, t.position)));
   if (roles.size) d.c = [...roles].map(([role, m]) => [role, [...m].map(([n, w]) => w.filter(Boolean).length ? `${n} (${w.filter(Boolean).join(', ')})` : n)]);
   if (b?.released) d.r = b.released;
+  // Cover options for the picker, and whether the chosen one is a sure match.
+  const r0 = collection.find(x => x.id === id), cands = [], seen = new Set();
+  const add2 = (src, u) => { if (u && !seen.has(u)) { seen.add(u); cands.push([src, u]); } };
+  add2('Apple Music', apple[id]?.art || (apple[id]?.url && apple[id]?.n ? '' : ''));
+  add2('Spotify', al?.i); add2('Discogs', r0?.thumb); add2('Discogs', b?.images?.[0]?.uri);
+  if (cands.length > 1) d.cv = cands;
+  const nt = x => String(x || '').toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^\p{L}\p{N}]/gu, '');
+  if (cands.length > 1 && !(apple[id]?.art && row[7] === apple[id].art && nt(apple[id].n) === nt(row[1]))) d.u = 1;
   if (d.t || d.c) details[id] = d;
 }
 fs.writeFileSync(root + 'site/details.json', JSON.stringify(details));
