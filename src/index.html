@@ -450,14 +450,13 @@ function drawFlow(){
   const W=Math.min(250,Math.max(150,cf.clientWidth*.5));cf.style.setProperty('--w',W+'px');cf.style.height=Math.round(W*1.42+30)+'px';
   const keep=new Map([...cf.querySelectorAll('.cf-item')].map(n=>[+n.dataset.id,n]));const frag=[];
   for(let d=-9;d<=9;d++){const i=fi+d;if(i<0||i>=FL.length)continue;const r=FL[i];let n=keep.get(r.id);
-    if(!n){n=document.createElement('div');n.className='cf-item';n.dataset.id=r.id;n.innerHTML=discs(r)+cover(r);cf.appendChild(n)}keep.delete(r.id);
+    if(!n){n=document.createElement('div');n.className='cf-item';n.dataset.id=r.id;n.innerHTML=disc(r)+cover(r);cf.appendChild(n)}keep.delete(r.id);
     const s=Math.sign(d),a=Math.abs(d);
     n.style.transform=d===0?'translateZ(90px)':`translateX(${s*(W*.62+(a-1)*W*.24)}px) translateZ(${-a*24-40}px) rotateY(${-s*62}deg)`;
     n.style.zIndex=100-a;n.style.filter=a>5?`brightness(${1-(a-5)*.15})`:'';n.classList.toggle('mid',d===0);n.dataset.i=i}
   keep.forEach(n=>n.remove());
   const r=FL[fi];$('#cfr').value=fi;
   $('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)} · ${r.year}</p><div class="meta"><button class="btn ghost" data-play="${r.id}" style="height:34px;padding:0 16px;font-size:14px">▶ Play</button></div>`;
-  clearTimeout(upT);upT=setTimeout(()=>upgradeArt(r),900);
 }
 let upT;
 function go(i){fi=Math.max(0,Math.min(FL.length-1,i));drawFlow()}
@@ -624,7 +623,6 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
   $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
-  const it=store.get('it:'+r.id);if(!r.ownArt&&!store.get('cover:'+r.id)&&!/mzstatic/.test(r.img)&&it&&it.art){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}else upgradeArt(r);
 }
 dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
 $('#scrim').onclick=()=>dlg.close();
