@@ -13,7 +13,7 @@ import fs from 'node:fs';
 
 const USER = process.env.DISCOGS_USER || 'mirohanna94';
 const TOKEN = process.env.DISCOGS_TOKEN || '';
-const UA = 'TheCrate/1.0 +https://github.com/mirohanna94/the-crate';
+const UA = 'TheCrate/1.0 +https://github.com/mirohanna94/The-crate';
 const D = new URL('../data/', import.meta.url).pathname;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { return d; } };
 const write = (f, v) => fs.writeFileSync(D + f, f === 'collection.json' ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');

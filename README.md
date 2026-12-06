@@ -1,6 +1,6 @@
 # The Crate
 
-A browsable catalogue of my vinyl collection on Discogs ([mirohanna94](https://www.discogs.com/user/mirohanna94/collection)), live at **https://mirohanna94.github.io/the-crate/**.
+A browsable catalogue of my vinyl collection on Discogs ([mirohanna94](https://www.discogs.com/user/mirohanna94/collection)), live at **https://mirohanna94.github.io/The-crate/**.
 
 - **Cover flow:** flip through the covers old-iTunes style.
 - **Browse:** group the records by decade, year, genre, home country, city or label.
