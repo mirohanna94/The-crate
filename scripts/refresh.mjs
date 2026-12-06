@@ -15,6 +15,7 @@ const USER = process.env.DISCOGS_USER || 'mirohanna94';
 const TOKEN = process.env.DISCOGS_TOKEN || '';
 const UA = 'TheCrate/1.0 +https://github.com/mirohanna94/The-crate';
 const D = new URL('../data/', import.meta.url).pathname;
+fs.mkdirSync(D + 'cache', { recursive: true });
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { return d; } };
 const write = (f, v) => fs.writeFileSync(D + f, f === 'collection.json' ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -175,6 +176,7 @@ for (const r0 of list) {
     }
     apple[r.id] = best && bs >= 4 ? { art: best.artworkUrl100.replace('100x100bb', '600x600bb'), url: best.collectionViewUrl } : {};
     looked++;
+    if (looked % 25 === 0) write('cache/apple.json', apple); // save progress as we go
   } catch { /* try again next run */ }
   await sleep(3200); // Apple allows about 20 searches a minute
 }
