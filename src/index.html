@@ -609,7 +609,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
-   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play on Spotify</button><a class="btn ghost" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">Discogs</a></div>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><a class="btn ghost" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">Discogs</a></div>
    <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details>
   </div></div>`;
   dlg.insertAdjacentHTML('beforeend','<div class="more" id="more"></div>');loadDetails(r);
