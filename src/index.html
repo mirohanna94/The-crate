@@ -789,7 +789,7 @@ async function play(r,track,pos){
   if($('#np').hidden)await pullOut(r);else if(dlg.open)dlg.close();
   if(same)$('#dockDisc').innerHTML=disc(r,spinning?'playing':'',npIdx);$('#dockOpen').hidden=$('#dockPlay').hidden=false;
   $('#dockInfo').innerHTML=`<b>${esc(r.title)}</b><span>${esc(r.artist)}</span><span class="msg"></span>`;
-  await ready;openNP();if(dropNext){dropNext=false;const d=$('#npDisc');d.classList.remove('drop');void d.offsetWidth;d.classList.add('drop')}markTrack();msg('');setSpin(true);
+  await ready;openNP();if(dropNext){dropNext=false;const d=$('#npDisc');d.classList.remove('drop');void d.offsetWidth;d.classList.add('drop')}markTrack();msg('');
   const id=await spotifyId(r);
   if(!SP_CLIENT||SP_CLIENT.startsWith('__')){setSpin(false);msg('Spotify isn\'t set up for this site yet.');return}
   if(!id){setSpin(false);msg('This record isn\'t on Spotify.');return}
