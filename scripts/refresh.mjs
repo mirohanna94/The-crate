@@ -183,23 +183,55 @@ for (const r0 of list) {
 }
 log(`Apple: ${looked} new cover lookups`);
 
-/* ---------- 5. the matching Spotify album (via song.link) ---------- */
-// song.link allows about 10 lookups a minute without a key. Each run spends at most
-// SPOTIFY_MINUTES on it and saves what it found, so big backlogs finish over a few runs.
+/* ---------- 5. the matching Spotify album ---------- */
+// With SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET set, search Spotify directly (fast, accurate).
+// Without them, fall back to song.link from the Apple match (slow, and often blocked on GitHub's servers).
 let linked = 0, left = 0;
-const until = Date.now() + (+process.env.SPOTIFY_MINUTES || 20) * 60000;
-for (const r of list) {
-  const url = apple[r.id]?.url;
-  if (!url || r.id in spotify || overrides.spotify?.[r.id]) continue;
-  if (Date.now() > until) { left++; continue; }
-  const res = await fetch('https://api.song.link/v1-alpha.1/links?userCountry=CA&url=' + encodeURIComponent(url), { headers: { 'User-Agent': UA } }).catch(() => null);
-  if (res?.status === 429) { log('  song.link says slow down, waiting a minute'); await sleep(61000); left++; continue; }
-  if (res?.ok) {
-    const d = await res.json();
-    spotify[r.id] = (d?.linksByPlatform?.spotify?.url || '').match(/album\/([A-Za-z0-9]{22})/)?.[1] || '';
-    linked++;
-  } else if (res?.status === 404 || res?.status === 400) spotify[r.id] = '';
-  await sleep(7000);
+const SP_ID = process.env.SPOTIFY_CLIENT_ID, SP_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
+if (SP_ID && SP_SECRET) {
+  const tok = await fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { Authorization: 'Basic ' + Buffer.from(SP_ID + ':' + SP_SECRET).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=client_credentials' }).then(r => r.json()).catch(() => ({}));
+  if (!tok.access_token) log('  Spotify sign-in failed: check the SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET secrets');
+  else {
+    const sp = async q => {
+      for (let i = 0; i < 4; i++) {
+        const res = await fetch('https://api.spotify.com/v1/search?type=album&limit=10&market=CA&q=' + encodeURIComponent(q), { headers: { Authorization: 'Bearer ' + tok.access_token } });
+        if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); continue; }
+        return res.ok ? (await res.json()).albums?.items || [] : [];
+      }
+      return [];
+    };
+    for (const r0 of list) {
+      if (r0.id in spotify && spotify[r0.id] !== '' || overrides.spotify?.[r0.id]) continue;
+      const r = { ...r0, ...overrides.releases?.[r0.id] };
+      const artist = latin(r.artist.split(' / ')[0]), title = qTitle(r.title, r.artist), T = norm(title), A = norm(artist);
+      let best = null, bs = 0;
+      for (const q of [artist === 'Various' ? `album:"${title}"` : `album:"${title}" artist:"${artist}"`, (artist === 'Various' ? '' : artist + ' ') + title]) {
+        for (const x of await sp(q)) {
+          const t = norm(x.name), a = (x.artists || []).map(y => norm(y.name)).join(' ');
+          let s = t === T ? 3 : (t.startsWith(T) || T.startsWith(t)) ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
+          if (artist === 'Various' || (A && (a.includes(A) || A.includes(a)))) s += 2;
+          if (/karaoke|tribute|made famous/i.test(x.name)) s -= 5;
+          if (s > bs) { bs = s; best = x; }
+        }
+        if (bs >= 4) break;
+        await sleep(250);
+      }
+      spotify[r0.id] = best && bs >= 4 ? best.id : '';
+      if (spotify[r0.id]) linked++; else log(`  no Spotify match: ${r.artist} – ${r.title}`);
+      await sleep(250);
+    }
+  }
+} else {
+  const until = Date.now() + (+process.env.SPOTIFY_MINUTES || 20) * 60000;
+  for (const r of list) {
+    const url = apple[r.id]?.url;
+    if (!url || r.id in spotify || overrides.spotify?.[r.id]) continue;
+    if (Date.now() > until) { left++; continue; }
+    const res = await fetch('https://api.song.link/v1-alpha.1/links?userCountry=CA&url=' + encodeURIComponent(url), { headers: { 'User-Agent': UA } }).catch(() => null);
+    if (res?.status === 429) { log('  song.link says slow down, waiting a minute'); await sleep(61000); left++; continue; }
+    if (res?.ok) { const d = await res.json(); spotify[r.id] = (d?.linksByPlatform?.spotify?.url || '').match(/album\/([A-Za-z0-9]{22})/)?.[1] || ''; linked++; }
+    await sleep(7000);
+  }
 }
 log(`Spotify: ${linked} new album matches${left ? `, ${left} still to do (run again to continue)` : ''}`);
 

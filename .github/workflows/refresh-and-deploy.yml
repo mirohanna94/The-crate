@@ -34,6 +34,8 @@ jobs:
         env:
           DISCOGS_USER: mirohanna94
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: node scripts/refresh.mjs
 
       - name: Save refreshed data to the repo

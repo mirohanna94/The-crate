@@ -33,6 +33,10 @@ The workflow tries these sources in order and uses the first one that works:
 
 The run log says which source it used.
 
+### Spotify matching
+
+Each record's Spotify album is found during the refresh. For reliable matching, create a free Spotify app at developer.spotify.com/dashboard (any name, redirect URI `https://mirohanna94.github.io/The-crate/`, Web API ticked). Then add its Client ID and Client secret as repository secrets named `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`. Without them, the workflow falls back to song.link, which is slow and often blocked on GitHub's servers.
+
 ## Fixing things by hand
 
 `data/overrides.json` always wins over anything looked up automatically.
