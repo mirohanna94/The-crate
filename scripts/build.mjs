@@ -39,7 +39,8 @@ const rows = collection.map(r => {
   return [r.id, o.title || r.title, o.artist || r.artist, r.press, r.fmt, o.note ?? r.note, r.label, img, year,
     o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || ''];
 });
-const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v)), ...ov.artists };
+const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
+const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
 
 const data = 'const RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nconst PLACES=' + JSON.stringify(PLACES) + ';';
 const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('/*__DATA__*/', () => data);

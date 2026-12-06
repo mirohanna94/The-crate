@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* VOICE: a late-night listening room — warm, tactile, a bit of showmanship
    IDEA: a record crate you flip through; the disc is the hero
@@ -157,13 +156,22 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 <style>
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
 #mapEl{height:min(70vh,640px);border-radius:14px;border:1px solid var(--line);background:#0b0d10}
-.leaflet-container{font:inherit;background:#0b0d10}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink);border-radius:12px}
-.leaflet-popup-content{margin:12px 14px;width:260px!important}
-.pop h4{margin:0 0 2px;font-size:16px}.pop p{margin:0 0 8px;color:var(--mute);font-size:13px}
-.pop .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:220px;overflow:auto}
+.mapbox{position:relative}
+#msvg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#msvg:active{cursor:grabbing}
+.sea{fill:#0d1116}.grat{fill:none;stroke:#1a2029;stroke-width:.6}
+.land path{fill:#1f252e;stroke:#0d1116;stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill .2s}
+.land path.has{fill:#2d3542}.land path.has:hover{fill:#38414f}
+.pin{cursor:pointer;stroke:#0d1116;vector-effect:non-scaling-stroke;stroke-width:1.5;fill-opacity:.88;transition:fill-opacity .15s}
+.pin:hover,.pin.on{fill-opacity:1;stroke:var(--ink);stroke-width:2}
+.mlab{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:#0d1116;stroke-linejoin:round;pointer-events:none}
+.mctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.mctl .ib{width:40px;height:40px;background:var(--panel)}
+.pop{position:absolute;left:12px;bottom:12px;width:min(300px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pop h4{margin:0 0 2px;font-size:16px;padding-right:30px}.pop p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.pop .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:200px;overflow:auto}
 .pop button{padding:0;border:0;background:none;cursor:pointer}.pop img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}
-.leaflet-control-attribution{background:rgba(16,19,23,.7)!important;color:#8a919b!important}.leaflet-control-attribution a{color:#b9c0c9!important}
+.pop .px{position:absolute;right:8px;top:8px;width:30px;height:30px;font-size:14px}
 .side{max-height:min(70vh,640px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:14px}
 .side h4{margin:0 0 10px;font-size:15px;font-weight:800}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;padding:5px 4px;border-radius:8px;cursor:pointer;font-size:14px;background:none;border:0;width:100%;text-align:left}
@@ -171,11 +179,11 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 .row .bar2{grid-column:1/-1;height:4px;border-radius:2px;background:var(--panel2);overflow:hidden}.row .bar2 i{display:block;height:100%;background:var(--acc)}
 .row em{font-style:normal;text-align:right;color:var(--mute)}
 .note{color:var(--mute);font-size:13px;margin-top:10px}
-@media(max-width:820px){.mapwrap{grid-template-columns:1fr}#mapEl{height:56vh}.side{max-height:none}}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}#mapEl{height:min(60vh,62vw + 40px)}.side{max-height:none}}
 </style>
 <section class="view" id="v-map">
   <div class="mapwrap">
-    <div id="mapEl" role="region" aria-label="Map of where the artists are from"></div>
+    <div id="mapEl" class="mapbox" role="region" aria-label="Map of where the artists are from. Drag to pan, scroll or pinch to zoom."></div>
     <aside class="side"><h4>Where the music comes from</h4><div id="placeList"></div><p class="note">Pins sit on each artist's home city. Ones marked ≈ are my best guess; tell me any that are off.</p></aside>
   </div>
 </section>
@@ -269,7 +277,8 @@ dt{color:var(--mute)}dd{margin:0}
 </div>
 
 <script>/*__DATA__*/</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -403,24 +412,61 @@ function buildShelf(){
 $('#groupBy').onchange=buildShelf;
 
 /* ---------- map ---------- */
-let map,layer;
-function buildMap(){
-  if(!window.L){$('#mapEl').innerHTML='<p class="empty">The map needs an internet connection to load.</p>';return}
-  if(!map){map=L.map('mapEl',{worldCopyJump:true,minZoom:2}).setView([30,-30],2);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);layer=L.layerGroup().addTo(map)}
-  setTimeout(()=>map.invalidateSize(),50);layer.clearLayers();
-  const list=filtered().filter(r=>r.lat!=null),g={};list.forEach(r=>(g[r.city+'|'+r.country]??=[]).push(r));
-  Object.values(g).forEach(rs=>{const r0=rs[0],gc=count(rs,r=>r.g),top=Object.keys(gc).sort((a,b)=>gc[b]-gc[a])[0];
-    const m=L.circleMarker([r0.lat,r0.lon],{radius:5+Math.sqrt(rs.length)*3.2,color:'#101317',weight:1.5,fillColor:GEN[top][1],fillOpacity:.85});
-    const el=document.createElement('div');el.className='pop';const artists=[...new Set(rs.map(r=>r.artist))];
-    el.innerHTML=`<h4>${rs.some(r=>!r.sure)?'≈ ':''}${esc(r0.city)}</h4><p>${esc(r0.country)} · ${rs.length} record${rs.length>1?'s':''} · ${esc(artists.slice(0,4).join(', '))}${artists.length>4?'…':''}</p><div class="pg">${rs.map(r=>`<button data-id="${r.id}" title="${esc(r.title+' – '+r.artist)}">${cover(r)}</button>`).join('')}</div>`;
-    el.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openRec(+b.dataset.id)});
-    m.bindPopup(el,{maxWidth:290});m.bindTooltip(`${r0.city} · ${rs.length}`);layer.addLayer(m)});
-  const cc=count(list,r=>r.country),mx=Math.max(1,...Object.values(cc));
-  $('#placeList').innerHTML=Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${cc[c]}</em><span class="bar2"><i style="width:${cc[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
+const WORLD='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+const ALIAS={'USA':'United States of America','United States':'United States of America','UK':'United Kingdom','Czech Republic':'Czechia'};
+let M=null;
+async function buildMap(){
+  const el=$('#mapEl');
+  if(!M){
+    if(!window.d3||!window.topojson){el.innerHTML='<p class="empty">The map needs an internet connection to load.</p>';return}
+    el.innerHTML=`<svg id="msvg"><rect class="sea" width="100%" height="100%"></rect><g class="zm"><path class="grat"></path><g class="land"></g><g class="pins"></g><g class="labs"></g></g></svg>
+      <div class="mctl"><button class="ib" data-z="in" aria-label="Zoom in">+</button><button class="ib" data-z="out" aria-label="Zoom out">−</button><button class="ib" data-z="home" aria-label="Show the whole world"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button></div>
+      <div class="pop" id="mpop" hidden></div>`;
+    let world;try{world=await fetch(WORLD).then(r=>r.json())}catch(e){el.innerHTML='<p class="empty">Couldn\'t load the world map. Check your connection and reload.</p>';return}
+    M={feats:topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=='Antarctica'),k:1};
+    M.svg=d3.select('#msvg');M.g=M.svg.select('.zm');
+    M.zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{M.k=e.transform.k;M.g.attr('transform',e.transform);sizePins()});
+    M.svg.call(M.zoom).on('dblclick.zoom',null);
+    el.querySelector('.mctl').onclick=e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(!z)return;const t=M.svg.transition().duration(450);
+      if(z==='home')t.call(M.zoom.transform,d3.zoomIdentity);else t.call(M.zoom.scaleBy,z==='in'?2:.5)};
+    el.addEventListener('click',e=>{const b=e.target.closest('.pop [data-id]');if(b)openRec(+b.dataset.id);if(e.target.closest('.px'))closePop()});
+    new ResizeObserver(()=>M&&M.drawn&&drawMap()).observe(el);
+  }
+  drawMap();
 }
-$('#placeList').addEventListener('click',e=>{const b=e.target.closest('[data-country]');if(!b||!map)return;const pts=filtered().filter(r=>r.country===b.dataset.country&&r.lat!=null).map(r=>[r.lat,r.lon]);if(pts.length)map.flyToBounds(pts,{padding:[60,60],maxZoom:7})});
-
+function closePop(){$('#mpop').hidden=true;M.g.selectAll('.pin').classed('on',false)}
+function sizePins(){M.g.selectAll('.pin').attr('r',d=>d.r/M.k**.8);M.g.selectAll('.mlab').style('font-size',(12/M.k)+'px').style('stroke-width',(3/M.k)+'px').attr('opacity',d=>d.n>=M.minLab/M.k?1:0).attr('x',d=>d.x+d.r/M.k**.8+3/M.k).attr('y',d=>d.y+4/M.k)}
+function drawMap(){
+  const el=$('#mapEl'),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;M.drawn=true;
+  const proj=d3.geoNaturalEarth1().fitExtent([[8,8],[W-8,H-8]],{type:'FeatureCollection',features:M.feats}),path=d3.geoPath(proj);
+  M.proj=proj;M.zoom.translateExtent([[-W*.25,-H*.25],[W*1.25,H*1.25]]).extent([[0,0],[W,H]]);
+  M.g.select('.grat').attr('d',path(d3.geoGraticule10()));
+  const list=filtered().filter(r=>r.lat!=null),cc=count(list,r=>ALIAS[r.country]||r.country);
+  M.g.select('.land').selectAll('path').data(M.feats).join('path').attr('d',path).attr('class',f=>cc[f.properties.name]?'has':'')
+    .selectAll('title').data(f=>[f]).join('title').text(f=>f.properties.name+(cc[f.properties.name]?` · ${cc[f.properties.name]} record${cc[f.properties.name]>1?'s':''}`:''));
+  const g={};list.forEach(r=>(g[r.city+'|'+r.country]??=[]).push(r));
+  const pins=Object.values(g).map(rs=>{const [x,y]=proj([rs[0].lon,rs[0].lat]),gc=count(rs,r=>r.g),top=Object.keys(gc).sort((a,b)=>gc[b]-gc[a])[0];return{rs,x,y,n:rs.length,r:4+Math.sqrt(rs.length)*3,c:GEN[top][1],city:rs[0].city}}).sort((a,b)=>b.n-a.n);
+  M.minLab=Math.max(3,pins[Math.min(W<600?3:6,pins.length-1)]?.n||3);
+  M.g.select('.pins').selectAll('circle').data(pins,d=>d.city+d.rs[0].country).join('circle').attr('class','pin').attr('cx',d=>d.x).attr('cy',d=>d.y).attr('fill',d=>d.c)
+    .on('click',(e,d)=>{e.stopPropagation();showPop(d,e.currentTarget)})
+    .selectAll('title').data(d=>[d]).join('title').text(d=>`${d.city} · ${d.n} record${d.n>1?'s':''}`);
+  M.g.select('.labs').selectAll('text').data(pins,d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0]);
+  sizePins();
+  const mx=Math.max(1,...Object.values(count(list,r=>r.country))),c2=count(list,r=>r.country);
+  $('#placeList').innerHTML=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${c2[c]}</em><span class="bar2"><i style="width:${c2[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
+}
+function showPop(d,node){
+  M.g.selectAll('.pin').classed('on',false);d3.select(node).classed('on',true);
+  const artists=[...new Set(d.rs.map(r=>r.artist))],p=$('#mpop');
+  p.innerHTML=`<button class="ib px" aria-label="Close">✕</button><h4>${d.rs.some(r=>!r.sure)?'≈ ':''}${esc(d.city)}</h4><p>${esc(d.rs[0].country)} · ${d.n} record${d.n>1?'s':''} · ${esc(artists.slice(0,4).join(', '))}${artists.length>4?'…':''}</p><div class="pg">${d.rs.map(r=>`<button data-id="${r.id}" title="${esc(r.title+' – '+r.artist)}">${cover(r)}</button>`).join('')}</div>`;
+  p.hidden=false;
+}
+$('#placeList').addEventListener('click',e=>{const b=e.target.closest('[data-country]');if(!b||!M||!M.proj)return;
+  const pts=filtered().filter(r=>r.country===b.dataset.country&&r.lat!=null).map(r=>M.proj([r.lon,r.lat]));if(!pts.length)return;
+  const el=$('#mapEl'),W=el.clientWidth,H=el.clientHeight,[x0,x1]=d3.extent(pts,p=>p[0]),[y0,y1]=d3.extent(pts,p=>p[1]);
+  const k=Math.min(12,.7/Math.max((x1-x0+40)/W,(y1-y0+40)/H));
+  M.svg.transition().duration(700).call(M.zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+  if(innerWidth<820)el.scrollIntoView({behavior:'smooth',block:'center'})});
 /* ---------- timeline ---------- */
 function buildTimeline(){
   const list=filtered(),yc=count(list,r=>r.year);if(!list.length){$('#hist').innerHTML='';$('#years').innerHTML='<p class="empty">No records match these filters.</p>';return}
