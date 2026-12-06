@@ -1,0 +1,189 @@
+// Refresh data/collection.json from Discogs and fill in details for any new records.
+//
+// Where the list of records comes from, in order:
+//   1. Discogs API, if a DISCOGS_TOKEN secret is set (reliable)
+//   2. The public collection web page (no token needed, but Discogs may block automated visits)
+//   3. data/collection.csv, a Discogs collection export you add to the repo
+//   4. The list from the last successful run, so the site never breaks
+//
+// Details are cached in data/cache/*.json, so only new records cost API calls.
+// Hand edits in data/overrides.json always win at build time.
+
+import fs from 'node:fs';
+
+const USER = process.env.DISCOGS_USER || 'mirohanna94';
+const TOKEN = process.env.DISCOGS_TOKEN || '';
+const UA = 'TheCrate/1.0 +https://github.com/mirohanna94/the-crate';
+const D = new URL('../data/', import.meta.url).pathname;
+const read = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { return d; } };
+const write = (f, v) => fs.writeFileSync(D + f, f === 'collection.json' ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const log = (...a) => console.log(...a);
+
+const last = read('collection.json', []);
+const overrides = read('overrides.json', { releases: {}, artists: {} });
+const discogs = read('cache/discogs.json', {});   // release id -> release details
+const masters = read('cache/masters.json', {});   // master id -> original year
+const apple = read('cache/apple.json', {});       // release id -> { art, url } or {}
+const places = read('cache/places.json', {});     // artist -> [city, country, lat, lon, 0] or null
+
+async function get(url, { json = true, headers = {}, tries = 4 } = {}) {
+  for (let i = 0; i < tries; i++) {
+    const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers } }).catch(e => ({ ok: false, status: 0, e }));
+    if (r.ok) return json ? r.json() : r.text();
+    if (r.status === 404) return null;
+    const wait = r.status === 429 ? 60000 : 4000 * (i + 1);
+    log(`  ${r.status || 'network error'} on ${url.split('?')[0]}, retrying in ${wait / 1000}s`);
+    await sleep(wait);
+  }
+  throw new Error('Gave up on ' + url);
+}
+const dget = path => get('https://api.discogs.com' + path, { headers: TOKEN ? { Authorization: 'Discogs token=' + TOKEN } : {} });
+const DISCOGS_GAP = TOKEN ? 1100 : 2600; // 60/min with a token, 25/min without
+
+/* ---------- 1. the list of records ---------- */
+const cleanName = s => s.replace(/\s\(\d+\)$/, '').replace(/\*$/, '');
+const fmtFormats = fs_ => fs_.map(f => `${+f.qty > 1 ? f.qty + ' x ' : ''}${[f.name, ...(f.descriptions || [])].join(', ')}`).join(' + ');
+const fmtNote = fs_ => fs_.map(f => f.text).filter(Boolean).join(', ');
+function fromRelease(id, b) {
+  return {
+    id: +id, title: b.title, artist: (b.artists || []).map(a => cleanName(a.anv || a.name)).join(' / '),
+    press: [b.year || '', b.country || ''].filter(Boolean).join(' – '), fmt: fmtFormats(b.formats || []),
+    note: fmtNote(b.formats || []), label: cleanName((b.labels || [])[0]?.name || ''), thumb: b.cover_image || b.thumb || '',
+  };
+}
+
+async function viaApi() {
+  if (!TOKEN) return null;
+  const out = [];
+  for (let page = 1; ; page++) {
+    const d = await dget(`/users/${USER}/collection/folders/0/releases?per_page=100&page=${page}&sort=added&sort_order=desc`);
+    for (const it of d.releases) out.push(fromRelease(it.id, it.basic_information));
+    if (page >= d.pagination.pages) break;
+    await sleep(DISCOGS_GAP);
+  }
+  return out;
+}
+
+async function viaPublicPage() {
+  const ids = []; let total = null;
+  for (let page = 1; page <= 40; page++) {
+    const html = await get(`https://www.discogs.com/user/${USER}/collection?page=${page}&limit=250`, { json: false, tries: 1, headers: { Accept: 'text/html', 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15' } }).catch(() => null);
+    if (!html) return null;
+    total ??= +((html.match(/of\s+([\d,]+)/) || [])[1] || '0').replace(/,/g, '') || null;
+    const found = [...html.matchAll(/\/release\/(\d+)-/g)].map(m => +m[1]).filter(id => !ids.includes(id));
+    if (!found.length) break;
+    ids.push(...found);
+    if (total && ids.length >= total) break;
+    await sleep(3000);
+  }
+  // Only trust the page if it clearly listed the whole collection.
+  if (!total || ids.length !== total) { log(`  public page gave ${ids.length} of ${total ?? '?'} records, not using it`); return null; }
+  return ids.map(id => ({ id }));
+}
+
+function viaCsv() {
+  if (!fs.existsSync(D + 'collection.csv')) return null;
+  const rows = []; let row = [], cell = '', q = false; const t = fs.readFileSync(D + 'collection.csv', 'utf8');
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"' && t[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase()), at = k => head.indexOf(k);
+  const list = rows.filter(r => r[at('release_id')]).map(r => ({ id: +r[at('release_id')], added: r[at('date added')] || '' }));
+  list.sort((a, b) => b.added.localeCompare(a.added));
+  return list.map(({ id }) => ({ id }));
+}
+
+let list = null, source = '';
+for (const [name, fn] of [['Discogs API', viaApi], ['public collection page', viaPublicPage], ['collection.csv', viaCsv]]) {
+  try { list = await fn(); } catch (e) { log(`  ${name} failed: ${e.message}`); }
+  if (list && list.length) { source = name; break; }
+}
+if (!list) { list = last.map(r => ({ id: r.id })); source = 'last saved list (nothing new could be read)'; }
+log(`Collection: ${list.length} records from ${source}`);
+
+/* ---------- 2. details for each record ---------- */
+const prev = new Map(last.map(r => [r.id, r]));
+let fresh = 0;
+for (const item of list) {
+  if (item.title) continue;                       // the API already gave full details
+  if (prev.has(item.id)) { Object.assign(item, prev.get(item.id)); continue; }
+  if (!discogs[item.id]) {
+    log(`  new record ${item.id}: fetching from Discogs`);
+    discogs[item.id] = await dget('/releases/' + item.id); fresh++;
+    await sleep(DISCOGS_GAP);
+  }
+  const b = discogs[item.id];
+  if (b) Object.assign(item, fromRelease(item.id, { ...b, cover_image: b.images?.[0]?.uri || '', thumb: b.thumb }));
+}
+// Genres, styles and the original release year, for records without a hand edit.
+for (const r of list) {
+  if (overrides.releases?.[r.id]) continue;
+  if (!discogs[r.id]) { discogs[r.id] = await dget('/releases/' + r.id); fresh++; await sleep(DISCOGS_GAP); }
+  const m = discogs[r.id]?.master_id;
+  if (m && masters[m] === undefined) { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; await sleep(DISCOGS_GAP); }
+}
+log(`Discogs: ${fresh} new lookups`);
+
+/* ---------- 3. artist home towns (MusicBrainz + OpenStreetMap) ---------- */
+const primary = r => (overrides.releases?.[r.id]?.artist || r.artist || '').split(' / ')[0];
+for (const name of new Set(list.map(primary))) {
+  if (!name || name === 'Various' || overrides.artists?.[name] || name in places) continue;
+  places[name] = null;
+  try {
+    const mb = await get(`https://musicbrainz.org/ws/2/artist?fmt=json&limit=1&query=${encodeURIComponent('artist:"' + name + '"')}`);
+    const a = mb?.artists?.[0]; await sleep(1100);
+    const city = a?.['begin-area']?.name || a?.area?.name;
+    if (a && a.score >= 90 && city) {
+      const country = a.country ? new Intl.DisplayNames(['en'], { type: 'region' }).of(a.country) : '';
+      const geo = await get(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent([city, country].filter(Boolean).join(', '))}`);
+      await sleep(1100);
+      if (geo?.[0]) places[name] = [city, country || geo[0].display_name.split(', ').pop(), +(+geo[0].lat).toFixed(2), +(+geo[0].lon).toFixed(2), 0];
+    }
+    log(`  ${name}: ${places[name] ? places[name][0] + ', ' + places[name][1] : 'not found (add it to overrides.json)'}`);
+  } catch (e) { log(`  ${name}: lookup failed`); delete places[name]; }
+}
+
+/* ---------- 4. sharper covers from Apple ---------- */
+const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+const latin = a => { const m = a.match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; };
+const qTitle = (t, artist) => t.replace(/\s*\((10 Year|10th|Collector|Red|Soundtrack|Version|Kish).*?\)\s*/gi, ' ').replace(/\s+–\s+.*$/, '').replace(/^LateNightTales:.*/, 'LateNightTales ' + artist).trim();
+const key = r => (r.title.replace(/\s*\(.*?\)\s*/g, '') + '|' + r.artist).toLowerCase();
+const copies = {}; list.forEach(r => { const o = { ...r, ...overrides.releases?.[r.id] }; copies[key(o)] = (copies[key(o)] || 0) + 1; });
+let looked = 0;
+for (const r0 of list) {
+  const r = { ...r0, ...overrides.releases?.[r0.id] };
+  if (r.id in apple) continue;
+  // Duplicates and special covers keep their own Discogs image.
+  if (copies[key(r)] > 1 || /alt|alternate|variant|edition|cover|signed|picture|anniversary/i.test((r.note || '') + ' ' + r.title)) { apple[r.id] = {}; continue; }
+  const artist = r.artist.split(' / ').map(latin).join(' '), T = norm(qTitle(r.title, r.artist)), A = norm(latin(r.artist.split(' / ')[0]));
+  const term = (artist === 'Various' ? '' : artist + ' ') + qTitle(r.title, r.artist);
+  try {
+    const d = await get(`https://itunes.apple.com/search?entity=album&limit=10&country=CA&term=${encodeURIComponent(term)}`);
+    let best = null, bs = 0;
+    for (const x of d?.results || []) {
+      const t = norm(x.collectionName || ''), a = norm(x.artistName || '');
+      let s = t === T ? 3 : (t.startsWith(T) || T.startsWith(t)) ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
+      if (A && (a.includes(A) || A.includes(a))) s += 2;
+      if (/karaoke|tribute|made famous/i.test(x.collectionName)) s -= 5;
+      if (s > bs) { bs = s; best = x; }
+    }
+    apple[r.id] = best && bs >= 4 ? { art: best.artworkUrl100.replace('100x100bb', '600x600bb'), url: best.collectionViewUrl } : {};
+    looked++;
+  } catch { /* try again next run */ }
+  await sleep(3200); // Apple allows about 20 searches a minute
+}
+log(`Apple: ${looked} new cover lookups`);
+
+/* ---------- save ---------- */
+write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
+write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })) }])));
+write('cache/masters.json', masters);
+write('cache/apple.json', apple);
+write('cache/places.json', places);
+log('Saved.');

@@ -1,0 +1,58 @@
+# The Crate
+
+A browsable catalogue of my vinyl collection on Discogs ([mirohanna94](https://www.discogs.com/user/mirohanna94/collection)), live at **https://mirohanna94.github.io/the-crate/**.
+
+- **Cover flow:** flip through the covers old-iTunes style.
+- **Browse:** group the records by decade, year, genre, home country, city or label.
+- **Map:** every artist pinned to their home town.
+- **Timeline:** records by original release year.
+- **Coloured vinyl:** each disc drawn in its real colour, including marbled, splatter, translucent and glitter pressings.
+- **Spotify:** play any record from the page while its disc spins in the turntable bar.
+
+## Updating the site
+
+Go to **Actions → Refresh from Discogs and deploy → Run workflow**. The run:
+
+1. reads the collection from Discogs;
+2. looks up details for any records it hasn't seen before (genres, original year, the artist's home town, a sharp cover);
+3. saves that data back into `data/`;
+4. rebuilds the page and publishes it to GitHub Pages.
+
+Only new records need lookups, so later runs take a few minutes. The first run takes about 20 minutes while it collects covers from Apple, which allows about 20 searches a minute.
+
+Untick **Pull the latest collection** to only rebuild, for example after editing `data/overrides.json`.
+
+### Where the record list comes from
+
+The workflow tries these sources in order and uses the first one that works:
+
+1. **Discogs API.** This only runs if a `DISCOGS_TOKEN` secret exists. To set it up, generate a token at Discogs → Settings → Developers, then add it in the repo under Settings → Secrets and variables → Actions → New repository secret, named `DISCOGS_TOKEN`. This is the reliable option.
+2. **The public collection page.** No token needed, but Discogs often blocks automated visits, so this may fail.
+3. **`data/collection.csv`.** Export it from Discogs (Collection → Export) and commit it to the `data` folder.
+4. **The last saved list.** The site still builds, just without new records.
+
+The run log says which source it used.
+
+## Fixing things by hand
+
+`data/overrides.json` always wins over anything looked up automatically.
+
+- **`releases`:** keyed by Discogs release id. You can set `title`, `artist`, `year` (original release year), `g` (genre group; the keys are listed under `genres`), `style`, `note` (vinyl description) and `cover` (image URL).
+- **`artists`:** an artist's home town as `[city, country, latitude, longitude, 1]`. Use `0` instead of `1` for a guess; guesses show as ≈ on the map.
+- **`spotify`:** Discogs release id → Spotify album id, for when the automatic match picks the wrong album.
+
+Artists found automatically through MusicBrainz are saved in `data/cache/places.json` and shown as guesses until you copy them into `overrides.json`.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `src/index.html` | The page template |
+| `scripts/refresh.mjs` | Pulls and enriches the data (Node 20, no dependencies) |
+| `scripts/build.mjs` | Writes `site/index.html` from the template and data |
+| `data/collection.json` | The record list from the last refresh |
+| `data/overrides.json` | Hand edits |
+| `data/cache/` | Saved lookups, so each record is only looked up once |
+| `.github/workflows/` | The manual refresh-and-deploy workflow |
+
+To build locally, run `node scripts/build.mjs`, then open `site/index.html`.

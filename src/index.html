@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Crate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: a late-night listening room — warm, tactile, a bit of showmanship
+   IDEA: a record crate you flip through; the disc is the hero
+   PICTURE: 3D cover flow up top; every record also exists as its real-coloured disc
+   COLOUR and TYPE: ink-blue room #101317, paper #f1ebe2, needle-red accent #ff5a36; Archivo wide/condensed
+   LAYOUT: header + tabs, one view at a time, a turntable dock pinned to the bottom */
+:root{--bg:#101317;--panel:#181c22;--panel2:#20252d;--ink:#f1ebe2;--mute:#9aa1ab;--line:#2b313a;--acc:#ff5a36;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;padding-bottom:110px}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header{padding:28px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(40px,7vw,72px);line-height:.92;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.stats{color:var(--mute);margin:10px 0 0;font-size:15px}
+.stats b{color:var(--ink);font-weight:700}
+.search{position:relative;flex:0 1 340px}
+.search input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);padding:0 18px 0 42px;font-size:16px}
+.search svg{position:absolute;left:15px;top:14px;opacity:.6}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* tabs + filters */
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-top:8px}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;font-weight:700;font-stretch:112%;color:var(--mute);cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 12px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center;min-height:36px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.6}
+select{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:14px}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:0 6px;min-height:38px}
+.tog input{accent-color:var(--acc);width:18px;height:18px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+.view{display:none;padding:22px 0}
+.view.on{display:block}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+
+/* vinyl disc */
+.disc{position:relative;width:var(--s,120px);aspect-ratio:1;border-radius:50%;flex:none}
+.disc .spin{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite;animation-play-state:paused}
+.disc.playing .spin{animation-play-state:running}
+.disc .face{position:absolute;inset:0;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+.disc .grooves{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,0) 0 1.6px,rgba(0,0,0,.16) 2px,rgba(255,255,255,.03) 2.6px,rgba(0,0,0,0) 3px);-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 22.5% 97%,transparent 97.5%);mask:radial-gradient(circle,transparent 0 22%,#000 22.5% 97%,transparent 97.5%)}
+.disc .lbl{position:absolute;inset:32%;border-radius:50%;background:#333 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.disc .lbl::after{content:"";position:absolute;left:50%;top:50%;width:9%;aspect-ratio:1;border-radius:50%;background:var(--bg);transform:translate(-50%,-50%)}
+.disc .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 6%,rgba(255,255,255,.16) 11%,transparent 17% 52%,rgba(255,255,255,.11) 59%,transparent 66%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <h1>The Crate<span>.</span></h1>
+      <p class="stats" id="stats"></p>
+    </div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search records, artists, cities, labels" aria-label="Search the collection"></label>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-v="flow">Cover flow</button>
+      <button class="tab" role="tab" data-v="shelf">Browse</button>
+      <button class="tab" role="tab" data-v="map">Map</button>
+      <button class="tab" role="tab" data-v="timeline">Timeline</button>
+      <button class="tab" role="tab" data-v="colours">Coloured vinyl</button>
+    </nav>
+    <div class="filters">
+      <div class="chips" id="genres"></div>
+      <select id="decade" aria-label="Decade"></select>
+      <select id="country" aria-label="Artist's home country"></select>
+      <label class="tog"><input type="checkbox" id="colOnly"> Coloured only</label>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+/* cover flow */
+.cf{position:relative;height:380px;perspective:1100px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.cf.drag{cursor:grabbing}
+.cf:focus{outline:none}.cf:focus-visible{outline:1px dashed var(--line);outline-offset:4px}
+@media(max-width:600px){.bar{position:static}}
+.cf-item{position:absolute;left:50%;top:22px;width:var(--w);height:var(--w);margin-left:calc(var(--w)/-2);transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s;transform-style:preserve-3d;cursor:pointer}
+.cf-item img,.cf-item .ph{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px;background:#222;-webkit-box-reflect:below 3px linear-gradient(transparent 62%,rgba(255,255,255,.22));box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.cf-item .disc{position:absolute;top:4%;left:4%;--s:92%;z-index:-1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cf-item.mid .disc{transform:translateX(42%)}
+.cf-cap{text-align:center;min-height:118px}
+.cf-cap h2{margin:0;font-size:clamp(22px,3.2vw,32px);line-height:1.1;font-weight:850;font-stretch:110%;text-wrap:balance}
+.cf-cap p{margin:4px 0 0;color:var(--mute)}
+.cf-cap .meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--ink);background:var(--panel)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cf-ctrl{display:flex;gap:12px;align-items:center;max-width:720px;margin:14px auto 0}
+.cf-ctrl input[type=range]{flex:1;accent-color:var(--acc);height:44px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:grid;place-items:center;flex:none}
+.ib:hover{border-color:var(--mute)}
+.cf-sort{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
+.btn{height:44px;border-radius:22px;border:0;background:var(--acc);color:#16100e;font-weight:800;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+</style>
+<main class="wrap">
+<section class="view" id="v-flow">
+  <div class="cf" id="cf" tabindex="0" aria-label="Cover flow: use left and right arrow keys"></div>
+  <div class="cf-cap" id="cfcap"></div>
+  <div class="cf-ctrl">
+    <button class="ib" id="cfprev" aria-label="Previous record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 5-7 7 7 7"/></svg></button>
+    <input type="range" id="cfr" min="0" value="0" aria-label="Scrub through records">
+    <button class="ib" id="cfnext" aria-label="Next record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="cf-sort">Order <select id="sort" aria-label="Cover flow order"><option value="added">Recently added</option><option value="artist">Artist A–Z</option><option value="year">Original year</option><option value="genre">Genre</option><option value="place">Home city</option></select><button class="ib" id="shuffle" aria-label="Jump to a random record" title="Random record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
+</section>
+
+<style>
+.grp{margin:0 0 30px}
+.grp h3{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:22px;font-weight:850;font-stretch:115%;border-bottom:1px solid var(--line);padding-bottom:8px}
+.grp h3 small{font-size:14px;color:var(--mute);font-weight:500;font-stretch:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 14px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;position:relative}
+.card .sl{position:relative;aspect-ratio:1}
+.card img,.card .ph{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:3px;display:block;background:#222;box-shadow:0 8px 18px rgba(0,0,0,.4);transition:transform .3s}
+.card .disc{position:absolute;top:5%;left:5%;--s:90%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover .disc,.card:focus-visible .disc{transform:translateX(30%) rotate(40deg)}
+.card:hover img,.card:focus-visible img{transform:translateX(-6%)}
+.card b{display:block;font-size:14px;line-height:1.25;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card span{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph{display:grid;place-items:center;text-align:center;padding:8px;font-size:12px;font-weight:700;background:linear-gradient(135deg,#2a2f38,#1a1d22)!important;color:var(--mute)}
+.vh{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+</style>
+<section class="view" id="v-shelf">
+  <div class="vh">Group by <select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Home country</option><option value="city">Home city</option><option value="label">Label</option></select></div>
+  <div id="shelf"></div>
+</section>
+
+<style>
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+#mapEl{height:min(70vh,640px);border-radius:14px;border:1px solid var(--line);background:#0b0d10}
+.leaflet-container{font:inherit;background:#0b0d10}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink);border-radius:12px}
+.leaflet-popup-content{margin:12px 14px;width:260px!important}
+.pop h4{margin:0 0 2px;font-size:16px}.pop p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.pop .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:220px;overflow:auto}
+.pop button{padding:0;border:0;background:none;cursor:pointer}.pop img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}
+.leaflet-control-attribution{background:rgba(16,19,23,.7)!important;color:#8a919b!important}.leaflet-control-attribution a{color:#b9c0c9!important}
+.side{max-height:min(70vh,640px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:14px}
+.side h4{margin:0 0 10px;font-size:15px;font-weight:800}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;padding:5px 4px;border-radius:8px;cursor:pointer;font-size:14px;background:none;border:0;width:100%;text-align:left}
+.row:hover{background:var(--panel)}
+.row .bar2{grid-column:1/-1;height:4px;border-radius:2px;background:var(--panel2);overflow:hidden}.row .bar2 i{display:block;height:100%;background:var(--acc)}
+.row em{font-style:normal;text-align:right;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}#mapEl{height:56vh}.side{max-height:none}}
+</style>
+<section class="view" id="v-map">
+  <div class="mapwrap">
+    <div id="mapEl" role="region" aria-label="Map of where the artists are from"></div>
+    <aside class="side"><h4>Where the music comes from</h4><div id="placeList"></div><p class="note">Pins sit on each artist's home city. Ones marked ≈ are my best guess; tell me any that are off.</p></aside>
+  </div>
+</section>
+
+<style>
+.hist{display:flex;align-items:flex-end;gap:2px;height:120px;padding:0 0 22px;position:relative;overflow-x:auto}
+.hist button{flex:1 0 7px;min-width:7px;border:0;padding:0;background:var(--acc);opacity:.85;border-radius:2px 2px 0 0;cursor:pointer;position:relative}
+.hist button.z{background:var(--line);opacity:.5}
+.hist button:hover{opacity:1}
+.hist .dl{position:absolute;bottom:-20px;left:0;font-size:11px;color:var(--mute);transform:translateX(-25%)}
+.yr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.yr h3{margin:0;font-size:30px;line-height:1;font-weight:900;font-stretch:120%;position:sticky;top:130px;align-self:start}
+.yr h3 small{display:block;font-size:13px;color:var(--mute);font-weight:500;font-stretch:100%;margin-top:4px}
+.yr .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}
+.dec{font-size:clamp(44px,8vw,80px);font-weight:900;font-stretch:125%;color:var(--panel2);margin:26px 0 0;line-height:1}
+@media(max-width:600px){.yr{grid-template-columns:1fr;gap:10px}.yr h3{position:static}}
+</style>
+<section class="view" id="v-timeline">
+  <div class="hist" id="hist" aria-label="Records per original release year"></div>
+  <div id="years"></div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
+.cv{background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.cv .disc{margin:0 auto;--s:min(150px,100%);transition:transform .5s}
+.cv:hover .disc,.cv:focus-visible .disc{transform:rotate(120deg) scale(1.04)}
+.cv b{display:block;margin-top:10px;font-size:14px;line-height:1.25}
+.cv span{display:block;font-size:13px;color:var(--mute)}
+.cv small{display:block;font-size:12px;color:var(--acc);margin-top:2px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+</style>
+<section class="view" id="v-colours">
+  <p class="lead" id="colLead"></p>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+</main>
+
+<style>
+/* record detail */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:18px;width:min(920px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,6,8,.72);backdrop-filter:blur(4px)}
+.dt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:28px}
+.sleeve{position:relative;aspect-ratio:1;margin-right:22%}
+.sleeve img,.sleeve .ph{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:block}
+.sleeve .disc{position:absolute;top:3%;left:3%;--s:94%;z-index:1;transform:translateX(0) rotate(-40deg);transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+dialog[open] .sleeve.out .disc{transform:translateX(36%) rotate(0)}
+.dt h2{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.08;font-weight:850;font-stretch:108%;text-wrap:balance}
+.dt .by{margin:6px 0 16px;color:var(--mute);font-size:18px}
+dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;margin:0 0 18px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.fix{margin-top:16px;font-size:14px;color:var(--mute)}
+.fix summary{cursor:pointer}
+.fix form{display:flex;gap:8px;margin-top:8px}
+.fix input{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.x{position:absolute;top:12px;right:12px;z-index:3}
+.copies{display:flex;gap:10px;flex-wrap:wrap}.copies button{width:76px;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:var(--mute)}.copies img,.copies .ph{width:76px;height:76px;object-fit:cover;border-radius:3px;display:block;border:2px solid transparent}.copies .me img,.copies .me .ph{border-color:var(--acc)}.copies .ph{font-size:0;overflow:hidden}.copies small{display:block;font-size:12px;line-height:1.2;margin-top:4px}
+.card .cp{position:absolute;top:6px;right:6px;z-index:2;background:var(--acc);color:#16100e;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
+@media(max-width:720px){.dt{grid-template-columns:1fr;padding:20px}.sleeve{max-width:300px}}
+
+/* turntable dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,#0a0c0f 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dk{display:flex;align-items:center;gap:16px;height:96px}
+.dk .disc{--s:78px;cursor:pointer}
+.dk .tonearm{position:relative}
+.dk .tonearm::after{content:"";position:absolute;right:-8px;top:2px;width:4px;height:46px;background:linear-gradient(#c9ccd1,#8a8f96);border-radius:2px;transform-origin:top center;transform:rotate(28deg);transition:transform .6s;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.dk .tonearm.on::after{transform:rotate(8deg)}
+.dk .info{flex:1;min-width:0}
+.dk .info b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk .info span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk .msg{font-size:13px;color:var(--acc)}
+.player{display:none;padding:10px 0 0}
+.player.on{display:block}
+#spEmbed,#spEmbed iframe{width:100%;border:0;border-radius:12px;min-height:80px}
+@media(max-width:600px){.dk{gap:10px}.dk .disc{--s:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
+</style>
+
+<dialog id="dlg"></dialog>
+
+<div class="dock" id="dock">
+  <div class="wrap">
+    <div class="player" id="player"><div id="spEmbed"></div></div>
+    <div class="dk">
+      <div class="tonearm" id="arm"><div id="dockDisc"></div></div>
+      <div class="info" id="dockInfo"><b>Pick a record</b><span>Open any record and press Play to spin it here</span></div>
+      <button class="ib hide-s" id="dockOpen" aria-label="Show this record's details" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+      <button class="ib" id="dockToggle" aria-label="Show or hide the Spotify player" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>/*__DATA__*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem('crate:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('crate:'+k,JSON.stringify(v))}catch(e){}}};
+
+const GEN={hip:['Hip-Hop','#e8a93a'],soul:['R&B & Soul','#e0607e'],elec:['Electronic','#3fb8cc'],indie:['Indie & Alt','#9a86f4'],rock:['Rock','#e8673e'],pop:['Pop','#f29ac9'],jazz:['Jazz & Blues','#5f92f0'],reg:['Reggae & Dub','#52c072'],groove:['Funk & Instrumental','#e9cf55'],world:['Global','#33c4a3'],ost:['Soundtracks','#b8bec8'],lounge:['Easy Listening','#c9a074'],comedy:['Comedy','#9aa1ab']};
+const IMGP='/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9';
+
+/* ---------- vinyl colour reading ---------- */
+const COLS=[
+ ['black ice',' #15161a'],['white lightning','#f6f6ef'],['fruit punch','#e6394f'],['strawberry','#e5485f'],['ruby','#a3122a'],['blood','#8b0a0a'],['red','#c81d2e'],
+ ['magenta','#c21d82'],['neon pink','#ff3ea5'],['flamingo','#fb8db0'],['baby pink','#f7bccb'],['salmon','#f59a7f'],['cotton candy','#f6b5d3'],['pink','#f08ab3'],
+ ['tangerine','#f7881f'],['orange crush','#ff7b19'],['soleil','#f79a1e'],['orange','#f07c22'],['gold','#d6a933'],['yellow','#f4d23c'],
+ ['mint','#a6e6c3'],['seafoam','#8fd8c5'],['emerald','#16875a'],['greenery','#4fb39a'],['aqua','#3ccfc6'],['turquoise','#2fc2bd'],['coke bottle','#cfe8dc'],['green','#2f9d55'],
+ ['light blue','#8fcbf2'],['baby blue','#a8d4f6'],['powder blue','#b7d8f1'],['summer sky','#6dbdf2'],['seaglass','#9ad6d0'],['cobalt','#1d4fc4'],['deep sea','#12426e'],['blue jay','#3a6ed8'],['ice cat','#7fb4e8'],['blue','#2e6fd8'],
+ ['magma','#b8361a'],['brown','#7a4a2b'],['silver','#c8ccd2'],['natural','#eadfc2'],['milky','#e7ecee'],['smoke','#5f6266'],['shadow','#3d3d48'],['white','#efefe9'],['black','#141414']];
+const CLEAR=/clear|transparent|translucent|crystal|frost|natural|coke bottle|milky|seaglass|summer sky|lightning/;
+function look(r){
+  const t=r.note.toLowerCase().replace(/pink labels|white cover|black star|labels?/g,'');
+  if(/picture disc/.test(r.fmt.toLowerCase()+t)) return {kind:'picture',name:'Picture disc',cols:['#222']};
+  if(/random colou?r/.test(t)) return {kind:'mystery',name:'Random colour',cols:['#c26ad8','#3fb8cc','#f4d23c']};
+  if(/desert dawn/.test(t)) return {kind:'marble',name:'Desert Dawn variant',cols:['#e8b07c','#f6dcae','#c98552']};
+  let found=[];let s=t;
+  for(const [k,h] of COLS){let i=s.indexOf(k);while(i>-1){found.push([i,k,h.trim()]);s=s.slice(0,i)+'#'.repeat(k.length)+s.slice(i+k.length);i=s.indexOf(k)}}
+  found.sort((a,b)=>a[0]-b[0]);
+  let cols=found.map(f=>f[2]);
+  const cm=t.match(/crystal clear|(?:^|[^a-z])clear(?! (?:pink|green))|^transparent/);
+  if(cm&&(!found.length||cm.index<found[0][0]))cols.unshift('#dfe9ee');
+  if(/soleil|orange & yellow swirl/.test(t)) cols=['#f6a21c','#f4d23c'];
+  if(/cotton candy/.test(t)) cols=['#f6b5d3','#a9d6f4'];
+  if(/magma/.test(t)) cols=['#b8361a','#f39a2b','#2a0d07'];
+  if(!cols.length) return {kind:'black',name:'',cols:['#121212']};
+  const kind=/marbl|hand pour|magma/.test(t)?'marble':/splatter|splash/.test(t)?'splatter':/swirl|soleil|cotton candy/.test(t)?'swirl':/smoke/.test(t)?'marble':cols.length>1&&/&|\/|\+/.test(t)?'split':'solid';
+  return {kind,cols,trans:CLEAR.test(t),glitter:/glitter/.test(t),frost:/frost/.test(t),name:r.note.split(/,|\(|\[/)[0].trim()};
+}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function faceBg(r){
+  const L=r.look,c=L.cols,R=rng(r.id),a=L.trans?(L.frost?.62:.48):1,col=i=>hexA(c[i%c.length],a);
+  if(L.kind==='picture')return `center/cover url("${r.img}"),#222`;
+  if(L.kind==='black')return 'radial-gradient(circle,#1d1d1f 0 30%,#0c0c0d 70%,#151517)';
+  const base=`radial-gradient(circle,${hexA(c[0],Math.min(1,a+.15))} 0 30%,${col(0)} 75%)`;
+  let layers=[];
+  if(L.glitter){for(let i=0;i<60;i++){const x=R()*100,y=R()*100;layers.push(`radial-gradient(circle at ${x}% ${y}%,rgba(255,255,255,.85) 0 .7px,transparent 1.2px)`)}}
+  if(L.kind==='splatter'){const dots=c.length>1?c.slice(1):['#141414'];for(let i=0;i<38;i++){const x=10+R()*80,y=10+R()*80,s=1+R()*4.5;layers.push(`radial-gradient(circle at ${x}% ${y}%,${hexA(dots[i%dots.length],.95)} 0 ${s}%,transparent ${s+.6}%)`)}}
+  if(L.kind==='marble'||L.kind==='mystery'){const o=c.length>1?c.slice(1):['#f4f4f0'];for(let i=0;i<9;i++){const x=R()*100,y=R()*100,w=18+R()*34,h=8+R()*18;layers.push(`radial-gradient(${w}% ${h}% at ${x}% ${y}%,${hexA(o[i%o.length],.9)},transparent)`)};layers.push(`radial-gradient(40% 30% at ${R()*100}% ${R()*100}%,rgba(255,255,255,.35),transparent)`)}
+  if(L.kind==='swirl')return [...layers,`conic-gradient(from ${R()*360}deg,${col(0)},${col(1)} 18%,${col(0)} 34%,${col(1)} 52%,${col(0)} 70%,${col(1)} 86%,${col(0)})`].join(',');
+  if(L.kind==='split')return [...layers,`linear-gradient(90deg,${col(0)} 50%,${col(1)} 50%)`].join(',');
+  if(L.trans)layers.push('repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px)');
+  return [...layers,base].join(',');
+}
+function disc(r,cls=''){const lbl=r.img?`background-image:url("${r.img}")`:'';
+  return `<div class="disc ${cls}"><div class="spin"><div class="face" style='background:${faceBg(r)}'></div><div class="grooves"></div><div class="lbl" style='${lbl}'></div></div><div class="sheen"></div></div>`}
+
+/* ---------- data ---------- */
+const cleanA=a=>{const m=a.match(/\(([^)]+)\)$/);return m&&/[^\x00-\x7f]/.test(a)?m[1]:a};
+const R=RAW.map((a,i)=>{
+  const primary=a[2].split(' / ')[0];const p=PLACES[primary]||null;
+  const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
+    city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
+  r.look=look(r);r.coloured=!['black'].includes(r.look.kind);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
+const byId=new Map(R.map(r=>[r.id,r]));
+const dupKey=r=>(r.title.replace(/\s*\(.*?\)\s*/g,'')+'|'+r.artist).toLowerCase();
+const COPIES={};R.forEach(r=>(COPIES[dupKey(r)]??=[]).push(r));
+R.forEach(r=>{r.copies=COPIES[dupKey(r)];r.ownArt=r.copies.length>1||/alt|alternate|variant|edition|cover|signed|picture|anniversary/i.test(r.note+' '+r.title)});
+
+/* ---------- filters ---------- */
+const F={q:'',g:'all',dec:'all',country:'all',col:false};
+function filtered(){return R.filter(r=>(F.g==='all'||r.g===F.g)&&(F.dec==='all'||Math.floor(r.year/10)*10==F.dec)&&(F.country==='all'||r.country===F.country)&&(!F.col||r.coloured)&&(!F.q||F.q.split(/\s+/).every(w=>r.hay.includes(w))))}
+const count=(arr,k)=>arr.reduce((m,r)=>(m[k(r)]=(m[k(r)]||0)+1,m),{});
+{
+  const gc=count(R,r=>r.g);
+  $('#genres').innerHTML=`<button class="chip" data-g="all" aria-pressed="true">All <small>${R.length}</small></button>`+Object.keys(GEN).filter(k=>gc[k]).sort((a,b)=>gc[b]-gc[a]).map(k=>`<button class="chip" data-g="${k}" aria-pressed="false" style="--c:${GEN[k][1]}"><i></i>${GEN[k][0]} <small>${gc[k]}</small></button>`).join('');
+  const dc=count(R,r=>Math.floor(r.year/10)*10);
+  $('#decade').innerHTML='<option value="all">All decades</option>'+Object.keys(dc).sort().map(d=>`<option value="${d}">${d}s (${dc[d]})</option>`).join('');
+  const cc=count(R.filter(r=>r.country),r=>r.country);
+  $('#country').innerHTML='<option value="all">All countries</option>'+Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<option value="${esc(c)}">${esc(c)} (${cc[c]})</option>`).join('');
+  const cities=new Set(R.filter(r=>r.city).map(r=>r.city)),yrs=R.map(r=>r.year);
+  $('#stats').innerHTML=`<b>${R.length}</b> records · <b>${new Set(R.map(r=>r.artist)).size}</b> artists · <b>${cities.size}</b> cities in <b>${Object.keys(cc).length}</b> countries · <b>${Math.min(...yrs)}–${Math.max(...yrs)}</b> · <b>${R.filter(r=>r.coloured).length}</b> on coloured vinyl`;
+}
+$('#genres').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.g=b.dataset.g;document.querySelectorAll('#genres .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+$('#decade').onchange=e=>{F.dec=e.target.value;render()};
+$('#country').onchange=e=>{F.country=e.target.value;render()};
+$('#colOnly').onchange=e=>{F.col=e.target.checked;render()};
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim().toLowerCase();render()},140)});
+
+/* ---------- cards ---------- */
+const cover=(r,alt=true)=>r.img?`<img src="${esc(r.img)}" alt="${alt?esc(r.title+' by '+r.artist):''}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.alt}))">`:`<div class="ph">${esc(r.title)}</div>`;
+const card=r=>`<button class="card" data-id="${r.id}"><div class="sl">${disc(r)}${cover(r)}${r.copies.length>1?`<span class="cp">${r.copies.indexOf(r)+1} of ${r.copies.length}</span>`:''}</div><b>${esc(r.title)}</b><span>${esc(r.artist)}</span></button>`;
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c&&!c.closest('.cf'))openRec(+c.dataset.id)});
+
+/* ---------- cover flow ---------- */
+let FL=[],fi=0;const cf=$('#cf');
+const sorters={added:(a,b)=>a.added-b.added,artist:(a,b)=>a.artist.localeCompare(b.artist)||a.year-b.year,year:(a,b)=>a.year-b.year||a.artist.localeCompare(b.artist),genre:(a,b)=>GEN[a.g][0].localeCompare(GEN[b.g][0])||a.artist.localeCompare(b.artist),place:(a,b)=>(a.country+a.city).localeCompare(b.country+b.city)};
+function buildFlow(){const cur=FL[fi];FL=filtered().sort(sorters[$('#sort').value]);fi=Math.max(0,FL.indexOf(cur));$('#cfr').max=Math.max(0,FL.length-1);drawFlow()}
+function drawFlow(){
+  if(!FL.length){cf.innerHTML='<p class="empty">No records match these filters.</p>';$('#cfcap').innerHTML='';return}
+  const W=Math.min(250,Math.max(150,cf.clientWidth*.5));cf.style.setProperty('--w',W+'px');cf.style.height=Math.round(W*1.42+30)+'px';
+  const keep=new Map([...cf.querySelectorAll('.cf-item')].map(n=>[+n.dataset.id,n]));const frag=[];
+  for(let d=-9;d<=9;d++){const i=fi+d;if(i<0||i>=FL.length)continue;const r=FL[i];let n=keep.get(r.id);
+    if(!n){n=document.createElement('div');n.className='cf-item';n.dataset.id=r.id;n.innerHTML=disc(r)+cover(r);cf.appendChild(n)}keep.delete(r.id);
+    const s=Math.sign(d),a=Math.abs(d);
+    n.style.transform=d===0?'translateZ(90px)':`translateX(${s*(W*.62+(a-1)*W*.24)}px) translateZ(${-a*24-40}px) rotateY(${-s*62}deg)`;
+    n.style.zIndex=100-a;n.style.filter=a>5?`brightness(${1-(a-5)*.15})`:'';n.classList.toggle('mid',d===0);n.dataset.i=i}
+  keep.forEach(n=>n.remove());
+  const r=FL[fi];$('#cfr').value=fi;
+  $('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)}</p><div class="meta"><span class="pill">${r.year}</span>${r.city?`<span class="pill">${r.sure?'':'≈ '}${esc(r.city)}, ${esc(r.country)}</span>`:''}<span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${esc(r.style)}</span>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.look.name)}</span>`:''}<button class="btn" data-play="${r.id}" style="height:30px;padding:0 14px;font-size:14px">▶ Play</button></div>`;
+  clearTimeout(upT);upT=setTimeout(()=>upgradeArt(r),900);
+}
+let upT;
+function go(i){fi=Math.max(0,Math.min(FL.length-1,i));drawFlow()}
+$('#cfprev').onclick=()=>go(fi-1);$('#cfnext').onclick=()=>go(fi+1);$('#cfr').oninput=e=>go(+e.target.value);$('#sort').onchange=buildFlow;
+$('#shuffle').onclick=()=>go(Math.floor(Math.random()*FL.length));
+cf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(fi-1);e.preventDefault()}if(e.key==='ArrowRight'){go(fi+1);e.preventDefault()}if(e.key==='Enter'&&FL[fi])openRec(FL[fi].id)});
+let wAcc=0;cf.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!e.shiftKey&&Math.abs(e.deltaY)<4)return;e.preventDefault();wAcc+=d;if(Math.abs(wAcc)>60){go(fi+Math.sign(wAcc));wAcc=0}},{passive:false});
+let px=null,moved=false;
+cf.addEventListener('pointerdown',e=>{px=e.clientX;moved=false;cf.setPointerCapture(e.pointerId);cf.classList.add('drag')});
+cf.addEventListener('pointermove',e=>{if(px===null)return;const W=parseFloat(cf.style.getPropertyValue('--w'))||200;const dx=e.clientX-px;if(Math.abs(dx)>W*.28){go(fi-Math.sign(dx));px=e.clientX;moved=true}});
+cf.addEventListener('pointerup',e=>{cf.classList.remove('drag');const wasMoved=moved;px=null;if(wasMoved)return;const it=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest('.cf-item')).find(Boolean);if(!it)return;const i=+it.dataset.i;if(i===fi)openRec(FL[fi].id);else go(i)});
+addEventListener('resize',()=>{if(view==='flow')drawFlow()});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.stopPropagation();play(byId.get(+p.dataset.play))}},true);
+
+/* ---------- browse ---------- */
+const groupers={decade:r=>Math.floor(r.year/10)*10+'s',year:r=>r.year,genre:r=>GEN[r.g][0],country:r=>r.country||'Various artists',city:r=>r.city?(r.city+', '+r.country):'Various artists',label:r=>r.label||'Unknown label'};
+function buildShelf(){
+  const k=$('#groupBy').value,list=filtered(),g={};list.forEach(r=>(g[groupers[k](r)]??=[]).push(r));
+  let keys=Object.keys(g);keys.sort(k==='decade'||k==='year'?(a,b)=>parseInt(a)-parseInt(b):(a,b)=>g[b].length-g[a].length||a.localeCompare(b));
+  $('#shelf').innerHTML=keys.length?keys.map(x=>`<div class="grp"><h3>${esc(x)} <small>${g[x].length} record${g[x].length>1?'s':''}</small></h3><div class="grid">${g[x].sort((a,b)=>a.year-b.year).map(card).join('')}</div></div>`).join(''):'<p class="empty">No records match these filters.</p>';
+}
+$('#groupBy').onchange=buildShelf;
+
+/* ---------- map ---------- */
+let map,layer;
+function buildMap(){
+  if(!window.L){$('#mapEl').innerHTML='<p class="empty">The map needs an internet connection to load.</p>';return}
+  if(!map){map=L.map('mapEl',{worldCopyJump:true,minZoom:2}).setView([30,-30],2);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);layer=L.layerGroup().addTo(map)}
+  setTimeout(()=>map.invalidateSize(),50);layer.clearLayers();
+  const list=filtered().filter(r=>r.lat!=null),g={};list.forEach(r=>(g[r.city+'|'+r.country]??=[]).push(r));
+  Object.values(g).forEach(rs=>{const r0=rs[0],gc=count(rs,r=>r.g),top=Object.keys(gc).sort((a,b)=>gc[b]-gc[a])[0];
+    const m=L.circleMarker([r0.lat,r0.lon],{radius:5+Math.sqrt(rs.length)*3.2,color:'#101317',weight:1.5,fillColor:GEN[top][1],fillOpacity:.85});
+    const el=document.createElement('div');el.className='pop';const artists=[...new Set(rs.map(r=>r.artist))];
+    el.innerHTML=`<h4>${rs.some(r=>!r.sure)?'≈ ':''}${esc(r0.city)}</h4><p>${esc(r0.country)} · ${rs.length} record${rs.length>1?'s':''} · ${esc(artists.slice(0,4).join(', '))}${artists.length>4?'…':''}</p><div class="pg">${rs.map(r=>`<button data-id="${r.id}" title="${esc(r.title+' – '+r.artist)}">${cover(r)}</button>`).join('')}</div>`;
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openRec(+b.dataset.id)});
+    m.bindPopup(el,{maxWidth:290});m.bindTooltip(`${r0.city} · ${rs.length}`);layer.addLayer(m)});
+  const cc=count(list,r=>r.country),mx=Math.max(1,...Object.values(cc));
+  $('#placeList').innerHTML=Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${cc[c]}</em><span class="bar2"><i style="width:${cc[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
+}
+$('#placeList').addEventListener('click',e=>{const b=e.target.closest('[data-country]');if(!b||!map)return;const pts=filtered().filter(r=>r.country===b.dataset.country&&r.lat!=null).map(r=>[r.lat,r.lon]);if(pts.length)map.flyToBounds(pts,{padding:[60,60],maxZoom:7})});
+
+/* ---------- timeline ---------- */
+function buildTimeline(){
+  const list=filtered(),yc=count(list,r=>r.year);if(!list.length){$('#hist').innerHTML='';$('#years').innerHTML='<p class="empty">No records match these filters.</p>';return}
+  const lo=Math.min(...R.map(r=>r.year)),hi=Math.max(...R.map(r=>r.year)),mx=Math.max(...Object.values(yc));let h='';
+  for(let y=lo;y<=hi;y++){const n=yc[y]||0;h+=`<button class="${n?'':'z'}" style="height:${n?8+n/mx*92:3}%" title="${y}: ${n} record${n===1?'':'s'}" data-y="${y}" aria-label="${y}, ${n} records">${y%10===0?`<span class="dl">${y}</span>`:''}</button>`}
+  $('#hist').innerHTML=h;
+  const ys=Object.keys(yc).map(Number).sort((a,b)=>a-b);let out='',dec=null;
+  ys.forEach(y=>{const d=Math.floor(y/10)*10;if(d!==dec){dec=d;out+=`<div class="dec">${d}s</div>`}const rs=list.filter(r=>r.year===y);
+    out+=`<div class="yr" id="y${y}"><h3>${y}<small>${rs.length} record${rs.length>1?'s':''}</small></h3><div class="grid">${rs.map(card).join('')}</div></div>`});
+  $('#years').innerHTML=out;
+}
+$('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-y]');const t=b&&document.getElementById('y'+b.dataset.y);if(t)t.scrollIntoView({behavior:'smooth'})});
+
+/* ---------- coloured vinyl ---------- */
+function buildColours(){
+  const list=filtered().filter(r=>r.coloured);const hue=r=>{const n=parseInt(r.look.cols[0].slice(1),16),R1=(n>>16)/255,G=(n>>8&255)/255,B=(n&255)/255,mx=Math.max(R1,G,B),mn=Math.min(R1,G,B);if(mx-mn<.08)return 400+mx;let h=mx===R1?(G-B)/(mx-mn):mx===G?2+(B-R1)/(mx-mn):4+(R1-G)/(mx-mn);return(h*60+360)%360};
+  list.sort((a,b)=>hue(a)-hue(b));
+  $('#colLead').textContent=`${list.length} of your records are pressed on something other than plain black, sorted here by colour. Each disc is drawn from its Discogs description: marbled, splattered, translucent and glitter all show.`;
+  $('#cgrid').innerHTML=list.map(r=>`<button class="cv" data-id="${r.id}">${disc(r)}<b>${esc(r.title)}</b><span>${esc(r.artist)}</span><small>${esc(r.look.name||'Coloured')}</small></button>`).join('')||'<p class="empty">No coloured vinyl matches these filters.</p>';
+}
+
+/* ---------- views ---------- */
+let view='flow';const builders={flow:buildFlow,shelf:buildShelf,map:buildMap,timeline:buildTimeline,colours:buildColours};
+function show(v){if(!builders[v])v='flow';view=v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+function render(){$('#count').textContent=`${filtered().length} shown`;builders[view]()}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- detail ---------- */
+const dlg=$('#dlg');let cur=null;
+function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
+  const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
+  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv">${disc(r,np&&np.id===r.id&&spinning?'playing':'')}${cover(r)}</div></div><div>
+   <h2>${esc(r.title)}</h2><p class="by">${esc(r.artist)}</p>
+   <dl><dt>Released</dt><dd>${r.year}</dd><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black'}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
+   <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
+   <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
+   <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play on Spotify</button><a class="btn ghost" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">Discogs</a></div>
+   <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details>
+  </div></div>`;
+  if(!dlg.open)dlg.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
+  $('#dx').onclick=()=>dlg.close();
+  $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
+  const it=store.get('it:'+r.id);if(!r.ownArt&&it&&it.art){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}else upgradeArt(r);
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- Apple lookup (high-res art + link) and Spotify ---------- */
+function jsonp(url){return new Promise((res,rej)=>{const cb='itcb'+Math.random().toString(36).slice(2),s=document.createElement('script');const done=()=>{clearTimeout(t);delete window[cb];s.remove()};const t=setTimeout(()=>{done();rej('timeout')},9000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej('err')};s.src=url+'&callback='+cb;document.head.appendChild(s)})}
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9Ѐ-ӿ぀-ヿ一-鿿 ]/g,' ').replace(/\s+/g,' ').trim();
+const qTitle=r=>r.title.replace(/\s*\((10 Year|10th|Collector|Red|Soundtrack|Version|Kishō).*?\)\s*/gi,' ').replace(/\s+–\s+.*$/,'').replace(/^LateNightTales:.*/,'LateNightTales '+r.artist).trim();
+async function itunes(r){
+  const c=store.get('it:'+r.id);if(c!==null)return c;
+  const art=r.artist.split(' / ').map(cleanA).join(' '),term=encodeURIComponent((art==='Various'?'':art+' ')+qTitle(r));
+  try{const d=await jsonp(`https://itunes.apple.com/search?term=${term}&entity=album&limit=10&country=CA`);
+    const T=norm(qTitle(r)),A=norm(cleanA(r.artist.split(' / ')[0]));let best=null,bs=0;
+    (d.results||[]).forEach(x=>{const t=norm(x.collectionName),a=norm(x.artistName);let s=0;if(t===T)s+=3;else if(t.startsWith(T)||T.startsWith(t))s+=2;else if(t.includes(T)||T.includes(t))s+=1;if(a.includes(A)||A.includes(a))s+=2;if(/karaoke|tribute|made famous/i.test(x.collectionName))s-=5;if(s>bs){bs=s;best=x}});
+    const v=best&&bs>=3?{art:best.artworkUrl100.replace('100x100bb','600x600bb'),url:best.collectionViewUrl}:{};store.set('it:'+r.id,v);return v}catch(e){return {}}
+}
+async function upgradeArt(r){if(r.ownArt||/mzstatic/.test(r.img))return;const it=await itunes(r);if(!it.art)return;document.querySelectorAll(`.cf-item[data-id="${r.id}"] img`).forEach(im=>im.src=it.art);if(cur===r&&dlg.open){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}}
+async function spotifyId(r){
+  const o=store.get('sp:'+r.id)||r.sp;if(o)return o;
+  const it=await itunes(r);if(!it.url)return null;
+  try{const d=await fetch('https://api.song.link/v1-alpha.1/links?userCountry=CA&url='+encodeURIComponent(it.url)).then(x=>x.json());
+    const u=d.linksByPlatform&&d.linksByPlatform.spotify&&d.linksByPlatform.spotify.url,m=u&&u.match(/album\/([A-Za-z0-9]{22})/);if(m){store.set('sp:'+r.id,m[1]);return m[1]}}catch(e){}
+  return null;
+}
+let apiP=null,ctl=null,np=null,spinning=false;
+function spApi(){return apiP??=new Promise(res=>{window.onSpotifyIframeApiReady=res;const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.appendChild(s)})}
+function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,dialog .sleeve .disc').forEach(d=>d.classList.toggle('playing',on&&(!d.closest('dialog')||cur===np)));$('#arm').classList.toggle('on',on)}
+async function embed(id){
+  const uri='spotify:album:'+id;$('#player').classList.add('on');$('#dockToggle').hidden=false;
+  if(ctl){ctl.loadUri(uri);setTimeout(()=>{try{ctl.play()}catch(e){}},400);return}
+  const fallback=setTimeout(()=>{if(!ctl){$('#spEmbed').innerHTML=`<iframe src="https://open.spotify.com/embed/album/${id}" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;setSpin(true)}},7000);
+  const API=await spApi();clearTimeout(fallback);if(ctl)return;const host=document.createElement('div');$('#spEmbed').replaceChildren(host);
+  API.createController(host,{uri,width:'100%',height:152},c=>{ctl=c;c.addListener('ready',()=>{try{c.play()}catch(e){}});c.addListener('playback_update',e=>setSpin(!e.data.isPaused))});
+}
+async function play(r){
+  if(!r)return;np=r;$('#dockDisc').innerHTML=disc(r);$('#dockOpen').hidden=false;
+  const info=$('#dockInfo');info.innerHTML=`<b>${esc(r.title)}</b><span>${esc(r.artist)}${r.coloured?' · '+esc(r.look.name):''}</span><span class="msg">Finding it on Spotify…</span>`;
+  const id=await spotifyId(r);if(np!==r)return;
+  const q=encodeURIComponent(cleanA(r.artist.split(' / ')[0])+' '+qTitle(r));
+  if(id){info.querySelector('.msg').innerHTML=`<a href="https://open.spotify.com/album/${id}" target="_blank" rel="noopener">Open in Spotify app</a>`;embed(id)}
+  else{info.querySelector('.msg').innerHTML=`Couldn't match it automatically. <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Search Spotify</a>, then paste the album link in the record's details.`;setSpin(false)}
+}
+$('#dockDisc').onclick=()=>{if(np)setSpin(!spinning)};
+$('#dockOpen').onclick=()=>np&&openRec(np.id);
+$('#dockToggle').onclick=()=>$('#player').classList.toggle('on');
+
+/* go */
+$('#dockDisc').innerHTML=disc({id:1,img:'',look:{kind:'black',cols:['#121212']}});
+render();show(location.hash.slice(1)||'flow');
+}
+</script>
+</body>
+</html>

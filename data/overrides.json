@@ -1,0 +1,2512 @@
+{
+ "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
+ "genres": {
+  "hip": "Hip-Hop",
+  "soul": "R&B & Soul",
+  "elec": "Electronic",
+  "indie": "Indie & Alt",
+  "rock": "Rock",
+  "pop": "Pop",
+  "jazz": "Jazz & Blues",
+  "reg": "Reggae & Dub",
+  "groove": "Funk & Instrumental",
+  "world": "Global",
+  "ost": "Soundtracks",
+  "lounge": "Easy Listening",
+  "comedy": "Comedy"
+ },
+ "releases": {
+  "204021": {
+   "title": "Gorillaz",
+   "artist": "Gorillaz",
+   "year": 2001,
+   "g": "indie",
+   "style": "Trip hop"
+  },
+  "218471": {
+   "title": "Speakerboxxx / The Love Below",
+   "artist": "OutKast",
+   "year": 2003,
+   "g": "hip",
+   "style": "Southern hip-hop"
+  },
+  "233445": {
+   "title": "The College Dropout",
+   "artist": "Kanye West",
+   "year": 2004,
+   "g": "hip",
+   "style": "Chicago rap"
+  },
+  "259432": {
+   "title": "The Black Album",
+   "artist": "Jay-Z",
+   "year": 2003,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "368761": {
+   "title": "Room On Fire",
+   "artist": "The Strokes",
+   "year": 2003,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "370444": {
+   "title": "The Dark Side Of The Moon",
+   "artist": "Pink Floyd",
+   "year": 1973,
+   "g": "rock",
+   "style": "Progressive rock"
+  },
+  "513538": {
+   "title": "Duke",
+   "artist": "Genesis",
+   "year": 1980,
+   "g": "rock",
+   "style": "Progressive pop"
+  },
+  "608680": {
+   "title": "First Impressions Of Earth",
+   "artist": "The Strokes",
+   "year": 2006,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "654018": {
+   "title": "Pulp Fiction (Music From The Motion Picture)",
+   "artist": "Various",
+   "year": 1994,
+   "g": "ost",
+   "style": "Film soundtrack"
+  },
+  "667892": {
+   "title": "Is This It",
+   "artist": "The Strokes",
+   "year": 2001,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "697516": {
+   "title": "The Getaway",
+   "artist": "Chris de Burgh",
+   "year": 1982,
+   "g": "rock",
+   "style": "Soft rock"
+  },
+  "1017626": {
+   "title": "Business As Usual",
+   "artist": "Men At Work",
+   "year": 1981,
+   "g": "rock",
+   "style": "New wave"
+  },
+  "1051946": {
+   "title": "White People",
+   "artist": "Handsome Boy Modeling School",
+   "year": 2004,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "1143567": {
+   "title": "Conscious Party",
+   "artist": "Ziggy Marley And The Melody Makers",
+   "year": 1988,
+   "g": "reg",
+   "style": "Reggae"
+  },
+  "1349313": {
+   "title": "About Face",
+   "artist": "David Gilmour",
+   "year": 1984,
+   "g": "rock",
+   "style": "Art rock"
+  },
+  "1358226": {
+   "title": "Never Before",
+   "artist": "The Byrds",
+   "year": 1987,
+   "g": "rock",
+   "style": "Folk rock"
+  },
+  "1361007": {
+   "title": "For Emma, Forever Ago",
+   "artist": "Bon Iver",
+   "year": 2007,
+   "g": "indie",
+   "style": "Indie folk"
+  },
+  "1361531": {
+   "title": "The Pros And Cons Of Hitch Hiking",
+   "artist": "Roger Waters",
+   "year": 1984,
+   "g": "rock",
+   "style": "Art rock"
+  },
+  "1451515": {
+   "title": "Nights Out",
+   "artist": "Metronomy",
+   "year": 2008,
+   "g": "indie",
+   "style": "Indie electronic"
+  },
+  "1482207": {
+   "title": "You're My Everything",
+   "artist": "Nat King Cole",
+   "year": 1967,
+   "g": "jazz",
+   "style": "Vocal jazz"
+  },
+  "1608688": {
+   "title": "808s & Heartbreak",
+   "artist": "Kanye West",
+   "year": 2008,
+   "g": "hip",
+   "style": "Electropop rap"
+  },
+  "1908049": {
+   "title": "Greatest Hits",
+   "artist": "Seals & Crofts",
+   "year": 1975,
+   "g": "rock",
+   "style": "Soft rock"
+  },
+  "1935801": {
+   "title": "Enter The Wu-Tang (36 Chambers)",
+   "artist": "Wu-Tang Clan",
+   "year": 1993,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "1978285": {
+   "title": "The Blueprint 3",
+   "artist": "Jay-Z",
+   "year": 2009,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "1979906": {
+   "title": "Humbug",
+   "artist": "Arctic Monkeys",
+   "year": 2009,
+   "g": "indie",
+   "style": "Desert rock"
+  },
+  "2111843": {
+   "title": "Teen Dream",
+   "artist": "Beach House",
+   "year": 2010,
+   "g": "indie",
+   "style": "Dream pop"
+  },
+  "2275871": {
+   "title": "High Violet",
+   "artist": "The National",
+   "year": 2010,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "2286875": {
+   "title": "Relayted",
+   "artist": "Gayngs",
+   "year": 2010,
+   "g": "indie",
+   "style": "Soft rock"
+  },
+  "2301564": {
+   "title": "Let Me Be Good To You",
+   "artist": "Lou Rawls",
+   "year": 1979,
+   "g": "soul",
+   "style": "Philly soul"
+  },
+  "2388383": {
+   "title": "The National",
+   "artist": "The National",
+   "year": 2001,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "2447990": {
+   "title": "Distant Relatives",
+   "artist": "Nas / Damian Marley",
+   "year": 2010,
+   "g": "hip",
+   "style": "Reggae fusion"
+  },
+  "2460386": {
+   "title": "Halcyon Digest",
+   "artist": "Deerhunter",
+   "year": 2010,
+   "g": "indie",
+   "style": "Dream pop"
+  },
+  "2605105": {
+   "title": "Man On The Moon II: The Legend Of Mr. Rager",
+   "artist": "Kid Cudi",
+   "year": 2010,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "2632949": {
+   "title": "The Dizzy Gillespie \"Reunion\" Big Band",
+   "artist": "Dizzy Gillespie",
+   "year": 1969,
+   "g": "jazz",
+   "style": "Big band bebop"
+  },
+  "2782457": {
+   "title": "Angles",
+   "artist": "The Strokes",
+   "year": 2011,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "2929614": {
+   "title": "Suck It And See",
+   "artist": "Arctic Monkeys",
+   "year": 2011,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "2940876": {
+   "title": "Bon Iver, Bon Iver",
+   "artist": "Bon Iver",
+   "year": 2011,
+   "g": "indie",
+   "style": "Indie folk"
+  },
+  "2988019": {
+   "title": "Nothin' But The Blues!",
+   "artist": "Lightnin' Hopkins",
+   "year": 1962,
+   "g": "jazz",
+   "style": "Texas blues"
+  },
+  "3274484": {
+   "title": "SuperHeavy",
+   "artist": "SuperHeavy",
+   "year": 2011,
+   "g": "rock",
+   "style": "Supergroup"
+  },
+  "3294598": {
+   "title": "Take Care",
+   "artist": "Drake",
+   "year": 2011,
+   "g": "hip",
+   "style": "Toronto sound"
+  },
+  "3355609": {
+   "title": "Strange Days",
+   "artist": "The Doors",
+   "year": 1967,
+   "g": "rock",
+   "style": "Psychedelic rock"
+  },
+  "3372277": {
+   "title": "Just As I Am",
+   "artist": "Bill Withers",
+   "year": 1971,
+   "g": "soul",
+   "style": "Soul"
+  },
+  "3726667": {
+   "title": "Mame",
+   "artist": "Louis Armstrong",
+   "year": 1966,
+   "g": "jazz",
+   "style": "Vocal jazz"
+  },
+  "3829467": {
+   "title": "Thinking In Textures",
+   "artist": "Chet Faker",
+   "year": 2012,
+   "g": "elec",
+   "style": "Electronic soul"
+  },
+  "3858306": {
+   "title": "Coexist",
+   "artist": "The xx",
+   "year": 2012,
+   "g": "indie",
+   "style": "Indie electronic"
+  },
+  "4003630": {
+   "title": "Belly Dance Navel Academy",
+   "artist": "Gus Vali",
+   "year": 1972,
+   "g": "lounge",
+   "style": "Belly dance"
+  },
+  "4030837": {
+   "title": "Little Egypt Presents How To Belly-Dance For Your Husband",
+   "artist": "Sonny Lester Orchestra",
+   "year": 1963,
+   "g": "lounge",
+   "style": "Exotica"
+  },
+  "4040578": {
+   "title": "Frank Sinatra",
+   "artist": "Frank Sinatra",
+   "year": 1970,
+   "g": "jazz",
+   "style": "Vocal jazz"
+  },
+  "4054257": {
+   "title": "To Love Again",
+   "artist": "Diana Ross",
+   "year": 1981,
+   "g": "soul",
+   "style": "Soul ballads"
+  },
+  "4068511": {
+   "title": "Pet Sounds",
+   "artist": "The Beach Boys",
+   "year": 1966,
+   "g": "rock",
+   "style": "Baroque pop"
+  },
+  "4185098": {
+   "title": "Fats Domino",
+   "artist": "Fats Domino",
+   "year": 1971,
+   "g": "rock",
+   "style": "Rock & roll"
+  },
+  "4329406": {
+   "title": "Favourite Worst Nightmare",
+   "artist": "Arctic Monkeys",
+   "year": 2007,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "4412919": {
+   "title": "Comedown Machine",
+   "artist": "The Strokes",
+   "year": 2013,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "4569817": {
+   "title": "Indicud",
+   "artist": "Kid Cudi",
+   "year": 2013,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "4692677": {
+   "title": "Soft Will",
+   "artist": "Smith Westerns",
+   "year": 2013,
+   "g": "indie",
+   "style": "Glam pop"
+  },
+  "4904158": {
+   "title": "AM",
+   "artist": "Arctic Monkeys",
+   "year": 2013,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "5055645": {
+   "title": "Duke Ellington & John Coltrane",
+   "artist": "Duke Ellington / John Coltrane",
+   "year": 1963,
+   "g": "jazz",
+   "style": "Hard bop"
+  },
+  "5237068": {
+   "title": "Agent Provocateur",
+   "artist": "Foreigner",
+   "year": 1984,
+   "g": "rock",
+   "style": "Arena rock"
+  },
+  "5455448": {
+   "title": "The Album",
+   "artist": "ABBA",
+   "year": 1977,
+   "g": "pop",
+   "style": "Europop"
+  },
+  "5495019": {
+   "title": "Singles",
+   "artist": "Future Islands",
+   "year": 2014,
+   "g": "indie",
+   "style": "Synth-pop"
+  },
+  "5572189": {
+   "title": "More Music For Relaxation",
+   "artist": "The Melachrino Strings",
+   "year": 1958,
+   "g": "lounge",
+   "style": "Mood music"
+  },
+  "5610164": {
+   "title": "Oracular Spectacular",
+   "artist": "MGMT",
+   "year": 2007,
+   "g": "indie",
+   "style": "Psych pop"
+  },
+  "5615168": {
+   "title": "Curtis",
+   "artist": "Curtis Mayfield",
+   "year": 1970,
+   "g": "soul",
+   "style": "Chicago soul"
+  },
+  "5915984": {
+   "title": "Fresh",
+   "artist": "Sly & The Family Stone",
+   "year": 1973,
+   "g": "soul",
+   "style": "Funk"
+  },
+  "5956626": {
+   "title": "Wolfgang Amadeus Phoenix",
+   "artist": "Phoenix",
+   "year": 2009,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "6070930": {
+   "title": "Picture You Staring",
+   "artist": "TOPS",
+   "year": 2014,
+   "g": "indie",
+   "style": "Soft rock"
+  },
+  "6194329": {
+   "title": "In A Space Outta Sound",
+   "artist": "Nightmares On Wax",
+   "year": 2006,
+   "g": "elec",
+   "style": "Downtempo"
+  },
+  "6386563": {
+   "title": "An Evening With Wally Londo",
+   "artist": "George Carlin",
+   "year": 1975,
+   "g": "comedy",
+   "style": "Stand-up"
+  },
+  "6546849": {
+   "title": "On The Radio: Greatest Hits Vol. 1 & 2",
+   "artist": "Donna Summer",
+   "year": 1979,
+   "g": "pop",
+   "style": "Disco"
+  },
+  "6681488": {
+   "title": "Sour Soul",
+   "artist": "BadBadNotGood / Ghostface Killah",
+   "year": 2015,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "6736271": {
+   "title": "Black Messiah",
+   "artist": "D'Angelo And The Vanguard",
+   "year": 2014,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "6857083": {
+   "title": "A Lesson Unlearnt",
+   "artist": "Until The Ribbon Breaks",
+   "year": 2015,
+   "g": "elec",
+   "style": "Electropop"
+  },
+  "6975598": {
+   "title": "Voodoo",
+   "artist": "D'Angelo",
+   "year": 2000,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "6997429": {
+   "title": "Best Moves",
+   "artist": "Chris de Burgh",
+   "year": 1981,
+   "g": "rock",
+   "style": "Soft rock"
+  },
+  "7338850": {
+   "title": "Moon Safari",
+   "artist": "Air",
+   "year": 1998,
+   "g": "elec",
+   "style": "Downtempo"
+  },
+  "7378029": {
+   "title": "Thursday",
+   "artist": "The Weeknd",
+   "year": 2011,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "7380126": {
+   "title": "Echoes Of Silence",
+   "artist": "The Weeknd",
+   "year": 2011,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "7837449": {
+   "title": "Doris",
+   "artist": "Earl Sweatshirt",
+   "year": 2013,
+   "g": "hip",
+   "style": "Abstract hip-hop"
+  },
+  "7926540": {
+   "title": "People's Instinctive Travels And The Paths Of Rhythm",
+   "artist": "A Tribe Called Quest",
+   "year": 1990,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "8028975": {
+   "title": "Gemini",
+   "artist": "Wild Nothing",
+   "year": 2010,
+   "g": "indie",
+   "style": "Dream pop"
+  },
+  "8131475": {
+   "title": "The Best Of Sade",
+   "artist": "Sade",
+   "year": 1994,
+   "g": "soul",
+   "style": "Quiet storm"
+  },
+  "8540532": {
+   "title": "Whatever People Say I Am, That's What I'm Not",
+   "artist": "Arctic Monkeys",
+   "year": 2006,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "8566870": {
+   "title": "untitled unmastered.",
+   "artist": "Kendrick Lamar",
+   "year": 2016,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "8579014": {
+   "title": "The Party",
+   "artist": "Andy Shauf",
+   "year": 2016,
+   "g": "indie",
+   "style": "Folk pop"
+  },
+  "8606174": {
+   "title": "Salad Days",
+   "artist": "Mac DeMarco",
+   "year": 2014,
+   "g": "indie",
+   "style": "Slacker rock"
+  },
+  "8668071": {
+   "title": "Paradise",
+   "artist": "Lana Del Rey",
+   "year": 2012,
+   "g": "pop",
+   "style": "Baroque pop"
+  },
+  "8750122": {
+   "title": "Submarine",
+   "artist": "Alex Turner",
+   "year": 2011,
+   "g": "ost",
+   "style": "Film soundtrack"
+  },
+  "8753065": {
+   "title": "Sounding Out The City",
+   "artist": "El Michels Affair",
+   "year": 2005,
+   "g": "groove",
+   "style": "Deep funk"
+  },
+  "8809373": {
+   "title": "Late Registration",
+   "artist": "Kanye West",
+   "year": 2005,
+   "g": "hip",
+   "style": "Chicago rap"
+  },
+  "8822322": {
+   "title": "はらゆうこが語るひととき",
+   "artist": "原由子 (Yuko Hara)",
+   "year": 1981,
+   "g": "world",
+   "style": "City pop"
+  },
+  "8946186": {
+   "title": "Skiptracing",
+   "artist": "Mild High Club",
+   "year": 2016,
+   "g": "indie",
+   "style": "Psych pop"
+  },
+  "9180570": {
+   "title": "Wish You Were Here",
+   "artist": "Pink Floyd",
+   "year": 1975,
+   "g": "rock",
+   "style": "Progressive rock"
+  },
+  "9220498": {
+   "title": "Baduizm",
+   "artist": "Erykah Badu",
+   "year": 1997,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "9252528": {
+   "title": "Views",
+   "artist": "Drake",
+   "year": 2016,
+   "g": "hip",
+   "style": "Toronto sound"
+  },
+  "9368716": {
+   "title": "Blank Face LP",
+   "artist": "ScHoolboy Q",
+   "year": 2016,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "9438479": {
+   "title": "Protection",
+   "artist": "Massive Attack",
+   "year": 1994,
+   "g": "elec",
+   "style": "Trip hop"
+  },
+  "9442778": {
+   "title": "Blue Lines",
+   "artist": "Massive Attack",
+   "year": 1991,
+   "g": "elec",
+   "style": "Trip hop"
+  },
+  "9444150": {
+   "title": "Guero",
+   "artist": "Beck",
+   "year": 2005,
+   "g": "indie",
+   "style": "Alt-rock"
+  },
+  "9579770": {
+   "title": "We Got It From Here… Thank You 4 Your Service",
+   "artist": "A Tribe Called Quest",
+   "year": 2016,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "9658677": {
+   "title": "I See You",
+   "artist": "The xx",
+   "year": 2017,
+   "g": "indie",
+   "style": "Indie electronic"
+  },
+  "9804601": {
+   "title": "Starboy",
+   "artist": "The Weeknd",
+   "year": 2016,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "10055574": {
+   "title": "Lady Sings The Blues (Soundtrack)",
+   "artist": "Diana Ross",
+   "year": 1972,
+   "g": "ost",
+   "style": "Film soundtrack"
+  },
+  "10224127": {
+   "title": "Baroque 'N' Stones",
+   "artist": "The New Renaissance Society",
+   "year": 1966,
+   "g": "lounge",
+   "style": "Baroque covers"
+  },
+  "10296685": {
+   "title": "Thriller",
+   "artist": "Michael Jackson",
+   "year": 1982,
+   "g": "pop",
+   "style": "Pop"
+  },
+  "10601632": {
+   "title": "LateNightTales: BadBadNotGood",
+   "artist": "BadBadNotGood",
+   "year": 2017,
+   "g": "jazz",
+   "style": "DJ mix"
+  },
+  "10659564": {
+   "title": "Mister Mellow",
+   "artist": "Washed Out",
+   "year": 2017,
+   "g": "elec",
+   "style": "Chillwave"
+  },
+  "10740036": {
+   "title": "Trouble Will Find Me",
+   "artist": "The National",
+   "year": 2013,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "10833192": {
+   "title": "Vampire Weekend",
+   "artist": "Vampire Weekend",
+   "year": 2008,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "10841136": {
+   "title": "Mr. Brown Eyed Soul",
+   "artist": "Sunny & The Sunliners",
+   "year": 2017,
+   "g": "soul",
+   "style": "Chicano soul"
+  },
+  "10991453": {
+   "title": "Iron Flag",
+   "artist": "Wu-Tang Clan",
+   "year": 2001,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "11150838": {
+   "title": "Ctrl",
+   "artist": "SZA",
+   "year": 2017,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "11416588": {
+   "title": "Con Todo El Mundo",
+   "artist": "Khruangbin",
+   "year": 2018,
+   "g": "groove",
+   "style": "Psychedelic funk"
+  },
+  "11480184": {
+   "title": "Multi-Love",
+   "artist": "Unknown Mortal Orchestra",
+   "year": 2015,
+   "g": "indie",
+   "style": "Psych funk"
+  },
+  "11768271": {
+   "title": "Sex & Food",
+   "artist": "Unknown Mortal Orchestra",
+   "year": 2018,
+   "g": "indie",
+   "style": "Psych funk"
+  },
+  "11978254": {
+   "title": "Lord Willin'",
+   "artist": "Clipse",
+   "year": 2002,
+   "g": "hip",
+   "style": "Coke rap"
+  },
+  "12097296": {
+   "title": "Nuova Napoli",
+   "artist": "Nu Guinea",
+   "year": 2018,
+   "g": "world",
+   "style": "Neapolitan funk"
+  },
+  "12275185": {
+   "title": "Labcabincalifornia",
+   "artist": "The Pharcyde",
+   "year": 1995,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "12339557": {
+   "title": "Be The Cowboy",
+   "artist": "Mitski",
+   "year": 2018,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "12363807": {
+   "title": "Reggae Roots Vibration",
+   "artist": "Various",
+   "year": 2018,
+   "g": "reg",
+   "style": "Roots reggae"
+  },
+  "12372055": {
+   "title": "The English Riviera",
+   "artist": "Metronomy",
+   "year": 2011,
+   "g": "indie",
+   "style": "Indie electronic"
+  },
+  "12410726": {
+   "title": "A Matter Of Time",
+   "artist": "Protoje",
+   "year": 2018,
+   "g": "reg",
+   "style": "Reggae revival"
+  },
+  "12778074": {
+   "title": "Kiss Land",
+   "artist": "The Weeknd",
+   "year": 2013,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "12785420": {
+   "title": "Beach Fossils",
+   "artist": "Beach Fossils",
+   "year": 2010,
+   "g": "indie",
+   "style": "Jangle pop"
+  },
+  "12802926": {
+   "title": "What A Pleasure",
+   "artist": "Beach Fossils",
+   "year": 2011,
+   "g": "indie",
+   "style": "Jangle pop"
+  },
+  "12872091": {
+   "title": "Undun",
+   "artist": "The Roots",
+   "year": 2011,
+   "g": "hip",
+   "style": "Concept album"
+  },
+  "12947435": {
+   "title": "Milky Way",
+   "artist": "Bas",
+   "year": 2018,
+   "g": "hip",
+   "style": "Melodic rap"
+  },
+  "13050575": {
+   "title": "Reflektor",
+   "artist": "Arcade Fire",
+   "year": 2013,
+   "g": "indie",
+   "style": "Art rock"
+  },
+  "13372417": {
+   "title": "American Love Call",
+   "artist": "Durand Jones & The Indications",
+   "year": 2019,
+   "g": "soul",
+   "style": "Sweet soul"
+  },
+  "13376648": {
+   "title": "Poison",
+   "artist": "Swizz Beatz",
+   "year": 2018,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "13405575": {
+   "title": "Punk",
+   "artist": "CHAI",
+   "year": 2019,
+   "g": "indie",
+   "style": "Neo-kawaii punk"
+  },
+  "13572963": {
+   "title": "Melody's Echo Chamber",
+   "artist": "Melody's Echo Chamber",
+   "year": 2012,
+   "g": "indie",
+   "style": "Psych pop"
+  },
+  "13690914": {
+   "title": "The Greatest Latino Rhythms – Wild Guitars",
+   "artist": "Jorge Renan / Guitarras Amigas",
+   "year": 1965,
+   "g": "world",
+   "style": "Latin guitar"
+  },
+  "13777656": {
+   "title": "Assume Form",
+   "artist": "James Blake",
+   "year": 2019,
+   "g": "elec",
+   "style": "Electronic soul"
+  },
+  "13919535": {
+   "title": "Crash Talk",
+   "artist": "ScHoolboy Q",
+   "year": 2019,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "13932693": {
+   "title": "Bandana",
+   "artist": "Freddie Gibbs / Madlib",
+   "year": 2019,
+   "g": "hip",
+   "style": "Gangsta rap"
+  },
+  "14129865": {
+   "title": "Grace",
+   "artist": "Jeff Buckley",
+   "year": 1994,
+   "g": "rock",
+   "style": "Alt-rock"
+  },
+  "14141285": {
+   "title": "Ma",
+   "artist": "Devendra Banhart",
+   "year": 2019,
+   "g": "indie",
+   "style": "Freak folk"
+  },
+  "14270021": {
+   "title": "Midnight Marauders",
+   "artist": "A Tribe Called Quest",
+   "year": 1993,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "14299564": {
+   "title": "Watching Movies With The Sound Off",
+   "artist": "Mac Miller",
+   "year": 2013,
+   "g": "hip",
+   "style": "Psychedelic rap"
+  },
+  "14346668": {
+   "title": "Hydeout Productions – First Collection",
+   "artist": "Nujabes",
+   "year": 2003,
+   "g": "hip",
+   "style": "Jazz hop"
+  },
+  "14592057": {
+   "title": "Skin&Earth Acoustic",
+   "artist": "Lights",
+   "year": 2018,
+   "g": "pop",
+   "style": "Acoustic pop"
+  },
+  "14970948": {
+   "title": "Этажи (Etazhi)",
+   "artist": "Молчат Дома (Molchat Doma)",
+   "year": 2018,
+   "g": "indie",
+   "style": "Post-punk"
+  },
+  "15063478": {
+   "title": "The New Abnormal",
+   "artist": "The Strokes",
+   "year": 2020,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "15171776": {
+   "title": "\"Awaken, My Love!\"",
+   "artist": "Childish Gambino",
+   "year": 2016,
+   "g": "soul",
+   "style": "Psychedelic funk"
+  },
+  "15208381": {
+   "title": "Adult Themes",
+   "artist": "El Michels Affair",
+   "year": 2020,
+   "g": "groove",
+   "style": "Cinematic soul"
+  },
+  "15509886": {
+   "title": "Whateva Man",
+   "artist": "Redman",
+   "year": 1996,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "15511528": {
+   "title": "Mordechai",
+   "artist": "Khruangbin",
+   "year": 2020,
+   "g": "groove",
+   "style": "Psychedelic funk"
+  },
+  "15576894": {
+   "title": "Sound & Color",
+   "artist": "Alabama Shakes",
+   "year": 2015,
+   "g": "rock",
+   "style": "Southern soul rock"
+  },
+  "15615736": {
+   "title": "Melophobia",
+   "artist": "Cage The Elephant",
+   "year": 2013,
+   "g": "indie",
+   "style": "Alt-rock"
+  },
+  "15857861": {
+   "title": "i,i",
+   "artist": "Bon Iver",
+   "year": 2019,
+   "g": "indie",
+   "style": "Experimental folk"
+  },
+  "15862553": {
+   "title": "Blood Bank",
+   "artist": "Bon Iver",
+   "year": 2009,
+   "g": "indie",
+   "style": "Indie folk"
+  },
+  "15924095": {
+   "title": "Brown Sugar",
+   "artist": "D'Angelo",
+   "year": 1995,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "15975042": {
+   "title": "After Hours",
+   "artist": "The Weeknd",
+   "year": 2020,
+   "g": "soul",
+   "style": "Synth R&B"
+  },
+  "15977282": {
+   "title": "Hijos Del Sol",
+   "artist": "Hermanos Gutiérrez",
+   "year": 2020,
+   "g": "groove",
+   "style": "Desert guitar"
+  },
+  "16207366": {
+   "title": "Монумент (Monument)",
+   "artist": "Молчат Дома (Molchat Doma)",
+   "year": 2020,
+   "g": "indie",
+   "style": "Post-punk"
+  },
+  "16472397": {
+   "title": "In Colour",
+   "artist": "Jamie xx",
+   "year": 2015,
+   "g": "elec",
+   "style": "UK bass"
+  },
+  "17043912": {
+   "title": "Ventura",
+   "artist": "Anderson .Paak",
+   "year": 2019,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "17251129": {
+   "title": "Madvillainy",
+   "artist": "Madvillain",
+   "year": 2004,
+   "g": "hip",
+   "style": "Underground"
+  },
+  "17353684": {
+   "title": "With Love Vol. 1",
+   "artist": "Omar Khorshid",
+   "year": 1977,
+   "g": "world",
+   "style": "Egyptian guitar"
+  },
+  "17628673": {
+   "title": "A Written Testimony",
+   "artist": "Jay Electronica",
+   "year": 2020,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "17724004": {
+   "title": "I Don't Like Shit, I Don't Go Outside",
+   "artist": "Earl Sweatshirt",
+   "year": 2015,
+   "g": "hip",
+   "style": "Abstract hip-hop"
+  },
+  "17975506": {
+   "title": "Yeti Season",
+   "artist": "El Michels Affair",
+   "year": 2021,
+   "g": "groove",
+   "style": "Cinematic soul"
+  },
+  "17997811": {
+   "title": "ATLiens",
+   "artist": "OutKast",
+   "year": 1996,
+   "g": "hip",
+   "style": "Southern hip-hop"
+  },
+  "18456757": {
+   "title": "Indian Yard",
+   "artist": "Ya Tseen",
+   "year": 2021,
+   "g": "elec",
+   "style": "Electronic soul"
+  },
+  "18730927": {
+   "title": "Riot!",
+   "artist": "Paramore",
+   "year": 2007,
+   "g": "rock",
+   "style": "Pop punk"
+  },
+  "19229920": {
+   "title": "Black Pumas",
+   "artist": "Black Pumas",
+   "year": 2019,
+   "g": "soul",
+   "style": "Psych soul"
+  },
+  "19835347": {
+   "title": "Ekundayo Inversions",
+   "artist": "El Michels Affair / Liam Bailey",
+   "year": 2021,
+   "g": "reg",
+   "style": "Dub soul"
+  },
+  "19922329": {
+   "title": "Refuge",
+   "artist": "Devendra Banhart / Noah Georgeson",
+   "year": 2021,
+   "g": "elec",
+   "style": "Ambient"
+  },
+  "20362099": {
+   "title": "LateNightTales (Version Excursion)",
+   "artist": "Don Letts",
+   "year": 2021,
+   "g": "reg",
+   "style": "Dub selection"
+  },
+  "20514667": {
+   "title": "Friends That Break Your Heart",
+   "artist": "James Blake",
+   "year": 2021,
+   "g": "elec",
+   "style": "Electronic soul"
+  },
+  "20557141": {
+   "title": "Cycles Of Existential Rhyme",
+   "artist": "Chicano Batman",
+   "year": 2014,
+   "g": "groove",
+   "style": "Psych soul"
+  },
+  "20680900": {
+   "title": "Far In",
+   "artist": "Helado Negro",
+   "year": 2021,
+   "g": "indie",
+   "style": "Dream folk"
+  },
+  "20909665": {
+   "title": "James Blake",
+   "artist": "James Blake",
+   "year": 2011,
+   "g": "elec",
+   "style": "Post-dubstep"
+  },
+  "21034210": {
+   "title": "Wilds",
+   "artist": "Andy Shauf",
+   "year": 2021,
+   "g": "indie",
+   "style": "Folk pop"
+  },
+  "21173608": {
+   "title": "The Other Side Of Life: Piano Ballads",
+   "artist": "Beach Fossils",
+   "year": 2021,
+   "g": "indie",
+   "style": "Piano jazz"
+  },
+  "21268210": {
+   "title": "good kid, m.A.A.d city",
+   "artist": "Kendrick Lamar",
+   "year": 2012,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "21279943": {
+   "title": "Invisible People",
+   "artist": "Chicano Batman",
+   "year": 2020,
+   "g": "groove",
+   "style": "Psych soul"
+  },
+  "21848191": {
+   "title": "Freedom Is Free",
+   "artist": "Chicano Batman",
+   "year": 2017,
+   "g": "groove",
+   "style": "Psych soul"
+  },
+  "22185265": {
+   "title": "Texas Moon",
+   "artist": "Khruangbin / Leon Bridges",
+   "year": 2022,
+   "g": "groove",
+   "style": "Psych soul"
+  },
+  "22319398": {
+   "title": "Tranquility Base Hotel + Casino",
+   "artist": "Arctic Monkeys",
+   "year": 2018,
+   "g": "indie",
+   "style": "Lounge rock"
+  },
+  "22353862": {
+   "title": "House Of Balloons",
+   "artist": "The Weeknd",
+   "year": 2011,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "22431214": {
+   "title": "Konvicted",
+   "artist": "Akon",
+   "year": 2006,
+   "g": "soul",
+   "style": "Pop R&B"
+  },
+  "22754813": {
+   "title": "Step Down",
+   "artist": "The Sure Fire Soul Ensemble",
+   "year": 2022,
+   "g": "groove",
+   "style": "Instrumental soul"
+  },
+  "22777184": {
+   "title": "Mother Earth's Plantasia",
+   "artist": "Mort Garson",
+   "year": 1976,
+   "g": "elec",
+   "style": "Moog"
+  },
+  "22884917": {
+   "title": "So... How's Your Girl?",
+   "artist": "Handsome Boy Modeling School",
+   "year": 1999,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "22948928": {
+   "title": "Because The Internet",
+   "artist": "Childish Gambino",
+   "year": 2013,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "22972040": {
+   "title": "Actual Life 2 (February 2 – October 15 2021)",
+   "artist": "Fred again..",
+   "year": 2021,
+   "g": "elec",
+   "style": "House"
+  },
+  "23000420": {
+   "title": "Dawn FM",
+   "artist": "The Weeknd",
+   "year": 2022,
+   "g": "soul",
+   "style": "Synth-pop"
+  },
+  "23027066": {
+   "title": "Samurai Champloo Music Record – Departure",
+   "artist": "Nujabes / Fat Jon",
+   "year": 2004,
+   "g": "ost",
+   "style": "Jazz hop"
+  },
+  "23064566": {
+   "title": "El Camino De Mi Alma",
+   "artist": "Hermanos Gutiérrez",
+   "year": 2021,
+   "g": "groove",
+   "style": "Desert guitar"
+  },
+  "23103494": {
+   "title": "Back To Black",
+   "artist": "Amy Winehouse",
+   "year": 2006,
+   "g": "soul",
+   "style": "Retro soul"
+  },
+  "23192537": {
+   "title": "Bar Mediterraneo",
+   "artist": "Nu Genea",
+   "year": 2022,
+   "g": "world",
+   "style": "Mediterranean disco"
+  },
+  "23237228": {
+   "title": "An Awesome Wave",
+   "artist": "alt-J",
+   "year": 2012,
+   "g": "indie",
+   "style": "Art rock"
+  },
+  "23303462": {
+   "title": "Vince Staples",
+   "artist": "Vince Staples",
+   "year": 2021,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "23398166": {
+   "title": "To Pimp A Butterfly",
+   "artist": "Kendrick Lamar",
+   "year": 2015,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "23472563": {
+   "title": "Wink",
+   "artist": "CHAI",
+   "year": 2021,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "23608436": {
+   "title": "Up And Away",
+   "artist": "Σtella",
+   "year": 2022,
+   "g": "pop",
+   "style": "Mediterranean pop"
+  },
+  "23762363": {
+   "title": "Mr. Brown Eyed Soul Vol. 2",
+   "artist": "Sunny & The Sunliners",
+   "year": 2022,
+   "g": "soul",
+   "style": "Chicano soul"
+  },
+  "23776118": {
+   "title": "Sometimes I Might Be Introvert",
+   "artist": "Little Simz",
+   "year": 2021,
+   "g": "hip",
+   "style": "UK rap"
+  },
+  "23876306": {
+   "title": "Passion, Pain & Demon Slayin'",
+   "artist": "Kid Cudi",
+   "year": 2016,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "24159428": {
+   "title": "Keys",
+   "artist": "Alicia Keys",
+   "year": 2021,
+   "g": "soul",
+   "style": "R&B"
+  },
+  "24220706": {
+   "title": "Thee Sacred Souls",
+   "artist": "Thee Sacred Souls",
+   "year": 2022,
+   "g": "soul",
+   "style": "Sweet soul"
+  },
+  "24476210": {
+   "title": "Flea Market Music",
+   "artist": "Leonardo Marques",
+   "year": 2021,
+   "g": "indie",
+   "style": "Brazilian psych"
+  },
+  "24524786": {
+   "title": "Empty Seats",
+   "artist": "TOPS",
+   "year": 2022,
+   "g": "indie",
+   "style": "Soft rock"
+  },
+  "24567089": {
+   "title": "Somersault",
+   "artist": "Beach Fossils",
+   "year": 2017,
+   "g": "indie",
+   "style": "Dream pop"
+  },
+  "24597749": {
+   "title": "Ali",
+   "artist": "Vieux Farka Touré / Khruangbin",
+   "year": 2022,
+   "g": "world",
+   "style": "Desert blues"
+  },
+  "24735821": {
+   "title": "It's Almost Dry",
+   "artist": "Pusha T",
+   "year": 2022,
+   "g": "hip",
+   "style": "Coke rap"
+  },
+  "24822524": {
+   "title": "Digital Roses Don't Die",
+   "artist": "Big K.R.I.T.",
+   "year": 2022,
+   "g": "hip",
+   "style": "Southern soul-rap"
+  },
+  "24900449": {
+   "title": "The Car",
+   "artist": "Arctic Monkeys",
+   "year": 2022,
+   "g": "indie",
+   "style": "Lounge rock"
+  },
+  "24933263": {
+   "title": "El Bueno Y El Malo",
+   "artist": "Hermanos Gutiérrez",
+   "year": 2022,
+   "g": "groove",
+   "style": "Desert guitar"
+  },
+  "24961471": {
+   "title": "Actual Life 3 (January 1 – September 9 2022)",
+   "artist": "Fred again..",
+   "year": 2022,
+   "g": "elec",
+   "style": "House"
+  },
+  "25219408": {
+   "title": "Low Budget High Fi Music",
+   "artist": "Madlib",
+   "year": 2021,
+   "g": "hip",
+   "style": "Beat tape"
+  },
+  "25329265": {
+   "title": "Nocturne",
+   "artist": "Wild Nothing",
+   "year": 2012,
+   "g": "indie",
+   "style": "Dream pop"
+  },
+  "25338562": {
+   "title": "Jubilee",
+   "artist": "Japanese Breakfast",
+   "year": 2021,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "25341883": {
+   "title": "Actual Life (April 14 – December 17 2020)",
+   "artist": "Fred again..",
+   "year": 2021,
+   "g": "elec",
+   "style": "House"
+  },
+  "25541230": {
+   "title": "The House Is Burning",
+   "artist": "Isaiah Rashad",
+   "year": 2021,
+   "g": "hip",
+   "style": "Southern hip-hop"
+  },
+  "25683820": {
+   "title": "DAMN.",
+   "artist": "Kendrick Lamar",
+   "year": 2017,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "25723195": {
+   "title": "xx",
+   "artist": "The xx",
+   "year": 2009,
+   "g": "indie",
+   "style": "Indie electronic"
+  },
+  "25829341": {
+   "title": "The Never Story",
+   "artist": "J.I.D",
+   "year": 2017,
+   "g": "hip",
+   "style": "Southern hip-hop"
+  },
+  "25842016": {
+   "title": "II",
+   "artist": "Unknown Mortal Orchestra",
+   "year": 2013,
+   "g": "indie",
+   "style": "Psych rock"
+  },
+  "25887313": {
+   "title": "Electrophonic Chronic",
+   "artist": "The Arcs",
+   "year": 2023,
+   "g": "rock",
+   "style": "Psych soul"
+  },
+  "25921180": {
+   "title": "Cheat Codes",
+   "artist": "Danger Mouse / Black Thought",
+   "year": 2022,
+   "g": "hip",
+   "style": "Soul rap"
+  },
+  "25990174": {
+   "title": "Third Time's The Charm",
+   "artist": "Protoje",
+   "year": 2022,
+   "g": "reg",
+   "style": "Reggae revival"
+  },
+  "26047705": {
+   "title": "Currents",
+   "artist": "Tame Impala",
+   "year": 2015,
+   "g": "indie",
+   "style": "Psychedelic pop"
+  },
+  "26088928": {
+   "title": "In Search Of Lost Time",
+   "artist": "Protoje",
+   "year": 2020,
+   "g": "reg",
+   "style": "Reggae revival"
+  },
+  "26138939": {
+   "title": "Man On The Moon: The End Of Day",
+   "artist": "Kid Cudi",
+   "year": 2009,
+   "g": "hip",
+   "style": "Alternative rap"
+  },
+  "26238674": {
+   "title": "USEE4YOURSELF",
+   "artist": "IDK",
+   "year": 2021,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "26446793": {
+   "title": "Clash The Truth",
+   "artist": "Beach Fossils",
+   "year": 2013,
+   "g": "indie",
+   "style": "Post-punk revival"
+  },
+  "26459357": {
+   "title": "V",
+   "artist": "Unknown Mortal Orchestra",
+   "year": 2023,
+   "g": "indie",
+   "style": "Psych funk"
+  },
+  "26526554": {
+   "title": "Legend (The Best Of Bob Marley And The Wailers)",
+   "artist": "Bob Marley & The Wailers",
+   "year": 1984,
+   "g": "reg",
+   "style": "Roots reggae"
+  },
+  "26584355": {
+   "title": "Heroes & Villains",
+   "artist": "Metro Boomin",
+   "year": 2022,
+   "g": "hip",
+   "style": "Trap"
+  },
+  "26686562": {
+   "title": "Isolation",
+   "artist": "Kali Uchis",
+   "year": 2018,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "26706254": {
+   "title": "Bloom",
+   "artist": "Beach House",
+   "year": 2012,
+   "g": "indie",
+   "style": "Dream pop"
+  },
+  "26812655": {
+   "title": "Glorious Game",
+   "artist": "El Michels Affair / Black Thought",
+   "year": 2023,
+   "g": "hip",
+   "style": "Soul rap"
+  },
+  "26832221": {
+   "title": "First Two Pages Of Frankenstein",
+   "artist": "The National",
+   "year": 2023,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "27031743": {
+   "title": "Random Access Memories (10th Anniversary Edition)",
+   "artist": "Daft Punk",
+   "year": 2013,
+   "g": "elec",
+   "style": "Disco house"
+  },
+  "27261024": {
+   "title": "Bunny",
+   "artist": "Beach Fossils",
+   "year": 2023,
+   "g": "indie",
+   "style": "Jangle pop"
+  },
+  "27299628": {
+   "title": "Stakes Is High",
+   "artist": "De La Soul",
+   "year": 1996,
+   "g": "hip",
+   "style": "Jazz rap"
+  },
+  "27327123": {
+   "title": "The Age Of Pleasure",
+   "artist": "Janelle Monáe",
+   "year": 2023,
+   "g": "soul",
+   "style": "Afrobeats R&B"
+  },
+  "27411798": {
+   "title": "Born Sinner",
+   "artist": "J. Cole",
+   "year": 2013,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "27509391": {
+   "title": "Hot Fuss",
+   "artist": "The Killers",
+   "year": 2004,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "27608577": {
+   "title": "Acid Rap (10 Year Anniversary)",
+   "artist": "Chance The Rapper",
+   "year": 2013,
+   "g": "hip",
+   "style": "Chicago rap"
+  },
+  "27916194": {
+   "title": "Rêverie",
+   "artist": "Les Imprimés",
+   "year": 2023,
+   "g": "soul",
+   "style": "Sweet soul"
+  },
+  "28144567": {
+   "title": "SICK!",
+   "artist": "Earl Sweatshirt",
+   "year": 2022,
+   "g": "hip",
+   "style": "Abstract hip-hop"
+  },
+  "28153300": {
+   "title": "Michael",
+   "artist": "Killer Mike",
+   "year": 2023,
+   "g": "hip",
+   "style": "Southern hip-hop"
+  },
+  "28210741": {
+   "title": "MM..Food",
+   "artist": "MF DOOM",
+   "year": 2004,
+   "g": "hip",
+   "style": "Underground"
+  },
+  "28354558": {
+   "title": "Tension",
+   "artist": "Kylie Minogue",
+   "year": 2023,
+   "g": "pop",
+   "style": "Dance pop"
+  },
+  "28360759": {
+   "title": "Playing Robots Into Heaven",
+   "artist": "James Blake",
+   "year": 2023,
+   "g": "elec",
+   "style": "Electronic"
+  },
+  "28504483": {
+   "title": "The Dark Side Of The Moon Redux",
+   "artist": "Roger Waters",
+   "year": 2023,
+   "g": "rock",
+   "style": "Art rock"
+  },
+  "28641277": {
+   "title": "When Will We Land?",
+   "artist": "Barry Can't Swim",
+   "year": 2023,
+   "g": "elec",
+   "style": "House"
+  },
+  "28669501": {
+   "title": "Regulate... G Funk Era",
+   "artist": "Warren G",
+   "year": 1994,
+   "g": "hip",
+   "style": "G-funk"
+  },
+  "28686235": {
+   "title": "Chronicles Of A Diamond",
+   "artist": "Black Pumas",
+   "year": 2023,
+   "g": "soul",
+   "style": "Psych soul"
+  },
+  "28771843": {
+   "title": "The Earth Is Not A Cold Dead Place",
+   "artist": "Explosions In The Sky",
+   "year": 2003,
+   "g": "indie",
+   "style": "Post-rock"
+  },
+  "29056207": {
+   "title": "Flying Wig",
+   "artist": "Devendra Banhart",
+   "year": 2023,
+   "g": "indie",
+   "style": "Freak folk"
+  },
+  "29065525": {
+   "title": "The Continental (From The World Of John Wick)",
+   "artist": "Various",
+   "year": 2023,
+   "g": "ost",
+   "style": "TV soundtrack"
+  },
+  "29082730": {
+   "title": "Old Soul",
+   "artist": "Stephen Marley",
+   "year": 2023,
+   "g": "reg",
+   "style": "Roots reggae"
+  },
+  "29208547": {
+   "title": "Alchemy",
+   "artist": "Disclosure",
+   "year": 2023,
+   "g": "elec",
+   "style": "House"
+  },
+  "29277010": {
+   "title": "Discovery",
+   "artist": "Daft Punk",
+   "year": 2001,
+   "g": "elec",
+   "style": "French house"
+  },
+  "29291818": {
+   "title": "Good People",
+   "artist": "Majid Jordan",
+   "year": 2023,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "29353852": {
+   "title": "Pure Heroine",
+   "artist": "Lorde",
+   "year": 2013,
+   "g": "pop",
+   "style": "Art pop"
+  },
+  "29468176": {
+   "title": "Aquemini",
+   "artist": "OutKast",
+   "year": 1998,
+   "g": "hip",
+   "style": "Southern hip-hop"
+  },
+  "29573158": {
+   "title": "Hoy Como Ayer",
+   "artist": "Hermanos Gutiérrez",
+   "year": 2015,
+   "g": "groove",
+   "style": "Desert guitar"
+  },
+  "29592508": {
+   "title": "People Who Aren't There Anymore",
+   "artist": "Future Islands",
+   "year": 2024,
+   "g": "indie",
+   "style": "Synth-pop"
+  },
+  "29615011": {
+   "title": "Blunderbuss",
+   "artist": "Jack White",
+   "year": 2012,
+   "g": "rock",
+   "style": "Blues rock"
+  },
+  "29797234": {
+   "title": "Voir Dire",
+   "artist": "Earl Sweatshirt / The Alchemist",
+   "year": 2023,
+   "g": "hip",
+   "style": "Abstract hip-hop"
+  },
+  "29896600": {
+   "title": "Levitation Sessions",
+   "artist": "Dumbo Gets Mad",
+   "year": 2024,
+   "g": "indie",
+   "style": "Psych pop"
+  },
+  "29979328": {
+   "title": "A La Sala",
+   "artist": "Khruangbin",
+   "year": 2024,
+   "g": "groove",
+   "style": "Psychedelic funk"
+  },
+  "29997643": {
+   "title": "BRSB",
+   "artist": "Bacao Rhythm & Steel Band",
+   "year": 2024,
+   "g": "groove",
+   "style": "Steelpan funk"
+  },
+  "30459089": {
+   "title": "С Крыш Наших Домов",
+   "artist": "Молчат Дома (Molchat Doma)",
+   "year": 2017,
+   "g": "indie",
+   "style": "Post-punk"
+  },
+  "30578560": {
+   "title": "Yes Lawd!",
+   "artist": "NxWorries",
+   "year": 2016,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "30607171": {
+   "title": "Atlantis: Hymns For Disco",
+   "artist": "k-os",
+   "year": 2006,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "30884346": {
+   "title": "Why Lawd?",
+   "artist": "NxWorries",
+   "year": 2024,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "30961510": {
+   "title": "Sonido Cósmico",
+   "artist": "Hermanos Gutiérrez",
+   "year": 2024,
+   "g": "groove",
+   "style": "Desert guitar"
+  },
+  "30963073": {
+   "title": "In Search Of Zion",
+   "artist": "Protoje / Zion I Kings",
+   "year": 2024,
+   "g": "reg",
+   "style": "Reggae revival"
+  },
+  "31031122": {
+   "title": "Into The Blue",
+   "artist": "Aaron Frazer",
+   "year": 2024,
+   "g": "soul",
+   "style": "Soul"
+  },
+  "31093862": {
+   "title": "We Don't Trust You",
+   "artist": "Future / Metro Boomin",
+   "year": 2024,
+   "g": "hip",
+   "style": "Trap"
+  },
+  "31154351": {
+   "title": "We Still Don't Trust You",
+   "artist": "Future / Metro Boomin",
+   "year": 2024,
+   "g": "hip",
+   "style": "Trap"
+  },
+  "31436150": {
+   "title": "Dark Times",
+   "artist": "Vince Staples",
+   "year": 2024,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "31696889": {
+   "title": "Hole Erth",
+   "artist": "Toro Y Moi",
+   "year": 2024,
+   "g": "indie",
+   "style": "Chillwave"
+  },
+  "31721009": {
+   "title": "I Hear You",
+   "artist": "Peggy Gou",
+   "year": 2024,
+   "g": "elec",
+   "style": "House"
+  },
+  "31761170": {
+   "title": "In Waves",
+   "artist": "Jamie xx",
+   "year": 2024,
+   "g": "elec",
+   "style": "Dance"
+  },
+  "31870694": {
+   "title": "Got A Story To Tell",
+   "artist": "Thee Sacred Souls",
+   "year": 2024,
+   "g": "soul",
+   "style": "Sweet soul"
+  },
+  "31925812": {
+   "title": "Mos Def & Talib Kweli Are Black Star",
+   "artist": "Black Star",
+   "year": 1998,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "32023952": {
+   "title": "Hella (˃̣̣̥╭╮˂̣̣̥) ✧ ♡ ‧º·˚",
+   "artist": "1999 WRITE THE FUTURE",
+   "year": 2024,
+   "g": "hip",
+   "style": "Collective"
+  },
+  "32310981": {
+   "title": "No Fear Of Time",
+   "artist": "Black Star",
+   "year": 2022,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "32800803": {
+   "title": "Big Calm",
+   "artist": "Morcheeba",
+   "year": 1998,
+   "g": "elec",
+   "style": "Trip hop"
+  },
+  "33005256": {
+   "title": "Hurry Up Tomorrow (Red)",
+   "artist": "The Weeknd",
+   "year": 2025,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "33052227": {
+   "title": "GNX",
+   "artist": "Kendrick Lamar",
+   "year": 2024,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "33055905": {
+   "title": "Hurry Up Tomorrow (Collector's Edition)",
+   "artist": "The Weeknd",
+   "year": 2025,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "33141441": {
+   "title": "Heartache In Room 14",
+   "artist": "The Altons",
+   "year": 2025,
+   "g": "soul",
+   "style": "Sweet soul"
+  },
+  "33439859": {
+   "title": "For Melancholy Brunettes (& Sad Women)",
+   "artist": "Japanese Breakfast",
+   "year": 2025,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "33584613": {
+   "title": "Sable, Fable",
+   "artist": "Bon Iver",
+   "year": 2025,
+   "g": "indie",
+   "style": "Indie folk"
+  },
+  "33598887": {
+   "title": "The Return Of...",
+   "artist": "Pachyman",
+   "year": 2021,
+   "g": "reg",
+   "style": "Dub"
+  },
+  "33632028": {
+   "title": "The Universe Smiles Upon You",
+   "artist": "Khruangbin",
+   "year": 2015,
+   "g": "groove",
+   "style": "Psychedelic funk"
+  },
+  "33710475": {
+   "title": "Adagio",
+   "artist": "Σtella",
+   "year": 2025,
+   "g": "pop",
+   "style": "Mediterranean pop"
+  },
+  "33914499": {
+   "title": "The Richest Man In Babylon",
+   "artist": "Thievery Corporation",
+   "year": 2002,
+   "g": "elec",
+   "style": "Downtempo"
+  },
+  "33943905": {
+   "title": "Hurry Up Tomorrow",
+   "artist": "The Weeknd",
+   "year": 2025,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "34034922": {
+   "title": "Another Place",
+   "artist": "Pachyman",
+   "year": 2025,
+   "g": "reg",
+   "style": "Dub"
+  },
+  "34106782": {
+   "title": "The Space Between",
+   "artist": "Majid Jordan",
+   "year": 2017,
+   "g": "soul",
+   "style": "Alt R&B"
+  },
+  "34223215": {
+   "title": "40oz. To Freedom",
+   "artist": "Sublime",
+   "year": 1992,
+   "g": "rock",
+   "style": "Ska punk"
+  },
+  "34766183": {
+   "title": "Verve // Remixed",
+   "artist": "Various",
+   "year": 2002,
+   "g": "jazz",
+   "style": "Nu jazz remixes"
+  },
+  "34959299": {
+   "title": "24 Hr Sports",
+   "artist": "El Michels Affair",
+   "year": 2025,
+   "g": "groove",
+   "style": "Cinematic soul"
+  },
+  "35130419": {
+   "title": "Let God Sort Em Out",
+   "artist": "Clipse",
+   "year": 2025,
+   "g": "hip",
+   "style": "Coke rap"
+  },
+  "35462740": {
+   "title": "Live Laugh Love",
+   "artist": "Earl Sweatshirt",
+   "year": 2025,
+   "g": "hip",
+   "style": "Abstract hip-hop"
+  },
+  "35586067": {
+   "title": "The Boy Who Played The Harp",
+   "artist": "Dave",
+   "year": 2025,
+   "g": "hip",
+   "style": "UK rap"
+  },
+  "35783581": {
+   "title": "The Universe Smiles Upon You II",
+   "artist": "Khruangbin",
+   "year": 2025,
+   "g": "groove",
+   "style": "Psychedelic funk"
+  },
+  "35822311": {
+   "title": "Echo 45 Soundsystem",
+   "artist": "Nightmares On Wax",
+   "year": 2025,
+   "g": "elec",
+   "style": "Downtempo"
+  },
+  "35919517": {
+   "title": "Unclouded",
+   "artist": "Melody's Echo Chamber",
+   "year": 2025,
+   "g": "indie",
+   "style": "Psych pop"
+  },
+  "35927683": {
+   "title": "Harlem's Finest: Return Of The King",
+   "artist": "Big L",
+   "year": 2003,
+   "g": "hip",
+   "style": "East Coast"
+  },
+  "36016123": {
+   "title": "Vampire Weekend",
+   "artist": "Vampire Weekend",
+   "year": 2008,
+   "g": "indie",
+   "style": "Indie rock"
+  },
+  "36494899": {
+   "title": "Everybody's Gotta Learn Sometime",
+   "artist": "Beck",
+   "year": 2026,
+   "g": "indie",
+   "style": "Alt-rock"
+  },
+  "36577762": {
+   "title": "Til The Casket Drops",
+   "artist": "Clipse",
+   "year": 2009,
+   "g": "hip",
+   "style": "Coke rap"
+  },
+  "36704566": {
+   "title": "LateNightTales: Barry Can't Swim",
+   "artist": "Barry Can't Swim",
+   "year": 2026,
+   "g": "elec",
+   "style": "DJ mix"
+  },
+  "36766081": {
+   "title": "Trying Times",
+   "artist": "James Blake",
+   "year": 2026,
+   "g": "elec",
+   "style": "Electronic soul"
+  },
+  "36956640": {
+   "title": "Trio Asesino",
+   "artist": "Adrian Quesada",
+   "year": 2026,
+   "g": "groove",
+   "style": "Latin soul"
+  },
+  "37099245": {
+   "title": "Alphabetical",
+   "artist": "Phoenix",
+   "year": 2004,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "37103700": {
+   "title": "United",
+   "artist": "Phoenix",
+   "year": 2000,
+   "g": "indie",
+   "style": "Indie pop"
+  },
+  "37545777": {
+   "title": "Cry Baby",
+   "artist": "Vince Staples",
+   "year": 2026,
+   "g": "hip",
+   "style": "West Coast"
+  },
+  "37548240": {
+   "title": "Maxwell's Urban Hang Suite",
+   "artist": "Maxwell",
+   "year": 1996,
+   "g": "soul",
+   "style": "Neo soul"
+  },
+  "37616277": {
+   "title": "In A Space Outta Dub",
+   "artist": "Nightmares On Wax / Adrian Sherwood",
+   "year": 2026,
+   "g": "elec",
+   "style": "Dub"
+  },
+  "37647024": {
+   "title": "Vol. II",
+   "artist": "Angine De Poitrine",
+   "year": 2025,
+   "g": "indie",
+   "style": "Math rock"
+  },
+  "37861812": {
+   "title": "起承転結 (Kishōtenketsu)",
+   "artist": "松山千春 (Chiharu Matsuyama)",
+   "year": 1979,
+   "g": "world",
+   "style": "Japanese folk"
+  },
+  "37952025": {
+   "title": "Reality Awaits",
+   "artist": "The Strokes",
+   "year": 2026,
+   "g": "indie",
+   "style": "Garage rock"
+  },
+  "38021151": {
+   "title": "The Ecstatic",
+   "artist": "Mos Def",
+   "year": 2009,
+   "g": "hip",
+   "style": "Conscious hip-hop"
+  },
+  "38742681": {
+   "title": "No Bad Memories",
+   "artist": "The Avalanches",
+   "year": 2026,
+   "g": "elec",
+   "style": "Plunderphonics"
+  },
+  "38812440": {
+   "title": "Celebrity Skin",
+   "artist": "Hole",
+   "year": 1998,
+   "g": "rock",
+   "style": "Alt-rock"
+  },
+  "39072245": {
+   "title": "Grand Theft Auto VI: The Album",
+   "artist": "Various",
+   "year": 2026,
+   "g": "ost",
+   "style": "Game soundtrack"
+  },
+  "39240807": {
+   "title": "22, A Million (10th Anniversary)",
+   "artist": "Bon Iver",
+   "year": 2016,
+   "g": "indie",
+   "style": "Experimental folk"
+  }
+ },
+ "artists": {
+  "1999 WRITE THE FUTURE": ["Los Angeles", "USA", 34.05, -118.24, 0],
+  "A Tribe Called Quest": ["Queens, New York", "USA", 40.73, -73.79, 1],
+  "ABBA": ["Stockholm", "Sweden", 59.33, 18.07, 1],
+  "Aaron Frazer": ["Baltimore", "USA", 39.29, -76.61, 1],
+  "Adrian Quesada": ["Austin", "USA", 30.27, -97.74, 1],
+  "Air": ["Versailles", "France", 48.8, 2.13, 1],
+  "Akon": ["Dakar", "Senegal", 14.72, -17.47, 0],
+  "Alabama Shakes": ["Athens, Alabama", "USA", 34.8, -86.97, 1],
+  "Alex Turner": ["Sheffield", "UK", 53.38, -1.47, 1],
+  "Alicia Keys": ["New York", "USA", 40.76, -73.99, 1],
+  "Amy Winehouse": ["London", "UK", 51.55, -0.18, 1],
+  "Anderson .Paak": ["Oxnard", "USA", 34.2, -119.18, 1],
+  "Andy Shauf": ["Regina", "Canada", 50.45, -104.61, 1],
+  "Angine De Poitrine": ["Saguenay, Québec", "Canada", 48.43, -71.07, 0],
+  "Arcade Fire": ["Montréal", "Canada", 45.5, -73.57, 1],
+  "Arctic Monkeys": ["Sheffield", "UK", 53.38, -1.47, 1],
+  "Bacao Rhythm & Steel Band": ["Hamburg", "Germany", 53.55, 9.99, 1],
+  "BadBadNotGood": ["Toronto", "Canada", 43.65, -79.38, 1],
+  "Barry Can't Swim": ["Edinburgh", "UK", 55.95, -3.19, 1],
+  "Bas": ["Queens, New York", "USA", 40.73, -73.79, 1],
+  "Beach Fossils": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
+  "Beach House": ["Baltimore", "USA", 39.29, -76.61, 1],
+  "Beck": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "Big K.R.I.T.": ["Meridian, Mississippi", "USA", 32.36, -88.7, 1],
+  "Big L": ["Harlem, New York", "USA", 40.81, -73.95, 1],
+  "Bill Withers": ["Slab Fork, West Virginia", "USA", 37.68, -81.33, 1],
+  "Black Pumas": ["Austin", "USA", 30.27, -97.74, 1],
+  "Black Star": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
+  "Bob Marley & The Wailers": ["Kingston", "Jamaica", 18.01, -76.79, 1],
+  "Bon Iver": ["Eau Claire, Wisconsin", "USA", 44.81, -91.5, 1],
+  "CHAI": ["Nagoya", "Japan", 35.18, 136.91, 1],
+  "Cage The Elephant": ["Bowling Green, Kentucky", "USA", 36.99, -86.44, 1],
+  "Chance The Rapper": ["Chicago", "USA", 41.88, -87.63, 1],
+  "Chet Faker": ["Melbourne", "Australia", -37.81, 144.96, 1],
+  "Chicano Batman": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "Childish Gambino": ["Stone Mountain, Georgia", "USA", 33.81, -84.17, 1],
+  "Chris de Burgh": ["Wexford", "Ireland", 52.34, -6.46, 0],
+  "Clipse": ["Virginia Beach", "USA", 36.85, -75.98, 1],
+  "Curtis Mayfield": ["Chicago", "USA", 41.88, -87.63, 1],
+  "D'Angelo": ["Richmond, Virginia", "USA", 37.54, -77.44, 1],
+  "D'Angelo And The Vanguard": ["Richmond, Virginia", "USA", 37.54, -77.44, 1],
+  "Daft Punk": ["Paris", "France", 48.86, 2.35, 1],
+  "Danger Mouse": ["Athens, Georgia", "USA", 33.96, -83.38, 0],
+  "Dave": ["Streatham, London", "UK", 51.43, -0.13, 1],
+  "David Gilmour": ["Cambridge", "UK", 52.21, 0.12, 1],
+  "De La Soul": ["Amityville, New York", "USA", 40.68, -73.42, 1],
+  "Deerhunter": ["Atlanta", "USA", 33.75, -84.39, 1],
+  "Devendra Banhart": ["Caracas", "Venezuela", 10.48, -66.9, 0],
+  "Diana Ross": ["Detroit", "USA", 42.33, -83.05, 1],
+  "Disclosure": ["Reigate", "UK", 51.24, -0.21, 1],
+  "Dizzy Gillespie": ["Cheraw, South Carolina", "USA", 34.7, -79.88, 1],
+  "Don Letts": ["London", "UK", 51.51, -0.13, 1],
+  "Donna Summer": ["Boston", "USA", 42.36, -71.06, 1],
+  "Drake": ["Toronto", "Canada", 43.65, -79.38, 1],
+  "Duke Ellington": ["Washington, D.C.", "USA", 38.91, -77.04, 1],
+  "Dumbo Gets Mad": ["Milan", "Italy", 45.46, 9.19, 0],
+  "Durand Jones & The Indications": ["Bloomington, Indiana", "USA", 39.17, -86.53, 1],
+  "Earl Sweatshirt": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "El Michels Affair": ["Staten Island, New York", "USA", 40.58, -74.15, 1],
+  "Erykah Badu": ["Dallas", "USA", 32.78, -96.8, 1],
+  "Explosions In The Sky": ["Austin", "USA", 30.27, -97.74, 1],
+  "Fats Domino": ["New Orleans", "USA", 29.95, -90.07, 1],
+  "Foreigner": ["New York", "USA", 40.71, -74.01, 1],
+  "Frank Sinatra": ["Hoboken, New Jersey", "USA", 40.74, -74.03, 1],
+  "Fred again..": ["London", "UK", 51.51, -0.13, 1],
+  "Freddie Gibbs": ["Gary, Indiana", "USA", 41.59, -87.35, 1],
+  "Future": ["Atlanta", "USA", 33.75, -84.39, 1],
+  "Future Islands": ["Baltimore", "USA", 39.29, -76.61, 1],
+  "Gayngs": ["Minneapolis", "USA", 44.98, -93.27, 1],
+  "Genesis": ["Godalming", "UK", 51.19, -0.61, 1],
+  "George Carlin": ["New York", "USA", 40.81, -73.96, 1],
+  "Gorillaz": ["London", "UK", 51.51, -0.13, 1],
+  "Gus Vali": ["New York", "USA", 40.71, -74.01, 0],
+  "Handsome Boy Modeling School": ["New York", "USA", 40.71, -74.01, 0],
+  "Helado Negro": ["Fort Lauderdale, Florida", "USA", 26.12, -80.14, 0],
+  "Hermanos Gutiérrez": ["Zurich", "Switzerland", 47.38, 8.54, 1],
+  "Hole": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "IDK": ["Prince George's County, Maryland", "USA", 38.83, -76.85, 1],
+  "Isaiah Rashad": ["Chattanooga, Tennessee", "USA", 35.05, -85.31, 1],
+  "J. Cole": ["Fayetteville, North Carolina", "USA", 35.05, -78.88, 1],
+  "J.I.D": ["Atlanta", "USA", 33.75, -84.39, 1],
+  "Jack White": ["Detroit", "USA", 42.33, -83.05, 1],
+  "James Blake": ["London", "UK", 51.51, -0.13, 1],
+  "Jamie xx": ["London", "UK", 51.51, -0.13, 1],
+  "Janelle Monáe": ["Kansas City, Kansas", "USA", 39.11, -94.63, 1],
+  "Japanese Breakfast": ["Philadelphia", "USA", 39.95, -75.17, 1],
+  "Jay Electronica": ["New Orleans", "USA", 29.95, -90.07, 1],
+  "Jay-Z": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
+  "Jeff Buckley": ["Anaheim, California", "USA", 33.84, -117.91, 1],
+  "Jorge Renan": ["Mexico City", "Mexico", 19.43, -99.13, 0],
+  "Kali Uchis": ["Pereira", "Colombia", 4.81, -75.69, 0],
+  "Kanye West": ["Chicago", "USA", 41.88, -87.63, 1],
+  "Kendrick Lamar": ["Compton, California", "USA", 33.9, -118.22, 1],
+  "Khruangbin": ["Houston", "USA", 29.76, -95.37, 1],
+  "Kid Cudi": ["Cleveland", "USA", 41.5, -81.69, 1],
+  "Killer Mike": ["Atlanta", "USA", 33.75, -84.39, 1],
+  "Kylie Minogue": ["Melbourne", "Australia", -37.81, 144.96, 1],
+  "Lana Del Rey": ["Lake Placid, New York", "USA", 44.28, -73.98, 1],
+  "Leonardo Marques": ["Belo Horizonte", "Brazil", -19.92, -43.94, 1],
+  "Les Imprimés": ["Los Angeles", "USA", 34.05, -118.24, 0],
+  "Lightnin' Hopkins": ["Houston", "USA", 29.76, -95.37, 1],
+  "Lights": ["Timmins, Ontario", "Canada", 48.48, -81.33, 1],
+  "Little Simz": ["Islington, London", "UK", 51.54, -0.1, 1],
+  "Lorde": ["Auckland", "New Zealand", -36.85, 174.76, 1],
+  "Lou Rawls": ["Chicago", "USA", 41.88, -87.63, 1],
+  "Louis Armstrong": ["New Orleans", "USA", 29.95, -90.07, 1],
+  "MF DOOM": ["Long Beach, New York", "USA", 40.59, -73.66, 1],
+  "MGMT": ["Middletown, Connecticut", "USA", 41.56, -72.65, 1],
+  "Mac DeMarco": ["Edmonton", "Canada", 53.55, -113.49, 1],
+  "Mac Miller": ["Pittsburgh", "USA", 40.44, -79.99, 1],
+  "Madlib": ["Oxnard", "USA", 34.2, -119.18, 1],
+  "Madvillain": ["Oxnard", "USA", 34.2, -119.18, 1],
+  "Majid Jordan": ["Toronto", "Canada", 43.65, -79.38, 1],
+  "Massive Attack": ["Bristol", "UK", 51.45, -2.59, 1],
+  "Maxwell": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
+  "Melody's Echo Chamber": ["Aix-en-Provence", "France", 43.53, 5.45, 0],
+  "Men At Work": ["Melbourne", "Australia", -37.81, 144.96, 1],
+  "Metro Boomin": ["St. Louis", "USA", 38.63, -90.2, 1],
+  "Metronomy": ["Totnes", "UK", 50.43, -3.69, 1],
+  "Michael Jackson": ["Gary, Indiana", "USA", 41.59, -87.35, 1],
+  "Mild High Club": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "Mitski": ["New York", "USA", 40.71, -74.01, 0],
+  "Morcheeba": ["London", "UK", 51.51, -0.13, 1],
+  "Mort Garson": ["Saint John, New Brunswick", "Canada", 45.27, -66.06, 1],
+  "Mos Def": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
+  "Nas": ["Queensbridge, New York", "USA", 40.76, -73.94, 1],
+  "Nat King Cole": ["Chicago", "USA", 41.88, -87.63, 1],
+  "Nightmares On Wax": ["Leeds", "UK", 53.8, -1.55, 1],
+  "Nu Genea": ["Naples", "Italy", 40.85, 14.27, 1],
+  "Nu Guinea": ["Naples", "Italy", 40.85, 14.27, 1],
+  "Nujabes": ["Tokyo", "Japan", 35.68, 139.69, 1],
+  "NxWorries": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "Omar Khorshid": ["Cairo", "Egypt", 30.04, 31.24, 1],
+  "OutKast": ["Atlanta", "USA", 33.75, -84.39, 1],
+  "Pachyman": ["San Juan", "Puerto Rico", 18.47, -66.11, 0],
+  "Paramore": ["Franklin, Tennessee", "USA", 35.93, -86.87, 1],
+  "Peggy Gou": ["Incheon", "South Korea", 37.46, 126.71, 1],
+  "Phoenix": ["Versailles", "France", 48.8, 2.13, 1],
+  "Pink Floyd": ["London", "UK", 51.51, -0.13, 1],
+  "Protoje": ["Kingston", "Jamaica", 18.01, -76.79, 1],
+  "Pusha T": ["Virginia Beach", "USA", 36.85, -75.98, 1],
+  "Redman": ["Newark, New Jersey", "USA", 40.74, -74.17, 1],
+  "Roger Waters": ["Cambridge", "UK", 52.21, 0.12, 1],
+  "SZA": ["Maplewood, New Jersey", "USA", 40.73, -74.27, 1],
+  "Sade": ["London", "UK", 51.51, -0.13, 1],
+  "ScHoolboy Q": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "Seals & Crofts": ["Texas", "USA", 31.93, -98.76, 0],
+  "Sly & The Family Stone": ["San Francisco", "USA", 37.77, -122.42, 1],
+  "Smith Westerns": ["Chicago", "USA", 41.88, -87.63, 1],
+  "Sonny Lester Orchestra": ["New York", "USA", 40.71, -74.01, 0],
+  "Stephen Marley": ["Kingston", "Jamaica", 18.01, -76.79, 1],
+  "Sublime": ["Long Beach, California", "USA", 33.77, -118.19, 1],
+  "Sunny & The Sunliners": ["San Antonio", "USA", 29.42, -98.49, 1],
+  "SuperHeavy": ["London", "UK", 51.51, -0.13, 0],
+  "Swizz Beatz": ["The Bronx, New York", "USA", 40.84, -73.86, 1],
+  "TOPS": ["Montréal", "Canada", 45.5, -73.57, 1],
+  "Tame Impala": ["Perth", "Australia", -31.95, 115.86, 1],
+  "The Altons": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "The Arcs": ["Akron, Ohio", "USA", 41.08, -81.52, 0],
+  "The Avalanches": ["Melbourne", "Australia", -37.81, 144.96, 1],
+  "The Beach Boys": ["Hawthorne, California", "USA", 33.92, -118.35, 1],
+  "The Byrds": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "The Doors": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "The Killers": ["Las Vegas", "USA", 36.17, -115.14, 1],
+  "The Melachrino Strings": ["London", "UK", 51.51, -0.13, 1],
+  "The National": ["Cincinnati", "USA", 39.1, -84.51, 0],
+  "The New Renaissance Society": ["Los Angeles", "USA", 34.05, -118.24, 0],
+  "The Pharcyde": ["Los Angeles", "USA", 34.05, -118.24, 1],
+  "The Roots": ["Philadelphia", "USA", 39.95, -75.17, 1],
+  "The Strokes": ["New York", "USA", 40.71, -74.01, 1],
+  "The Sure Fire Soul Ensemble": ["San Diego", "USA", 32.72, -117.16, 1],
+  "The Weeknd": ["Scarborough, Toronto", "Canada", 43.77, -79.26, 1],
+  "The xx": ["London", "UK", 51.51, -0.13, 1],
+  "Thee Sacred Souls": ["San Diego", "USA", 32.72, -117.16, 1],
+  "Thievery Corporation": ["Washington, D.C.", "USA", 38.91, -77.04, 1],
+  "Toro Y Moi": ["Columbia, South Carolina", "USA", 34, -81.03, 1],
+  "Unknown Mortal Orchestra": ["Portland, Oregon", "USA", 45.52, -122.68, 0],
+  "Until The Ribbon Breaks": ["Cardiff", "UK", 51.48, -3.18, 1],
+  "Vampire Weekend": ["New York", "USA", 40.71, -74.01, 1],
+  "Vieux Farka Touré": ["Niafunké", "Mali", 15.93, -3.99, 1],
+  "Vince Staples": ["Long Beach, California", "USA", 33.77, -118.19, 1],
+  "Warren G": ["Long Beach, California", "USA", 33.77, -118.19, 1],
+  "Washed Out": ["Perry, Georgia", "USA", 32.46, -83.73, 1],
+  "Wild Nothing": ["Blacksburg, Virginia", "USA", 37.23, -80.41, 1],
+  "Wu-Tang Clan": ["Staten Island, New York", "USA", 40.58, -74.15, 1],
+  "Ya Tseen": ["Sitka, Alaska", "USA", 57.05, -135.33, 1],
+  "Ziggy Marley And The Melody Makers": ["Kingston", "Jamaica", 18.01, -76.79, 1],
+  "alt-J": ["Leeds", "UK", 53.8, -1.55, 1],
+  "k-os": ["Toronto", "Canada", 43.65, -79.38, 1],
+  "Σtella": ["Athens", "Greece", 37.98, 23.73, 1],
+  "Молчат Дома (Molchat Doma)": ["Minsk", "Belarus", 53.9, 27.56, 1],
+  "原由子 (Yuko Hara)": ["Yokohama", "Japan", 35.44, 139.64, 1],
+  "松山千春 (Chiharu Matsuyama)": ["Ashoro, Hokkaido", "Japan", 43.24, 143.55, 1]
+ },
+ "spotify": {}
+}
