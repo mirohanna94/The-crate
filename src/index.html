@@ -222,8 +222,9 @@ body:not(.v-shelf) .filters{display:none}
 <style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
 .cv{background:none;border:0;padding:0;cursor:pointer;text-align:center}
-.cv .disc{margin:0 auto;--s:min(150px,100%);transition:transform .5s}
-.cv:hover .disc,.cv:focus-visible .disc{transform:rotate(120deg) scale(1.04)}
+.cvd{position:relative;width:min(150px,100%);aspect-ratio:1;margin:0 auto;isolation:isolate}
+.cvd .disc{position:absolute;top:0;left:0;--s:100%;z-index:calc(0 - var(--i,0));transform:translateX(calc(var(--i,0) * 22% - (var(--n,1) - 1) * 11%)) scale(calc(1 - (var(--n,1) - 1) * .12));transition:transform .5s}
+.cv:hover .disc,.cv:focus-visible .disc{transform:translateX(calc(var(--i,0) * 26% - (var(--n,1) - 1) * 13%)) scale(calc(1 - (var(--n,1) - 1) * .12)) rotate(120deg)}
 .cv b{display:block;margin-top:10px;font-size:14px;line-height:1.25}
 .cv span{display:block;font-size:13px;color:var(--mute)}
 .cv small{display:block;font-size:12px;color:var(--acc);margin-top:2px}
@@ -388,13 +389,14 @@ const COLS=[
  ['tangerine','#f7881f'],['orange crush','#ff7b19'],['soleil','#f79a1e'],['orange','#f07c22'],['gold','#d6a933'],['yellow','#f4d23c'],
  ['mint','#a6e6c3'],['seafoam','#8fd8c5'],['emerald','#16875a'],['greenery','#4fb39a'],['aqua','#3ccfc6'],['turquoise','#2fc2bd'],['coke bottle','#cfe8dc'],['green','#2f9d55'],
  ['light blue','#8fcbf2'],['baby blue','#a8d4f6'],['powder blue','#b7d8f1'],['summer sky','#6dbdf2'],['seaglass','#9ad6d0'],['cobalt','#1d4fc4'],['deep sea','#12426e'],['blue jay','#3a6ed8'],['ice cat','#7fb4e8'],['blue','#2e6fd8'],
- ['magma','#b8361a'],['brown','#7a4a2b'],['silver','#c8ccd2'],['natural','#eadfc2'],['milky','#e7ecee'],['smoke','#5f6266'],['shadow','#3d3d48'],['white','#efefe9'],['black','#141414']];
+ ['magma','#b8361a'],['apricot','#f6a96f'],['peach','#f7b48b'],['coral','#f2765e'],['burgundy','#7a1f33'],['maroon','#6e1a2a'],['purple','#7c4dc4'],['violet','#8a5cd6'],['lavender','#b9a3e6'],['lilac','#c3a6e0'],['teal','#1f8c8c'],['navy','#1d2f6b'],['olive','#7a7a33'],['cream','#efe3c6'],['bone','#e8dfcc'],['tan','#c9a77c'],['grey','#8c9096'],['gray','#8c9096'],['rose','#e98aa0'],['brown','#7a4a2b'],['silver','#c8ccd2'],['natural','#eadfc2'],['milky','#e7ecee'],['smoke','#5f6266'],['shadow','#3d3d48'],['white','#efefe9'],['black','#141414']];
 const CLEAR=/clear|transparent|translucent|crystal|frost|natural|coke bottle|milky|seaglass|summer sky|lightning/;
 function look(r){
   const t=r.note.toLowerCase().replace(/pink labels|white cover|black star|labels?/g,'');
   if(/picture disc/.test(r.fmt.toLowerCase()+t)) return {kind:'picture',name:'Picture disc',cols:['#222']};
   if(/random colou?r/.test(t)) return {kind:'mystery',name:'Random colour',cols:['#c26ad8','#3fb8cc','#f4d23c']};
   if(/desert dawn/.test(t)) return {kind:'marble',name:'Desert Dawn variant',cols:['#e8b07c','#f6dcae','#c98552']};
+  if(/^galaxy$/.test(t.trim())) return {kind:'marble',name:'Galaxy',cols:['#1e1438','#6d3fb0','#d65aa6','#3b6fd8','#2a1d52']};
   let found=[];let s=t;
   for(const [k,h] of COLS){let i=s.indexOf(k);while(i>-1){found.push([i,k,h.trim()]);s=s.slice(0,i)+'#'.repeat(k.length)+s.slice(i+k.length);i=s.indexOf(k)}}
   found.sort((a,b)=>a[0]-b[0]);
@@ -434,7 +436,7 @@ const R=RAW.map((a,i)=>{
   const primary=a[2].split(' / ')[0];const p=PLACES[primary]||null;
   const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
     city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
-  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.sortName=r.artist.replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=!['black'].includes(r.look.kind);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
+  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.sortName=r.artist.replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=r.look.kind!=='black'||!!(r.looks&&r.looks.some(L=>L.kind!=='black'));r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
 const byId=new Map(R.map(r=>[r.id,r]));
 const dupKey=r=>(r.title.replace(/\s*\(.*?\)\s*/g,'')+'|'+r.artist).toLowerCase();
 const COPIES={};R.forEach(r=>(COPIES[dupKey(r)]??=[]).push(r));
@@ -619,7 +621,7 @@ function buildColours(){
   list.sort((a,b)=>hue(a)-hue(b));
   $('#shelf').innerHTML='<p class="lead" id="colLead"></p><div class="cgrid" id="cgrid"></div>';
   $('#colLead').textContent=`${list.length} of your records are pressed on something other than plain black, sorted here by colour. Each disc is drawn from its Discogs description: marbled, splattered, translucent and glitter all show.`;
-  $('#cgrid').innerHTML=list.map(r=>`<button class="cv" data-id="${r.id}">${disc(r)}<b>${esc(r.title)}</b><span>${esc(r.artist)}</span><small>${esc(r.look.name||'Coloured')}</small></button>`).join('')||'<p class="empty">No coloured vinyl matches these filters.</p>';
+  $('#cgrid').innerHTML=list.map(r=>`<button class="cv" data-id="${r.id}"><div class="cvd" style="--n:${r.nd||1}">${discs(r)}</div><b>${esc(r.title)}</b><span>${esc(r.artist)}</span><small>${esc(r.looks?r.looks.map(L=>L.name||'Black').filter((x,i,a)=>a.indexOf(x)===i).join(' + '):(r.look.name||'Coloured'))}</small></button>`).join('')||'<p class="empty">No coloured vinyl matches these filters.</p>';
 }
 
 /* ---------- views ---------- */
