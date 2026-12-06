@@ -27,6 +27,7 @@ const discogs = read('cache/discogs.json', {});   // release id -> release detai
 const masters = read('cache/masters.json', {});   // master id -> original year
 const apple = read('cache/apple.json', {});       // release id -> { art, url } or {}
 const places = read('cache/places.json', {});     // artist -> [city, country, lat, lon, 0] or null
+const spotify = read('cache/spotify.json', {});   // release id -> Spotify album id, or '' if no match
 
 async function get(url, { json = true, headers = {}, tries = 4 } = {}) {
   for (let i = 0; i < tries; i++) {
@@ -159,9 +160,9 @@ const copies = {}; list.forEach(r => { const o = { ...r, ...overrides.releases?.
 let looked = 0;
 for (const r0 of list) {
   const r = { ...r0, ...overrides.releases?.[r0.id] };
-  if (r.id in apple) continue;
-  // Duplicates and special covers keep their own Discogs image.
-  if (copies[key(r)] > 1 || /alt|alternate|variant|edition|cover|signed|picture|anniversary/i.test((r.note || '') + ' ' + r.title)) { apple[r.id] = {}; continue; }
+  if (apple[r.id]?.url || apple[r.id]?.searched) continue;
+  // Duplicates and special covers keep their own Discogs image; Apple is still used to find the album on Spotify.
+  const ownCover = copies[key(r)] > 1 || /alt|alternate|variant|edition|cover|signed|picture|anniversary/i.test((r.note || '') + ' ' + r.title);
   const artist = r.artist.split(' / ').map(latin).join(' '), T = norm(qTitle(r.title, r.artist)), A = norm(latin(r.artist.split(' / ')[0]));
   const term = (artist === 'Various' ? '' : artist + ' ') + qTitle(r.title, r.artist);
   try {
@@ -174,7 +175,7 @@ for (const r0 of list) {
       if (/karaoke|tribute|made famous/i.test(x.collectionName)) s -= 5;
       if (s > bs) { bs = s; best = x; }
     }
-    apple[r.id] = best && bs >= 4 ? { art: best.artworkUrl100.replace('100x100bb', '600x600bb'), url: best.collectionViewUrl } : {};
+    apple[r.id] = best && bs >= 4 ? { ...(ownCover ? {} : { art: best.artworkUrl100.replace('100x100bb', '600x600bb') }), url: best.collectionViewUrl } : { searched: true };
     looked++;
     if (looked % 25 === 0) write('cache/apple.json', apple); // save progress as we go
   } catch { /* try again next run */ }
@@ -182,10 +183,26 @@ for (const r0 of list) {
 }
 log(`Apple: ${looked} new cover lookups`);
 
+/* ---------- 5. the matching Spotify album (via song.link) ---------- */
+let linked = 0;
+for (const r of list) {
+  const url = apple[r.id]?.url;
+  if (!url || r.id in spotify || overrides.spotify?.[r.id]) continue;
+  try {
+    const d = await get('https://api.song.link/v1-alpha.1/links?userCountry=CA&url=' + encodeURIComponent(url), { tries: 3 });
+    spotify[r.id] = (d?.linksByPlatform?.spotify?.url || '').match(/album\/([A-Za-z0-9]{22})/)?.[1] || '';
+    linked++;
+    if (linked % 20 === 0) write('cache/spotify.json', spotify);
+  } catch { /* try again next run */ }
+  await sleep(6500); // song.link allows about 10 lookups a minute
+}
+log(`Spotify: ${linked} new album matches`);
+
 /* ---------- save ---------- */
 write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
 write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })) }])));
 write('cache/masters.json', masters);
 write('cache/apple.json', apple);
 write('cache/places.json', places);
+write('cache/spotify.json', spotify);
 log('Saved.');

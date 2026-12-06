@@ -9,6 +9,7 @@ const discogs = read('cache/discogs.json', {});
 const masters = read('cache/masters.json', {});
 const apple = read('cache/apple.json', {});
 const places = read('cache/places.json', {});
+const spotify = read('cache/spotify.json', {});
 
 // Discogs genres and styles -> the page's genre groups
 function group(b) {
@@ -36,7 +37,7 @@ const rows = collection.map(r => {
   const img = o.cover || apple[r.id]?.art || r.thumb || b?.images?.[0]?.uri || '';
   if (!img) missing++;
   return [r.id, o.title || r.title, o.artist || r.artist, r.press, r.fmt, o.note ?? r.note, r.label, img, year,
-    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || ''];
+    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || ''];
 });
 const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v)), ...ov.artists };
 

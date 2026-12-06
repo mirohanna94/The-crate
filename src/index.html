@@ -484,10 +484,7 @@ async function itunes(r){
 async function upgradeArt(r){if(r.ownArt||/mzstatic/.test(r.img))return;const it=await itunes(r);if(!it.art)return;document.querySelectorAll(`.cf-item[data-id="${r.id}"] img`).forEach(im=>im.src=it.art);if(cur===r&&dlg.open){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}}
 async function spotifyId(r){
   const o=store.get('sp:'+r.id)||r.sp;if(o)return o;
-  const it=await itunes(r);if(!it.url)return null;
-  try{const d=await fetch('https://api.song.link/v1-alpha.1/links?userCountry=CA&url='+encodeURIComponent(it.url)).then(x=>x.json());
-    const u=d.linksByPlatform&&d.linksByPlatform.spotify&&d.linksByPlatform.spotify.url,m=u&&u.match(/album\/([A-Za-z0-9]{22})/);if(m){store.set('sp:'+r.id,m[1]);return m[1]}}catch(e){}
-  return null;
+  return null; // matches are worked out when the site is built
 }
 let apiP=null,ctl=null,np=null,spinning=false;
 function spApi(){return apiP??=new Promise(res=>{window.onSpotifyIframeApiReady=res;const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.appendChild(s)})}
@@ -505,7 +502,7 @@ async function play(r){
   const id=await spotifyId(r);if(np!==r)return;
   const q=encodeURIComponent(cleanA(r.artist.split(' / ')[0])+' '+qTitle(r));
   if(id){info.querySelector('.msg').innerHTML=`<a href="https://open.spotify.com/album/${id}" target="_blank" rel="noopener">Open in Spotify app</a>`;embed(id)}
-  else{info.querySelector('.msg').innerHTML=`Couldn't match it automatically. <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Search Spotify</a>, then paste the album link in the record's details.`;setSpin(false)}
+  else{info.querySelector('.msg').innerHTML=`Not matched on Spotify yet. <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Search Spotify</a>, then paste the album link in the record's details.`;setSpin(false)}
 }
 $('#dockDisc').onclick=()=>{if(np)setSpin(!spinning)};
 $('#dockOpen').onclick=()=>np&&openRec(np.id);
