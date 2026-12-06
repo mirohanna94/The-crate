@@ -758,9 +758,8 @@ function tick(){const pos=Math.min(st.dur,st.pos+(st.paused?0:performance.now()-
 setInterval(()=>{if(np&&!st.paused)tick()},1000);
 let polling=false;
 async function pollConnect(){if((sdkDev&&!MOBILE)||!store.get('auth')||polling)return;polling=true;
-  try{const r=await api('/me/player');if(r.status===204){if(!(expect&&Date.now()<expect.until))setState({paused:true});return}const d=await r.json();
-    if(expect&&Date.now()<expect.until&&((expect.track&&d.item?.id!==expect.track)||(expect.paused!=null&&d.is_playing===expect.paused)))return;
-    expect=null;setState({paused:!d.is_playing,pos:d.progress_ms||0,dur:d.item?.duration_ms||0,track:d.item?.id||null})}catch(e){}finally{polling=false}}
+  try{const r=await api('/me/player');if(r.status===204){setState({paused:true});return}const d=await r.json();
+    if(d.is_playing&&/Starting/.test($('#npMsg').textContent))msg('');setState({paused:!d.is_playing,pos:d.progress_ms||0,dur:d.item?.duration_ms||0,track:d.item?.id||null})}catch(e){}finally{polling=false}}
 setInterval(()=>{if(np&&document.visibilityState==='visible'&&(!$('#np').hidden||!st.paused))pollConnect()},1000);
 function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,#npDisc .disc').forEach(d=>d.classList.toggle('playing',on));$('#arm').classList.toggle('on',on);$('#deck').classList.toggle('on',on)}
 async function renderNP(r){
@@ -802,11 +801,9 @@ async function play(r,track,pos){
   if(out==='ok'){burst();return}
   failed(out,r,track,pos,id);
 }
-/* Playing feels instant: the page shows the record playing straight away and Spotify confirms a moment later. */
-let expect=null;
-function optimistic(k){const t=DET?.[np?.id]?.t||[],i=k>-1?k:0,x=t[i];expect={track:x?.[3]||null,until:Date.now()+4000};
-  if(x?.[3])npTrack=x[3];setState({paused:false,pos:0,dur:(LENS[i]||0)*1000,track:x?.[3]||st.track});markTrack()}
-function burst(){[350,1000,2200,4000].forEach(ms=>setTimeout(pollConnect,ms))}
+/* The page only ever shows what Spotify reports. After a tap it checks quickly a few times so it catches up fast. */
+function optimistic(){msg('Starting…')}
+function burst(){[300,800,1500,2500,4000].forEach(ms=>setTimeout(pollConnect,ms))}
 async function listDevices(){const d=await api('/me/player/devices').then(x=>x.json()).catch(()=>({devices:[]}));return (d.devices||[]).filter(x=>!x.is_restricted)}
 async function putPlay(dev,body){const res=await api('/me/player/play?device_id='+dev,{method:'PUT',body:JSON.stringify(body)}).catch(()=>null);
   if(!res)return 'fail';if(res.status===404)return 'gone';
@@ -842,18 +839,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 async function toggle(){if(!np)return;if(!(await token())){openNP();msg('Log in once on this device to play your records.',true);return}
   if(sdk&&sdkDev&&!MOBILE&&st.track){sdk.activateElement?.();sdk.togglePlay();return}
   if(st.paused&&!st.track){play(np,npTrack);return}
-  const was=st.paused;setState({paused:!was});expect={track:st.track,until:Date.now()+2500,paused:!was};
+  const was=st.paused;
   const res=await api('/me/player/'+(was?'play':'pause'),{method:'PUT'}).catch(()=>null);
   if(res&&res.status===404){setState({paused:true});play(np,npTrack)}else burst()}
 function skip(dir){if(sdk&&sdkDev&&!MOBILE){dir>0?sdk.nextTrack():sdk.previousTrack();return}
   const t=DET?.[np?.id]?.t||[],k=t.findIndex(x=>x[3]===npTrack);
-  if(dir<0&&st.pos>3000&&!st.paused){api('/me/player/seek?position_ms=0',{method:'PUT'}).catch(()=>{});setState({pos:0});return}
-  if(k>-1&&t[k+dir]?.[3])optimistic(k+dir);
+  if(dir<0&&st.pos>3000&&!st.paused){api('/me/player/seek?position_ms=0',{method:'PUT'}).then(burst).catch(()=>{});return}
   api('/me/player/'+(dir>0?'next':'previous'),{method:'POST'}).then(burst).catch(()=>{})}
 $('#npPlay').onclick=$('#dockPlay').onclick=toggle;
 $('#npNext').onclick=()=>skip(1);$('#npPrev').onclick=()=>skip(-1);
 $('#npSeek').oninput=()=>{seeking=true};
-$('#npSeek').onchange=e=>{seeking=false;const ms=Math.round(e.target.value/1000*st.dur);if(sdk&&sdkDev&&!MOBILE)sdk.seek(ms);else api('/me/player/seek?position_ms='+ms,{method:'PUT'}).catch(()=>{});setState({pos:ms})};
+$('#npSeek').onchange=e=>{seeking=false;const ms=Math.round(e.target.value/1000*st.dur);if(sdk&&sdkDev&&!MOBILE)sdk.seek(ms);else api('/me/player/seek?position_ms='+ms,{method:'PUT'}).then(burst).catch(()=>{})};
 $('#npClose').onclick=closeNP;$('#dockOpen').onclick=$('#dockInfo').onclick=$('#dockDisc').onclick=()=>{if(np)openNP()};
 $('#npFull').hidden=!document.documentElement.requestFullscreen;
 $('#npFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#np').requestFullscreen().catch(()=>{});
