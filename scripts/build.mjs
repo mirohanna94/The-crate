@@ -68,6 +68,7 @@ fs.mkdirSync(root + 'site', { recursive: true });
 fs.writeFileSync(root + 'site/index.html', html);
 fs.writeFileSync(root + 'site/.nojekyll', '');
 fs.copyFileSync(root + 'src/regions.json', root + 'site/regions.json');
+for (const f of fs.readdirSync(root + 'src/app')) fs.copyFileSync(root + 'src/app/' + f, root + 'site/' + f);
 
 // Tracklists and credits, loaded by the page when a record is opened.
 const fmtMs = ms => `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, '0')}`;

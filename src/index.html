@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Crate</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#101317">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Crate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -16,7 +24,7 @@
 :root{--bg:#101317;--panel:#181c22;--panel2:#20252d;--ink:#f1ebe2;--mute:#9aa1ab;--line:#2b313a;--acc:#ff5a36;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:120px}
+html{scroll-padding-top:120px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;padding-bottom:110px}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit}
@@ -37,11 +45,13 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 
 /* tabs + filters */
 .bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:14px}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding-top:8px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;padding-top:8px}
+@media(max-width:480px){.tab{padding:10px 9px 9px;font-size:14px;font-stretch:100%}.tab .lng{display:none}}
+@media(min-width:481px){.tab .sht{display:none}}
 .tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;font-weight:700;font-stretch:112%;color:var(--mute);cursor:pointer;min-height:44px}
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 12px}
-.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px;scrollbar-width:thin}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 420px}
 .chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center;min-height:36px}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -85,7 +95,7 @@ body:not(.v-shelf) .filters{display:none}
       <button class="tab" role="tab" data-v="shelf">Browse</button>
       <button class="tab" role="tab" data-v="map">Map</button>
       <button class="tab" role="tab" data-v="timeline">Timeline</button>
-      <button class="tab" role="tab" data-v="colours">Coloured vinyl</button>
+      <button class="tab" role="tab" data-v="colours"><span class="lng">Coloured vinyl</span><span class="sht">Colours</span></button>
     </nav>
     <div class="filters">
       <div class="chips" id="genres"></div>
@@ -193,8 +203,8 @@ body:not(.v-shelf) .filters{display:none}
 </section>
 
 <style>
-.hist{display:flex;align-items:flex-end;gap:2px;height:120px;padding:0 0 22px;position:relative;overflow-x:auto}
-.hist button{flex:1 0 7px;min-width:7px;border:0;padding:0;background:var(--acc);opacity:.85;border-radius:2px 2px 0 0;cursor:pointer;position:relative}
+.hist{display:flex;align-items:flex-end;gap:1px;height:120px;padding:0 0 22px;position:relative}
+.hist button{flex:1 1 0;min-width:0;border:0;padding:0;background:var(--acc);opacity:.85;border-radius:2px 2px 0 0;cursor:pointer;position:relative}
 .hist button.z{background:var(--line);opacity:.5}
 .hist button:hover{opacity:1}
 .hist .dl{position:absolute;bottom:-20px;left:0;font-size:11px;color:var(--mute);transform:translateX(-25%)}
@@ -231,7 +241,9 @@ body:not(.v-shelf) .filters{display:none}
 dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:18px;width:min(920px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog[open]{position:fixed;inset:16px 0 auto;margin:0 auto;z-index:58;max-height:calc(100dvh - var(--dockH,97px) - 32px)}
 .scrim{position:fixed;inset:0;z-index:57;background:rgba(5,6,8,.72);backdrop-filter:blur(4px)}
-.more{padding:0 28px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.more{padding:0 28px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--line);padding-top:22px}
+#trk .tl{margin-top:18px}
+.more dl{grid-template-columns:110px minmax(0,1fr)}
 .more h3{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--mute)}
 .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:42px;padding:6px 8px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:15px}
@@ -243,14 +255,28 @@ dialog[open]{position:fixed;inset:16px 0 auto;margin:0 auto;z-index:58;max-heigh
 .cr dt{color:var(--mute)}.cr dd{margin:0}
 @media(max-width:720px){.more{grid-template-columns:1fr;padding:0 20px 20px}}
 .dt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:28px}
-.sleeve{position:relative;aspect-ratio:1;margin-right:22%;isolation:isolate}
+.sleeve{position:relative;aspect-ratio:1;margin-right:calc(22% + (var(--n,1) - 1) * 21%);isolation:isolate;cursor:pointer}
+.sleeve::after{content:'';position:absolute;z-index:3;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(16,19,23,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f1ebe2'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat;opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s;pointer-events:none}
+.sleeve:hover::after{opacity:1;transform:scale(1)}
+.sleeve.pull::after{display:none}
 .sleeve img,.sleeve .ph{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:block}
 .sleeve .disc{position:absolute;top:3%;left:3%;--s:94%;z-index:calc(1 - var(--i,0));transform:translateX(0) rotate(-40deg);transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
 dialog[open] .sleeve.out .disc{transform:translateX(calc(36% + var(--i,0) * 20%)) rotate(0)}
-dialog[open] .sleeve.pull .disc{transform:translateX(calc(112% + var(--i,0) * 14%)) rotate(0);transition-duration:.7s;transition-delay:0s}
-.cf-item.pull .disc{transform:translateX(calc(105% + var(--i,0) * 14%))!important;transition-duration:.7s}
+dialog[open] .sleeve.pull .disc{animation:slideOut .8s cubic-bezier(.34,1.56,.64,1) forwards;transition:none}
+@keyframes slideOut{0%{transform:translateX(calc(36% + var(--i,0) * 20%))}35%{transform:translateX(calc(22% + var(--i,0) * 20%))}100%{transform:translateX(calc(108% + var(--i,0) * 14%))}}
+.sleeve.pull img,.sleeve.pull .ph,.cf-item.pull img{animation:wobble .55s ease}
+@keyframes wobble{0%,100%{transform:none}25%{transform:rotate(-3deg) translateX(-2%)}55%{transform:rotate(2deg)}80%{transform:rotate(-1deg)}}
+.pull .disc .spin{animation:spinUp 1s cubic-bezier(.55,0,.8,.4) forwards!important}
+@keyframes spinUp{to{transform:rotate(600deg)}}
+.note{position:absolute;z-index:4;font-size:26px;color:var(--c,#ff5a36);pointer-events:none;animation:noteUp 1.2s ease-out forwards;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+@keyframes noteUp{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.15) rotate(12deg)}}
+#npDisc.drop{animation:dropIn .7s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes dropIn{0%{transform:translate(-40%,-6%) scale(.55) rotate(-90deg);opacity:0}60%{opacity:1}100%{transform:none}}
+.cf-item.pull .disc{animation:cfOut .8s cubic-bezier(.34,1.56,.64,1) forwards;transition:none}
+@keyframes cfOut{0%{transform:translateX(42%)}35%{transform:translateX(30%)}100%{transform:translateX(105%)}}
 .dt h2{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.08;font-weight:850;font-stretch:108%;text-wrap:balance}
-.dt .by{margin:6px 0 16px;color:var(--mute);font-size:18px}
+.dt .by{margin:0 0 4px;color:var(--ink);font-size:18px;font-weight:600}
+.dt .yr{margin:4px 0 16px;color:var(--mute);font-size:16px}
 dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;margin:0 0 18px;font-size:15px}
 dt{color:var(--mute)}dd{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
@@ -313,7 +339,7 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
 .np .tl{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top-color:rgba(255,255,255,.1)}
 .np .tl button{border-bottom-color:rgba(255,255,255,.08)}
 .np .tl button:hover{background:rgba(255,255,255,.06)}
-@media(max-width:860px){.np{overflow:auto}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{--dk:min(86vw,46vh)}.npside{max-height:none}.np .tl{overflow:visible}}
+@media(max-width:860px){.np{overflow-y:auto;overflow-x:hidden}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{--dk:min(86vw,46vh)}.npside{max-height:none}.np .tl{overflow:visible}}
 @media(max-width:600px){.dk{gap:10px;--ds:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
 </style>
 
@@ -610,19 +636,22 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 const dlg=$('#dlg');let cur=null;
 function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
   const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
-  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv">${discs(r)}${cover(r)}</div><div id="cvpick"></div></div><div>
-   <h2>${esc(r.title)}</h2><p class="by">${esc(r.artist)}</p>
-   <dl><dt>Released</dt><dd>${r.year}</dd><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black'}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
+  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv" style="--n:${r.nd||1}">${discs(r)}${cover(r)}</div><div id="cvpick"></div></div><div>
+   <p class="by">${esc(r.artist)}</p><h2>${esc(r.title)}</h2><p class="yr">${r.year}</p>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button></div>
+   <div id="trk"></div>
+  </div></div>
+  <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black'}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
-   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button></div>
    <a class="dlink" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">View on Discogs ↗</a>
-   <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details>
-  </div></div>`;
-  dlg.insertAdjacentHTML('beforeend','<div class="more" id="more"></div>');loadDetails(r);
+   <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details></section>
+   <section id="crd"></section></div>`;
+  loadDetails(r);
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
+  $('#slv').onclick=e=>{if(e.target.closest('img,.ph,.disc'))play(r)};
   $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
 }
 dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
@@ -632,10 +661,10 @@ new ResizeObserver(()=>document.documentElement.style.setProperty('--dockH',$('#
 let DET=null;
 async function loadDetails(r){
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
-  const d=DET[r.id],box=$('#more');if(!box||cur!==r)return;if(!d){box.remove();return}
-  const sp=!!r.sp||!!store.get('sp:'+r.id),tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map((t,k)=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol></div>`:'';
-  const credits=d.c?`<div><h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl></div>`:'';
-  box.innerHTML=tracks+credits;markTrack();
+  const d=DET[r.id];if(!$('#trk')||cur!==r||!d)return;
+  const sp=!!r.sp||!!store.get('sp:'+r.id),tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map((t,k)=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol>`:'';
+  const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
+  $('#trk').innerHTML=tracks;$('#crd').innerHTML=credits;markTrack();
   if(d.cv){const cur0=r.img;$('#cvpick').innerHTML=`<details class="cvp"><summary>Change cover</summary><div class="opts">${d.cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===cur0?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`;
     $('#cvpick').onclick=e=>{const b=e.target.closest('[data-cover]');if(!b)return;setCover(r,b.dataset.cover);$('#cvpick').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 }
@@ -666,7 +695,7 @@ async function spotifyId(r){
 const SP_CLIENT='__SPOTIFY_CLIENT_ID__',REDIRECT=location.origin+location.pathname,SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
 const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const PLAY_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',PAUSE_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
+let dropNext=false,np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
 const wait=ms=>new Promise(z=>setTimeout(z,ms));
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function login(){
@@ -729,8 +758,10 @@ async function pullOut(r){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sl=dlg.open&&cur===r?dlg.querySelector('.sleeve'):null,cfi=!sl&&view==='flow'&&$('#np').hidden?document.querySelector(`.cf-item.mid[data-id="${r.id}"]`):null;
   const el=sl||cfi;if(!el||reduce){if(dlg.open)dlg.close();return}
-  el.classList.add('pull');el.querySelector('.disc')?.classList.add('playing');await wait(950);
-  if(dlg.open)dlg.close();setTimeout(()=>{el.classList.remove('pull');el.querySelector('.disc')?.classList.remove('playing')},400);
+  el.classList.add('pull');
+  ['♪','♫','♪'].forEach((n,k)=>{const s=document.createElement('span');s.className='note';s.textContent=n;s.style.cssText=`left:${62+k*12}%;top:${30+k*10}%;--dx:${(k-1)*30+10}px;--c:${r.coloured?r.look.cols[0]:'#ff5a36'};animation-delay:${.25+k*.15}s`;el.appendChild(s);setTimeout(()=>s.remove(),1900)});
+  await wait(1050);dropNext=true;
+  if(dlg.open)dlg.close();setTimeout(()=>el.classList.remove('pull'),400);
 }
 async function play(r,track,pos){
   if(!r)return;
@@ -739,7 +770,7 @@ async function play(r,track,pos){
   if($('#np').hidden)await pullOut(r);else if(dlg.open)dlg.close();
   if(same)$('#dockDisc').innerHTML=disc(r,spinning?'playing':'',npIdx);$('#dockOpen').hidden=$('#dockPlay').hidden=false;
   $('#dockInfo').innerHTML=`<b>${esc(r.title)}</b><span>${esc(r.artist)}</span><span class="msg"></span>`;
-  await ready;openNP();markTrack();msg('');setSpin(true);
+  await ready;openNP();if(dropNext){dropNext=false;const d=$('#npDisc');d.classList.remove('drop');void d.offsetWidth;d.classList.add('drop')}markTrack();msg('');setSpin(true);
   const id=await spotifyId(r);
   if(!SP_CLIENT||SP_CLIENT.startsWith('__')){setSpin(false);msg('Spotify isn\'t set up for this site yet.');return}
   if(!id){setSpin(false);msg('This record isn\'t on Spotify.');return}
