@@ -211,11 +211,13 @@ if (SP_ID && SP_SECRET) {
       const parts = r.artist.split(' / '), various = parts[0] === 'Various';
       const names = new Set(parts.flatMap(p => { const raw = p.replace(/\s*\(([^)]+)\)$/, ''), lat = latin(p); return [n2(lat), n2(raw), ...(ALIASES[n2(lat)] || []).map(n2)]; }).filter(Boolean));
       const title = qTitle(r.title, r.artist).replace(/"/g, ''), rawTitle = title.replace(/\s*\(.*?\)\s*/g, ' ').trim(), T = n2(rawTitle);
-      const artistOk = x => various || (x.artists || []).some(y => { const a = n2(y.name); return [...names].some(n => a === n || a.includes(n) || n.includes(a)); });
-      const score = x => { const t = n2(x.name); let s = t === T ? 3 : (t.startsWith(T) || T.startsWith(t)) ? 2.5 : overlap(t, T) >= .8 ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
+      const alt = /[^\x00-\x7f]/.test(rawTitle) ? (r.title.match(/\(([^)]+)\)$/) || [])[1] : null, TA = alt ? n2(alt) : null;
+      const tight = t => t.replace(/ /g, '');
+      const artistOk = x => various || (x.artists || []).some(y => { const a = n2(y.name); return [...names].some(n => a === n || a.includes(n) || n.includes(a) || tight(a) === tight(n)); });
+      const score = x => { const t = n2(x.name), tt = tight(t), TT = tight(T); let s = t === T || tt === TT || (TA && t === TA) ? 3 : (t.startsWith(T) || T.startsWith(t) || tt.startsWith(TT) || TT.startsWith(tt)) ? 2.5 : overlap(t, T) >= .8 ? 2 : (t.includes(T) || T.includes(t)) ? 1 : 0;
         if (artistOk(x)) s += 2; if (/karaoke|tribute|made famous|8-bit|lullaby/i.test(x.name)) s -= 5; return s; };
       const artistQ = various ? '' : latin(parts[0]).replace(/\./g, '');
-      const queries = [various ? `album:"${rawTitle}"` : `album:"${rawTitle}" artist:"${artistQ}"`, `${artistQ} ${rawTitle}`.trim(), ...[...names].filter(n => n !== n2(artistQ)).map(n => `${n} ${rawTitle}`), rawTitle];
+      const queries = [various ? `album:"${rawTitle}"` : `album:"${rawTitle}" artist:"${artistQ}"`, `${artistQ} ${rawTitle}`.trim(), ...[...names].filter(n => n !== n2(artistQ)).map(n => `${n} ${rawTitle}`), ...(alt ? [`${artistQ} ${alt}`] : []), rawTitle.replace(/^LateNightTales\b/i, 'Late Night Tales'), rawTitle];
       let best = null, bs = 0;
       for (const q of [...new Set(queries)]) {
         for (const x of await sp(q)) { const s2 = score(x); if (s2 > bs) { bs = s2; best = x; } }

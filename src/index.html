@@ -51,6 +51,8 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 .tog input{accent-color:var(--acc);width:18px;height:18px}
 .count{font-size:14px;color:var(--mute);margin-left:auto}
 .view{display:none;padding:22px 0}
+body:not(.v-shelf) .filters{display:none}
+.bar{margin-top:6px}
 .view.on{display:block}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 
@@ -71,7 +73,6 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
   <div class="top">
     <div>
       <h1>The Crate<span>.</span></h1>
-      <p class="stats" id="stats"></p>
     </div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search records, artists, cities, labels" aria-label="Search the collection"></label>
   </div>
@@ -90,8 +91,6 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
       <div class="chips" id="genres"></div>
       <select id="decade" aria-label="Decade"></select>
       <select id="country" aria-label="Artist's home country"></select>
-      <label class="tog"><input type="checkbox" id="colOnly"> Coloured only</label>
-      <span class="count" id="count"></span>
     </div>
   </div>
 </div>
@@ -161,6 +160,7 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 #msvg:active{cursor:grabbing}
 .mbg{fill:#0b0e12}.sea{fill:url(#ocean)}.rim{fill:none;stroke:#3fb8cc;stroke-opacity:.25;stroke-width:1.2}.grat{fill:none;stroke:#ffffff;stroke-opacity:.06;stroke-width:.6}
 .land path{stroke:#0b0e12;stroke-width:.7;stroke-linejoin:round;transition:filter .15s}
+.states{fill:none;stroke:#0b0e12;stroke-opacity:.55;stroke-width:.6;stroke-dasharray:2 2}
 .land path.has{stroke:#f1ebe2;stroke-opacity:.35}
 .land path:hover{filter:brightness(1.25)}
 .clab{fill:#c9cfd8;fill-opacity:.55;font-size:10px;font-weight:600;text-anchor:middle;pointer-events:none;letter-spacing:.02em;paint-order:stroke;stroke:#0b0e12;stroke-width:2.5px;stroke-opacity:.6}
@@ -351,7 +351,7 @@ R.forEach(r=>{r.copies=COPIES[dupKey(r)];r.ownArt=r.copies.length>1||/alt|altern
 
 /* ---------- filters ---------- */
 const F={q:'',g:'all',dec:'all',country:'all',col:false};
-function filtered(){return R.filter(r=>(F.g==='all'||r.g===F.g)&&(F.dec==='all'||Math.floor(r.year/10)*10==F.dec)&&(F.country==='all'||r.country===F.country)&&(!F.col||r.coloured)&&(!F.q||F.q.split(/\s+/).every(w=>r.hay.includes(w))))}
+function filtered(){const fa=view==='shelf';return R.filter(r=>(!fa||F.g==='all'||r.g===F.g)&&(!fa||F.dec==='all'||Math.floor(r.year/10)*10==F.dec)&&(!fa||F.country==='all'||r.country===F.country)&&(!F.col||r.coloured)&&(!F.q||F.q.split(/\s+/).every(w=>r.hay.includes(w))))}
 const count=(arr,k)=>arr.reduce((m,r)=>(m[k(r)]=(m[k(r)]||0)+1,m),{});
 {
   const gc=count(R,r=>r.g);
@@ -361,12 +361,10 @@ const count=(arr,k)=>arr.reduce((m,r)=>(m[k(r)]=(m[k(r)]||0)+1,m),{});
   const cc=count(R.filter(r=>r.country),r=>r.country);
   $('#country').innerHTML='<option value="all">All countries</option>'+Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<option value="${esc(c)}">${esc(c)} (${cc[c]})</option>`).join('');
   const cities=new Set(R.filter(r=>r.city).map(r=>r.city)),yrs=R.map(r=>r.year);
-  $('#stats').innerHTML=`<b>${R.length}</b> records · <b>${new Set(R.map(r=>r.artist)).size}</b> artists · <b>${cities.size}</b> cities in <b>${Object.keys(cc).length}</b> countries · <b>${Math.min(...yrs)}–${Math.max(...yrs)}</b> · <b>${R.filter(r=>r.coloured).length}</b> on coloured vinyl`;
 }
 $('#genres').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.g=b.dataset.g;document.querySelectorAll('#genres .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 $('#decade').onchange=e=>{F.dec=e.target.value;render()};
 $('#country').onchange=e=>{F.country=e.target.value;render()};
-$('#colOnly').onchange=e=>{F.col=e.target.checked;render()};
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim().toLowerCase();render()},140)});
 
 /* ---------- cards ---------- */
@@ -389,7 +387,7 @@ function drawFlow(){
     n.style.zIndex=100-a;n.style.filter=a>5?`brightness(${1-(a-5)*.15})`:'';n.classList.toggle('mid',d===0);n.dataset.i=i}
   keep.forEach(n=>n.remove());
   const r=FL[fi];$('#cfr').value=fi;
-  $('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)}</p><div class="meta"><span class="pill">${r.year}</span>${r.city?`<span class="pill">${r.sure?'':'≈ '}${esc(r.city)}, ${esc(r.country)}</span>`:''}<span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${esc(r.style)}</span>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.look.name)}</span>`:''}<button class="btn" data-play="${r.id}" style="height:30px;padding:0 14px;font-size:14px">▶ Play</button></div>`;
+  $('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)} · ${r.year}</p><div class="meta"><button class="btn ghost" data-play="${r.id}" style="height:34px;padding:0 16px;font-size:14px">▶ Play</button></div>`;
   clearTimeout(upT);upT=setTimeout(()=>upgradeArt(r),900);
 }
 let upT;
@@ -415,32 +413,39 @@ function buildShelf(){
 $('#groupBy').onchange=buildShelf;
 
 /* ---------- map ---------- */
-const WORLD='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+const WORLD='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',WORLD50='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json',STATES='https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json';
 const ALIAS={'USA':'United States of America','United States':'United States of America','UK':'United Kingdom','Czech Republic':'Czechia'};
 const TONES=['#34404f','#3d4a3c','#4a3f3a','#433c50','#2f4a4d','#4b4632','#3b3f4a'];
 const LIGHT=c=>d3.color(c).brighter(.75).formatHex();
 let M=null;
+function prepFeats(world,known){const geoms=world.objects.countries.geometries,feats=topojson.feature(world,world.objects.countries).features,nb=topojson.neighbors(geoms),tone=[];
+  feats.forEach((f,i)=>{const k=known&&known[f.properties.name];if(k!=null){tone[i]=k;return}const used=new Set(nb[i].map(j=>tone[j]).filter(x=>x!=null));let t=i%TONES.length;for(let c=0;c<TONES.length;c++){const x=(i+c)%TONES.length;if(!used.has(x)){t=x;break}}tone[i]=t});
+  feats.forEach((f,i)=>{f.ti=tone[i];f.tone=TONES[tone[i]];f.cen=d3.geoCentroid(f);f.area=d3.geoArea(f);f.name=f.properties.name});return feats}
+function loadDetail(){if(M.detailP)return;M.detailP=Promise.all([fetch(WORLD50).then(r=>r.json()),fetch(STATES).then(r=>r.json())]).then(([w,us])=>{
+  const known=Object.fromEntries(M.feats.map(f=>[f.name,f.ti]));M.hi=prepFeats(w,known);M.states=topojson.mesh(us,us.objects.states,(a,b)=>a!==b);renderMap()}).catch(()=>{})}
+function bindLand(feats){M.cur=feats;
+  M.svg.select('.land').selectAll('path').data(feats,f=>f.name).join('path').attr('fill',f=>M.cc[f.name]?LIGHT(f.tone):f.tone).attr('class',f=>M.cc[f.name]?'has':'')
+    .selectAll('title').data(f=>[f]).join('title').text(f=>f.name+(M.cc[f.name]?` · ${M.cc[f.name]} record${M.cc[f.name]>1?'s':''}`:''));
+  M.svg.select('.clabs').selectAll('text').data(feats.filter(f=>f.area>.0004||M.cc[f.name]),f=>f.name).join('text').attr('class',f=>'clab'+(M.cc[f.name]?' has':'')).text(f=>f.name.replace('United States of America','United States').replace('Dem. Rep.','DR').replace('Central African Rep.','C.A.R.'))}
 async function buildMap(){
   const el=$('#mapEl');
   if(!M){
     if(!window.d3||!window.topojson){el.innerHTML='<p class="empty">The map needs an internet connection to load.</p>';return}
     el.innerHTML=`<svg id="msvg"><defs><radialGradient id="ocean" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#1b2a38"/><stop offset="1" stop-color="#0b1219"/></radialGradient>
       <radialGradient id="glow"><stop offset="78%" stop-color="#3fb8cc" stop-opacity=".16"/><stop offset="100%" stop-color="#3fb8cc" stop-opacity="0"/></radialGradient></defs>
-      <rect class="mbg" width="100%" height="100%"></rect><circle class="glow" fill="url(#glow)"></circle><path class="sea"></path><path class="grat"></path><g class="land"></g><path class="rim"></path><g class="clabs"></g><g class="pins"></g><g class="labs"></g></svg>
+      <rect class="mbg" width="100%" height="100%"></rect><circle class="glow" fill="url(#glow)"></circle><path class="sea"></path><path class="grat"></path><g class="land"></g><path class="states"></path><path class="rim"></path><g class="clabs"></g><g class="pins"></g><g class="labs"></g></svg>
       <div class="mctl"><button class="ib" data-z="in" aria-label="Zoom in">+</button><button class="ib" data-z="out" aria-label="Zoom out">−</button><button class="ib" data-z="home" aria-label="Show the whole globe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button></div>
       <div class="pop" id="mpop" hidden></div>`;
     let world;try{world=await fetch(WORLD).then(r=>r.json())}catch(e){el.innerHTML='<p class="empty">Couldn\'t load the world map. Check your connection and reload.</p>';M=null;return}
-    const geoms=world.objects.countries.geometries,feats=topojson.feature(world,world.objects.countries).features,nb=topojson.neighbors(geoms);
-    const tone=[];feats.forEach((f,i)=>{const used=new Set(nb[i].map(j=>tone[j]).filter(x=>x!=null));let t=i%TONES.length;for(let k=0;k<TONES.length;k++){const c=(i+k)%TONES.length;if(!used.has(c)){t=c;break}}tone[i]=t});
-    feats.forEach((f,i)=>{f.tone=TONES[tone[i]];f.cen=d3.geoCentroid(f);f.area=d3.geoArea(f);f.name=f.properties.name});
+    const feats=prepFeats(world);
     M={feats,rot:[60,-28],k:1,last:{x:0,y:0,k:1},spin:null};
     M.svg=d3.select('#msvg');
-    M.zoom=d3.zoom().scaleExtent([1,9]).on('start',stopSpin).on('zoom',e=>{const t=e.transform;
+    M.zoom=d3.zoom().scaleExtent([1,60]).on('start',stopSpin).on('zoom',e=>{const t=e.transform;
       if(t.k!==M.last.k){M.k=t.k}else if(e.sourceEvent){const s=.32/M.k;M.rot[0]+=(t.x-M.last.x)*s;M.rot[1]=Math.max(-85,Math.min(85,M.rot[1]-(t.y-M.last.y)*s))}
-      M.last={x:t.x,y:t.y,k:t.k};renderMap()});
+      M.last={x:t.x,y:t.y,k:t.k};if(M.k>2.5)loadDetail();renderMap()});
     M.svg.call(M.zoom).on('dblclick.zoom',null);
     el.querySelector('.mctl').onclick=e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(!z)return;stopSpin();
-      if(z==='home')flyTo([-M.rot[0],M.rot[1]<-10?-28:M.rot[1]],1);else M.svg.transition().duration(350).call(M.zoom.scaleTo,Math.max(1,Math.min(9,M.k*(z==='in'?1.8:1/1.8))))};
+      if(z==='home')flyTo([-M.rot[0],M.rot[1]<-10?-28:M.rot[1]],1);else M.svg.transition().duration(350).call(M.zoom.scaleTo,Math.max(1,Math.min(60,M.k*(z==='in'?2:1/2))))};
     el.addEventListener('click',e=>{const b=e.target.closest('.pop [data-id]');if(b)openRec(+b.dataset.id);if(e.target.closest('.px'))closePop()});
     new ResizeObserver(()=>M&&M.pins&&renderMap()).observe(el);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t0=null;M.spin=d3.timer(t=>{if(t0===null)t0=t;M.rot[0]+=.06;renderMap()})}
@@ -459,15 +464,15 @@ function drawMap(){
   M.svg.select('.pins').selectAll('circle').data(M.pins,d=>d.city+d.rs[0].country).join('circle').attr('class','pin').attr('fill',d=>d.c).attr('r',d=>d.r)
     .on('click',(e,d)=>{e.stopPropagation();stopSpin();showPop(d,e.currentTarget)})
     .selectAll('title').data(d=>[d]).join('title').text(d=>`${d.city} · ${d.n} record${d.n>1?'s':''}`);
-  M.svg.select('.labs').selectAll('text').data(M.pins.slice(0,40),d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0]);
-  M.svg.select('.land').selectAll('path').data(M.feats).join('path').attr('fill',f=>M.cc[f.name]?LIGHT(f.tone):f.tone).attr('class',f=>M.cc[f.name]?'has':'')
-    .selectAll('title').data(f=>[f]).join('title').text(f=>f.name+(M.cc[f.name]?` · ${M.cc[f.name]} record${M.cc[f.name]>1?'s':''}`:''));
-  M.svg.select('.clabs').selectAll('text').data(M.feats.filter(f=>f.area>.004||M.cc[f.name]),f=>f.name).join('text').attr('class',f=>'clab'+(M.cc[f.name]?' has':'')).text(f=>f.name.replace('United States of America','United States').replace('Dem. Rep.','DR').replace('Central African Rep.','C.A.R.'));
+  M.svg.select('.labs').selectAll('text').data(M.pins,d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0]);
+  bindLand(M.k>2.5&&M.hi?M.hi:M.feats);
   renderMap();
   const c2=count(list,r=>r.country),mx=Math.max(1,...Object.values(c2));
   $('#placeList').innerHTML=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${c2[c]}</em><span class="bar2"><i style="width:${c2[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
 }
-function renderMap(){
+let rafQ=0;function renderMap(){if(!rafQ)rafQ=requestAnimationFrame(()=>{rafQ=0;renderNow()})}
+function renderNow(){
+  const want=M.k>2.5&&M.hi?M.hi:M.feats;if(M.cur!==want)bindLand(want);
   const el=$('#mapEl'),W=el.clientWidth,H=el.clientHeight;if(!W||!H||!M.pins)return;
   const R=Math.min(W,H)/2*.9*M.k,proj=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(M.rot).clipAngle(90).precision(.6),path=d3.geoPath(proj);
   const ctr=[-M.rot[0],-M.rot[1]],vis=ll=>d3.geoDistance(ll,ctr)<1.52;M.proj=proj;
@@ -475,10 +480,14 @@ function renderMap(){
   M.svg.select('.sea').attr('d',path({type:'Sphere'}));M.svg.select('.rim').attr('d',path({type:'Sphere'}));
   M.svg.select('.grat').attr('d',path(d3.geoGraticule10()));
   M.svg.select('.land').selectAll('path').attr('d',path);
-  M.svg.select('.clabs').selectAll('text').each(function(f){const show=vis(f.cen)&&f.area*R*R>(M.cc[f.name]?700:2600);const p=show&&proj(f.cen);
+  M.svg.select('.states').attr('d',M.states&&M.k>2.5?path(M.states):null);
+  M.svg.select('.clabs').selectAll('text').each(function(f){const show=vis(f.cen)&&f.area*R*R>(M.cc[f.name]?700:2600)&&f.area*R*R<4e6;const p=show&&proj(f.cen);
     this.style.display=p?'':'none';if(p){this.setAttribute('x',p[0]);this.setAttribute('y',p[1]+(M.cc[f.name]?-10:3))}});
-  M.svg.select('.pins').selectAll('circle').each(function(d){const p=vis(d.ll)&&proj(d.ll);this.style.display=p?'':'none';if(p){this.setAttribute('cx',p[0]);this.setAttribute('cy',p[1])}});
-  M.svg.select('.labs').selectAll('text').each(function(d){const p=vis(d.ll)&&d.n>=M.minLab/M.k&&(W>=600||M.k>1.6)&&proj(d.ll);this.style.display=p?'':'none';if(p){this.setAttribute('x',p[0]+d.r+3);this.setAttribute('y',p[1]+4)}});
+  const pr=d=>Math.max(3.5,d.r/Math.max(1,M.k**.3));
+  M.svg.select('.pins').selectAll('circle').each(function(d){const p=vis(d.ll)&&proj(d.ll);this.style.display=p?'':'none';if(p){this.setAttribute('cx',p[0]);this.setAttribute('cy',p[1]);this.setAttribute('r',pr(d))}});
+  const boxes=[];M.svg.select('.labs').selectAll('text').each(function(d){let p=vis(d.ll)&&d.n>=M.minLab/(M.k*M.k)&&(W>=600||M.k>1.6)&&proj(d.ll);
+    if(p){const x=p[0]+pr(d)+3,y=p[1]+4,w=d.city.split(',')[0].length*6.6,b=[x,y-11,x+w,y+3];if(boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))p=null;else{boxes.push(b);this.setAttribute('x',x);this.setAttribute('y',y)}}
+    this.style.display=p?'':'none'});
 }
 function showPop(d,node){
   M.svg.selectAll('.pin').classed('on',false);d3.select(node).classed('on',true);
@@ -489,7 +498,7 @@ function showPop(d,node){
 $('#placeList').addEventListener('click',e=>{const b=e.target.closest('[data-country]');if(!b||!M||!M.pins)return;
   const pts=filtered().filter(r=>r.country===b.dataset.country&&r.lat!=null).map(r=>[r.lon,r.lat]);if(!pts.length)return;
   const c=d3.geoCentroid({type:'MultiPoint',coordinates:pts}),spread=Math.max(.02,...pts.map(p=>d3.geoDistance(p,c)));
-  flyTo(c,Math.max(1,Math.min(9,.55/Math.sin(Math.min(1.2,spread+.08)))));
+  flyTo(c,Math.max(1,Math.min(30,.55/Math.sin(Math.min(1.2,spread+.04)))));
   if(innerWidth<820)$('#mapEl').scrollIntoView({behavior:'smooth',block:'center'})});
 /* ---------- timeline ---------- */
 function buildTimeline(){
@@ -514,8 +523,8 @@ function buildColours(){
 
 /* ---------- views ---------- */
 let view='flow';const builders={flow:buildFlow,shelf:buildShelf,map:buildMap,timeline:buildTimeline,colours:buildColours};
-function show(v){if(!builders[v])v='flow';view=v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
-function render(){$('#count').textContent=`${filtered().length} shown`;builders[view]()}
+function show(v){if(!builders[v])v='flow';view=v;document.body.className='v-'+v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+function render(){builders[view]()}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
