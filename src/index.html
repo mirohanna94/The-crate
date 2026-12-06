@@ -635,7 +635,7 @@ async function loadDetails(r){
   const sp=!!r.sp||!!store.get('sp:'+r.id),tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map((t,k)=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol></div>`:'';
   const credits=d.c?`<div><h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl></div>`:'';
   box.innerHTML=tracks+credits;markTrack();
-  if(d.cv){const cur0=r.img;$('#cvpick').innerHTML=`<details class="cvp" ${d.u?'open':''}><summary>${d.u?'Not sure about this cover. Pick the one that matches your copy:':'Other covers'}</summary><div class="opts">${d.cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===cur0?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`;
+  if(d.cv){const cur0=r.img;$('#cvpick').innerHTML=`<details class="cvp"><summary>Change cover</summary><div class="opts">${d.cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===cur0?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`;
     $('#cvpick').onclick=e=>{const b=e.target.closest('[data-cover]');if(!b)return;setCover(r,b.dataset.cover);$('#cvpick').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 }
 // A cover picked by hand is remembered in this browser and wins over the built-in choice.
