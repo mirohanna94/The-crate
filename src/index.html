@@ -333,6 +333,7 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
 .prog input{flex:1;accent-color:var(--acc);height:28px}
 .npmsg{font-size:14px;color:var(--acc);margin:6px 0 0;min-height:1.2em}
 .npmsg .btn{margin-top:10px}
+.npmsg .devs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.npmsg .devs .btn{margin:0;height:40px;font-size:14px;text-decoration:none}.npmsg small{color:var(--mute)}
 .np .tl{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top-color:rgba(255,255,255,.1)}
 .np .tl button{border-bottom-color:rgba(255,255,255,.08)}
 .np .tl button:hover{background:rgba(255,255,255,.06)}
@@ -753,9 +754,14 @@ function moveArm(pos){const n=np?.nd||1,t=DET?.[np?.id]?.t||[],k=t.findIndex(x=>
   const on=fd!=null||(st.track&&!st.paused);
   $('#npArm').style.setProperty('--arm',(on?ARM_OUT+(ARM_IN-ARM_OUT)*(fd||0):ARM_REST)+'deg');
   $('#arm').style.setProperty('--darm',(on?DARM_OUT+(DARM_IN-DARM_OUT)*(fd||0):DARM_REST)+'deg')}
-function tick(){const pos=Math.min(st.dur,st.pos+(st.paused?0:performance.now()-st.at));moveArm(pos);$('#npPos').textContent=mmss(pos);$('#npDur').textContent=mmss(st.dur);if(!seeking)$('#npSeek').value=st.dur?Math.round(pos/st.dur*1000):0}
+function tick(){const pos=Math.min(st.dur,st.pos+(st.paused?0:performance.now()-st.at));if(!st.paused&&st.dur&&pos>=st.dur-250)pollConnect();moveArm(pos);$('#npPos').textContent=mmss(pos);$('#npDur').textContent=mmss(st.dur);if(!seeking)$('#npSeek').value=st.dur?Math.round(pos/st.dur*1000):0}
 setInterval(()=>{if(np&&!st.paused)tick()},1000);
-async function pollConnect(){if(sdkDev&&!MOBILE)return;if(!store.get('auth'))return;try{const r=await api('/me/player');if(r.status===204){setState({paused:true});return}const d=await r.json();setState({paused:!d.is_playing,pos:d.progress_ms||0,dur:d.item?.duration_ms||0,track:d.item?.id||null})}catch(e){}}
+let polling=false;
+async function pollConnect(){if((sdkDev&&!MOBILE)||!store.get('auth')||polling)return;polling=true;
+  try{const r=await api('/me/player');if(r.status===204){if(!(expect&&Date.now()<expect.until))setState({paused:true});return}const d=await r.json();
+    if(expect&&Date.now()<expect.until&&((expect.track&&d.item?.id!==expect.track)||(expect.paused!=null&&d.is_playing===expect.paused)))return;
+    expect=null;setState({paused:!d.is_playing,pos:d.progress_ms||0,dur:d.item?.duration_ms||0,track:d.item?.id||null})}catch(e){}finally{polling=false}}
+setInterval(()=>{if(np&&document.visibilityState==='visible'&&(!$('#np').hidden||!st.paused))pollConnect()},1000);
 function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,#npDisc .disc').forEach(d=>d.classList.toggle('playing',on));$('#arm').classList.toggle('on',on);$('#deck').classList.toggle('on',on)}
 async function renderNP(r){
   document.documentElement.style.setProperty('--tint',r.coloured?hexA(r.look.cols[0],.55):'rgba(40,52,66,.8)');
@@ -765,7 +771,7 @@ async function renderNP(r){
   const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));drawDisc(0);
   SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t);markTrack();
 }
-function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';clearInterval(poll);poll=setInterval(pollConnect,MOBILE?2000:5000);pollConnect()}
+function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';pollConnect()}
 function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 // Pull the record out of its sleeve and set it spinning before the player opens.
 async function pullOut(r){
@@ -790,24 +796,60 @@ async function play(r,track,pos){
   if(!id){setSpin(false);msg('This record isn\'t on Spotify.');return}
   if(!(await token())){setSpin(false);msg('Log in once on this device to play your records.',true);return}
   sdk?.activateElement?.();
-  const go=async()=>{let dev=sdkDev;
-    if(!dev){const d=await api('/me/player/devices').then(x=>x.json()).catch(()=>({devices:[]}));const ds=d.devices||[];dev=(ds.find(x=>x.is_active)||ds.find(x=>/smartphone|computer/i.test(x.type))||ds[0])?.id}
-    if(!dev)return 'nodev';
-    const body={context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:pos!=null?{offset:{position:+pos}}:{})};
-    const res=await api('/me/player/play?device_id='+dev,{method:'PUT',body:JSON.stringify(body)});
-    if(res.status===403){const e=await res.json().catch(()=>({}));return /premium/i.test(JSON.stringify(e))?'premium':'forbidden'}
-    return res.ok||res.status===202||res.status===204?'ok':'fail'};
-  let out=await go();if(out==='nodev'&&!MOBILE){initSDK();for(let i=0;i<16&&!sdkDev;i++)await wait(500);out=await go()}
-  if(out==='ok'){setTimeout(pollConnect,900);return}
-  setSpin(false);
-  msg(out==='nodev'?(MOBILE?'Open the Spotify app on this phone for a second, then press play again. The music plays through your Spotify app.':'Couldn\'t start the player in this browser. Try Chrome or Safari on a computer, or open the Spotify app.')
-    :out==='premium'?'Spotify needs Premium to play from here.':out==='forbidden'?'Spotify refused. Add your Spotify account under User Management in your Spotify developer app, then try again.':'Spotify didn\'t start playing. Try again.');
+  const t=DET?.[r.id]?.t||[],k=track?t.findIndex(x=>x[3]===track):pos!=null?+pos:0;
+  optimistic(k);
+  const out=await startOn(id,track,pos);
+  if(out==='ok'){burst();return}
+  failed(out,r,track,pos,id);
 }
+/* Playing feels instant: the page shows the record playing straight away and Spotify confirms a moment later. */
+let expect=null;
+function optimistic(k){const t=DET?.[np?.id]?.t||[],i=k>-1?k:0,x=t[i];expect={track:x?.[3]||null,until:Date.now()+4000};
+  if(x?.[3])npTrack=x[3];setState({paused:false,pos:0,dur:(LENS[i]||0)*1000,track:x?.[3]||st.track});markTrack()}
+function burst(){[350,1000,2200,4000].forEach(ms=>setTimeout(pollConnect,ms))}
+async function listDevices(){const d=await api('/me/player/devices').then(x=>x.json()).catch(()=>({devices:[]}));return (d.devices||[]).filter(x=>!x.is_restricted)}
+async function putPlay(dev,body){const res=await api('/me/player/play?device_id='+dev,{method:'PUT',body:JSON.stringify(body)}).catch(()=>null);
+  if(!res)return 'fail';if(res.status===404)return 'gone';
+  if(res.status===403){const e=await res.json().catch(()=>({}));return /premium/i.test(JSON.stringify(e))?'premium':/not.*registered|user.*not/i.test(JSON.stringify(e))?'forbidden':'gone'}
+  return res.ok||res.status===202||res.status===204?'ok':'fail'}
+// Try the last device straight away (no lookup), and only look around if it's gone.
+async function startOn(id,track,pos,devId){
+  const body={context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:pos!=null?{offset:{position:+pos}}:{})};
+  const first=devId||(!MOBILE&&sdkDev)||store.get('dev');
+  if(first){const o=await putPlay(first,body);if(o!=='gone'&&o!=='fail'){if(o==='ok')store.set('dev',first);return o}}
+  let ds=await listDevices();
+  let pick=ds.find(x=>x.is_active)||(MOBILE?ds.find(x=>/smartphone/i.test(x.type)):ds.find(x=>/computer/i.test(x.type)&&x.name==='The Crate'));
+  if(!pick&&!MOBILE){initSDK();for(let i=0;i<16&&!sdkDev;i++)await wait(400);if(sdkDev)pick={id:sdkDev}}
+  if(!pick)return {nodev:ds};
+  const o=await putPlay(pick.id,body);if(o==='ok')store.set('dev',pick.id);return o==='gone'?{nodev:ds}:o}
+let pendingPlay=null;
+function failed(out,r,track,pos,id){
+  setState({paused:true});
+  if(out&&out.nodev){
+    const ds=out.nodev;pendingPlay={r,track,pos,at:Date.now()};
+    $('#npMsg').innerHTML=(MOBILE?'Spotify is asleep on this phone. ':'No Spotify player found. ')+(ds.length?'Play it on:':'')+
+      `<span class="devs">${ds.map(d=>`<button class="btn ghost" data-dev="${esc(d.id)}">${esc(d.name)}</button>`).join('')}${MOBILE?`<a class="btn" href="spotify:">Open Spotify</a>`:''}</span>`+(MOBILE?'<br><small>After opening Spotify, come back here and it starts playing.</small>':'');
+    $('#npMsg').onclick=async e=>{const b=e.target.closest('[data-dev]');if(!b)return;pendingPlay=null;msg('');const t=DET?.[r.id]?.t||[];optimistic(track?t.findIndex(x=>x[3]===track):pos!=null?+pos:0);
+      const o=await startOn(id,track,pos,b.dataset.dev);if(o==='ok'){store.set('dev',b.dataset.dev);burst()}else failed(o,r,track,pos,id)};
+    const m=$('#dockInfo .msg');if(m)m.textContent=MOBILE?'Spotify is asleep, open it to play':'No Spotify player found';
+    return}
+  msg(out==='premium'?'Spotify needs Premium to play from here.':out==='forbidden'?'Spotify refused. Add your Spotify account under User Management in your Spotify developer app, then try again.':'Spotify didn\'t start playing. Try again.');
+}
+// Back from opening Spotify: the phone is awake now, so start the record you picked.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
+  if(pendingPlay&&Date.now()-pendingPlay.at<180000){const p=pendingPlay;pendingPlay=null;store.set('dev',null);msg('');setTimeout(()=>play(p.r,p.track,p.pos),500)}
+  else if(np)pollConnect()});
 async function toggle(){if(!np)return;if(!(await token())){openNP();msg('Log in once on this device to play your records.',true);return}
   if(sdk&&sdkDev&&!MOBILE&&st.track){sdk.activateElement?.();sdk.togglePlay();return}
   if(st.paused&&!st.track){play(np,npTrack);return}
-  await api('/me/player/'+(st.paused?'play':'pause'),{method:'PUT'}).catch(()=>{});setState({paused:!st.paused})}
-const skip=dir=>sdk&&sdkDev&&!MOBILE?(dir>0?sdk.nextTrack():sdk.previousTrack()):api('/me/player/'+(dir>0?'next':'previous'),{method:'POST'}).then(()=>setTimeout(pollConnect,600)).catch(()=>{});
+  const was=st.paused;setState({paused:!was});expect={track:st.track,until:Date.now()+2500,paused:!was};
+  const res=await api('/me/player/'+(was?'play':'pause'),{method:'PUT'}).catch(()=>null);
+  if(res&&res.status===404){setState({paused:true});play(np,npTrack)}else burst()}
+function skip(dir){if(sdk&&sdkDev&&!MOBILE){dir>0?sdk.nextTrack():sdk.previousTrack();return}
+  const t=DET?.[np?.id]?.t||[],k=t.findIndex(x=>x[3]===npTrack);
+  if(dir<0&&st.pos>3000&&!st.paused){api('/me/player/seek?position_ms=0',{method:'PUT'}).catch(()=>{});setState({pos:0});return}
+  if(k>-1&&t[k+dir]?.[3])optimistic(k+dir);
+  api('/me/player/'+(dir>0?'next':'previous'),{method:'POST'}).then(burst).catch(()=>{})}
 $('#npPlay').onclick=$('#dockPlay').onclick=toggle;
 $('#npNext').onclick=()=>skip(1);$('#npPrev').onclick=()=>skip(-1);
 $('#npSeek').oninput=()=>{seeking=true};
