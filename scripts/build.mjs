@@ -76,7 +76,17 @@ const roleClean = r => r.replace(/\s*\[[^\]]*\]/g, '').trim();
 const details = {};
 for (const row of rows) {
   const id = row[0], b = discogs[id], al = spAlbums[row[11]], d = {};
-  if (al?.t?.length) { const discs = new Set(al.t.map(t => t[0])).size; d.t = al.t.map(t => [discs > 1 ? `${t[0]}-${t[1]}` : String(t[1]), t[2], fmtMs(t[3]), t[4]]); }
+  if (al?.t?.length) {
+    const discs = new Set(al.t.map(t => t[0])).size;
+    d.t = al.t.map(t => [discs > 1 ? `${t[0]}-${t[1]}` : String(t[1]), t[2], fmtMs(t[3]), t[4]]);
+    // Use the vinyl's side positions (A1, A2, B1…) from Discogs where the tracklists line up.
+    const vt = (b?.tracklist || []).filter(t => /^[A-Z]\d*[a-z]?$/i.test(String(t.position).trim()));
+    const nn = x => String(x).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)|\[.*?\]|- .*$/g, '').replace(/[^\p{L}\p{N}]/gu, '');
+    if (vt.length) {
+      if (vt.length === d.t.length) d.t.forEach((t, k) => { t[0] = vt[k].position.toUpperCase(); });
+      else { const used = new Set(); d.t.forEach(t => { const k = vt.findIndex((v, j) => !used.has(j) && nn(v.title) && nn(v.title) === nn(t[1])); if (k > -1) { used.add(k); t[0] = vt[k].position.toUpperCase(); } }); }
+    }
+  }
   else if (b?.tracklist?.length) d.t = b.tracklist.map(t => [t.position, t.title, t.duration || '', null]);
   const roles = new Map();
   const add = (role, name, where) => { for (const r of String(role).split(',').map(roleClean).filter(Boolean)) { if (!roles.has(r)) roles.set(r, new Map()); const m = roles.get(r); m.set(name, [...new Set([...(m.get(name) || []), ...(where ? [where] : [])])]); } };

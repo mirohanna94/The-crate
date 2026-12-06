@@ -246,6 +246,7 @@ dialog[open]{position:fixed;inset:16px 0 auto;margin:0 auto;z-index:58;max-heigh
 .tl button:hover{background:var(--panel2)}.tl button:disabled{cursor:default;background:none}
 .tl em{font-style:normal;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
 .tl i{font-style:normal;color:var(--mute);font-size:13px;text-align:right}
+.tl .sidehd{display:flex;align-items:center;gap:8px;padding:14px 8px 6px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}.tl .sidehd i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .tl button.on{color:var(--acc)}.tl button.on i,.tl button.on em{color:var(--acc)}
 .cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;margin:0}
 .cr dt{color:var(--mute)}.cr dd{margin:0}
@@ -658,10 +659,20 @@ $('#scrim').onclick=()=>dlg.close();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dockH',$('#dock').offsetHeight+'px')).observe($('#dock'));
 let DET=null;
+
+// Tracklist rows, grouped by vinyl side, each side marked in its disc's colour.
+const sideOf=x=>/^[A-Z]/.test(x)?x[0]:null;
+const discOfSide=(r,L)=>Math.min((r.nd||1)-1,Math.max(0,Math.floor((L.charCodeAt(0)-65)/2)));
+const discLook=(r,i)=>(r.looks&&r.looks[i])||r.look;
+function trackRows(r,t){const sp=!!r.sp||!!store.get('sp:'+r.id),multi=r.looks&&new Set(r.looks.map(L=>L.name)).size>1;let last=null,out='';
+  t.forEach((x,k)=>{const S=sideOf(x[0]);if(S&&S!==last){last=S;const di=discOfSide(r,S),L=discLook(r,di),c=L.kind==='black'?'#3a3a40':L.cols[0];
+      out+=`<li class="sidehd"><i style="--c:${c}"></i>Side ${S}${(r.nd||1)>1?` · Disc ${di+1}`:''}${multi&&L.name?` · ${esc(L.name)}`:''}</li>`}
+    out+=`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${x[3]||sp?'Play this track':'Not on Spotify'}"><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`});
+  return out}
 async function loadDetails(r){
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const d=DET[r.id];if(!$('#trk')||cur!==r||!d)return;
-  const sp=!!r.sp||!!store.get('sp:'+r.id),tracks=d.t?`<div><h3>Tracks</h3><ol class="tl">${d.t.map((t,k)=>`<li><button ${t[3]?`data-play="${r.id}" data-track="${t[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${t[3]?'Play this track':'Not on Spotify'}"><em>${esc(t[0])}</em><span>${esc(t[1])}</span><i>${esc(t[2])}</i></button></li>`).join('')}</ol>`:'';
+  const tracks=d.t?`<ol class="tl">${trackRows(r,d.t)}</ol>`:'';
   const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
   $('#trk').innerHTML=tracks;$('#crd').innerHTML=credits;markTrack();
   if(d.cv){const cur0=r.img;$('#cvpick').innerHTML=`<details class="cvp"><summary>Change cover</summary><div class="opts">${d.cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===cur0?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`;
@@ -726,15 +737,19 @@ function setState(s){st={...st,...s,at:performance.now()};setSpin(!st.paused);if
 // Needle: moves from the outer edge to the label across the whole album, by time.
 const ARM_REST=-12,ARM_OUT=3.5,ARM_IN=29,DARM_REST=-3,DARM_OUT=11,DARM_IN=35;let LENS=[];
 const secs=t=>{const m=String(t).split(':').map(Number);return m.length===2&&!m.some(isNaN)?m[0]*60+m[1]:0};
-let npIdx=0;
+let npIdx=0,SIDES=[];
 function albumFrac(pos){const t=DET?.[np?.id]?.t||[],i=t.findIndex(x=>x[3]&&x[3]===npTrack),tot=LENS.reduce((a,b)=>a+b,0);if(i<0||!tot)return null;return Math.min(1,(LENS.slice(0,i).reduce((a,b)=>a+b,0)+pos/1000)/tot)}
-function drawDisc(i){if(!np)return;npIdx=i;const c=spinning?'playing':'';$('#npDisc').innerHTML=disc(np,c,i);$('#dockDisc').innerHTML=disc(np,c,i);
+function drawDisc(i,sideLens){if(!np)return;npIdx=i;const c=spinning?'playing':'';$('#npDisc').innerHTML=disc(np,c,i);$('#dockDisc').innerHTML=disc(np,c,i);
   // Faint gaps between the tracks on this disc, spaced by song length from the outer edge (r 97) to the label (r 36).
-  const tot=LENS.reduce((a,b)=>a+b,0),n=np.nd||1,a0=tot*i/n,a1=tot*(i+1)/n;let acc=0,rings='';
-  if(tot&&LENS.every(Boolean))LENS.slice(0,-1).forEach(l=>{acc+=l;if(acc>a0&&acc<a1){const rr=97-(97-36)*(acc-a0)/(a1-a0);rings+=`<circle r="${rr.toFixed(2)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".55"/><circle r="${(rr-.6).toFixed(2)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>`}});
+  let L2=LENS,n=np.nd||1,ii=i;if(sideLens){L2=sideLens;n=1;ii=0}
+  const tot=L2.reduce((a,b)=>a+b,0),a0=tot*ii/n,a1=tot*(ii+1)/n;let acc=0,rings='';
+  if(tot&&L2.every(Boolean))L2.slice(0,-1).forEach(l=>{acc+=l;if(acc>a0&&acc<a1){const rr=97-(97-36)*(acc-a0)/(a1-a0);rings+=`<circle r="${rr.toFixed(2)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".55"/><circle r="${(rr-.6).toFixed(2)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>`}});
   $('#npGaps').innerHTML=rings}
-function moveArm(pos){const f=st.track?albumFrac(pos):null,n=np?.nd||1;
-  let fd=null;if(f!=null){const i=Math.min(n-1,Math.floor(f*n));if(i!==npIdx)drawDisc(i);fd=Math.min(1,f*n-i)}
+let npSide=null;
+function moveArm(pos){const n=np?.nd||1,t=DET?.[np?.id]?.t||[],k=t.findIndex(x=>x[3]&&x[3]===npTrack);let fd=null;
+  if(k>-1&&SIDES[k]){const S=SIDES[k],ks=SIDES.map((x,j)=>x===S?j:-1).filter(j=>j>-1),sl=ks.map(j=>LENS[j]),tot=sl.reduce((a,b)=>a+b,0);
+    if(tot){const di=discOfSide(np,S);if(di!==npIdx||S!==npSide){npSide=S;drawDisc(di,sl)}fd=Math.min(1,(ks.slice(0,ks.indexOf(k)).reduce((a,j)=>a+LENS[j],0)+pos/1000)/tot)}}
+  else{const f=st.track?albumFrac(pos):null;if(f!=null){const i=Math.min(n-1,Math.floor(f*n));if(i!==npIdx)drawDisc(i);fd=Math.min(1,f*n-i)}}
   const on=fd!=null||(st.track&&!st.paused);
   $('#npArm').style.setProperty('--arm',(on?ARM_OUT+(ARM_IN-ARM_OUT)*(fd||0):ARM_REST)+'deg');
   $('#arm').style.setProperty('--darm',(on?DARM_OUT+(DARM_IN-DARM_OUT)*(fd||0):DARM_REST)+'deg')}
@@ -748,7 +763,7 @@ async function renderNP(r){
   $('#npVinyl').innerHTML=r.coloured?`<i style="--c:${r.look.cols[0]}"></i>${esc(r.look.name)}`:'';
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));drawDisc(0);
-  const sp=!!r.sp||!!store.get('sp:'+r.id);$('#npTracks').innerHTML=t.map((x,k)=>`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'}><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`).join('');markTrack();
+  SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t);markTrack();
 }
 function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';clearInterval(poll);poll=setInterval(pollConnect,MOBILE?2000:5000);pollConnect()}
 function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
