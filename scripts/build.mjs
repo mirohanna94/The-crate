@@ -57,7 +57,7 @@ const rows = collection.map(r => {
   const img = o.cover || (ownCover(rr) ? '' : apple[r.id]?.art || sa?.i) || r.thumb || b?.images?.[0]?.uri || '';
   if (!img) missing++;
   return [r.id, o.title || r.title, o.artist || r.artist, r.press, r.fmt, o.note ?? r.note, r.label, img, year,
-    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || '', discNotes(r, b, o.note ?? r.note)];
+    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || '', (o.discs?.length > 1 ? o.discs : discNotes(r, b, o.note ?? r.note))];
 });
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
 const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };

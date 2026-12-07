@@ -1,5 +1,5 @@
 {
- "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
+ "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL, discs = one vinyl description per disc, in order). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
  "genres": {
   "hip": "Hip-Hop",
   "soul": "R&B & Soul",
@@ -2311,6 +2311,12 @@
    "year": 2016,
    "g": "indie",
    "style": "Experimental folk"
+  },
+  "39200067": {
+   "discs": [
+    "Apricot",
+    "Galaxy"
+   ]
   }
  },
  "artists": {

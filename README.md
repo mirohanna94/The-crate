@@ -41,7 +41,7 @@ Each record's Spotify album is found during the refresh. For reliable matching, 
 
 `data/overrides.json` always wins over anything looked up automatically.
 
-- **`releases`:** keyed by Discogs release id. You can set `title`, `artist`, `year` (original release year), `g` (genre group; the keys are listed under `genres`), `style`, `note` (vinyl description) and `cover` (image URL).
+- **`releases`:** keyed by Discogs release id. You can set `title`, `artist`, `year` (original release year), `g` (genre group; the keys are listed under `genres`), `style`, `note` (vinyl description), `cover` (image URL) and `discs` (one vinyl description per disc, in order, for double LPs where the discs differ).
 - **`artists`:** an artist's home town as `[city, country, latitude, longitude, 1]`. Use `0` instead of `1` for a guess; guesses show as ≈ on the map.
 - **`spotify`:** Discogs release id → Spotify album id, for when the automatic match picks the wrong album.
 
