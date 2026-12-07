@@ -665,9 +665,9 @@ let DET=null;
 const sideOf=x=>/^[A-Z]/.test(x)?x[0]:null;
 const discOfSide=(r,L)=>Math.min((r.nd||1)-1,Math.max(0,Math.floor((L.charCodeAt(0)-65)/2)));
 const discLook=(r,i)=>(r.looks&&r.looks[i])||r.look;
-function trackRows(r,t){const sp=!!r.sp||!!store.get('sp:'+r.id),multi=r.looks&&new Set(r.looks.map(L=>L.name)).size>1;let last=null,out='';
+function trackRows(r,t,quiet){const sp=!!r.sp||!!store.get('sp:'+r.id),multi=r.looks&&new Set(r.looks.map(L=>L.name)).size>1;let last=null,out='';
   t.forEach((x,k)=>{const S=sideOf(x[0]);if(S&&S!==last){last=S;const di=discOfSide(r,S),L=discLook(r,di),c=L.kind==='black'?'#3a3a40':L.cols[0];
-      out+=`<li class="sidehd"><i style="--c:${c}"></i>Side ${S}${(r.nd||1)>1?` · Disc ${di+1}`:''}${multi&&L.name?` · ${esc(L.name)}`:''}</li>`}
+      out+=`<li class="sidehd"><i style="--c:${c}"></i>Side ${S}${(r.nd||1)>1?` · Disc ${di+1}`:''}${multi&&L.name&&!quiet?` · ${esc(L.name)}`:''}</li>`}
     out+=`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${x[3]||sp?'Play this track':'Not on Spotify'}"><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`});
   return out}
 async function loadDetails(r){
@@ -765,10 +765,10 @@ function setSpin(on){spinning=on;document.querySelectorAll('#dockDisc .disc,#npD
 async function renderNP(r){
   document.documentElement.style.setProperty('--tint',r.coloured?hexA(r.look.cols[0],.55):'rgba(40,52,66,.8)');
   $('#npTitle').textContent=r.title;$('#npBy').textContent=`${r.artist} · ${r.year}`;
-  $('#npVinyl').innerHTML=r.coloured?`<i style="--c:${r.look.cols[0]}"></i>${esc(r.look.name)}`:'';
+  $('#npVinyl').innerHTML='';
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));drawDisc(0);
-  SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t);markTrack();
+  SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t,true);markTrack();
 }
 function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';pollConnect()}
 function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
