@@ -1106,6 +1106,10 @@
   "url": "https://music.apple.com/ca/album/random-access-memories/617154241?uo=4",
   "n": "Random Access Memories"
  },
+ "27104781": {
+  "searched": true,
+  "v2": 1
+ },
  "27261024": {
   "searched": true,
   "v2": 1
@@ -1119,6 +1123,11 @@
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/94/f1/58/94f15833-68dd-dbed-ca9f-579db4f0b336/075679690234.jpg/600x600bb.jpg",
   "url": "https://music.apple.com/ca/album/the-age-of-pleasure/1691910731?uo=4",
   "n": "The Age of Pleasure"
+ },
+ "27337692": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/7f/17/c4/7f17c417-afed-467c-c19c-b1a82ad672f2/093624876618.jpg/600x600bb.jpg",
+  "url": "https://music.apple.com/ca/album/%24oul-%24old-%24eparately/1643030467?uo=4",
+  "n": "$oul $old $eparately"
  },
  "27411798": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/da/52/41/da52415b-d0ac-d61f-422c-e84bf5ef8162/20UMGIM66000.rgb.jpg/600x600bb.jpg",
@@ -1330,6 +1339,10 @@
   "searched": true,
   "v2": 1
  },
+ "32370375": {
+  "searched": true,
+  "v2": 1
+ },
  "32800803": {
   "searched": true,
   "v2": 1
@@ -1473,6 +1486,10 @@
   "url": "https://music.apple.com/ca/album/united/696669435?uo=4",
   "n": "United"
  },
+ "37257321": {
+  "url": "https://music.apple.com/ca/album/its-been-awful/1893464553?uo=4",
+  "n": "IT'S BEEN AWFUL"
+ },
  "37545777": {
   "searched": true,
   "v2": 1
@@ -1499,6 +1516,11 @@
  "37952025": {
   "searched": true,
   "v2": 1
+ },
+ "37963122": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/01/9d/49/019d49b6-3d14-26d8-4d1f-10eb00767f3f/64436.jpg/600x600bb.jpg",
+  "url": "https://music.apple.com/ca/album/glera/1887949801?uo=4",
+  "n": "Glera"
  },
  "38021151": {
   "searched": true,
