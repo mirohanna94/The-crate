@@ -1,7 +1,10 @@
 name: Refresh from Discogs and deploy
 
-# Runs only when you press "Run workflow" on the Actions tab.
+# Runs every night, and whenever you press "Run workflow" on the Actions tab.
+# The nightly run only rebuilds and republishes the site when something changed on Discogs.
 on:
+  schedule:
+    - cron: '43 7 * * *'   # 2:43am Toronto time in winter, 3:43am in summer
   workflow_dispatch:
     inputs:
       refresh:
@@ -22,6 +25,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      publish: ${{ steps.decide.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,8 +34,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Refresh data from Discogs, MusicBrainz and Apple
-        if: ${{ inputs.refresh }}
+      - name: Refresh data from Discogs, MusicBrainz, Apple and Spotify
+        if: ${{ github.event_name == 'schedule' || inputs.refresh }}
         env:
           DISCOGS_USER: mirohanna94
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
@@ -39,26 +44,47 @@ jobs:
         run: node scripts/refresh.mjs
 
       - name: Save refreshed data to the repo
-        if: ${{ inputs.refresh }}
+        id: save
+        if: ${{ github.event_name == 'schedule' || inputs.refresh }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data
-          if git diff --cached --quiet; then echo "No data changes."; else git commit -m "Refresh collection data" && git push; fi
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Refresh collection data" && git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decide whether to publish
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.save.outputs.changed }}" != "true" ]; then
+            echo "Nothing new on Discogs; leaving the site as it is."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build the site
+        if: ${{ steps.decide.outputs.publish == 'true' }}
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
         run: node scripts/build.mjs
 
       - uses: actions/configure-pages@v5
+        if: ${{ steps.decide.outputs.publish == 'true' }}
 
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ steps.decide.outputs.publish == 'true' }}
         with:
           path: site
 
   deploy:
     needs: build
+    if: ${{ needs.build.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

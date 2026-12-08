@@ -11,7 +11,7 @@ A browsable catalogue of my vinyl collection on Discogs ([mirohanna94](https://w
 
 ## Updating the site
 
-Go to **Actions → Refresh from Discogs and deploy → Run workflow**. The run:
+It refreshes by itself every night at about 3am Toronto time, and only republishes the site when something changed on Discogs. To refresh right away, use the small Refresh from Discogs link at the bottom of the site, or go to **Actions → Refresh from Discogs and deploy → Run workflow**. A run:
 
 1. reads the collection from Discogs;
 2. looks up details for any records it hasn't seen before (genres, original year, the artist's home town, a sharp cover);
