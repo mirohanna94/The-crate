@@ -62,7 +62,7 @@ const rows = collection.map(r => {
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
 const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
 
-const data = 'const RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nconst PLACES=' + JSON.stringify(PLACES) + ';';
+const data = 'const BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nconst RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nconst PLACES=' + JSON.stringify(PLACES) + ';';
 const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('/*__DATA__*/', () => data).replace('__SPOTIFY_CLIENT_ID__', process.env.SPOTIFY_CLIENT_ID || '__SPOTIFY_CLIENT_ID__');
 fs.mkdirSync(root + 'site', { recursive: true });
 fs.writeFileSync(root + 'site/index.html', html);

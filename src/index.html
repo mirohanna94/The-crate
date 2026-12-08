@@ -124,7 +124,17 @@ body:not(.v-shelf) .filters{display:none}
 .cf-ctrl input[type=range]{flex:1;accent-color:var(--acc);height:44px}
 .ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:grid;place-items:center;flex:none}
 .ib:hover{border-color:var(--mute)}
-.cf-sort{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
+.cf-sort{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:14px}
+.seg{position:relative;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;isolation:isolate}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--mute);font-weight:700;font-stretch:108%;font-size:14px;padding:0 14px;height:36px;border-radius:999px;cursor:pointer;transition:color .25s}
+.seg button[aria-pressed=true]{color:#16100e}
+.seg .puck{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--acc);box-shadow:0 4px 14px rgba(255,90,54,.35);transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
+.cf-hint{position:absolute;left:50%;top:38%;z-index:200;transform:translate(-50%,-50%) scale(.9);font-size:clamp(56px,9vw,96px);font-weight:900;font-stretch:125%;color:var(--ink);text-shadow:0 8px 30px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.cf-hint.on{opacity:.92;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:480px){.seg button{padding:0 9px;font-size:13px}}
+.foot{display:flex;justify-content:center;gap:10px;padding:26px 0 8px;font-size:12px;color:var(--mute);opacity:.6}
+.ghk{max-width:420px;margin:0 auto 10px;font-size:13px;color:var(--mute)}.ghk div{display:flex;gap:8px;margin-top:6px}.ghk input{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px}
+.foot a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:5px}.foot a:hover{color:var(--ink);opacity:1}
 .btn{height:44px;border-radius:22px;border:0;background:var(--acc);color:#16100e;font-weight:800;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 </style>
@@ -137,7 +147,7 @@ body:not(.v-shelf) .filters{display:none}
     <input type="range" id="cfr" min="0" value="0" aria-label="Scrub through records">
     <button class="ib" id="cfnext" aria-label="Next record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
-  <div class="cf-sort">Order <select id="sort" aria-label="Cover flow order"><option value="added">Recently added</option><option value="artist">Artist A–Z</option><option value="year">Original year</option><option value="genre">Genre</option><option value="place">Home city</option></select><button class="ib" id="shuffle" aria-label="Jump to a random record" title="Random record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
+  <div class="cf-sort"><div class="seg" id="seg" role="group" aria-label="Order"><span class="puck"></span><button data-sort="artist" aria-pressed="true">A–Z</button><button data-sort="year" aria-pressed="false">Year</button><button data-sort="genre" aria-pressed="false">Genre</button><button data-sort="place" aria-pressed="false">Place</button><button data-sort="added" aria-pressed="false">Newest</button></div><button class="ib" id="shuffle" aria-label="Jump to a random record" title="Random record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
 </section>
 
 <style>
@@ -230,6 +240,7 @@ body:not(.v-shelf) .filters{display:none}
 .cv small{display:block;font-size:12px;color:var(--acc);margin-top:2px}
 .lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
 </style>
+<footer class="foot" id="foot"></footer>
 </main>
 
 <style>
@@ -469,8 +480,9 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c
 
 /* ---------- cover flow ---------- */
 let FL=[],fi=0;const cf=$('#cf');
+let SORT=store.get('sort')||'artist';
 const sorters={added:(a,b)=>a.added-b.added,artist:(a,b)=>a.sortName.localeCompare(b.sortName,undefined,{sensitivity:'base'})||a.year-b.year,year:(a,b)=>a.year-b.year||a.artist.localeCompare(b.artist),genre:(a,b)=>GEN[a.g][0].localeCompare(GEN[b.g][0])||a.artist.localeCompare(b.artist),place:(a,b)=>(a.country+a.city).localeCompare(b.country+b.city)};
-function buildFlow(){const cur=FL[fi];FL=filtered().sort(sorters[$('#sort').value]);fi=Math.max(0,FL.indexOf(cur));$('#cfr').max=Math.max(0,FL.length-1);drawFlow()}
+function buildFlow(){const cur=FL[fi];FL=filtered().sort(sorters[SORT]);fi=Math.max(0,FL.indexOf(cur));$('#cfr').max=Math.max(0,FL.length-1);drawFlow()}
 function drawFlow(){
   if(!FL.length){cf.innerHTML='<p class="empty">No records match these filters.</p>';$('#cfcap').innerHTML='';return}
   const W=Math.min(250,Math.max(150,cf.clientWidth*.5));cf.style.setProperty('--w',W+'px');cf.style.height=Math.round(W*1.42+30)+'px';
@@ -480,13 +492,21 @@ function drawFlow(){
     const s=Math.sign(d),a=Math.abs(d);
     n.style.transform=d===0?'translateZ(90px)':`translateX(${s*(W*.62+(a-1)*W*.24)}px) translateZ(${-a*24-40}px) rotateY(${-s*62}deg)`;
     n.style.zIndex=100-a;n.style.filter=a>5?`brightness(${1-(a-5)*.15})`:'';n.classList.toggle('mid',d===0);n.dataset.i=i}
-  keep.forEach(n=>n.remove());
+  keep.forEach(n=>n.remove());if($('#cfHint')&&$('#cfHint').parentNode!==cf)cf.appendChild($('#cfHint'));
   const r=FL[fi];$('#cfr').value=fi;
   $('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)} · ${r.year}</p><div class="meta"><button class="btn ghost" data-play="${r.id}" style="height:34px;padding:0 16px;font-size:14px">▶ Play</button></div>`;
 }
 let upT;
 function go(i){fi=Math.max(0,Math.min(FL.length-1,i));drawFlow()}
-$('#cfprev').onclick=()=>go(fi-1);$('#cfnext').onclick=()=>go(fi+1);$('#cfr').oninput=e=>go(+e.target.value);$('#sort').onchange=buildFlow;
+$('#cfprev').onclick=()=>go(fi-1);$('#cfnext').onclick=()=>go(fi+1);$('#cfr').oninput=e=>{go(+e.target.value);hint()};
+function placePuck(){const b=$('#seg [aria-pressed=true]'),p=$('#seg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
+$('#seg').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b||b.dataset.sort===SORT)return;SORT=b.dataset.sort;store.set('sort',SORT);
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));placePuck();const keep=FL[fi];buildFlow();go(0);hint(true)};
+addEventListener('resize',placePuck);
+// While scrubbing, flash where you are: the letter, year, genre or country.
+const hintKey=r=>SORT==='artist'?(r.sortName[0]||'').toUpperCase().replace(/[^A-Z]/,'#'):SORT==='year'?String(r.year):SORT==='genre'?GEN[r.g][0]:SORT==='place'?(r.country||'Various'):'';
+let hintT;function hint(force){const r=FL[fi];if(!r)return;const k=hintKey(r);if(!k)return;let h=$('#cfHint');if(!h){h=document.createElement('div');h.id='cfHint';h.className='cf-hint';cf.appendChild(h)}
+  h.textContent=k;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),force?900:650)}
 $('#shuffle').onclick=()=>go(Math.floor(Math.random()*FL.length));
 cf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(fi-1);e.preventDefault()}if(e.key==='ArrowRight'){go(fi+1);e.preventDefault()}if(e.key==='Enter'&&FL[fi])openRec(FL[fi].id)});
 let wAcc=0;cf.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!e.shiftKey&&Math.abs(e.deltaY)<4)return;e.preventDefault();wAcc+=d;if(Math.abs(wAcc)>60){go(fi+Math.sign(wAcc));wAcc=0}},{passive:false});
@@ -628,7 +648,7 @@ function buildColours(){
 
 /* ---------- views ---------- */
 let view='flow';const builders={flow:buildFlow,shelf:buildShelf,map:buildMap,timeline:buildTimeline,colours:buildColours};
-function show(v){if(v==='colours'){$('#groupBy').value='colour';v='shelf'}if(!builders[v])v='flow';view=v;document.body.className='v-'+v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+function show(v){if(v==='colours'){$('#groupBy').value='colour';v='shelf'}if(!builders[v])v='flow';view=v;document.body.className='v-'+v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(v==='flow')requestAnimationFrame(placePuck);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 function render(){builders[view]()}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -860,7 +880,21 @@ initSDK();
 
 /* go */
 $('#dockDisc').innerHTML=disc({id:1,img:'',look:{kind:'black',cols:['#121212']}});
-render();show(location.hash.slice(1)||'flow');
+{const d=typeof BUILT!=='undefined'?new Date(BUILT):null;$('#foot').innerHTML=`${d?`<span>Updated ${d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span><span>·</span>`:''}<a href="#" id="refresh"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg><span>Refresh from Discogs</span></a>`}
+/* Refresh from Discogs: starts the GitHub workflow with a key kept only in this browser. */
+{const GH='https://api.github.com/repos/mirohanna94/The-crate/actions',WF=GH+'/workflows/refresh-and-deploy.yml',lab=()=>$('#refresh span');
+  const ask=()=>{if($('#ghk'))return;$('#foot').insertAdjacentHTML('afterend',`<form class="ghk" id="ghk"><label for="ghi">Paste your GitHub key to refresh from here. It stays in this browser only.</label><div><input id="ghi" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn ghost">Save</button></div></form>`);
+    $('#ghk').onsubmit=e=>{e.preventDefault();const v=$('#ghi').value.trim();if(!v)return;store.set('gh',v);$('#ghk').remove();go()}};
+  const watch=async(since)=>{for(let i=0;i<120;i++){await wait(15000);try{const r=await fetch(GH+'/runs?per_page=1&event=workflow_dispatch',{headers:{Authorization:'Bearer '+store.get('gh')}}).then(x=>x.json());const run=r.workflow_runs?.[0];
+      if(run&&new Date(run.created_at)>=since-60000&&run.status==='completed'){lab().textContent=run.conclusion==='success'?'Refreshed. Reloading…':'Refresh failed. Check GitHub';if(run.conclusion==='success')setTimeout(()=>location.reload(),2500);return}}catch(e){}}};
+  async function go(){const k=store.get('gh');if(!k)return ask();lab().textContent='Starting…';const t0=Date.now();
+    const r=await fetch(WF+'/dispatches',{method:'POST',headers:{Authorization:'Bearer '+k,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main',inputs:{refresh:'true'}})}).catch(()=>null);
+    if(r&&r.status===204){lab().textContent='Refreshing… a few minutes';watch(t0)}
+    else if(r&&(r.status===401||r.status===403||r.status===404)){store.set('gh',null);lab().textContent='Key didn\'t work. Tap to try another';}
+    else lab().textContent='Couldn\'t reach GitHub. Tap to retry'}
+  $('#refresh').onclick=e=>{e.preventDefault();go()}}
+document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===SORT));
+render();show(location.hash.slice(1)||'flow');requestAnimationFrame(placePuck);
 }
 </script>
 </body>
