@@ -22193,6 +22193,191 @@
    }
   ]
  },
+ "7541773": {
+  "v2": 1,
+  "title": "Exodus",
+  "artists": [
+   {
+    "name": "Bob Marley & The Wailers",
+    "anv": ""
+   }
+  ],
+  "year": 2015,
+  "released": "2015",
+  "country": "Europe",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "1",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Reissue",
+     "Remastered"
+    ],
+    "text": "180 Gram"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Island Records"
+   }
+  ],
+  "genres": [
+   "Reggae"
+  ],
+  "styles": [
+   "Roots Reggae",
+   "Reggae"
+  ],
+  "master_id": 65858,
+  "thumb": "https://i.discogs.com/3zBw9o8wzsIy5KgSacHmlDFvxfmiql5IXfTeYAaznhE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1NDE3/NzMtMTU2Nzc3MDc2/OC00NDExLmpwZWc.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/zGx2F_pqyPU_oBYMYU7B7JkUL6xwNk8SU3mpvVc9FiA/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1NDE3/NzMtMTU2Nzc3MDc2/OC00NDExLmpwZWc.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Judy Mowatt",
+    "role": "Backing Vocals"
+   },
+   {
+    "name": "Marcia Griffiths",
+    "role": "Backing Vocals"
+   },
+   {
+    "name": "Rita Marley",
+    "role": "Backing Vocals"
+   },
+   {
+    "name": "Carlton Barrett",
+    "role": "Drums, Percussion"
+   },
+   {
+    "name": "Guy Bidmead",
+    "role": "Engineer [Assistant]"
+   },
+   {
+    "name": "Terry Barham",
+    "role": "Engineer [Assistant]"
+   },
+   {
+    "name": "Karl Pitterson",
+    "role": "Engineer, Mixed By"
+   },
+   {
+    "name": "Junior Marvin",
+    "role": "Guitar"
+   },
+   {
+    "name": "Aston \"Familyman\" Barrett",
+    "role": "Guitar, Bass [Fender], Percussion"
+   },
+   {
+    "name": "Tyrone Downie",
+    "role": "Keyboards, Percussion, Backing Vocals"
+   },
+   {
+    "name": "IS",
+    "role": "Lacquer Cut By"
+   },
+   {
+    "name": "Julian (Junior) Marvin",
+    "role": "Lead Guitar"
+   },
+   {
+    "name": "Aston Barrett",
+    "role": "Mixed By"
+   },
+   {
+    "name": "Chris Blackwell",
+    "role": "Mixed By"
+   },
+   {
+    "name": "Alvin \"Seeco\" Patterson",
+    "role": "Percussion"
+   },
+   {
+    "name": "Adrian Boot",
+    "role": "Photography By"
+   },
+   {
+    "name": "Neville Garrick",
+    "role": "Photography By, Cover [Design, Graphics]"
+   },
+   {
+    "name": "Bob Marley & The Wailers",
+    "role": "Producer"
+   },
+   {
+    "name": "Bob Marley",
+    "role": "Rhythm Guitar, Percussion, Lead Vocals, Acoustic Guitar"
+   },
+   {
+    "name": "Marley",
+    "role": "Written-By"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Natural Mystic",
+    "duration": "3:31"
+   },
+   {
+    "position": "A2",
+    "title": "So Much Things To Say",
+    "duration": "3:08"
+   },
+   {
+    "position": "A3",
+    "title": "Guiltiness",
+    "duration": "3:20"
+   },
+   {
+    "position": "A4",
+    "title": "The Heathen",
+    "duration": "2:32"
+   },
+   {
+    "position": "A5",
+    "title": "Exodus",
+    "duration": "7:35"
+   },
+   {
+    "position": "B1",
+    "title": "Jamming",
+    "duration": "3:31"
+   },
+   {
+    "position": "B2",
+    "title": "Waiting In Vain",
+    "duration": "4:16"
+   },
+   {
+    "position": "B3",
+    "title": "Turn Your Lights Down Low",
+    "duration": "3:40"
+   },
+   {
+    "position": "B4",
+    "title": "Three Little Birds",
+    "duration": "3:03"
+   },
+   {
+    "position": "B5",
+    "title": "One Love / People Get Ready",
+    "duration": "2:51",
+    "extraartists": [
+     {
+      "name": "Mayfield",
+      "role": "Written-By"
+     }
+    ]
+   }
+  ]
+ },
  "7837449": {
   "v2": 1,
   "title": "Doris",
@@ -49899,6 +50084,754 @@
      {
       "name": "Qacung",
       "role": "Featuring"
+     }
+    ]
+   }
+  ]
+ },
+ "18548272": {
+  "v2": 1,
+  "title": "Buena Vista Social Club",
+  "artists": [
+   {
+    "name": "Buena Vista Social Club",
+    "anv": ""
+   }
+  ],
+  "year": 2020,
+  "released": "2020",
+  "country": "Europe",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Reissue",
+     "Stereo"
+    ],
+    "text": "Gatefold, 180g, Booklet"
+   }
+  ],
+  "labels": [
+   {
+    "name": "World Circuit"
+   }
+  ],
+  "genres": [
+   "Latin"
+  ],
+  "styles": [
+   "Afro-Cuban",
+   "Son",
+   "Danzon",
+   "Bolero",
+   "Trova",
+   "Guajira",
+   "Ballad"
+  ],
+  "master_id": 64210,
+  "thumb": "https://i.discogs.com/wDec2C9Myv3PPEnsZ-HswjSFwh6n0DA4SJxMNmvokVY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NTQ4/MjcyLTE2MTk5MDQw/NDQtODE2OC5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/jQHuwsXKEWaJjMKJOt2bn19sxXhbffdw13ltypXTFOY/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NTQ4/MjcyLTE2MTk5MDQw/NDQtODE2OC5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Iwant Design",
+    "role": "Adapted By [Adapted For Vinyl By]"
+   },
+   {
+    "name": "Juan de Marcos González",
+    "role": "Consultant [A & R Consultant], A&R [A & R Consultant]"
+   },
+   {
+    "name": "The Team",
+    "role": "Design"
+   },
+   {
+    "name": "Nick Gold",
+    "role": "Executive-Producer"
+   },
+   {
+    "name": "BG",
+    "role": "Lacquer Cut By"
+   },
+   {
+    "name": "Ry Cooder",
+    "role": "Liner Notes"
+   },
+   {
+    "name": "Bernie Grundman",
+    "role": "Mastered By"
+   },
+   {
+    "name": "Susan Titelman",
+    "role": "Photography By"
+   },
+   {
+    "name": "Ry Cooder",
+    "role": "Producer [Produced By]"
+   },
+   {
+    "name": "Larry Hirsch",
+    "role": "Recorded By [Additional Recording]"
+   },
+   {
+    "name": "Jerry Boys",
+    "role": "Recorded By, Mixed By"
+   },
+   {
+    "name": "Nick Gold",
+    "role": "Sleeve Notes"
+   },
+   {
+    "name": "Nigel Williamson",
+    "role": "Sleeve Notes"
+   },
+   {
+    "name": "Juan de Marcos González",
+    "role": "Transcription By [Song Transcriptions By]"
+   },
+   {
+    "name": "María Rodríguez",
+    "role": "Transcription By [Song Transcriptions By]"
+   },
+   {
+    "name": "Francesca Clarke",
+    "role": "Translated By"
+   },
+   {
+    "name": "Jenny Adlington",
+    "role": "Translated By"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Chan Chan",
+    "duration": "4:16",
+    "extraartists": [
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Backing Vocals, Congas"
+     },
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Carlos González",
+      "role": "Bongos"
+     },
+     {
+      "name": "Francisco Repilado",
+      "role": "Composed By"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Alberto 'Virgilio' Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Udu [Udu Drum]"
+     },
+     {
+      "name": "Eliades Ochoa",
+      "role": "Vocals, Guitar"
+     }
+    ]
+   },
+   {
+    "position": "A2",
+    "title": "De Camino A La Vereda",
+    "duration": "5:03",
+    "extraartists": [
+     {
+      "name": "Alberto Valdés",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Juan de Marcos González",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Luis Barzaga",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Manuel 'Puntillita' Licea",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Composed By"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Goblet Drum [Dumbek]"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Guitar"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar, Mbira"
+     },
+     {
+      "name": "Barbarito Torres",
+      "role": "Lute [Laoud]"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Vocals"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "El Cuarto De Tula",
+    "duration": "7:27",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Carlos González",
+      "role": "Bongos, Cowbell"
+     },
+     {
+      "name": "Sergio Siaba",
+      "role": "Composed By"
+     },
+     {
+      "name": "Juan de Marcos González",
+      "role": "Conductor"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Goblet Drum [Dumbek], Congas"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Lead Vocals"
+     },
+     {
+      "name": "Manuel 'Puntillita' Licea",
+      "role": "Lead Vocals"
+     },
+     {
+      "name": "Eliades Ochoa",
+      "role": "Lead Vocals, Guitar"
+     },
+     {
+      "name": "Barbarito Torres",
+      "role": "Lute [Laoud]"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas, Vocals [Chorus Vocals]"
+     },
+     {
+      "name": "Julienne Oviedo Sánchez",
+      "role": "Timbales"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Luis Barzaga",
+      "role": "Vocals [Chorus Vocals]"
+     }
+    ]
+   },
+   {
+    "position": "B1",
+    "title": "Pueblo Nuevo",
+    "duration": "6:05",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Israel López",
+      "role": "Composed By"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Congas"
+     },
+     {
+      "name": "Lázaro Villa",
+      "role": "Guiro"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Udu [Udu Drum]"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Dos Gardenias",
+    "duration": "3:02",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Isolina Carillo",
+      "role": "Composed By"
+     },
+     {
+      "name": "Lázaro Villa",
+      "role": "Congas"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Udu [Udu Drum]"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Vocals"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "¿Y Tú Qué Has Hecho?",
+    "duration": "3:13",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Claves"
+     },
+     {
+      "name": "Eusebio Delfín",
+      "role": "Composed By"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Goblet Drum [Dumbek]"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Vocals, Guitar"
+     }
+    ]
+   },
+   {
+    "position": "C1",
+    "title": "Veinte Años",
+    "duration": "3:29",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "María Teresa Vera",
+      "role": "Composed By"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Goblet Drum [Dumbek]"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Barbarito Torres",
+      "role": "Lute [Laoud]"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Omara Portuondo",
+      "role": "Vocals"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Vocals, Guitar"
+     }
+    ]
+   },
+   {
+    "position": "C2",
+    "title": "El Carretero",
+    "duration": "3:28",
+    "extraartists": [
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Guillermo Portabales",
+      "role": "Composed By"
+     },
+     {
+      "name": "Juan de Marcos González",
+      "role": "Guiro, Backing Vocals"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Oud, Bolon, Mbira, Musician [Floor Slide], Percussion"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Udu [Udu Drum]"
+     },
+     {
+      "name": "Eliades Ochoa",
+      "role": "Vocals, Guitar"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "Candela",
+    "duration": "5:27",
+    "extraartists": [
+     {
+      "name": "Ry Cooder",
+      "role": "Acoustic Guitar, Electric Guitar [Electric Slide Guitar], Slide Guitar [Electric Slide Guitar]"
+     },
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Carlos González",
+      "role": "Bongos, Cowbell"
+     },
+     {
+      "name": "Faustino Oramas",
+      "role": "Composed By"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Goblet Drum [Dumbek]"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas, Vocals [Chorus Vocal]"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Vocals"
+     },
+     {
+      "name": "Luis Barzaga",
+      "role": "Vocals [Chorus Vocals]"
+     },
+     {
+      "name": "Manuel 'Puntillita' Licea",
+      "role": "Vocals [Chorus Vocals]"
+     },
+     {
+      "name": "Juan de Marcos González",
+      "role": "Vocals [Chorus Vocals], Conductor"
+     },
+     {
+      "name": "Eliades Ochoa",
+      "role": "Vocals, Guitar"
+     }
+    ]
+   },
+   {
+    "position": "C4",
+    "title": "Amor De Loca Juventud",
+    "duration": "3:21",
+    "extraartists": [
+     {
+      "name": "Salvador Repilado Labrada",
+      "role": "Bass"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Bongos"
+     },
+     {
+      "name": "Rafael Ortiz",
+      "role": "Composed By"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Goblet Drum [Dumbek]"
+     },
+     {
+      "name": "Benito Suárez Magana",
+      "role": "Guitar"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Slide Guitar"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Vocals, Guitar"
+     },
+     {
+      "name": "Julio Alberto Fernández",
+      "role": "Vocals, Maracas"
+     }
+    ]
+   },
+   {
+    "position": "D1",
+    "title": "Orgullecida",
+    "duration": "3:18",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Eliseo Silveira",
+      "role": "Composed By"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Drums, Goblet Drum [Dumbek]"
+     },
+     {
+      "name": "Eliades Ochoa",
+      "role": "Guitar"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Barbarito Torres",
+      "role": "Lute [Laoud]"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Manuel 'Guajiro' Mirabal",
+      "role": "Trumpet"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Vocals, Guitar"
+     }
+    ]
+   },
+   {
+    "position": "D2",
+    "title": "Murmullo",
+    "duration": "3:50",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Electo Rosell 'Chepín'",
+      "role": "Composed By"
+     },
+     {
+      "name": "Lázaro Villa",
+      "role": "Congas"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Udu [Udu Drum]"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Vocals"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "Buena Vista Social Club",
+    "duration": "4:50",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Claves"
+     },
+     {
+      "name": "Israel López",
+      "role": "Composed By"
+     },
+     {
+      "name": "Manuel 'Puntillita' Licea",
+      "role": "Congas"
+     },
+     {
+      "name": "Lázaro Villa",
+      "role": "Guiro"
+     },
+     {
+      "name": "Ry Cooder",
+      "role": "Guitar"
+     },
+     {
+      "name": "Alberto Valdés",
+      "role": "Maracas"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Joachim Cooder",
+      "role": "Udu [Udu Drum]"
+     }
+    ]
+   },
+   {
+    "position": "D4",
+    "title": "La Bayamesa",
+    "duration": "2:54",
+    "extraartists": [
+     {
+      "name": "Orlando 'Cachaíto' López",
+      "role": "Bass"
+     },
+     {
+      "name": "Sindo Garay",
+      "role": "Composed By"
+     },
+     {
+      "name": "Compay Segundo",
+      "role": "Guitar, Vocals"
+     },
+     {
+      "name": "Rubén González",
+      "role": "Piano"
+     },
+     {
+      "name": "Ibrahim Ferrer",
+      "role": "Vocals"
+     },
+     {
+      "name": "Manuel 'Puntillita' Licea",
+      "role": "Vocals"
      }
     ]
    }
