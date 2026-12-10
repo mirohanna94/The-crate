@@ -98763,6 +98763,161 @@
    }
   ]
  },
+ "37064277": {
+  "v2": 1,
+  "title": "The Art Of Acceptance",
+  "artists": [
+   {
+    "name": "Protoje",
+    "anv": ""
+   }
+  ],
+  "year": 2026,
+  "released": "2026-04-17",
+  "country": "France",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album"
+    ],
+    "text": "Gatefold"
+   }
+  ],
+  "labels": [
+   {
+    "name": "In.Digg.Nation Collective"
+   }
+  ],
+  "genres": [
+   "Reggae"
+  ],
+  "styles": [
+   "Roots Reggae"
+  ],
+  "master_id": 4195386,
+  "thumb": "https://i.discogs.com/SamLN6Xwf7I6L6cHbOSeovjr7bHXfpb41ZTQ7RODT6Q/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MDY0/Mjc3LTE3NzYxNzQ5/NzAtNzIyNi5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/Pq2noNUWz7haSwE3v7aGy5J9XncZKtMLHyQp0KEHano/rs:fit/g:sm/q:90/h:581/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MDY0/Mjc3LTE3NzYxNzQ5/NzAtNzIyNi5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Something I Said ",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "Sword & Shield",
+    "duration": ""
+   },
+   {
+    "position": "A3",
+    "title": "Ting Loud",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Masicka",
+      "role": "Featuring"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "Big 45",
+    "duration": ""
+   },
+   {
+    "position": "B1",
+    "title": "Goddess",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Shenseea",
+      "role": "Featuring"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Feel It",
+    "duration": ""
+   },
+   {
+    "position": "B3",
+    "title": "At We Feet",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Damian Marley",
+      "role": "Featuring"
+     }
+    ]
+   },
+   {
+    "position": "B4",
+    "title": "The Locusts",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Pressure",
+      "role": "Featuring"
+     }
+    ]
+   },
+   {
+    "position": "C1",
+    "title": "Reference",
+    "duration": ""
+   },
+   {
+    "position": "C2",
+    "title": "1000 Lashes ",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Stephen Marley",
+      "role": "Featuring"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "In Your Corner",
+    "duration": ""
+   },
+   {
+    "position": "C4",
+    "title": "Love Overflow",
+    "duration": ""
+   },
+   {
+    "position": "D1",
+    "title": "Ten Times Around The Sun",
+    "duration": ""
+   },
+   {
+    "position": "D2",
+    "title": "Big 45 (Tippy I Dub)",
+    "duration": ""
+   },
+   {
+    "position": "D3",
+    "title": "Goddess (Tippy I Dub)",
+    "duration": ""
+   },
+   {
+    "position": "D4",
+    "title": "At We Feet (Tippy I Dub)",
+    "duration": ""
+   }
+  ]
+ },
  "37099245": {
   "v2": 1,
   "title": "Alphabetical",
