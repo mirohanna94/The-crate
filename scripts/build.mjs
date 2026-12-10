@@ -1,5 +1,6 @@
 // Build site/index.html from src/index.html and the data in data/.
 import fs from 'node:fs';
+import { songKey } from './genius-key.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(root + 'data/' + f, 'utf8')); } catch { return d; } };
@@ -11,6 +12,7 @@ const apple = read('cache/apple.json', {});
 const places = read('cache/places.json', {});
 const spotify = read('cache/spotify.json', {});
 const spAlbums = read('cache/spotify-albums.json', {});
+const genius = read('cache/genius.json', {});
 
 // Discogs genres and styles -> the page's genre groups
 function group(b) {
@@ -88,6 +90,9 @@ for (const row of rows) {
     }
   }
   else if (b?.tracklist?.length) d.t = b.tracklist.map(t => [t.position, t.title, t.duration || '', null]);
+  // Genius song id per track (5th field): a number, -1 for an instrumental, absent if not found.
+  const gArtist = (a => { const m = a.match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; })(String(row[2]).split(' / ')[0]);
+  if (d.t && gArtist !== 'Various') d.t.forEach(t => { const g = genius[songKey(gArtist, t[1])]; if (g) t[4] = g; });
   const roles = new Map();
   const add = (role, name, where) => { for (const r of String(role).split(',').map(roleClean).filter(Boolean)) { if (!roles.has(r)) roles.set(r, new Map()); const m = roles.get(r); m.set(name, [...new Set([...(m.get(name) || []), ...(where ? [where] : [])])]); } };
   (b?.extraartists || []).forEach(a => add(a.role, a.name, a.tracks || ''));

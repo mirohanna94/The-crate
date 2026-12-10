@@ -10,6 +10,7 @@
 // Hand edits in data/overrides.json always win at build time.
 
 import fs from 'node:fs';
+import { songKey, songTitle, norm as gnorm } from './genius-key.mjs';
 
 const USER = process.env.DISCOGS_USER || 'mirohanna94';
 const TOKEN = process.env.DISCOGS_TOKEN || '';
@@ -28,7 +29,8 @@ const masters = read('cache/masters.json', {});   // master id -> original year
 const apple = read('cache/apple.json', {});       // release id -> { art, url } or {}
 const places = read('cache/places.json', {});     // artist -> [city, country, lat, lon, 0] or null
 const spotify = read('cache/spotify.json', {});   // release id -> Spotify album id, or '' if no match
-const spAlbums = read('cache/spotify-albums.json', {}); // Spotify album id -> { d: date, l: label, t: [[disc, no, name, ms, track id]] }
+const spAlbums = read('cache/spotify-albums.json', {});
+const genius = read('cache/genius.json', {});     // artist|song -> Genius song id, -1 if instrumental, 0 if not found // Spotify album id -> { d: date, l: label, t: [[disc, no, name, ms, track id]] }
 
 async function get(url, { json = true, headers = {}, tries = 4 } = {}) {
   for (let i = 0; i < tries; i++) {
@@ -262,6 +264,49 @@ if (SP_ID && SP_SECRET) {
 }
 log(`Spotify: ${linked} new album matches${left ? `, ${left} still to do (run again to continue)` : ''}`);
 
+
+/* ---------- 6. Genius song ids, for the Lyrics tab ---------- */
+// Only song ids are saved. The lyrics themselves are shown by Genius's own embed on the site.
+// About 4,000 songs, so the first fill is spread over a few runs (GENIUS_MINUTES each).
+const G_TOKEN = process.env.GENIUS_TOKEN;
+if (G_TOKEN) {
+  const until = Date.now() + (+process.env.GENIUS_MINUTES || 25) * 60000;
+  let found = 0, missed = 0, left = 0, stop = false;
+  const gs = async q => {
+    for (let i = 0; i < 4; i++) {
+      const res = await fetch('https://api.genius.com/search?q=' + encodeURIComponent(q), { headers: { Authorization: 'Bearer ' + G_TOKEN, 'User-Agent': UA } }).catch(() => null);
+      if (res?.status === 429) { await sleep(30000); continue; }
+      if (res?.status === 401 || res?.status === 403) { log('  Genius sign-in failed: check the GENIUS_TOKEN secret'); stop = true; return []; }
+      if (!res?.ok) { await sleep(3000); continue; }
+      return ((await res.json()).response?.hits || []).filter(h => h.type === 'song').map(h => h.result);
+    }
+    return [];
+  };
+  const wordsOk = (a, b) => { const A = gnorm(a), B = gnorm(b); return !!A && !!B && (A === B || A.includes(B) || B.includes(A)); };
+  for (const r0 of list) {
+    if (stop) break;
+    const r = { ...r0, ...overrides.releases?.[r0.id] };
+    const artist = latin(r.artist.split(' / ')[0]);
+    if (artist === 'Various') continue;
+    const al = spAlbums[overrides.spotify?.[r0.id] || spotify[r0.id]];
+    const titles = al?.t?.length ? al.t.map(t => t[2]) : (discogs[r0.id]?.tracklist || []).map(t => t.title);
+    for (const t of titles) {
+      const k = songKey(artist, t);
+      if (k in genius) continue;
+      if (Date.now() > until) { left++; continue; }
+      const song = songTitle(t), hits = await gs(`${song} ${artist}`);
+      if (stop) break;
+      const hit = hits.find(h => wordsOk(h.primary_artist?.name, artist) && wordsOk(songTitle(h.title), song))
+        || hits.find(h => wordsOk(h.artist_names, artist) && wordsOk(songTitle(h.title), song));
+      genius[k] = hit ? (hit.instrumental ? -1 : hit.id) : 0;
+      hit ? found++ : missed++;
+      if ((found + missed) % 100 === 0) write('cache/genius.json', genius);
+      await sleep(200);
+    }
+  }
+  log(`Genius: ${found} songs found, ${missed} not found${left ? `, ${left} still to do (next run continues)` : ''}`);
+}
+
 /* ---------- save ---------- */
 write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
 const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}) }));
@@ -272,4 +317,5 @@ write('cache/masters.json', masters);
 write('cache/apple.json', apple);
 write('cache/places.json', places);
 write('cache/spotify.json', spotify);
+write('cache/genius.json', genius);
 log('Saved.');

@@ -34,13 +34,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Refresh data from Discogs, MusicBrainz, Apple and Spotify
+      - name: Refresh data from Discogs, MusicBrainz, Apple, Spotify and Genius
         if: ${{ github.event_name == 'schedule' || inputs.refresh }}
         env:
           DISCOGS_USER: mirohanna94
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          GENIUS_TOKEN: ${{ secrets.GENIUS_TOKEN }}
         run: node scripts/refresh.mjs
 
       - name: Save refreshed data to the repo

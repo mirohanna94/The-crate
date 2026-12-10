@@ -60,3 +60,7 @@ Artists found automatically through MusicBrainz are saved in `data/cache/places.
 | `.github/workflows/` | The manual refresh-and-deploy workflow |
 
 To build locally, run `node scripts/build.mjs`, then open `site/index.html`.
+
+## Lyrics
+
+The player's **Lyrics** tab shows Genius's own lyrics embed for the song that's playing. Only Genius song ids are saved (in `data/cache/genius.json`), never the lyrics. To turn it on, add a `GENIUS_TOKEN` secret: create an API client at genius.com/api-clients, generate a client access token, and save it under Settings → Secrets and variables → Actions. The first fill covers about 4,000 songs, so it is spread over a few runs (25 minutes each, set by `GENIUS_MINUTES`).
