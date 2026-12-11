@@ -336,6 +336,7 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
 .npside{display:flex;flex-direction:column;min-height:0;max-height:100%}
 .npside h2{margin:0;font-size:clamp(26px,3.4vw,44px);line-height:1.05;font-weight:850;font-stretch:108%;text-wrap:balance}
 .npside .by{margin:6px 0 4px;color:var(--mute);font-size:18px}
+.npside .song{margin:2px 0 0;font-size:15px;color:var(--ink);opacity:.9;min-height:1.4em;display:flex;gap:8px;align-items:baseline}.npside .song em{font-style:normal;color:var(--acc);font-size:13px;font-weight:700}
 .npside .vn{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}.npside .vn i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .ctl{display:flex;align-items:center;gap:14px;margin:18px 0 10px}
 .ctl .big{width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer}
@@ -346,6 +347,14 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
 .npmsg .btn{margin-top:10px}
 .npmsg .devs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.npmsg .devs .btn{margin:0;height:40px;font-size:14px;text-decoration:none}.npmsg small{color:var(--mute)}
 .lseg{align-self:flex-start;margin-top:16px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}.lseg button{height:32px;font-size:13px;padding:0 16px}
+.lr{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(120% 90% at 30% 10%,var(--ltint,#1b2a38) 0%,transparent 60%),#07090b;color:var(--ink);overflow-y:auto;overflow-x:hidden}
+.lr[open]{inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;box-shadow:none;z-index:80;animation:npIn .3s cubic-bezier(.2,.7,.2,1)}.lr::backdrop{background:#07090b}
+.lrbar{display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 6px}.lrbar .ib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);flex:none}
+.lrrec{min-width:0;display:flex;flex-direction:column;line-height:1.25}.lrrec b{font-weight:800;font-stretch:108%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrrec span{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrnav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px);background:linear-gradient(#07090bf0 70%,#07090b00)}.lrnav .ib{width:42px;height:42px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);flex:none}.lrnav .ib:disabled{opacity:.3}
+.lrpick{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-stretch:108%;font-size:18px;text-align:center}.lrpick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrpick span em{font-style:normal;color:var(--acc);font-size:14px;margin-right:6px}.lrpick svg{flex:none;color:var(--mute)}
+.lrpick select{position:absolute;inset:0;opacity:0;width:100%;font-size:16px;cursor:pointer}
+.lrbody{max-width:680px;margin:0 auto;padding:4px max(4vw,16px) 60px;border:0!important;overflow:visible}.lrbody .lyhd{display:none}
 .lyr{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}.lyr[hidden]{display:none}
 .lyr .lyhd{margin:0 0 10px;font-size:13px;color:var(--mute)}.lyr .lyhd em{font-style:normal;margin-right:6px}
 .lyr iframe{color-scheme:dark;display:block;width:100%;height:120px;border:0;background:none;opacity:0;transition:opacity .3s}.lyr iframe.ok{opacity:1}
@@ -372,13 +381,16 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
   </div>
 </div>
 
+<dialog class="lr" id="lr" aria-label="Lyrics"><div class="lrbar"><button class="ib" id="lrX" aria-label="Close lyrics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button><div class="lrrec"><b id="lrAlb"></b><span id="lrArt"></span></div></div>
+  <div class="lrnav"><button class="ib" id="lrPrev" aria-label="Previous song"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg></button><label class="lrpick"><span id="lrSong"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg><select id="lrSel" aria-label="Choose a song"></select></label><button class="ib" id="lrNext" aria-label="Next song"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="lyr lrbody" id="lrBody"></div></dialog>
 <section class="np" id="np" hidden aria-label="Now playing">
   <div class="npbar"><button class="ib" id="npClose" aria-label="Close the full-screen player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button><span class="t">Now playing</span>
     <button class="ib" id="npFull" aria-label="Fill the screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="npmain">
     <div class="deck" id="deck"><div class="plat"></div><div id="npDisc"></div><svg class="gaps" id="npGaps" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="arm" id="npArm"></div></div>
     <div class="npside">
-      <h2 id="npTitle"></h2><p class="by" id="npBy"></p><div class="vn" id="npVinyl"></div>
+      <h2 id="npTitle"></h2><p class="by" id="npBy"></p><p class="song" id="npSong"></p><div class="vn" id="npVinyl"></div>
       <div class="ctl"><button class="ib" id="npPrev" aria-label="Previous track"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
         <button class="big" id="npPlay" aria-label="Play or pause"></button>
         <button class="ib" id="npNext" aria-label="Next track"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
@@ -666,7 +678,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
   const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
   dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv" style="--n:${r.nd||1}">${discs(r)}${cover(r)}</div><div id="cvpick"></div></div><div>
    <p class="by">${esc(r.artist)}</p><h2>${esc(r.title)}</h2><p class="yr">${r.year}</p>
-   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button></div>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
    <div id="trk"></div>
   </div></div>
   <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black'}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
@@ -684,7 +696,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
 }
 dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
 $('#scrim').onclick=()=>dlg.close();
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open&&!$('#lr').open)dlg.close()});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dockH',$('#dock').offsetHeight+'px')).observe($('#dock'));
 let DET=null;
 
@@ -710,7 +722,8 @@ async function loadDetails(r){
 function setCover(r,u){r.img=u;store.set('cover:'+r.id,u);const p=r.copies?0:0;
   document.querySelectorAll(`[data-id="${r.id}"] img, .cf-item[data-id="${r.id}"] img`).forEach(im=>{if(!im.closest('.cvp'))im.src=u});
   const sl=dlg.querySelector('.sleeve img');if(sl&&cur===r)sl.src=u}
-function markTrack(){document.querySelectorAll('.tl button').forEach(b=>b.classList.toggle('on',!!npTrack&&b.dataset.track===npTrack))}
+function markTrack(){document.querySelectorAll('.tl button').forEach(b=>b.classList.toggle('on',!!npTrack&&b.dataset.track===npTrack));
+  const x=np&&npTrack&&(DET?.[np.id]?.t||[]).find(y=>y[3]===npTrack),sg=$('#npSong');if(sg)sg.innerHTML=x?`<em>${esc(x[0])}</em><span>${esc(x[1])}</span>`:''}
 
 /* ---------- Apple lookup (high-res art + link) and Spotify ---------- */
 function jsonp(url){return new Promise((res,rej)=>{const cb='itcb'+Math.random().toString(36).slice(2),s=document.createElement('script');const done=()=>{clearTimeout(t);delete window[cb];s.remove()};const t=setTimeout(()=>{done();rej('timeout')},9000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej('err')};s.src=url+'&callback='+cb;document.head.appendChild(s)})}
@@ -795,10 +808,10 @@ async function renderNP(r){
   $('#npVinyl').innerHTML='';
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));drawDisc(0);
-  SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t,true);markTrack();lyrShown=null;setTab(LTAB);
+  SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t,true);markTrack();$('#npLyr')._k=null;setTab(LTAB);
 }
 // Lyrics tab: Genius's own embed, shown in a frame styled to match the player. Nothing is stored here.
-let LTAB=store.get('ltab')==='l'?'l':'t',lyrShown=null;
+let LTAB=store.get('ltab')==='l'?'l':'t';
 function npPuck(){const b=$('#npSeg [aria-pressed=true]'),p=$('#npSeg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
 function setTab(t){LTAB=t;store.set('ltab',t);$('#npSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));npPuck();$('#npTracks').hidden=t!=='t';$('#npLyr').hidden=t!=='l';showLyrics()}
 $('#npSeg').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
@@ -811,9 +824,11 @@ a{text-decoration:none!important;cursor:text}
 .sec:first-child{margin-top:0}
 [class*=footer]{margin-top:22px!important;font-size:12px!important;color:#7d848e!important}[class*=footer] a{cursor:pointer;text-decoration:underline!important}`;
 function lyrRow(){const t=DET?.[np?.id]?.t||[];return t.find(x=>npTrack&&x[3]===npTrack)||t.find(x=>x[3])||t[0]}
-function showLyrics(){if(!np||LTAB!=='l')return;const box=$('#npLyr'),x=lyrRow(),k=np.id+'|'+(x?x[0]+x[1]:'');if(k===lyrShown)return;lyrShown=k;
+function showLyrics(){if(!np||LTAB!=='l')return;const x=lyrRow();lyricsInto($('#npLyr'),np,x)}
+// Show one song's lyrics in a box. box._k remembers which song it holds, so a late answer for an old song is ignored.
+function lyricsInto(box,r,x){const k=r.id+'|'+(x?x[0]+x[1]:'');if(box._k===k)return;box._k=k;
   if(!x){box.innerHTML='<p class="lyno">No tracklist for this record</p>';return}
-  const head=`<p class="lyhd"><em>${esc(x[0])}</em>${esc(x[1])}</p>`,g=x[4],q=encodeURIComponent(x[1].replace(/\s+-\s+.*$/,'')+' '+np.artist);
+  const head=`<p class="lyhd"><em>${esc(x[0])}</em>${esc(x[1])}</p>`,g=x[4],q=encodeURIComponent(x[1].replace(/\s+-\s+.*$/,'')+' '+r.artist);
   const none=t=>`${head}<p class="lyno">${t}<br><a href="https://genius.com/search?q=${q}" target="_blank" rel="noopener">Search Genius ↗</a></p>`;
   if(g===-1){box.innerHTML=head+'<p class="lyno">Instrumental</p>';return}
   if(!g){box.innerHTML=none('Lyrics not found');return}
@@ -828,11 +843,26 @@ function showLyrics(){if(!np||LTAB!=='l')return;const box=$('#npLyr'),x=lyrRow()
       if(!d.querySelector('base')){const b=d.createElement('base');b.target='_blank';h.prepend(b)}
       const fl=d.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400..800&display=swap';h.appendChild(fl);
       d.querySelectorAll('[style]').forEach(e=>{e.style.removeProperty('background');e.style.removeProperty('color');e.style.removeProperty('font-family')});tidy();fit()}catch(e){}};
-  const check=()=>{if(lyrShown!==k)return;dress();if(done)return;let txt='';try{txt=f.contentDocument.body.innerText||''}catch(e){}
-    if(txt.trim().length>40){done=true;tidy();bars.remove();f.classList.add('ok');fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}let n=0;const iv=setInterval(()=>{if(lyrShown!==k||++n>40)return clearInterval(iv);check()},750)}};
+  const check=()=>{if(box._k!==k)return;dress();if(done)return;let txt='';try{txt=f.contentDocument.body.innerText||''}catch(e){}
+    if(txt.trim().length>40){done=true;tidy();bars.remove();f.classList.add('ok');fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}let n=0;const iv=setInterval(()=>{if(box._k!==k||++n>40)return clearInterval(iv);check()},750)}};
   f.onload=()=>{check();setTimeout(check,600);setTimeout(check,1500)};
-  setTimeout(()=>{check();if(!done&&lyrShown===k)box.innerHTML=`${head}<p class="lyno">Couldn’t load the lyrics<br><a href="https://genius.com/songs/${g}" target="_blank" rel="noopener">Open on Genius ↗</a></p>`},9000);
+  setTimeout(()=>{check();if(!done&&box._k===k)box.innerHTML=`${head}<p class="lyno">Couldn’t load the lyrics<br><a href="https://genius.com/songs/${g}" target="_blank" rel="noopener">Open on Genius ↗</a></p>`},9000);
   f.srcdoc=`<!doctype html><meta charset="utf-8"><base target="_blank"><style>${LYCSS}</style><div id="rg_embed_link_${g}" class="rg_embed_link" data-song-id="${g}"></div><script crossorigin src="https://genius.com/songs/${g}/embed.js"><\/script>`}
+// Lyrics reader: flip through a record's songs without playing anything.
+const lrd=$('#lr');let lrRec=null,lrList=[],lrI=0;
+async function openLyrics(r,startPos){try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+  lrRec=r;lrList=(DET[r.id]?.t||[]);lrI=Math.max(0,lrList.findIndex(x=>x[0]===startPos));
+  $('#lrAlb').textContent=r.title;$('#lrArt').textContent=`${r.artist} · ${r.year}`;lrd.style.setProperty('--ltint',r.coloured?hexA(r.look.cols[0],.45):'rgba(40,52,66,.8)');
+  $('#lrSel').innerHTML=lrList.map((x,i)=>`<option value="${i}">${esc(x[0])} · ${esc(x[1])}${x[4]===-1?' (instrumental)':!x[4]?' (no lyrics)':''}</option>`).join('');
+  $('#lrBody')._k=null;if(!lrd.open)lrd.showModal();lrShow()}
+function lrShow(){const x=lrList[lrI];$('#lrSel').value=lrI;$('#lrSong').innerHTML=x?`<em>${esc(x[0])}</em>${esc(x[1])}`:'No tracklist';
+  $('#lrPrev').disabled=lrI<=0;$('#lrNext').disabled=lrI>=lrList.length-1;lrd.scrollTop=0;lyricsInto($('#lrBody'),lrRec,x)}
+$('#lrSel').onchange=e=>{lrI=+e.target.value;lrShow()};
+$('#lrPrev').onclick=()=>{if(lrI>0){lrI--;lrShow()}};$('#lrNext').onclick=()=>{if(lrI<lrList.length-1){lrI++;lrShow()}};
+$('#lrX').onclick=()=>lrd.close();lrd.addEventListener('close',()=>{$('#lrBody').innerHTML='';$('#lrBody')._k=null});
+{let sx=null,sy=0;lrd.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ lrd.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))(dx<0?$('#lrNext'):$('#lrPrev')).click()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lyrics]');if(b){e.stopPropagation();openLyrics(byId.get(+b.dataset.lyrics))}},true);
 function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';pollConnect();requestAnimationFrame(npPuck)}
 function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 // Pull the record out of its sleeve and set it spinning before the player opens.
