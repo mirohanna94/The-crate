@@ -91,8 +91,12 @@ for (const row of rows) {
   }
   else if (b?.tracklist?.length) d.t = b.tracklist.map(t => [t.position, t.title, t.duration || '', null]);
   // Genius song id per track (5th field): a number, -1 for an instrumental, absent if not found.
-  const gArtist = (a => { const m = a.match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; })(String(row[2]).split(' / ')[0]);
-  if (d.t && gArtist !== 'Various') d.t.forEach(t => { const g = genius[songKey(gArtist, t[1])]; if (g) t[4] = g; });
+  // On compilations each song keeps its own artist (6th field), used for lyrics and shown in the player.
+  const latinName = a => { const m = String(a).match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; };
+  const gArtist = latinName(String(row[2]).split(' / ')[0]), various = gArtist === 'Various';
+  const tArtists = al?.t?.length ? al.t.map(t => t[5]?.[0]) : (b?.tracklist || []).map(t => t.artists?.[0]);
+  if (d.t) d.t.forEach((t, k) => { const ta = various ? tArtists[k] && latinName(tArtists[k]) : gArtist; if (!ta) return;
+    const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; } });
   const roles = new Map();
   const add = (role, name, where) => { for (const r of String(role).split(',').map(roleClean).filter(Boolean)) { if (!roles.has(r)) roles.set(r, new Map()); const m = roles.get(r); m.set(name, [...new Set([...(m.get(name) || []), ...(where ? [where] : [])])]); } };
   (b?.extraartists || []).forEach(a => add(a.role, a.name, a.tracks || ''));

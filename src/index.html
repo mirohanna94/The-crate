@@ -255,6 +255,7 @@ dialog[open]{position:fixed;inset:16px 0 auto;margin:0 auto;z-index:58;max-heigh
 .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:42px;padding:6px 8px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:15px}
 .tl button:hover{background:var(--panel2)}.tl button:disabled{cursor:default;background:none}
+.tl .ta{display:block;font-size:12px;color:var(--mute)}
 .tl em{font-style:normal;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
 .tl i{font-style:normal;color:var(--mute);font-size:13px;text-align:right}
 .tl .sidehd{display:flex;align-items:center;gap:8px;padding:14px 8px 6px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}.tl .sidehd i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -752,7 +753,7 @@ const discLook=(r,i)=>(r.looks&&r.looks[i])||r.look;
 function trackRows(r,t,quiet){const sp=!!r.sp||!!store.get('sp:'+r.id),multi=r.looks&&new Set(r.looks.map(L=>L.name)).size>1;let last=null,out='';
   t.forEach((x,k)=>{const S=sideOf(x[0]);if(S&&S!==last){last=S;const di=discOfSide(r,S),L=discLook(r,di),c=L.kind==='black'?'#3a3a40':L.cols[0];
       out+=`<li class="sidehd"><i style="--c:${c}"></i>Side ${S}${(r.nd||1)>1?` · Disc ${di+1}`:''}${multi&&L.name&&!quiet?` · ${esc(L.name)}`:''}</li>`}
-    out+=`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${x[3]||sp?'Play this track':'Not on Spotify'}"><em>${esc(x[0])}</em><span>${esc(x[1])}</span><i>${esc(x[2])}</i></button></li>`});
+    out+=`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${x[3]||sp?'Play this track':'Not on Spotify'}"><em>${esc(x[0])}</em><span>${esc(x[1])}${x[5]?`<small class="ta">${esc(x[5])}</small>`:''}</span><i>${esc(x[2])}</i></button></li>`});
   return out}
 async function loadDetails(r){
   try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
@@ -768,7 +769,7 @@ function setCover(r,u){r.img=u;store.set('cover:'+r.id,u);const p=r.copies?0:0;
   document.querySelectorAll(`[data-id="${r.id}"] img, .cf-item[data-id="${r.id}"] img`).forEach(im=>{if(!im.closest('.cvp'))im.src=u});
   const sl=dlg.querySelector('.sleeve img');if(sl&&cur===r)sl.src=u}
 function markTrack(){document.querySelectorAll('.tl button').forEach(b=>b.classList.toggle('on',!!npTrack&&b.dataset.track===npTrack));
-  const x=np&&npTrack&&(DET?.[np.id]?.t||[]).find(y=>y[3]===npTrack),sg=$('#npSong');if(sg)sg.innerHTML=x?`<em>${esc(x[0])}</em><span>${esc(x[1])}</span>`:''}
+  const x=np&&npTrack&&(DET?.[np.id]?.t||[]).find(y=>y[3]===npTrack),sg=$('#npSong');if(sg)sg.innerHTML=x?`<em>${esc(x[0])}</em><span>${esc(x[1])}${x[5]?` · ${esc(x[5])}`:''}</span>`:''}
 
 /* ---------- Apple lookup (high-res art + link) and Spotify ---------- */
 function jsonp(url){return new Promise((res,rej)=>{const cb='itcb'+Math.random().toString(36).slice(2),s=document.createElement('script');const done=()=>{clearTimeout(t);delete window[cb];s.remove()};const t=setTimeout(()=>{done();rej('timeout')},9000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej('err')};s.src=url+'&callback='+cb;document.head.appendChild(s)})}
@@ -873,7 +874,7 @@ function showLyrics(){if(!np||LTAB!=='l')return;const x=lyrRow();lyricsInto($('#
 // Show one song's lyrics in a box. box._k remembers which song it holds, so a late answer for an old song is ignored.
 function lyricsInto(box,r,x){const k=r.id+'|'+(x?x[0]+x[1]:'');if(box._k===k)return;box._k=k;
   if(!x){box.innerHTML='<p class="lyno">No tracklist for this record</p>';return}
-  const head=`<p class="lyhd"><em>${esc(x[0])}</em>${esc(x[1])}</p>`,g=x[4],q=encodeURIComponent(x[1].replace(/\s+-\s+.*$/,'')+' '+r.artist);
+  const head=`<p class="lyhd"><em>${esc(x[0])}</em>${esc(x[1])}${x[5]?` · ${esc(x[5])}`:''}</p>`,g=x[4],q=encodeURIComponent(x[1].replace(/\s+-\s+.*$/,'')+' '+(x[5]||(r.artist==='Various'?'':r.artist)));
   const none=t=>`${head}<p class="lyno">${t}<br><a href="https://genius.com/search?q=${q}" target="_blank" rel="noopener">Search Genius ↗</a></p>`;
   if(g===-1){box.innerHTML=head+'<p class="lyno">Instrumental</p>';return}
   if(!g){box.innerHTML=none('Lyrics not found');return}
@@ -898,9 +899,9 @@ const lrd=$('#lr');let lrRec=null,lrList=[],lrI=0;
 async function openLyrics(r,startPos){try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   lrRec=r;lrList=(DET[r.id]?.t||[]);lrI=Math.max(0,lrList.findIndex(x=>x[0]===startPos));
   $('#lrAlb').textContent=r.title;$('#lrArt').textContent=`${r.artist} · ${r.year}`;lrd.style.setProperty('--ltint',r.coloured?hexA(r.look.cols[0],.45):'rgba(40,52,66,.8)');
-  $('#lrSel').innerHTML=lrList.map((x,i)=>`<option value="${i}">${esc(x[0])} · ${esc(x[1])}${x[4]===-1?' (instrumental)':!x[4]?' (no lyrics)':''}</option>`).join('');
+  $('#lrSel').innerHTML=lrList.map((x,i)=>`<option value="${i}">${esc(x[0])} · ${esc(x[1])}${x[5]?' – '+esc(x[5]):''}${x[4]===-1?' (instrumental)':!x[4]?' (no lyrics)':''}</option>`).join('');
   $('#lrBody')._k=null;if(!lrd.open)lrd.showModal();lrShow()}
-function lrShow(){const x=lrList[lrI];$('#lrSel').value=lrI;$('#lrSong').innerHTML=x?`<em>${esc(x[0])}</em>${esc(x[1])}`:'No tracklist';
+function lrShow(){const x=lrList[lrI];$('#lrSel').value=lrI;$('#lrSong').innerHTML=x?`<em>${esc(x[0])}</em>${esc(x[1])}`:'No tracklist';$('#lrArt').textContent=x?.[5]?`${x[5]} · ${lrRec.title}`:`${lrRec.artist} · ${lrRec.year}`;
   $('#lrPrev').disabled=lrI<=0;$('#lrNext').disabled=lrI>=lrList.length-1;lrd.scrollTop=0;lyricsInto($('#lrBody'),lrRec,x)}
 $('#lrSel').onchange=e=>{lrI=+e.target.value;lrShow()};
 $('#lrPrev').onclick=()=>{if(lrI>0){lrI--;lrShow()}};$('#lrNext').onclick=()=>{if(lrI<lrList.length-1){lrI++;lrShow()}};
