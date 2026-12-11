@@ -3970,6 +3970,7 @@
  },
  "654018": {
   "v2": 1,
+  "v3": 1,
   "title": "Pulp Fiction (Music From The Motion Picture)",
   "artists": [
    {
@@ -4075,6 +4076,10 @@
     "position": "A1a",
     "title": "Pumpkin And Honey Bunney",
     "duration": "2:27",
+    "artists": [
+     "Tim Roth",
+     "Amanda Plummer"
+    ],
     "extraartists": [
      {
       "name": "Amanda Plummer",
@@ -4094,6 +4099,9 @@
     "position": "A1b",
     "title": "Misirlou",
     "duration": "2:16",
+    "artists": [
+     "Dick Dale & His Del-Tones"
+    ],
     "extraartists": [
      {
       "name": "Jim Monsour",
@@ -4121,6 +4129,10 @@
     "position": "A2",
     "title": "Royale With Cheese",
     "duration": "1:43",
+    "artists": [
+     "John Travolta",
+     "Samuel L. Jackson"
+    ],
     "extraartists": [
      {
       "name": "John Travolta",
@@ -4140,6 +4152,9 @@
     "position": "A3",
     "title": "Jungle Boogie",
     "duration": "3:05",
+    "artists": [
+     "Kool & The Gang"
+    ],
     "extraartists": [
      {
       "name": "Claydes Smith",
@@ -4179,6 +4194,9 @@
     "position": "A4",
     "title": "Let's Stay Together",
     "duration": "3:15",
+    "artists": [
+     "Al Green"
+    ],
     "extraartists": [
      {
       "name": "Willie Mitchell",
@@ -4202,6 +4220,9 @@
     "position": "A5",
     "title": "Bustin' Surfboards",
     "duration": "2:27",
+    "artists": [
+     "The Tornadoes"
+    ],
     "extraartists": [
      {
       "name": "Bob Irwin",
@@ -4229,6 +4250,9 @@
     "position": "A6",
     "title": "Lonesome Town",
     "duration": "2:13",
+    "artists": [
+     "Ricky Nelson"
+    ],
     "extraartists": [
      {
       "name": "Jimmy Haskell",
@@ -4252,6 +4276,9 @@
     "position": "A7",
     "title": "Son Of A Preacher Man",
     "duration": "2:26",
+    "artists": [
+     "Dusty Springfield"
+    ],
     "extraartists": [
      {
       "name": "Arif Mardin",
@@ -4279,6 +4306,10 @@
     "position": "A8a",
     "title": "Zed's Dead, Baby",
     "duration": "2:30",
+    "artists": [
+     "Maria De Medeiros",
+     "Bruce Willis"
+    ],
     "extraartists": [
      {
       "name": "Bruce Willis",
@@ -4298,6 +4329,9 @@
     "position": "A8b",
     "title": "Bullwinkle Part II",
     "duration": "2:27",
+    "artists": [
+     "The Centurians"
+    ],
     "extraartists": [
      {
       "name": "Bob Keene",
@@ -4317,6 +4351,9 @@
     "position": "B1a",
     "title": "Jack Rabbit Slims Twist Contest",
     "duration": "3:12",
+    "artists": [
+     "Jerome Patrick Hoban"
+    ],
     "extraartists": [
      {
       "name": "Jerome Patrick Hoban",
@@ -4332,6 +4369,9 @@
     "position": "B1b",
     "title": "You Never Can Tell",
     "duration": "2:40",
+    "artists": [
+     "Chuck Berry"
+    ],
     "extraartists": [
      {
       "name": "Chuck Berry",
@@ -4343,6 +4383,9 @@
     "position": "B2",
     "title": "Girl, You'll Be A Woman Soon",
     "duration": "3:10",
+    "artists": [
+     "Urge Overkill"
+    ],
     "extraartists": [
      {
       "name": "Kramer",
@@ -4362,6 +4405,9 @@
     "position": "B3",
     "title": "If Love Is A Red Dress (Hang Me In Rags)",
     "duration": "4:55",
+    "artists": [
+     "Maria McKee"
+    ],
     "extraartists": [
      {
       "name": "Bruce Brody",
@@ -4377,6 +4423,10 @@
     "position": "B4a",
     "title": "Bring Out The Gimp",
     "duration": "2:12",
+    "artists": [
+     "Peter Greene",
+     "Duane Whitaker"
+    ],
     "extraartists": [
      {
       "name": "Duane Whitaker",
@@ -4396,6 +4446,9 @@
     "position": "B4b",
     "title": "Comanche",
     "duration": "",
+    "artists": [
+     "The Revels"
+    ],
     "extraartists": [
      {
       "name": "Bill Wenzel",
@@ -4411,6 +4464,9 @@
     "position": "B5",
     "title": "Flowers On The Wall",
     "duration": "2:23",
+    "artists": [
+     "The Statler Brothers"
+    ],
     "extraartists": [
      {
       "name": "Jerry Kennedy",
@@ -4426,6 +4482,10 @@
     "position": "B6",
     "title": "Personality Goes A Long Way",
     "duration": "1:01",
+    "artists": [
+     "John Travolta",
+     "Samuel L. Jackson"
+    ],
     "extraartists": [
      {
       "name": "John Travolta",
@@ -4445,6 +4505,9 @@
     "position": "B7",
     "title": "Surf Rider",
     "duration": "3:19",
+    "artists": [
+     "The Lively Ones"
+    ],
     "extraartists": [
      {
       "name": "Don Wilson",
@@ -4464,6 +4527,9 @@
     "position": "B8",
     "title": "Ezekiel 25:17",
     "duration": "0:52",
+    "artists": [
+     "Samuel L. Jackson"
+    ],
     "extraartists": [
      {
       "name": "Samuel L. Jackson",
@@ -37881,6 +37947,7 @@
  },
  "12363807": {
   "v2": 1,
+  "v3": 1,
   "title": "Reggae Roots Vibration",
   "artists": [
    {
@@ -37922,52 +37989,83 @@
    {
     "position": "A1",
     "title": "Sun Is Shining",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Bob Marley & The Wailers"
+    ]
    },
    {
     "position": "A2",
     "title": "The Harder They Come",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Jimmy Cliff"
+    ]
    },
    {
     "position": "A3",
     "title": "Rock On",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Gregory Isaacs"
+    ]
    },
    {
     "position": "A4",
     "title": "Shine Eye Gal",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Clint Eastwood"
+    ]
    },
    {
     "position": "A5",
     "title": "Wide Awake In A Dream",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Barry Biggs"
+    ]
    },
    {
     "position": "B1",
     "title": "I Shot The Sheriff ",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Peter Tosh",
+     "Eric Gale"
+    ]
    },
    {
     "position": "B2",
     "title": "Pressure Drop",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Toots & The Maytals"
+    ]
    },
    {
     "position": "B3",
     "title": "Scratch The Dub Organizer",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Lee Perry"
+    ]
    },
    {
     "position": "B4",
     "title": "I See Your Face ",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "John Holt"
+    ]
    },
    {
     "position": "B5",
     "title": "Let Go The Dread",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Sugar Minott"
+    ]
    }
   ]
  },
@@ -42417,6 +42515,7 @@
  },
  "14346668": {
   "v2": 1,
+  "v3": 1,
   "title": "Hydeout Productions - First Collection",
   "artists": [
    {
@@ -42489,6 +42588,9 @@
     "position": "A1",
     "title": "Moon Strut (Intro)",
     "duration": "",
+    "artists": [
+     "Nujabes"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42500,6 +42602,9 @@
     "position": "A2",
     "title": "Don't Even Try It",
     "duration": "",
+    "artists": [
+     "Funky DL"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42519,6 +42624,9 @@
     "position": "A3",
     "title": "Strive",
     "duration": "",
+    "artists": [
+     "Apani B-Fly Emcee"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42534,6 +42642,9 @@
     "position": "A4",
     "title": "Home Sweet Home",
     "duration": "",
+    "artists": [
+     "Substantial"
+    ],
     "extraartists": [
      {
       "name": "Monorisick",
@@ -42549,6 +42660,9 @@
     "position": "B1",
     "title": "Still Talking To You",
     "duration": "",
+    "artists": [
+     "Nujabes"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42560,6 +42674,9 @@
     "position": "B2",
     "title": "Luv(sic)",
     "duration": "",
+    "artists": [
+     "Shing02"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42579,6 +42696,9 @@
     "position": "B3",
     "title": "Steadfast",
     "duration": "",
+    "artists": [
+     "Nujabes"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42590,6 +42710,10 @@
     "position": "B4",
     "title": "Lyrical Terrorists",
     "duration": "",
+    "artists": [
+     "Substantial",
+     "L-Universe"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42609,6 +42733,9 @@
     "position": "C1",
     "title": "Lose My Religion -Remix-",
     "duration": "",
+    "artists": [
+     "L-Universe"
+    ],
     "extraartists": [
      {
       "name": "Monorisick",
@@ -42624,6 +42751,9 @@
     "position": "C2",
     "title": "It's About Time -Fat Jon Remix-",
     "duration": "",
+    "artists": [
+     "Pase Rock"
+    ],
     "extraartists": [
      {
       "name": "Fat Jon The Ample Soul Physician",
@@ -42639,6 +42769,9 @@
     "position": "C3",
     "title": "Plazma Avenue -Remix-",
     "duration": "",
+    "artists": [
+     "Five Deez"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42662,6 +42795,9 @@
     "position": "D1",
     "title": "D.T.F.N.",
     "duration": "",
+    "artists": [
+     "Cise Starr"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42677,6 +42813,9 @@
     "position": "D2",
     "title": "People Don't Stray",
     "duration": "",
+    "artists": [
+     "Funky DL"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -42696,6 +42835,9 @@
     "position": "D3",
     "title": "Luv(sic) Pt2",
     "duration": "",
+    "artists": [
+     "Shing02"
+    ],
     "extraartists": [
      {
       "name": "Nujabes",
@@ -82488,6 +82630,7 @@
  },
  "29065525": {
   "v2": 1,
+  "v3": 1,
   "title": "The Continental (From The World Of John Wick)",
   "artists": [
    {
@@ -82617,57 +82760,90 @@
    {
     "position": "A1",
     "title": "Hard Times",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Baby Huey"
+    ]
    },
    {
     "position": "A2",
     "title": "Samba Pa Ti",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Santana"
+    ]
    },
    {
     "position": "A3",
     "title": "Daddy Cool",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Boney M."
+    ]
    },
    {
     "position": "A4",
     "title": "Oh Honey",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Delegation"
+    ]
    },
    {
     "position": "A5",
     "title": "Barracuda",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Heart"
+    ]
    },
    {
     "position": "B1",
     "title": "Hip Hug-Her",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Booker T. & The M.G.'s"
+    ]
    },
    {
     "position": "B2",
     "title": "Crimson And Clover",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Tommy James & The Shondells"
+    ]
    },
    {
     "position": "B3",
     "title": "The Boss",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "James Brown"
+    ]
    },
    {
     "position": "B4",
     "title": "Yes Sir, I Can Boogie",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Baccara"
+    ]
    },
    {
     "position": "B5",
     "title": "New York Groove",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Ace Frehley"
+    ]
    },
    {
     "position": "B6",
     "title": "Popcorn",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Hot Butter"
+    ]
    }
   ]
  },
@@ -94928,6 +95104,7 @@
  },
  "34766183": {
   "v2": 1,
+  "v3": 1,
   "title": "Verve // Remixed",
   "artists": [
    {
@@ -95013,6 +95190,9 @@
     "position": "A1",
     "title": "Spanish Grease (Dorfmeister Con Madrid De Los Austrias Muga Reserva Mix)",
     "duration": "7:25",
+    "artists": [
+     "Willie Bobo"
+    ],
     "extraartists": [
      {
       "name": "Madrid De Los Austrias",
@@ -95028,6 +95208,9 @@
     "position": "A2",
     "title": "How Long Has This Been Going On? (MJ Cole Remix)",
     "duration": "4:56",
+    "artists": [
+     "Carmen McRae"
+    ],
     "extraartists": [
      {
       "name": "MJ Cole",
@@ -95039,6 +95222,9 @@
     "position": "A3",
     "title": "Who Needs Forever? (Thievery Corporation Remix)",
     "duration": "4:11",
+    "artists": [
+     "Astrud Gilberto"
+    ],
     "extraartists": [
      {
       "name": "Thievery Corporation",
@@ -95050,6 +95236,9 @@
     "position": "B1",
     "title": "Is You Is Or Is You Ain't My Baby? (Rae & Christian Remix)",
     "duration": "4:57",
+    "artists": [
+     "Dinah Washington"
+    ],
     "extraartists": [
      {
       "name": "Rae & Christian",
@@ -95061,6 +95250,9 @@
     "position": "B2",
     "title": "Feelin' Good (Joe Claussell Remix)",
     "duration": "6:03",
+    "artists": [
+     "Nina Simone"
+    ],
     "extraartists": [
      {
       "name": "Joe Claussell",
@@ -95072,6 +95264,9 @@
     "position": "B3",
     "title": "Return To Paradise (Mark De Clive-Lowe Remix)",
     "duration": "5:52",
+    "artists": [
+     "Shirley Horn"
+    ],
     "extraartists": [
      {
       "name": "Mark De Clive-Lowe",
@@ -95083,6 +95278,9 @@
     "position": "C1",
     "title": "See-Line Woman (Masters At Work Remix)",
     "duration": "10:04",
+    "artists": [
+     "Nina Simone"
+    ],
     "extraartists": [
      {
       "name": "Masters At Work",
@@ -95094,6 +95292,9 @@
     "position": "C2",
     "title": "Don't Explain (dZihan & Kamien Remix)",
     "duration": "4:49",
+    "artists": [
+     "Billie Holiday"
+    ],
     "extraartists": [
      {
       "name": "dZihan & Kamien",
@@ -95105,6 +95306,9 @@
     "position": "C3",
     "title": "Wait 'Till You See Him (De-Phazz Remix)",
     "duration": "3:51",
+    "artists": [
+     "Ella Fitzgerald"
+    ],
     "extraartists": [
      {
       "name": "De-Phazz",
@@ -95116,6 +95320,9 @@
     "position": "D1",
     "title": "Summertime (UFO Remix)",
     "duration": "6:49",
+    "artists": [
+     "Sarah Vaughan"
+    ],
     "extraartists": [
      {
       "name": "United Future Organization",
@@ -95127,6 +95334,9 @@
     "position": "D2",
     "title": "Strange Fruit (Tricky/Tool Remix)",
     "duration": "3:18",
+    "artists": [
+     "Billie Holiday"
+    ],
     "extraartists": [
      {
       "name": "Tricky",
@@ -95138,6 +95348,9 @@
     "position": "D3",
     "title": "Hare Krishna-Hail Krishna (King Britt Remix)",
     "duration": "6:57",
+    "artists": [
+     "Tony Scott"
+    ],
     "extraartists": [
      {
       "name": "King Britt",
@@ -102286,6 +102499,7 @@
  },
  "39072245": {
   "v2": 1,
+  "v3": 1,
   "title": "Grand Theft Auto VI: The Album",
   "artists": [
    {
@@ -102352,6 +102566,9 @@
     "position": "A1",
     "title": "Starting From Zero",
     "duration": "",
+    "artists": [
+     "Justice"
+    ],
     "extraartists": [
      {
       "name": "Michael McDonald",
@@ -102363,6 +102580,9 @@
     "position": "A2",
     "title": "That's It",
     "duration": "",
+    "artists": [
+     "Yung Lean"
+    ],
     "extraartists": [
      {
       "name": "Future",
@@ -102377,22 +102597,37 @@
    {
     "position": "A3",
     "title": "Ahh Yea",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Playboi Carti"
+    ]
    },
    {
     "position": "A4",
     "title": "Rhyno",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Travis Scott"
+    ]
    },
    {
     "position": "A5",
     "title": "Sexy Magic",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "CA7RIEL & Paco Amoroso",
+     "PinkPantheress",
+     "Fred again..",
+     "Etienne De Crécy"
+    ]
    },
    {
     "position": "A6",
     "title": "Flower In A Hurricane",
     "duration": "",
+    "artists": [
+     "Justice"
+    ],
     "extraartists": [
      {
       "name": "King Gizzard And The Lizard Wizard",
@@ -102411,32 +102646,50 @@
    {
     "position": "A7",
     "title": "Go Easy",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Dua Lipa"
+    ]
    },
    {
     "position": "A8",
     "title": "Last Thing You Need",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Morgan Wallen"
+    ]
    },
    {
     "position": "B1",
     "title": "X",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Jhayco"
+    ]
    },
    {
     "position": "B2",
     "title": "Suzuki",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Fuerza Regida"
+    ]
    },
    {
     "position": "B3",
     "title": "Macacoa 2000",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Rauw Alejandro"
+    ]
    },
    {
     "position": "B4",
     "title": "Dance With Me",
     "duration": "",
+    "artists": [
+     "A Boogie Wit Da Hoodie"
+    ],
     "extraartists": [
      {
       "name": "Elkan",
@@ -102447,112 +102700,183 @@
    {
     "position": "B5",
     "title": "Bigger",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Burna Boy"
+    ]
    },
    {
     "position": "B6",
     "title": "Count Up",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Gunna"
+    ]
    },
    {
     "position": "B7",
     "title": "Let's Rock",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Kodak Black",
+     "Don Toliver"
+    ]
    },
    {
     "position": "B8",
     "title": "Wakin Up Flex",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Young Thug"
+    ]
    },
    {
     "position": "B9",
     "title": "Ikyfl",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Tee Grizzley"
+    ]
    },
    {
     "position": "B10",
     "title": "TF?",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Don Toliver"
+    ]
    },
    {
     "position": "C1",
     "title": "Don't Chart",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Cardi B"
+    ]
    },
    {
     "position": "C2",
     "title": "GMA",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "JT"
+    ]
    },
    {
     "position": "C3",
     "title": "Power Trip",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Jennie"
+    ]
    },
    {
     "position": "C4",
     "title": "Blood In Your Eyes",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Tove Lo"
+    ]
    },
    {
     "position": "C5",
     "title": "Fast Emotion",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Zara Larsson"
+    ]
    },
    {
     "position": "C6",
     "title": "Sweet Like Candy",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Camila Cabello"
+    ]
    },
    {
     "position": "C7",
     "title": "Only One",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Fcukers"
+    ]
    },
    {
     "position": "C8",
     "title": "Sandunguea",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Arca"
+    ]
    },
    {
     "position": "C9",
     "title": "TRDWFE",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Rina Sawayama"
+    ]
    },
    {
     "position": "D1",
     "title": "All Again",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Rose Gray"
+    ]
    },
    {
     "position": "D2",
     "title": "Crazy For You",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Lana Del Rey"
+    ]
    },
    {
     "position": "D3",
     "title": "Largate",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Kali Uchis",
+     "Helado Negro"
+    ]
    },
    {
     "position": "D4",
     "title": "No Me Busques",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Omar Apollo"
+    ]
    },
    {
     "position": "D5",
     "title": "Bright Lights, Big City",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Keith Richards"
+    ]
    },
    {
     "position": "D6",
     "title": "Stone Kold Krazy Luuv",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Jesse Johnson",
+     "Dam-Funk"
+    ]
    },
    {
     "position": "D7",
     "title": "Overtown Lights",
-    "duration": ""
+    "duration": "",
+    "artists": [
+     "Stanley Clarke",
+     "Yussef Dayes",
+     "Robert Glasper"
+    ]
    }
   ]
  },
