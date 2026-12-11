@@ -288,6 +288,11 @@ dialog[open] .sleeve.pull .disc{animation:slideOut .8s cubic-bezier(.34,1.56,.64
 dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;margin:0 0 18px;font-size:15px}
 dt{color:var(--mute)}dd{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
+.vfx .vbody{margin-top:10px;color:var(--ink)}.vrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:var(--acc);border-color:var(--acc);color:#16100e}
+.vprev{width:140px;height:140px;margin:6px 0;position:relative}.vprev .disc{position:absolute;inset:0;width:100%;height:100%}
+.vsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:8px;max-width:420px}.vsw button{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:var(--c);cursor:pointer;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}.vsw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc)}
+.vhint{font-size:12px;color:var(--mute);margin:4px 0}
 .fix{margin-top:16px;font-size:14px;color:var(--mute)}
 .fix summary{cursor:pointer}
 .fix form{display:flex;gap:8px;margin-top:8px}
@@ -442,6 +447,44 @@ function look(r){
   const kind=/marbl|hand pour|magma/.test(t)?'marble':/splatter|splash/.test(t)?'splatter':/swirl|soleil|cotton candy/.test(t)?'swirl':/smoke/.test(t)?'marble':cols.length>1&&/&|\/|\+/.test(t)?'split':'solid';
   return {kind,cols,trans:CLEAR.test(t),glitter:/glitter/.test(t),frost:/frost/.test(t),name:r.note.split(/,|\(|\[/)[0].trim()};
 }
+// Vinyl colour picked by hand on this device: one description per disc, read by look() like a Discogs note.
+function applyVin(r){const v=store.get('vin:'+r.id);r.vinEdit=!!(v&&v.length);
+  if(r.vinEdit){r.looks=v.length>1||(r.nd||1)>1?Array.from({length:r.nd||1},(_,i)=>look({note:v[i]??v[v.length-1],fmt:''})):null;r.look=look({note:v[0],fmt:''})}
+  else{r.look=r.orig.look;r.looks=r.orig.looks}
+  r.coloured=r.look.kind!=='black'||!!(r.looks&&r.looks.some(L=>L.kind!=='black'))}
+const VPAL=['red','ruby','burgundy','magenta','neon pink','pink','baby pink','coral','orange','apricot','gold','yellow','cream','white','olive','green','mint','teal','aqua','baby blue','blue','cobalt','navy','purple','lavender','brown','tan','grey','smoke','silver'];
+const VSTY=[['','Solid'],['Marble','Marble'],['Splatter','Splatter'],['Swirl','Swirl']];
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+const vhex=n=>(COLS.find(c=>c[0]===n)||[,'#888'])[1].trim();
+// Turn picker state into a note look() understands, and back.
+const vNote=d=>d.black?'':d.galaxy?'Galaxy':[d.see?'Translucent':'',d.cols.map(cap).join(' & '),d.sty].filter(Boolean).join(' ');
+function vState(L){if(!L||L.kind==='black')return{black:1,cols:[],sty:'',see:0};if(L.name==='Galaxy')return{galaxy:1,cols:[],sty:'',see:0};
+  const cols=L.cols.map(h=>(COLS.find(c=>c[1].trim()===h&&VPAL.includes(c[0]))||COLS.find(c=>c[1].trim()===h)||[])[0]).filter(Boolean).slice(0,2);
+  return{cols:cols.length?cols:['red'],sty:{marble:'Marble',splatter:'Splatter',swirl:'Swirl'}[L.kind]||'',see:L.trans?1:0}}
+function vinPill(r){const ls=r.looks||[r.look];
+  if(!r.vinEdit)return r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black';
+  return ls.map((L,i)=>`<span class="pill" style="--c:${L.kind==='black'?'#3a3a40':L.cols[0]}"><i></i>${ls.length>1?`Disc ${i+1}: `:''}${esc(L.kind==='black'?'Black':L.name)}</span>`).join(' ')+' <span style="color:var(--mute)">(your edit)</span>'}
+function vinEditor(r){const n=r.nd||1,box=dlg.querySelector('#vfx .vbody');let di=0;
+  const st=Array.from({length:n},(_,i)=>vState((r.looks&&r.looks[i])||r.look));
+  const draw=()=>{const d=st[di];
+    box.innerHTML=`${n>1?`<div class="vrow">${st.map((_,i)=>`<button class="chip${i===di?' on':''}" data-vd="${i}">Disc ${i+1}</button>`).join('')}</div>`:''}
+     <div class="vprev">${disc({...r,looks:null,look:look({note:vNote(d),fmt:''})},'',0)}</div>
+     <div class="vrow"><button class="chip${d.black?' on':''}" data-vk="black">Black</button>${VSTY.map(([v,l])=>`<button class="chip${!d.black&&!d.galaxy&&d.sty===v?' on':''}" data-vs="${v}">${l}</button>`).join('')}<button class="chip${d.galaxy?' on':''}" data-vk="galaxy">Galaxy</button><button class="chip${d.see?' on':''}" data-vk="see">See-through</button></div>
+     <p class="vhint">${d.black||d.galaxy?'':'Tap one colour, or two for a mix'}</p>
+     <div class="vsw">${VPAL.map(c=>{const k=d.cols.indexOf(c);return`<button data-vc="${c}" title="${cap(c)}" aria-label="${cap(c)}" class="${k>-1?'on':''}" style="--c:${vhex(c)}">${k>-1&&d.cols.length>1?k+1:''}</button>`}).join('')}</div>
+     <div class="vrow"><button class="btn" data-vsave>Save</button>${r.vinEdit?'<button class="btn ghost" data-vreset>Back to Discogs’ colour</button>':''}</div>
+     <p class="vhint">Saved on this device.</p>`};
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=st[di];
+    if(b.dataset.vd)di=+b.dataset.vd;
+    else if(b.dataset.vk==='black'){d.black=1;d.galaxy=0}
+    else if(b.dataset.vk==='galaxy'){d.galaxy=1;d.black=0}
+    else if(b.dataset.vk==='see'){d.see=d.see?0:1;d.black=0;d.galaxy=0;if(!d.cols.length)d.cols=['red']}
+    else if('vs' in b.dataset){d.sty=b.dataset.vs;d.black=0;d.galaxy=0;if(!d.cols.length)d.cols=['red']}
+    else if(b.dataset.vc){const c=b.dataset.vc,k=d.cols.indexOf(c);d.black=0;d.galaxy=0;if(k>-1){if(d.cols.length>1)d.cols.splice(k,1)}else d.cols=d.cols.length>=2?[d.cols[1],c]:[...d.cols,c]}
+    else if('vsave' in b.dataset){store.set('vin:'+r.id,st.map(vNote));applyVin(r);openRec(r.id);return}
+    else if('vreset' in b.dataset){store.set('vin:'+r.id,null);applyVin(r);openRec(r.id);return}
+    draw()};
+  draw()}
 const discs=(r,cls='')=>Array.from({length:r.nd||1},(_,i)=>disc(r,cls,i)).join('');
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
@@ -468,7 +511,7 @@ const R=RAW.map((a,i)=>{
   const primary=a[2].split(' / ')[0];const p=PLACES[primary]||null;
   const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
     city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
-  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.sortName=r.artist.replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.coloured=r.look.kind!=='black'||!!(r.looks&&r.looks.some(L=>L.kind!=='black'));r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
+  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.sortName=r.artist.replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.orig={look:r.look,looks:r.looks};applyVin(r);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
 const byId=new Map(R.map(r=>[r.id,r]));
 const dupKey=r=>(r.title.replace(/\s*\(.*?\)\s*/g,'')+'|'+r.artist).toLowerCase();
 const COPIES={};R.forEach(r=>(COPIES[dupKey(r)]??=[]).push(r));
@@ -681,10 +724,11 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
    <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
    <div id="trk"></div>
   </div></div>
-  <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black'}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
+  <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
+   <details class="fix vfx" id="vfx"><summary>Wrong vinyl colour? Change it</summary><div class="vbody"></div></details>
    <a class="dlink" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">View on Discogs ↗</a>
    <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details></section>
    <section id="crd"></section></div>`;
@@ -692,6 +736,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
   $('#slv').onclick=e=>{if(e.target.closest('img,.ph,.disc'))play(r)};
+  $('#vfx').addEventListener('toggle',e=>{if(e.target.open)vinEditor(r)});
   $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
 }
 dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
@@ -746,7 +791,7 @@ async function spotifyId(r){
 const SP_CLIENT='__SPOTIFY_CLIENT_ID__',REDIRECT=location.origin+location.pathname,SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
 const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const PLAY_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',PAUSE_I='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let dropNext=false,np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
+let npBack=null,dropNext=false,np=null,npTrack=null,spinning=false,sdk=null,sdkDev=null,st={paused:true,pos:0,dur:0,at:0,track:null},poll=null,seeking=false;
 const wait=ms=>new Promise(z=>setTimeout(z,ms));
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function login(){
@@ -864,7 +909,8 @@ $('#lrX').onclick=()=>lrd.close();lrd.addEventListener('close',()=>{$('#lrBody')
  lrd.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))(dx<0?$('#lrNext'):$('#lrPrev')).click()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lyrics]');if(b){e.stopPropagation();openLyrics(byId.get(+b.dataset.lyrics))}},true);
 function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';pollConnect();requestAnimationFrame(npPuck)}
-function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  const b=npBack;npBack=null;if(b&&!dlg.open){openRec(b.id);requestAnimationFrame(()=>{dlg.scrollTop=b.top})}}
 // Pull the record out of its sleeve and set it spinning before the player opens.
 async function pullOut(r){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -877,6 +923,8 @@ async function pullOut(r){
 }
 async function play(r,track,pos){
   if(!r)return;
+  // Remember the record page you played from, so closing the player brings you back to it.
+  if(dlg.open&&cur)npBack={id:cur.id,top:dlg.scrollTop,more:!!dlg.querySelector('#more')&&dlg.querySelector('#more').scrollTop};else if($('#np').hidden)npBack=null;
   const same=np===r;np=r;npTrack=track||null;
   const ready=(async()=>{if(!same)await renderNP(r)})();
   if($('#np').hidden)await pullOut(r);else if(dlg.open)dlg.close();
