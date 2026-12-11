@@ -129,7 +129,7 @@ for (const item of list) {
 }
 // Full release details (genres, styles, tracklist, credits) for every record, and the original year.
 for (const r of list) {
-  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3)) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1 }; fresh++; await sleep(DISCOGS_GAP); }
+  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3) || !discogs[r.id].v4) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1 }; fresh++; await sleep(DISCOGS_GAP); }
   if (overrides.releases?.[r.id]?.year) continue;
   const m = discogs[r.id]?.master_id;
   if (m && masters[m] === undefined) { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; await sleep(DISCOGS_GAP); }
@@ -154,6 +154,39 @@ for (const name of new Set(list.map(primary))) {
     log(`  ${name}: ${places[name] ? places[name][0] + ', ' + places[name][1] : 'not found (add it to overrides.json)'}`);
   } catch (e) { log(`  ${name}: lookup failed`); delete places[name]; }
 }
+
+/* ---------- 3b. studios the records were recorded at (Discogs "Recorded At"), placed through MusicBrainz ---------- */
+const studios = read('cache/studios.json', {}); // studio name -> [city, country, lat, lon] or null
+const recAt = b => b?.studios || (b?.companies || []).filter(c => /^recorded at$/i.test(c.entity_type_name || '')).map(c => cleanName(c.name));
+const studioNames = new Set(Object.values(discogs).flatMap(recAt));
+let sLooked = 0;
+for (const name of studioNames) {
+  if (name in studios || overrides.studios?.[name]) continue;
+  studios[name] = null;
+  try {
+    const mb = await get(`https://musicbrainz.org/ws/2/place/?fmt=json&limit=5&query=${encodeURIComponent('place:"' + name + '"')}`);
+    await sleep(1100);
+    const p = (mb?.places || []).find(p => p.score >= 90 && p.coordinates?.latitude);
+    let lat, lon, city;
+    if (p) { lat = +p.coordinates.latitude; lon = +p.coordinates.longitude; city = p.area?.name; }
+    else {
+      // Not in MusicBrainz: try OpenStreetMap, but only when the place found has the studio's own name.
+      const geo = await get(`https://nominatim.openstreetmap.org/search?format=json&limit=3&namedetails=1&q=${encodeURIComponent(name)}`);
+      await sleep(1100);
+      const g = (geo || []).find(g => gnorm(g.namedetails?.name || g.name || '') === gnorm(name));
+      if (g) { lat = +g.lat; lon = +g.lon; }
+    }
+    if (lat != null) {
+      const rev = await get(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=en&lat=${lat}&lon=${lon}`);
+      await sleep(1100);
+      const a = rev?.address || {};
+      studios[name] = [a.city || a.town || a.village || city || a.county || '', a.country || '', +lat.toFixed(3), +lon.toFixed(3)];
+    }
+    sLooked++;
+    log(`  studio ${name}: ${studios[name] ? studios[name].slice(0, 2).join(', ') : 'not found (add it to overrides.json "studios")'}`);
+  } catch (e) { delete studios[name]; }
+}
+write('cache/studios.json', studios);
 
 /* ---------- 4. sharper covers from Apple ---------- */
 const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -378,7 +411,7 @@ if (G_TOKEN) {
 /* ---------- save ---------- */
 write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
 const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}) }));
-write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, v3: b.v3, title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
+write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, v3: b.v3, v4: b.v4, studios: recAt(b), title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
   extraartists: crew(b.extraartists), tracklist: (b.tracklist || []).filter(t => t.type_ !== 'heading').map(t => ({ position: t.position, title: t.title, duration: t.duration, ...(t.artists?.length ? { artists: t.artists.map(a => typeof a === 'string' ? a : cleanName(a.anv || a.name)) } : {}), ...(t.extraartists?.length ? { extraartists: crew(t.extraartists) } : {}) })) }])));
 write('cache/spotify-albums.json', spAlbums);
 write('cache/masters.json', masters);

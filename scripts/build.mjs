@@ -66,7 +66,11 @@ const rows = collection.map(r => {
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
 const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
 
-const data = 'const BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nconst RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nconst PLACES=' + JSON.stringify(PLACES) + ';';
+// Recording studios: STUDIOS = studio name -> [city, country, lat, lon]; REC = release id -> studio names.
+const studios = { ...read('cache/studios.json', {}), ...ov.studios };
+const REC = {}, STUDIOS = {}, HAVE = new Set(collection.map(r => String(r.id)));
+for (const [id, b] of Object.entries(discogs)) { const ss = (b?.studios || []).filter(n => studios[n]); if (ss.length && HAVE.has(id)) { REC[id] = ss; ss.forEach(n => STUDIOS[n] = studios[n]); } }
+const data = 'const BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nconst RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nconst PLACES=' + JSON.stringify(PLACES) + ';\nconst STUDIOS=' + JSON.stringify(STUDIOS) + ';\nconst REC=' + JSON.stringify(REC) + ';';
 const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('/*__DATA__*/', () => data).replace('__SPOTIFY_CLIENT_ID__', process.env.SPOTIFY_CLIENT_ID || '__SPOTIFY_CLIENT_ID__');
 fs.mkdirSync(root + 'site', { recursive: true });
 fs.writeFileSync(root + 'site/index.html', html);

@@ -207,6 +207,7 @@ body:not(.v-shelf) .filters{display:none}
 @media(max-width:820px){.mapwrap{grid-template-columns:1fr}#mapEl{height:min(60vh,62vw + 40px)}.side{max-height:none}}
 </style>
 <section class="view" id="v-map">
+  <div class="mmode"><div class="seg mseg" id="mapMode" role="group" aria-label="Map shows"><span class="puck"></span><button data-mm="home" aria-pressed="true">Hometowns</button><button data-mm="studio" aria-pressed="false">Studios</button></div></div>
   <div class="mapwrap">
     <div id="mapEl" class="mapbox" role="region" aria-label="Map of where the artists are from. Drag to pan, scroll or pinch to zoom."></div>
     <details class="side" id="placeBox"><summary><h4 id="placeTitle">By country</h4><span id="placeSum"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg></summary><div id="placeList"></div><p class="note">Pins sit on each artist's home city. Ones marked ≈ are a best guess.</p></details>
@@ -420,6 +421,7 @@ dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,
 .dk{height:72px;--ds:56px;gap:12px}
 @media(max-width:600px){.dk{--ds:52px}}
 .mapbox{border-radius:16px;border:0}
+.mmode{display:flex;justify-content:center;margin:2px 0 12px}.mseg button{height:32px;padding:0 16px;font-size:13px}
 .edfoot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);text-align:center}.edlink{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 10px;font-size:13px;color:var(--mute);cursor:pointer}.edlink:hover{color:var(--ink)}
 .search input::placeholder{color:rgba(255,255,255,.55)}
 .pop{background:var(--sheet)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -686,7 +688,7 @@ $('#cfprev').onclick=()=>go(fi-1);$('#cfnext').onclick=()=>go(fi+1);$('#cfr').on
 function placePuck(){const b=$('#seg [aria-pressed=true]'),p=$('#seg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
 $('#seg').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b||b.dataset.sort===SORT)return;SORT=b.dataset.sort;store.set('sort',SORT);
   document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));placePuck();const keep=FL[fi];buildFlow();go(0);hint(true)};
-addEventListener('resize',()=>{placePuck();npPuck()});
+addEventListener('resize',()=>{placePuck();npPuck();mmPuck()});
 // While scrubbing, flash where you are: the letter, year, genre or country.
 const hintKey=r=>SORT==='artist'?(r.sortName[0]||'').toUpperCase().replace(/[^A-Z]/,'#'):SORT==='year'?String(r.year):SORT==='genre'?GEN[r.g][0]:SORT==='place'?(r.country||'Various'):'';
 let hintT;function hint(force){const r=FL[fi];if(!r)return;const k=hintKey(r);if(!k)return;let h=$('#cfHint');if(!h){h=document.createElement('div');h.id='cfHint';h.className='cf-hint';cf.appendChild(h)}
@@ -762,20 +764,29 @@ function stopSpin(){if(M&&M.spin){M.spin.stop();M.spin=null}}
 function closePop(){$('#mpop').hidden=true;M.svg.selectAll('.pin').classed('on',false)}
 function flyTo(lonlat,k){stopSpin();const r0=M.rot.slice(),r1=[-lonlat[0],-lonlat[1]];if(r1[0]-r0[0]>180)r0[0]+=360;if(r0[0]-r1[0]>180)r0[0]-=360;
   const ir=d3.interpolate(r0,r1);M.svg.transition().duration(900).tween('rot',()=>t=>{M.rot=ir(t);renderMap()}).call(M.zoom.scaleTo,k)}
-function drawMap(){
-  const list=filtered().filter(r=>r.lat!=null);M.cc=count(list,r=>ALIAS[r.country]||r.country);
-  const g={};list.forEach(r=>(g[r.city+'|'+r.country]??=[]).push(r));
-  M.pins=Object.values(g).map(rs=>{const gc=count(rs,r=>r.g),top=Object.keys(gc).sort((a,b)=>gc[b]-gc[a])[0];return{rs,ll:[rs[0].lon,rs[0].lat],n:rs.length,r:4+Math.sqrt(rs.length)*3,c:GEN[top][1],city:rs[0].city}}).sort((a,b)=>b.n-a.n);
+// Map mode switch: Hometowns or Studios.
+let MMODE='home';
+function mmPuck(){const b=$('#mapMode [aria-pressed=true]'),p=$('#mapMode .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
+$('#mapMode').onclick=e=>{const b=e.target.closest('[data-mm]');if(!b||b.dataset.mm===MMODE)return;MMODE=b.dataset.mm;
+  $('#mapMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mmPuck();$('#mpop').hidden=true;drawMap()};
+function drawMap(){requestAnimationFrame(mmPuck);
+  // Two maps: where the artists are from, or the studios the records were made in (from Discogs "Recorded At").
+  const ST=MMODE==='studio',list=ST?filtered().filter(r=>REC[r.id]):filtered().filter(r=>r.lat!=null),where=r=>ST?STUDIOS[REC[r.id][0]][1]:r.country;
+  M.cc=count(list,r=>ALIAS[where(r)]||where(r));
+  const g={};if(ST)list.forEach(r=>REC[r.id].forEach(n=>(g['s|'+n]??=[]).push(r)));else list.forEach(r=>(g[r.city+'|'+r.country]??=[]).push(r));
+  M.pins=Object.entries(g).map(([k,rs])=>{const gc=count(rs,r=>r.g),top=Object.keys(gc).sort((a,b)=>gc[b]-gc[a])[0],n=k.slice(2),s=ST&&STUDIOS[n];
+    return ST?{rs,ll:[s[3],s[2]],n:rs.length,r:4+Math.sqrt(rs.length)*3,c:GEN[top][1],city:n,sub:[s[0],s[1]].filter(Boolean).join(', '),country:s[1],studio:1}
+      :{rs,ll:[rs[0].lon,rs[0].lat],n:rs.length,r:4+Math.sqrt(rs.length)*3,c:GEN[top][1],city:rs[0].city,country:rs[0].country}}).sort((a,b)=>b.n-a.n);
   M.minLab=Math.max(3,M.pins[Math.min(5,M.pins.length-1)]?.n||3);
-  M.svg.select('.pins').selectAll('circle').data(M.pins,d=>d.city+d.rs[0].country).join('circle').attr('class','pin').attr('fill',d=>d.c).attr('r',d=>d.r)
+  M.svg.select('.pins').selectAll('circle').data(M.pins,d=>d.city+d.country).join('circle').attr('class','pin').attr('fill',d=>d.c).attr('r',d=>d.r)
     .on('click',(e,d)=>{e.stopPropagation();stopSpin();showPop(d,e.currentTarget)})
     .selectAll('title').data(d=>[d]).join('title').text(d=>`${d.city} · ${d.n} record${d.n>1?'s':''}`);
-  M.svg.select('.labs').selectAll('text').data(M.pins,d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0])
+  M.svg.select('.labs').selectAll('text').data(M.pins,d=>d.city+d.country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0])
     .on('click',(e,d)=>{e.stopPropagation();stopSpin();showPop(d,M.svg.selectAll('.pin').filter(x=>x===d).node())});
   bindLand(M.k>2.5&&M.hi?M.hi:M.feats);bindRegions();
   renderMap();
-  const c2=count(list,r=>r.country),mx=Math.max(1,...Object.values(c2));
-  $('#placeSum').textContent=`${Object.keys(c2).length} countries`;
+  const c2=count(list,where),mx=Math.max(1,...Object.values(c2));
+  $('#placeSum').textContent=`${Object.keys(c2).length} countries`;$('#placeTitle').textContent=ST?'Studios by country':'By country';
   $('#placeList').innerHTML=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${c2[c]}</em><span class="bar2"><i style="width:${c2[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
 }
 let rafQ=0;function renderMap(){if(!rafQ)rafQ=requestAnimationFrame(()=>{rafQ=0;renderNow()})}
@@ -823,11 +834,11 @@ function renderNow(){
 function showPop(d,node){
   M.svg.selectAll('.pin').classed('on',false);d3.select(node).classed('on',true);
   const artists=[...new Set(d.rs.map(r=>r.artist))],p=$('#mpop');
-  p.innerHTML=`<button class="ib px" aria-label="Close">✕</button><h4>${d.rs.some(r=>!r.sure)?'≈ ':''}${esc(d.city)}</h4><p>${esc(d.rs[0].country)} · ${d.n} record${d.n>1?'s':''} · ${esc(artists.slice(0,4).join(', '))}${artists.length>4?'…':''}</p><div class="pg">${d.rs.map(r=>`<button data-id="${r.id}" title="${esc(r.title+' – '+r.artist)}">${cover(r)}</button>`).join('')}</div>`;
+  p.innerHTML=`<button class="ib px" aria-label="Close">✕</button><h4>${!d.studio&&d.rs.some(r=>!r.sure)?'≈ ':''}${esc(d.city)}</h4><p>${esc(d.sub||d.rs[0].country)} · ${d.n} record${d.n>1?'s':''} · ${esc(artists.slice(0,4).join(', '))}${artists.length>4?'…':''}</p><div class="pg">${d.rs.map(r=>`<button data-id="${r.id}" title="${esc(r.title+' – '+r.artist)}">${cover(r)}</button>`).join('')}</div>`;
   p.hidden=false;
 }
 $('#placeList').addEventListener('click',e=>{const b=e.target.closest('[data-country]');if(!b||!M||!M.pins)return;
-  const pts=filtered().filter(r=>r.country===b.dataset.country&&r.lat!=null).map(r=>[r.lon,r.lat]);if(!pts.length)return;
+  const pts=M.pins.filter(p=>p.country===b.dataset.country).map(p=>p.ll);if(!pts.length)return;
   const c=d3.geoCentroid({type:'MultiPoint',coordinates:pts}),spread=Math.max(.02,...pts.map(p=>d3.geoDistance(p,c)));
   flyTo(c,Math.max(1,Math.min(30,.55/Math.sin(Math.min(1.2,spread+.04)))));
   if(innerWidth<820)$('#mapEl').scrollIntoView({behavior:'smooth',block:'center'})});
@@ -869,7 +880,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;setTint(r);
    <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
    <div id="trk"></div>
   </div></div>
-  <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
+  <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>${REC[r.id]?`<dt>Recorded at</dt><dd>${REC[r.id].map(n=>esc(n)+(STUDIOS[n][0]?`, ${esc(STUDIOS[n][0])}`:'')).join('<br>')}</dd>`:''}
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
