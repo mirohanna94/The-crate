@@ -45,6 +45,7 @@ async function get(url, { json = true, headers = {}, tries = 4 } = {}) {
   throw new Error('Gave up on ' + url);
 }
 const dget = path => get('https://api.discogs.com' + path, { headers: TOKEN ? { Authorization: 'Discogs token=' + TOKEN } : {} });
+const STUDIO_ON = !!process.env.STUDIOS;
 const DISCOGS_GAP = TOKEN ? 1100 : 2600; // 60/min with a token, 25/min without
 
 /* ---------- 1. the list of records ---------- */
@@ -129,7 +130,7 @@ for (const item of list) {
 }
 // Full release details (genres, styles, tracklist, credits) for every record, and the original year.
 for (const r of list) {
-  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3) || !discogs[r.id].v4) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1 }; fresh++; await sleep(DISCOGS_GAP); }
+  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3) || (STUDIO_ON && !discogs[r.id].v4)) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1 }; fresh++; await sleep(DISCOGS_GAP); }
   if (overrides.releases?.[r.id]?.year) continue;
   const m = discogs[r.id]?.master_id;
   if (m && masters[m] === undefined) { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; await sleep(DISCOGS_GAP); }
@@ -156,11 +157,12 @@ for (const name of new Set(list.map(primary))) {
 }
 
 /* ---------- 3b. studios the records were recorded at (Discogs "Recorded At"), placed through MusicBrainz ---------- */
+// Paused for now: set STUDIOS=1 in the workflow to turn the studio lookups back on.
 const studios = read('cache/studios.json', {}); // studio name -> [city, country, lat, lon] or null
 const recAt = b => b?.studios || (b?.companies || []).filter(c => /^recorded at$/i.test(c.entity_type_name || '')).map(c => cleanName(c.name));
 const studioNames = new Set(Object.values(discogs).flatMap(recAt));
 let sLooked = 0;
-for (const name of studioNames) {
+for (const name of STUDIO_ON ? studioNames : []) {
   if (name in studios || overrides.studios?.[name]) continue;
   studios[name] = null;
   try {

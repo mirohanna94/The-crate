@@ -33,6 +33,9 @@ if ('discs' in fix) {
 if ('spotify' in fix) { if (fix.spotify === null) { if (ov.spotify) delete ov.spotify[id]; done.push('Spotify reset'); } else if (/^[A-Za-z0-9]{22}$/.test(fix.spotify)) { (ov.spotify ||= {})[id] = fix.spotify; done.push('Spotify album'); } }
 if ('genius' in fix) { if (fix.genius === null) { if (ov.genius) delete ov.genius[id]; done.push('lyrics link reset'); } else if (/^https:\/\/genius\.com\/[A-Za-z0-9\-_/%.]+$/.test(fix.genius)) { (ov.genius ||= {})[id] = fix.genius; done.push('Genius link'); } }
 if ('tracks' in fix) { if (fix.tracks === 'discogs') { rel().tracks = 'discogs'; done.push('Discogs tracklist'); } else if (fix.tracks === null) { delete rel().tracks; done.push('tracklist reset'); } }
+if (fix.place && short(fix.place.artist) && short(fix.place.city) && short(fix.place.country) && isFinite(fix.place.lat) && isFinite(fix.place.lon) && Math.abs(fix.place.lat) <= 90 && Math.abs(fix.place.lon) <= 180) {
+  (ov.artists ||= {})[fix.place.artist] = [fix.place.city, fix.place.country, +fix.place.lat, +fix.place.lon, 1]; done.push(`${fix.place.artist} from ${fix.place.city}`);
+}
 if ('fileAs' in fix) { if (fix.fileAs === null || fix.fileAs === '') { delete rel().fileAs; done.push('filing reset'); } else if (short(fix.fileAs)) { rel().fileAs = fix.fileAs; done.push('filed under ' + fix.fileAs); } }
 if (ov.releases?.[id] && !Object.keys(ov.releases[id]).length) delete ov.releases[id];
 

@@ -207,7 +207,7 @@ body:not(.v-shelf) .filters{display:none}
 @media(max-width:820px){.mapwrap{grid-template-columns:1fr}#mapEl{height:min(60vh,62vw + 40px)}.side{max-height:none}}
 </style>
 <section class="view" id="v-map">
-  <div class="mmode"><div class="seg mseg" id="mapMode" role="group" aria-label="Map shows"><span class="puck"></span><button data-mm="home" aria-pressed="true">Hometowns</button><button data-mm="studio" aria-pressed="false">Studios</button></div></div>
+  <div class="mmode" hidden><div class="seg mseg" id="mapMode" role="group" aria-label="Map shows"><span class="puck"></span><button data-mm="home" aria-pressed="true">Hometowns</button><button data-mm="studio" aria-pressed="false">Studios</button></div></div>
   <div class="mapwrap">
     <div id="mapEl" class="mapbox" role="region" aria-label="Map of where the artists are from. Drag to pan, scroll or pinch to zoom."></div>
     <details class="side" id="placeBox"><summary><h4 id="placeTitle">By country</h4><span id="placeSum"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg></summary><div id="placeList"></div><p class="note">Pins sit on each artist's home city. Ones marked ≈ are a best guess.</p></details>
@@ -292,7 +292,7 @@ dialog[open] .sleeve.pull .disc{animation:slideOut .8s cubic-bezier(.34,1.56,.64
 dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;margin:0 0 18px;font-size:15px}
 dt{color:var(--mute)}dd{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
-.ed[open]{inset:0;margin:auto;width:min(560px,100%);height:auto;max-height:min(92dvh,900px);border-radius:20px;z-index:80;overflow-y:auto;overflow-x:hidden;background:var(--panel)}
+.ed[open]{background:var(--sheet)!important;inset:0;margin:auto;width:min(560px,100%);height:auto;max-height:min(92dvh,900px);border-radius:20px;z-index:80;overflow-y:auto;overflow-x:hidden;background:var(--panel)}
 @media(max-width:600px){.ed[open]{width:100%;max-width:none;max-height:none;height:100%;border-radius:0}}
 .ed::backdrop{background:rgba(0,0,0,.6)}
 .edbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 18px 12px;background:var(--panel);border-bottom:1px solid var(--line)}.edbar>div{min-width:0;display:flex;flex-direction:column}.edbar span{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -301,6 +301,7 @@ dt{color:var(--mute)}dd{margin:0}
 .edl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute);margin:8px 0}.edl input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
 .edc{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0}.edc input{width:20px;height:20px;accent-color:var(--acc);flex:none}
 .edcv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0}.edcv button{display:flex;flex-direction:column;gap:6px;background:none;border:2px solid transparent;border-radius:10px;padding:4px;color:var(--mute);font-size:12px;cursor:pointer}.edcv button.on{border-color:var(--acc);color:var(--ink)}.edcv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.edrow{display:flex;gap:8px;align-items:center}.edrow input{flex:1}
 .ghset{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--panel)}.ghset ol{padding-left:18px;margin:6px 0}.ghset a{color:var(--ink)}
 .edgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ederr{color:var(--acc);font-size:14px;min-height:1em;margin:12px 0 0}
 .acts .btn svg{margin-right:6px;vertical-align:-2px}
@@ -564,6 +565,7 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
    ${cv.length>1?`<details class="eds"><summary><b>Cover</b><span>Pick a different cover picture</span></summary><div class="opts edcv">${cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===r.img?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`:''}
    <details class="eds"><summary><b>Vinyl colour</b><span>${esc(r.vinEdit?'Changed by you':r.coloured?r.look.name:'Black')}</span></summary><div class="vbody"></div>${r.vinEdit?'<button class="chip" data-vreset>Back to Discogs’ colour</button>':''}</details>
    <details class="eds"><summary><b>Spotify album</b><span>If the wrong album plays</span></summary><label class="edl">Spotify album link<input id="edSp" placeholder="https://open.spotify.com/album/…" inputmode="url" autocomplete="off"></label><label class="edc"><input type="checkbox" id="edTr"> Use Discogs’ tracklist instead (for compilations Spotify gets wrong)</label></details>
+   ${r.artist!=='Various'?`<details class="eds"><summary><b>Hometown</b><span>${r.city?esc(r.city+', '+r.country):'Not on the map yet'}</span></summary><label class="edl">Where ${esc(r.artist.split(' / ')[0])} is from<span class="edrow"><input id="edCity" placeholder="City, country" autocomplete="off"><button class="chip" data-findcity>Find</button></span></label><p class="vhint" id="edCityOut">Moves the pin for every record by this artist.</p></details>`:''}
    <details class="eds"><summary><b>Sorting</b><span>${r.fileAs?'Sort artist: '+esc(r.fileAs):'Where it sits in A–Z'}</span></summary><label class="edl">Sort artist<input id="edFile" placeholder="${esc(r.artist)}" value="${esc(r.fileAs||'')}" autocomplete="off"></label><p class="vhint">Like iTunes’ Sort Artist: the record still shows its own artist, but sorts as this one. Leave empty to sort by its own artist.</p></details>
    <details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>
    <p class="ederr" id="edErr"></p>
@@ -582,13 +584,19 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
     if(sp){const m=sp.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#edErr').textContent='That doesn’t look like a Spotify album link.';return null}e.spotify=m[1]}
     if(ge){if(!/^https:\/\/(www\.)?genius\.com\/[^\s]+$/.test(ge)){$('#edErr').textContent='That doesn’t look like a Genius link.';return null}e.genius=ge.replace('//www.','//').split(/[?#]/)[0]}
     if($('#edTr').checked)e.tracks='discogs';
+    if(draft.place)e.place=draft.place;
     const fa=$('#edFile').value.trim();if(fa!==(r.fileAs||'')){if(fa.length>80){$('#edErr').textContent='That name is too long.';return null}e.fileAs=fa||null}
     return e};
-  const local=e=>{if(e.cover)setCover(r,e.cover);if('discs' in e){store.set('vin:'+r.id,e.discs);applyVin(r)}if(e.spotify)store.set('sp:'+r.id,e.spotify);if('fileAs' in e){store.set('file:'+r.id,e.fileAs);r.fileAs=e.fileAs||'';r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'')}};
+  const local=e=>{if(e.place){const pl=e.place,v=[pl.city,pl.country,pl.lat,pl.lon,1];store.set('place:'+pl.artist,v);R.forEach(x=>{if(x.artist.split(' / ')[0]===pl.artist)Object.assign(x,{city:v[0],country:v[1],lat:v[2],lon:v[3],sure:1})});if(M&&M.svg)drawMap()}if(e.cover)setCover(r,e.cover);if('discs' in e){store.set('vin:'+r.id,e.discs);applyVin(r)}if(e.spotify)store.set('sp:'+r.id,e.spotify);if('fileAs' in e){store.set('file:'+r.id,e.fileAs);r.fileAs=e.fileAs||'';r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'')}};
   ed.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if('edx' in b.dataset)return ed.close();
     if(b.dataset.cover){draft.cover=b.dataset.cover;ed.querySelectorAll('[data-cover]').forEach(x=>x.classList.toggle('on',x===b));return}
     if('vreset' in b.dataset){draft.vinT=false;draft.vinReset=true;b.textContent='Will go back to Discogs’ colour';return}
+    if('findcity' in b.dataset){const q=$('#edCity').value.trim(),out=$('#edCityOut');if(!q)return;out.textContent='Looking…';
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=en&q='+encodeURIComponent(q)).then(x=>x.json()).then(g=>{g=g[0];if(!g)throw 0;
+        const a=g.address||{},city=a.city||a.town||a.village||a.municipality||a.county||g.name,cty={'United States':'USA','United Kingdom':'UK'}[a.country]||a.country;
+        draft.place={artist:r.artist.split(' / ')[0],city,country:cty,lat:+(+g.lat).toFixed(2),lon:+(+g.lon).toFixed(2)};out.textContent=`Found: ${city}, ${cty}. Tap Save to move the pin.`})
+        .catch(()=>{out.textContent='Couldn’t find that place. Try adding the country.'});return}
     if('ghon' in b.dataset){$('#ghSet').hidden=false;$('#ghKey').focus();return}
     if('ghoff' in b.dataset){store.set('ghfix',null);ed.close();openEdit(r);return}
     if('ghsave' in b.dataset){const k=$('#ghKey').value.trim();if(!k)return;b.textContent='Checking…';
@@ -632,7 +640,7 @@ function disc(r,cls='',i=0){const lbl=r.img?`background-image:url("${r.img}")`:'
 /* ---------- data ---------- */
 const cleanA=a=>{const m=a.match(/\(([^)]+)\)$/);return m&&/[^\x00-\x7f]/.test(a)?m[1]:a};
 const R=RAW.map((a,i)=>{
-  const primary=a[2].split(' / ')[0];const p=PLACES[primary]||null;
+  const primary=a[2].split(' / ')[0];const p=store.get('place:'+primary)||PLACES[primary]||null;
   const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
     city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
   {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.fileAs=store.get('file:'+r.id)||a[13]||'';r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.orig={look:r.look,looks:r.looks};applyVin(r);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
