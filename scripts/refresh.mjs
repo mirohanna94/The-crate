@@ -341,13 +341,23 @@ if (G_TOKEN) {
     const slug = url.match(/genius\.com\/albums\/([^/?#]+)\/([^/?#]+)/);
     if (!albumId && slug) {
       const words = x => decodeURIComponent(x).replace(/-/g, ' ');
-      const want = gnorm(words(slug[2])).replace(/ /g, '');
-      const hits = await gs(`${words(slug[1])} ${words(slug[2])}`);
-      for (const h of hits.slice(0, 6)) {
-        const al = (await fetch(`https://api.genius.com/songs/${h.id}`, { headers: { Authorization: 'Bearer ' + G_TOKEN } }).then(r => r.ok ? r.json() : null).catch(() => null))?.response?.song?.album;
-        if (al && (String(al.url).toLowerCase() === url.toLowerCase() || gnorm(al.name).replace(/ /g, '') === want)) { albumId = al.id; break; }
-        await sleep(200);
+      const toks = x => gnorm(x).split(' ').filter(w => w && !['and', 'the', 'a', 'of'].includes(w));
+      const want = toks(words(slug[2])), artistW = words(slug[1]);
+      const close = name => { const t = toks(name); const hit = want.filter(w => t.includes(w)).length; return hit / Math.max(want.length, t.length) >= .6; };
+      // Search by the link's words, then by this record's own song titles.
+      const titles = (discogs[rid]?.tracklist || []).slice(0, 4).map(t => `${songTitle(t.title)} ${artistW}`);
+      const seen = new Set(), names = [];
+      for (const q of [`${artistW} ${words(slug[2])}`, ...titles]) {
+        for (const h of (await gs(q)).slice(0, 3)) {
+          if (seen.has(h.id)) continue; seen.add(h.id);
+          const al = (await fetch(`https://api.genius.com/songs/${h.id}`, { headers: { Authorization: 'Bearer ' + G_TOKEN } }).then(r => r.ok ? r.json() : null).catch(() => null))?.response?.song?.album;
+          if (al) names.push(al.name);
+          if (al && (String(al.url).toLowerCase() === url.toLowerCase() || close(al.name))) { albumId = al.id; break; }
+          await sleep(200);
+        }
+        if (albumId) break;
       }
+      if (!albumId) log(`  Genius: albums seen for ${url}: ${[...new Set(names)].slice(0, 8).join(' | ')}`);
     }
     if (!albumId) { log(`  Genius: couldn't read ${url}`); continue; }
     const songs = [];
