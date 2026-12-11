@@ -2307,18 +2307,18 @@
    "g": "ost",
    "style": "Game soundtrack"
   },
+  "39200067": {
+   "discs": [
+    "Apricot",
+    "Galaxy"
+   ]
+  },
   "39240807": {
    "title": "22, A Million (10th Anniversary)",
    "artist": "Bon Iver",
    "year": 2016,
    "g": "indie",
    "style": "Experimental folk"
-  },
-  "39200067": {
-   "discs": [
-    "Apricot",
-    "Galaxy"
-   ]
   }
  },
  "artists": {
@@ -3674,5 +3674,8 @@
    1
   ]
  },
- "spotify": {}
+ "spotify": {},
+ "genius": {
+  "32370375": "https://genius.com/albums/Killer-mike/Michael-the-mighty-midnight-revival-songs-for-sinners-and-saints"
+ }
 }
