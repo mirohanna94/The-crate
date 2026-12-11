@@ -2298,7 +2298,8 @@
    "artist": "Hole",
    "year": 1998,
    "g": "rock",
-   "style": "Alt-rock"
+   "style": "Alt-rock",
+   "tracks": "discogs"
   },
   "39072245": {
    "title": "Grand Theft Auto VI: The Album",
@@ -2319,6 +2320,10 @@
    "year": 2016,
    "g": "indie",
    "style": "Experimental folk"
+  },
+  "32370375": {
+   "artist": "Killer Mike",
+   "title": "Michael & the Mighty Midnight Revival, Songs for Sinners and Saints"
   }
  },
  "artists": {
