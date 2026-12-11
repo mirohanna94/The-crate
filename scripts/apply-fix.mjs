@@ -3,20 +3,22 @@
 // Only issues opened by the repo owner are used (the workflow checks that too).
 import fs from 'node:fs';
 
-const ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-const issue = ev.issue, owner = ev.repository?.owner?.login;
+// Several fixes sent close together can share one run (GitHub drops queued runs), so every run
+// applies all open fix issues, not only the one that started it.
+const repo = process.env.GITHUB_REPOSITORY, tok = process.env.GH_TOKEN;
+const api = (path, opt = {}) => fetch('https://api.github.com/repos/' + repo + path, { ...opt, headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } });
+const owner = repo.split('/')[0];
+const issues = (await (await api('/issues?state=open&per_page=50')).json()).filter(x => !x.pull_request && x.user?.login === owner && /^Crate fix:/.test(x.title)).reverse();
 const out = m => { fs.appendFileSync(process.env.GITHUB_OUTPUT || '/dev/null', m + '\n'); };
-if (!issue || issue.user?.login !== owner || !/^Crate fix:/.test(issue.title)) { console.log('Not a fix from the owner, skipping.'); out('ok=false'); process.exit(0); }
-
-const m = (issue.body || '').match(/```json\s*([\s\S]*?)```/);
-let fix; try { fix = JSON.parse(m[1]); } catch { console.log('No readable fix in the issue.'); out('ok=false'); process.exit(0); }
-
+const reply = (n, text, ok) => api(`/issues/${n}/comments`, { method: 'POST', body: JSON.stringify({ body: text }) })
+  .then(() => api(`/issues/${n}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed', state_reason: ok ? 'completed' : 'not_planned' }) }));
 const D = new URL('../data/', import.meta.url).pathname;
 const ov = JSON.parse(fs.readFileSync(D + 'overrides.json', 'utf8'));
 const ids = new Set(JSON.parse(fs.readFileSync(D + 'collection.json', 'utf8')).map(r => String(r.id)));
-const id = String(fix.id || '');
-if (!ids.has(id)) { console.log('Unknown record', id); out('ok=false'); process.exit(0); }
 
+function applyOne(fix) {
+const id = String(fix.id || '');
+if (!ids.has(id)) return [];
 const done = [];
 const rel = () => (ov.releases ||= {}, ov.releases[id] ||= {});
 const short = s => typeof s === 'string' && s.length <= 80 && !/[<>{}]/.test(s);
@@ -34,7 +36,15 @@ if ('tracks' in fix) { if (fix.tracks === 'discogs') { rel().tracks = 'discogs';
 if ('fileAs' in fix) { if (fix.fileAs === null || fix.fileAs === '') { delete rel().fileAs; done.push('filing reset'); } else if (short(fix.fileAs)) { rel().fileAs = fix.fileAs; done.push('filed under ' + fix.fileAs); } }
 if (ov.releases?.[id] && !Object.keys(ov.releases[id]).length) delete ov.releases[id];
 
-if (!done.length) { console.log('Nothing usable in the fix.'); out('ok=false'); process.exit(0); }
-fs.writeFileSync(D + 'overrides.json', JSON.stringify(ov, null, 1) + '\n');
-console.log('Applied: ' + done.join(', '));
-out('ok=true'); out('done=' + done.join(', '));
+return done;
+}
+
+let any = false;
+for (const is of issues) {
+  const m = (is.body || '').match(/```json\s*([\s\S]*?)```/);
+  let done = []; try { done = applyOne(JSON.parse(m[1])); } catch {}
+  if (done.length) { any = true; console.log(`#${is.number}: ${done.join(', ')}`); await reply(is.number, `Done: ${done.join(', ')}. The site updates in a minute or two.`, true); }
+  else { console.log(`#${is.number}: nothing usable`); await reply(is.number, "I couldn't read a fix in this issue, so nothing changed.", false); }
+}
+if (any) fs.writeFileSync(D + 'overrides.json', JSON.stringify(ov, null, 1) + '\n');
+out('ok=' + any);

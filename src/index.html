@@ -300,6 +300,7 @@ dt{color:var(--mute)}dd{margin:0}
 .edl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute);margin:8px 0}.edl input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
 .edc{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0}.edc input{width:20px;height:20px;accent-color:var(--acc);flex:none}
 .edcv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0}.edcv button{display:flex;flex-direction:column;gap:6px;background:none;border:2px solid transparent;border-radius:10px;padding:4px;color:var(--mute);font-size:12px;cursor:pointer}.edcv button.on{border-color:var(--acc);color:var(--ink)}.edcv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.ghset{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--panel)}.ghset ol{padding-left:18px;margin:6px 0}.ghset a{color:var(--ink)}
 .edgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ederr{color:var(--acc);font-size:14px;min-height:1em;margin:12px 0 0}
 .acts .btn svg{margin-right:6px;vertical-align:-2px}
 .vfx .vbody,.eds .vbody{margin-top:10px;color:var(--ink)}.vrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -553,7 +554,7 @@ function vinEditor(r,box,st,changed){const n=st.length;let di=0;
   draw()}
 // One Edit panel for every fix. "Save" keeps the change on this device; "Save for everyone" also opens GitHub
 // with the fix filled in, and the site's workflow writes it into data/overrides.json and republishes.
-const REPO='mirohanna94/The-crate';
+const REPO='mirohanna94/The-crate',ghTok=()=>store.get('ghfix');
 async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
   const ed=$('#ed'),cv=DET[r.id]?.cv||[],n=r.nd||1,draft={cover:null,vin:Array.from({length:n},(_,i)=>vState((r.looks&&r.looks[i])||r.look)),vinT:false,vinReset:false};
   ed.innerHTML=`<div class="edbar"><button class="ib" data-edx aria-label="Close">✕</button><div><b>Edit</b><span>${esc(r.artist)} – ${esc(r.title)}</span></div></div>
@@ -564,8 +565,14 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
    <details class="eds"><summary><b>Sorting</b><span>${r.fileAs?'Sort artist: '+esc(r.fileAs):'Where it sits in A–Z'}</span></summary><label class="edl">Sort artist<input id="edFile" placeholder="${esc(r.artist)}" value="${esc(r.fileAs||'')}" autocomplete="off"></label><p class="vhint">Like iTunes’ Sort Artist: the record still shows its own artist, but sorts as this one. Leave empty to sort by its own artist.</p></details>
    <details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>
    <p class="ederr" id="edErr"></p>
-   <div class="edgo"><button class="btn ghost" data-edsave>Save on this device</button><button class="btn" data-edall>Save for everyone ↗</button></div>
-   <p class="vhint">“Save for everyone” opens GitHub with your fix filled in. Tap <b>Create</b> there and the site updates in a few minutes. Lyrics and tracklist fixes only work this way.</p></div>`;
+   ${ghTok()?`<div class="edgo"><button class="btn" data-edsend>Save</button></div>
+   <p class="vhint">Saved for everyone, for good. The site updates in a few minutes. <button class="edlink" data-edsave>Only on this phone</button> · <button class="edlink" data-ghoff>Disconnect GitHub</button></p>`
+   :`<div class="edgo"><button class="btn ghost" data-edsave>Save on this device</button><button class="btn" data-edall>Save for everyone ↗</button></div>
+   <p class="vhint">“Save for everyone” opens GitHub with your fix filled in. Tap <b>Create</b> there and the site updates in a few minutes. Lyrics and tracklist fixes only work this way. <button class="edlink" data-ghon>Skip the GitHub step from now on</button></p>
+   <div class="ghset" id="ghSet" hidden><p class="vhint">Make a GitHub key that can only file fixes for The Crate:</p>
+     <ol class="vhint"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s new key page ↗</a>.</li><li>Name it “Crate fixes”. Under Repository access pick <b>Only select repositories</b> → The-crate.</li><li>Under Permissions → Repository, set <b>Issues</b> to <b>Read and write</b>. Leave everything else.</li><li>Tap Generate, copy the key, paste it below.</li></ol>
+     <label class="edl">GitHub key<input id="ghKey" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn" data-ghsave>Connect</button>
+     <p class="vhint">The key stays on this phone only. It can open fix requests on The Crate and nothing else.</p></div>`}</div>`;
   vinEditor(r,ed.querySelector('.vbody'),draft.vin,()=>{draft.vinT=true;draft.vinReset=false});
   const collect=()=>{const e={},sp=$('#edSp').value.trim(),ge=$('#edGe').value.trim();$('#edErr').textContent='';
     if(draft.cover)e.cover=draft.cover;
@@ -580,6 +587,17 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
     if('edx' in b.dataset)return ed.close();
     if(b.dataset.cover){draft.cover=b.dataset.cover;ed.querySelectorAll('[data-cover]').forEach(x=>x.classList.toggle('on',x===b));return}
     if('vreset' in b.dataset){draft.vinT=false;draft.vinReset=true;b.textContent='Will go back to Discogs’ colour';return}
+    if('ghon' in b.dataset){$('#ghSet').hidden=false;$('#ghKey').focus();return}
+    if('ghoff' in b.dataset){store.set('ghfix',null);ed.close();openEdit(r);return}
+    if('ghsave' in b.dataset){const k=$('#ghKey').value.trim();if(!k)return;b.textContent='Checking…';
+      fetch(`https://api.github.com/repos/${REPO}/issues?per_page=1`,{headers:{Authorization:'Bearer '+k,Accept:'application/vnd.github+json'}}).then(res=>{
+        if(!res.ok)throw 0;store.set('ghfix',k);ed.close();openEdit(r)}).catch(()=>{b.textContent='Connect';$('#edErr').textContent='GitHub didn’t accept that key. Check it has Issues: Read and write on The-crate.'});return}
+    if('edsend' in b.dataset){const x=collect();if(!x)return;if(!Object.keys(x).length){$('#edErr').textContent='Nothing changed yet.';return}
+      local(x);b.textContent='Saving…';
+      fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json','Content-Type':'application/json'},
+        body:JSON.stringify({title:'Crate fix: '+r.artist+' – '+r.title,body:`Sent from The Crate's Edit panel.\n\n\`\`\`json\n${JSON.stringify({id:r.id,...x})}\n\`\`\`\n`})})
+        .then(res=>{if(!res.ok)throw res.status;b.textContent='Saved ✓';setTimeout(()=>{ed.close();openRec(r.id)},900)})
+        .catch(st=>{b.textContent='Save';$('#edErr').textContent=st===401||st===403?'GitHub turned the key down. It may have expired: disconnect and add a new one.':'Couldn’t reach GitHub. Saved on this phone; try again later.'});return}
     if('edsave' in b.dataset||'edall' in b.dataset){const x=collect();if(!x)return;
       if(!Object.keys(x).length){$('#edErr').textContent='Nothing changed yet.';return}
       local(x);
