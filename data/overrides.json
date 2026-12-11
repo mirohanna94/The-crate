@@ -1,5 +1,5 @@
 {
- "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL, discs = one vinyl description per disc, in order). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
+ "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL, discs = one vinyl description per disc, in order, tracks = \"discogs\" to use the Discogs tracklist and find each song on Spotify separately, for compilations Spotify has wrong). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
  "genres": {
   "hip": "Hip-Hop",
   "soul": "R&B & Soul",
@@ -847,7 +847,8 @@
    "artist": "Various",
    "year": 2018,
    "g": "reg",
-   "style": "Roots reggae"
+   "style": "Roots reggae",
+   "tracks": "discogs"
   },
   "12372055": {
    "title": "The English Riviera",
@@ -1799,7 +1800,8 @@
    "artist": "Various",
    "year": 2023,
    "g": "ost",
-   "style": "TV soundtrack"
+   "style": "TV soundtrack",
+   "tracks": "discogs"
   },
   "29082730": {
    "title": "Old Soul",
@@ -2320,199 +2322,1357 @@
   }
  },
  "artists": {
-  "1999 WRITE THE FUTURE": ["Los Angeles", "USA", 34.05, -118.24, 0],
-  "A Tribe Called Quest": ["Queens, New York", "USA", 40.73, -73.79, 1],
-  "ABBA": ["Stockholm", "Sweden", 59.33, 18.07, 1],
-  "Aaron Frazer": ["Baltimore", "USA", 39.29, -76.61, 1],
-  "Adrian Quesada": ["Austin", "USA", 30.27, -97.74, 1],
-  "Air": ["Versailles", "France", 48.8, 2.13, 1],
-  "Akon": ["Dakar", "Senegal", 14.72, -17.47, 0],
-  "Alabama Shakes": ["Athens, Alabama", "USA", 34.8, -86.97, 1],
-  "Alex Turner": ["Sheffield", "UK", 53.38, -1.47, 1],
-  "Alicia Keys": ["New York", "USA", 40.76, -73.99, 1],
-  "Amy Winehouse": ["London", "UK", 51.55, -0.18, 1],
-  "Anderson .Paak": ["Oxnard", "USA", 34.2, -119.18, 1],
-  "Andy Shauf": ["Regina", "Canada", 50.45, -104.61, 1],
-  "Angine De Poitrine": ["Saguenay, Québec", "Canada", 48.43, -71.07, 0],
-  "Arcade Fire": ["Montréal", "Canada", 45.5, -73.57, 1],
-  "Arctic Monkeys": ["Sheffield", "UK", 53.38, -1.47, 1],
-  "Bacao Rhythm & Steel Band": ["Hamburg", "Germany", 53.55, 9.99, 1],
-  "BadBadNotGood": ["Toronto", "Canada", 43.65, -79.38, 1],
-  "Barry Can't Swim": ["Edinburgh", "UK", 55.95, -3.19, 1],
-  "Bas": ["Queens, New York", "USA", 40.73, -73.79, 1],
-  "Beach Fossils": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
-  "Beach House": ["Baltimore", "USA", 39.29, -76.61, 1],
-  "Beck": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "Big K.R.I.T.": ["Meridian, Mississippi", "USA", 32.36, -88.7, 1],
-  "Big L": ["Harlem, New York", "USA", 40.81, -73.95, 1],
-  "Bill Withers": ["Slab Fork, West Virginia", "USA", 37.68, -81.33, 1],
-  "Black Pumas": ["Austin", "USA", 30.27, -97.74, 1],
-  "Black Star": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
-  "Bob Marley & The Wailers": ["Kingston", "Jamaica", 18.01, -76.79, 1],
-  "Bon Iver": ["Eau Claire, Wisconsin", "USA", 44.81, -91.5, 1],
-  "CHAI": ["Nagoya", "Japan", 35.18, 136.91, 1],
-  "Cage The Elephant": ["Bowling Green, Kentucky", "USA", 36.99, -86.44, 1],
-  "Chance The Rapper": ["Chicago", "USA", 41.88, -87.63, 1],
-  "Chet Faker": ["Melbourne", "Australia", -37.81, 144.96, 1],
-  "Chicano Batman": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "Childish Gambino": ["Stone Mountain, Georgia", "USA", 33.81, -84.17, 1],
-  "Chris de Burgh": ["Wexford", "Ireland", 52.34, -6.46, 0],
-  "Clipse": ["Virginia Beach", "USA", 36.85, -75.98, 1],
-  "Curtis Mayfield": ["Chicago", "USA", 41.88, -87.63, 1],
-  "D'Angelo": ["Richmond, Virginia", "USA", 37.54, -77.44, 1],
-  "D'Angelo And The Vanguard": ["Richmond, Virginia", "USA", 37.54, -77.44, 1],
-  "Daft Punk": ["Paris", "France", 48.86, 2.35, 1],
-  "Danger Mouse": ["Athens, Georgia", "USA", 33.96, -83.38, 0],
-  "Dave": ["Streatham, London", "UK", 51.43, -0.13, 1],
-  "David Gilmour": ["Cambridge", "UK", 52.21, 0.12, 1],
-  "De La Soul": ["Amityville, New York", "USA", 40.68, -73.42, 1],
-  "Deerhunter": ["Atlanta", "USA", 33.75, -84.39, 1],
-  "Devendra Banhart": ["Caracas", "Venezuela", 10.48, -66.9, 0],
-  "Diana Ross": ["Detroit", "USA", 42.33, -83.05, 1],
-  "Disclosure": ["Reigate", "UK", 51.24, -0.21, 1],
-  "Dizzy Gillespie": ["Cheraw, South Carolina", "USA", 34.7, -79.88, 1],
-  "Don Letts": ["London", "UK", 51.51, -0.13, 1],
-  "Donna Summer": ["Boston", "USA", 42.36, -71.06, 1],
-  "Drake": ["Toronto", "Canada", 43.65, -79.38, 1],
-  "Duke Ellington": ["Washington, D.C.", "USA", 38.91, -77.04, 1],
-  "Dumbo Gets Mad": ["Milan", "Italy", 45.46, 9.19, 0],
-  "Durand Jones & The Indications": ["Bloomington, Indiana", "USA", 39.17, -86.53, 1],
-  "Earl Sweatshirt": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "El Michels Affair": ["Staten Island, New York", "USA", 40.58, -74.15, 1],
-  "Erykah Badu": ["Dallas", "USA", 32.78, -96.8, 1],
-  "Explosions In The Sky": ["Austin", "USA", 30.27, -97.74, 1],
-  "Fats Domino": ["New Orleans", "USA", 29.95, -90.07, 1],
-  "Foreigner": ["New York", "USA", 40.71, -74.01, 1],
-  "Frank Sinatra": ["Hoboken, New Jersey", "USA", 40.74, -74.03, 1],
-  "Fred again..": ["London", "UK", 51.51, -0.13, 1],
-  "Freddie Gibbs": ["Gary, Indiana", "USA", 41.59, -87.35, 1],
-  "Future": ["Atlanta", "USA", 33.75, -84.39, 1],
-  "Future Islands": ["Baltimore", "USA", 39.29, -76.61, 1],
-  "Gayngs": ["Minneapolis", "USA", 44.98, -93.27, 1],
-  "Genesis": ["Godalming", "UK", 51.19, -0.61, 1],
-  "George Carlin": ["New York", "USA", 40.81, -73.96, 1],
-  "Gorillaz": ["London", "UK", 51.51, -0.13, 1],
-  "Gus Vali": ["New York", "USA", 40.71, -74.01, 0],
-  "Handsome Boy Modeling School": ["New York", "USA", 40.71, -74.01, 0],
-  "Helado Negro": ["Fort Lauderdale, Florida", "USA", 26.12, -80.14, 0],
-  "Hermanos Gutiérrez": ["Zurich", "Switzerland", 47.38, 8.54, 1],
-  "Hole": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "IDK": ["Prince George's County, Maryland", "USA", 38.83, -76.85, 1],
-  "Isaiah Rashad": ["Chattanooga, Tennessee", "USA", 35.05, -85.31, 1],
-  "J. Cole": ["Fayetteville, North Carolina", "USA", 35.05, -78.88, 1],
-  "J.I.D": ["Atlanta", "USA", 33.75, -84.39, 1],
-  "Jack White": ["Detroit", "USA", 42.33, -83.05, 1],
-  "James Blake": ["London", "UK", 51.51, -0.13, 1],
-  "Jamie xx": ["London", "UK", 51.51, -0.13, 1],
-  "Janelle Monáe": ["Kansas City, Kansas", "USA", 39.11, -94.63, 1],
-  "Japanese Breakfast": ["Philadelphia", "USA", 39.95, -75.17, 1],
-  "Jay Electronica": ["New Orleans", "USA", 29.95, -90.07, 1],
-  "Jay-Z": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
-  "Jeff Buckley": ["Anaheim, California", "USA", 33.84, -117.91, 1],
-  "Jorge Renan": ["Mexico City", "Mexico", 19.43, -99.13, 0],
-  "Kali Uchis": ["Pereira", "Colombia", 4.81, -75.69, 0],
-  "Kanye West": ["Chicago", "USA", 41.88, -87.63, 1],
-  "Kendrick Lamar": ["Compton, California", "USA", 33.9, -118.22, 1],
-  "Khruangbin": ["Houston", "USA", 29.76, -95.37, 1],
-  "Kid Cudi": ["Cleveland", "USA", 41.5, -81.69, 1],
-  "Killer Mike": ["Atlanta", "USA", 33.75, -84.39, 1],
-  "Kylie Minogue": ["Melbourne", "Australia", -37.81, 144.96, 1],
-  "Lana Del Rey": ["Lake Placid, New York", "USA", 44.28, -73.98, 1],
-  "Leonardo Marques": ["Belo Horizonte", "Brazil", -19.92, -43.94, 1],
-  "Les Imprimés": ["Los Angeles", "USA", 34.05, -118.24, 0],
-  "Lightnin' Hopkins": ["Houston", "USA", 29.76, -95.37, 1],
-  "Lights": ["Timmins, Ontario", "Canada", 48.48, -81.33, 1],
-  "Little Simz": ["Islington, London", "UK", 51.54, -0.1, 1],
-  "Lorde": ["Auckland", "New Zealand", -36.85, 174.76, 1],
-  "Lou Rawls": ["Chicago", "USA", 41.88, -87.63, 1],
-  "Louis Armstrong": ["New Orleans", "USA", 29.95, -90.07, 1],
-  "MF DOOM": ["Long Beach, New York", "USA", 40.59, -73.66, 1],
-  "MGMT": ["Middletown, Connecticut", "USA", 41.56, -72.65, 1],
-  "Mac DeMarco": ["Edmonton", "Canada", 53.55, -113.49, 1],
-  "Mac Miller": ["Pittsburgh", "USA", 40.44, -79.99, 1],
-  "Madlib": ["Oxnard", "USA", 34.2, -119.18, 1],
-  "Madvillain": ["Oxnard", "USA", 34.2, -119.18, 1],
-  "Majid Jordan": ["Toronto", "Canada", 43.65, -79.38, 1],
-  "Massive Attack": ["Bristol", "UK", 51.45, -2.59, 1],
-  "Maxwell": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
-  "Melody's Echo Chamber": ["Aix-en-Provence", "France", 43.53, 5.45, 0],
-  "Men At Work": ["Melbourne", "Australia", -37.81, 144.96, 1],
-  "Metro Boomin": ["St. Louis", "USA", 38.63, -90.2, 1],
-  "Metronomy": ["Totnes", "UK", 50.43, -3.69, 1],
-  "Michael Jackson": ["Gary, Indiana", "USA", 41.59, -87.35, 1],
-  "Mild High Club": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "Mitski": ["New York", "USA", 40.71, -74.01, 0],
-  "Morcheeba": ["London", "UK", 51.51, -0.13, 1],
-  "Mort Garson": ["Saint John, New Brunswick", "Canada", 45.27, -66.06, 1],
-  "Mos Def": ["Brooklyn, New York", "USA", 40.68, -73.94, 1],
-  "Nas": ["Queensbridge, New York", "USA", 40.76, -73.94, 1],
-  "Nat King Cole": ["Chicago", "USA", 41.88, -87.63, 1],
-  "Nightmares On Wax": ["Leeds", "UK", 53.8, -1.55, 1],
-  "Nu Genea": ["Naples", "Italy", 40.85, 14.27, 1],
-  "Nu Guinea": ["Naples", "Italy", 40.85, 14.27, 1],
-  "Nujabes": ["Tokyo", "Japan", 35.68, 139.69, 1],
-  "NxWorries": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "Omar Khorshid": ["Cairo", "Egypt", 30.04, 31.24, 1],
-  "OutKast": ["Atlanta", "USA", 33.75, -84.39, 1],
-  "Pachyman": ["San Juan", "Puerto Rico", 18.47, -66.11, 0],
-  "Paramore": ["Franklin, Tennessee", "USA", 35.93, -86.87, 1],
-  "Peggy Gou": ["Incheon", "South Korea", 37.46, 126.71, 1],
-  "Phoenix": ["Versailles", "France", 48.8, 2.13, 1],
-  "Pink Floyd": ["London", "UK", 51.51, -0.13, 1],
-  "Protoje": ["Kingston", "Jamaica", 18.01, -76.79, 1],
-  "Pusha T": ["Virginia Beach", "USA", 36.85, -75.98, 1],
-  "Redman": ["Newark, New Jersey", "USA", 40.74, -74.17, 1],
-  "Roger Waters": ["Cambridge", "UK", 52.21, 0.12, 1],
-  "SZA": ["Maplewood, New Jersey", "USA", 40.73, -74.27, 1],
-  "Sade": ["London", "UK", 51.51, -0.13, 1],
-  "ScHoolboy Q": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "Seals & Crofts": ["Texas", "USA", 31.93, -98.76, 0],
-  "Sly & The Family Stone": ["San Francisco", "USA", 37.77, -122.42, 1],
-  "Smith Westerns": ["Chicago", "USA", 41.88, -87.63, 1],
-  "Sonny Lester Orchestra": ["New York", "USA", 40.71, -74.01, 0],
-  "Stephen Marley": ["Kingston", "Jamaica", 18.01, -76.79, 1],
-  "Sublime": ["Long Beach, California", "USA", 33.77, -118.19, 1],
-  "Sunny & The Sunliners": ["San Antonio", "USA", 29.42, -98.49, 1],
-  "SuperHeavy": ["London", "UK", 51.51, -0.13, 0],
-  "Swizz Beatz": ["The Bronx, New York", "USA", 40.84, -73.86, 1],
-  "TOPS": ["Montréal", "Canada", 45.5, -73.57, 1],
-  "Tame Impala": ["Perth", "Australia", -31.95, 115.86, 1],
-  "The Altons": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "The Arcs": ["Akron, Ohio", "USA", 41.08, -81.52, 0],
-  "The Avalanches": ["Melbourne", "Australia", -37.81, 144.96, 1],
-  "The Beach Boys": ["Hawthorne, California", "USA", 33.92, -118.35, 1],
-  "The Byrds": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "The Doors": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "The Killers": ["Las Vegas", "USA", 36.17, -115.14, 1],
-  "The Melachrino Strings": ["London", "UK", 51.51, -0.13, 1],
-  "The National": ["Cincinnati", "USA", 39.1, -84.51, 0],
-  "The New Renaissance Society": ["Los Angeles", "USA", 34.05, -118.24, 0],
-  "The Pharcyde": ["Los Angeles", "USA", 34.05, -118.24, 1],
-  "The Roots": ["Philadelphia", "USA", 39.95, -75.17, 1],
-  "The Strokes": ["New York", "USA", 40.71, -74.01, 1],
-  "The Sure Fire Soul Ensemble": ["San Diego", "USA", 32.72, -117.16, 1],
-  "The Weeknd": ["Scarborough, Toronto", "Canada", 43.77, -79.26, 1],
-  "The xx": ["London", "UK", 51.51, -0.13, 1],
-  "Thee Sacred Souls": ["San Diego", "USA", 32.72, -117.16, 1],
-  "Thievery Corporation": ["Washington, D.C.", "USA", 38.91, -77.04, 1],
-  "Toro Y Moi": ["Columbia, South Carolina", "USA", 34, -81.03, 1],
-  "Unknown Mortal Orchestra": ["Portland, Oregon", "USA", 45.52, -122.68, 0],
-  "Until The Ribbon Breaks": ["Cardiff", "UK", 51.48, -3.18, 1],
-  "Vampire Weekend": ["New York", "USA", 40.71, -74.01, 1],
-  "Vieux Farka Touré": ["Niafunké", "Mali", 15.93, -3.99, 1],
-  "Vince Staples": ["Long Beach, California", "USA", 33.77, -118.19, 1],
-  "Warren G": ["Long Beach, California", "USA", 33.77, -118.19, 1],
-  "Washed Out": ["Perry, Georgia", "USA", 32.46, -83.73, 1],
-  "Wild Nothing": ["Blacksburg, Virginia", "USA", 37.23, -80.41, 1],
-  "Wu-Tang Clan": ["Staten Island, New York", "USA", 40.58, -74.15, 1],
-  "Ya Tseen": ["Sitka, Alaska", "USA", 57.05, -135.33, 1],
-  "Ziggy Marley And The Melody Makers": ["Kingston", "Jamaica", 18.01, -76.79, 1],
-  "alt-J": ["Leeds", "UK", 53.8, -1.55, 1],
-  "k-os": ["Toronto", "Canada", 43.65, -79.38, 1],
-  "Σtella": ["Athens", "Greece", 37.98, 23.73, 1],
-  "Молчат Дома (Molchat Doma)": ["Minsk", "Belarus", 53.9, 27.56, 1],
-  "原由子 (Yuko Hara)": ["Yokohama", "Japan", 35.44, 139.64, 1],
-  "松山千春 (Chiharu Matsuyama)": ["Ashoro, Hokkaido", "Japan", 43.24, 143.55, 1]
+  "1999 WRITE THE FUTURE": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   0
+  ],
+  "A Tribe Called Quest": [
+   "Queens, New York",
+   "USA",
+   40.73,
+   -73.79,
+   1
+  ],
+  "ABBA": [
+   "Stockholm",
+   "Sweden",
+   59.33,
+   18.07,
+   1
+  ],
+  "Aaron Frazer": [
+   "Baltimore",
+   "USA",
+   39.29,
+   -76.61,
+   1
+  ],
+  "Adrian Quesada": [
+   "Austin",
+   "USA",
+   30.27,
+   -97.74,
+   1
+  ],
+  "Air": [
+   "Versailles",
+   "France",
+   48.8,
+   2.13,
+   1
+  ],
+  "Akon": [
+   "Dakar",
+   "Senegal",
+   14.72,
+   -17.47,
+   0
+  ],
+  "Alabama Shakes": [
+   "Athens, Alabama",
+   "USA",
+   34.8,
+   -86.97,
+   1
+  ],
+  "Alex Turner": [
+   "Sheffield",
+   "UK",
+   53.38,
+   -1.47,
+   1
+  ],
+  "Alicia Keys": [
+   "New York",
+   "USA",
+   40.76,
+   -73.99,
+   1
+  ],
+  "Amy Winehouse": [
+   "London",
+   "UK",
+   51.55,
+   -0.18,
+   1
+  ],
+  "Anderson .Paak": [
+   "Oxnard",
+   "USA",
+   34.2,
+   -119.18,
+   1
+  ],
+  "Andy Shauf": [
+   "Regina",
+   "Canada",
+   50.45,
+   -104.61,
+   1
+  ],
+  "Angine De Poitrine": [
+   "Saguenay, Québec",
+   "Canada",
+   48.43,
+   -71.07,
+   0
+  ],
+  "Arcade Fire": [
+   "Montréal",
+   "Canada",
+   45.5,
+   -73.57,
+   1
+  ],
+  "Arctic Monkeys": [
+   "Sheffield",
+   "UK",
+   53.38,
+   -1.47,
+   1
+  ],
+  "Bacao Rhythm & Steel Band": [
+   "Hamburg",
+   "Germany",
+   53.55,
+   9.99,
+   1
+  ],
+  "BadBadNotGood": [
+   "Toronto",
+   "Canada",
+   43.65,
+   -79.38,
+   1
+  ],
+  "Barry Can't Swim": [
+   "Edinburgh",
+   "UK",
+   55.95,
+   -3.19,
+   1
+  ],
+  "Bas": [
+   "Queens, New York",
+   "USA",
+   40.73,
+   -73.79,
+   1
+  ],
+  "Beach Fossils": [
+   "Brooklyn, New York",
+   "USA",
+   40.68,
+   -73.94,
+   1
+  ],
+  "Beach House": [
+   "Baltimore",
+   "USA",
+   39.29,
+   -76.61,
+   1
+  ],
+  "Beck": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "Big K.R.I.T.": [
+   "Meridian, Mississippi",
+   "USA",
+   32.36,
+   -88.7,
+   1
+  ],
+  "Big L": [
+   "Harlem, New York",
+   "USA",
+   40.81,
+   -73.95,
+   1
+  ],
+  "Bill Withers": [
+   "Slab Fork, West Virginia",
+   "USA",
+   37.68,
+   -81.33,
+   1
+  ],
+  "Black Pumas": [
+   "Austin",
+   "USA",
+   30.27,
+   -97.74,
+   1
+  ],
+  "Black Star": [
+   "Brooklyn, New York",
+   "USA",
+   40.68,
+   -73.94,
+   1
+  ],
+  "Bob Marley & The Wailers": [
+   "Kingston",
+   "Jamaica",
+   18.01,
+   -76.79,
+   1
+  ],
+  "Bon Iver": [
+   "Eau Claire, Wisconsin",
+   "USA",
+   44.81,
+   -91.5,
+   1
+  ],
+  "CHAI": [
+   "Nagoya",
+   "Japan",
+   35.18,
+   136.91,
+   1
+  ],
+  "Cage The Elephant": [
+   "Bowling Green, Kentucky",
+   "USA",
+   36.99,
+   -86.44,
+   1
+  ],
+  "Chance The Rapper": [
+   "Chicago",
+   "USA",
+   41.88,
+   -87.63,
+   1
+  ],
+  "Chet Faker": [
+   "Melbourne",
+   "Australia",
+   -37.81,
+   144.96,
+   1
+  ],
+  "Chicano Batman": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "Childish Gambino": [
+   "Stone Mountain, Georgia",
+   "USA",
+   33.81,
+   -84.17,
+   1
+  ],
+  "Chris de Burgh": [
+   "Wexford",
+   "Ireland",
+   52.34,
+   -6.46,
+   0
+  ],
+  "Clipse": [
+   "Virginia Beach",
+   "USA",
+   36.85,
+   -75.98,
+   1
+  ],
+  "Curtis Mayfield": [
+   "Chicago",
+   "USA",
+   41.88,
+   -87.63,
+   1
+  ],
+  "D'Angelo": [
+   "Richmond, Virginia",
+   "USA",
+   37.54,
+   -77.44,
+   1
+  ],
+  "D'Angelo And The Vanguard": [
+   "Richmond, Virginia",
+   "USA",
+   37.54,
+   -77.44,
+   1
+  ],
+  "Daft Punk": [
+   "Paris",
+   "France",
+   48.86,
+   2.35,
+   1
+  ],
+  "Danger Mouse": [
+   "Athens, Georgia",
+   "USA",
+   33.96,
+   -83.38,
+   0
+  ],
+  "Dave": [
+   "Streatham, London",
+   "UK",
+   51.43,
+   -0.13,
+   1
+  ],
+  "David Gilmour": [
+   "Cambridge",
+   "UK",
+   52.21,
+   0.12,
+   1
+  ],
+  "De La Soul": [
+   "Amityville, New York",
+   "USA",
+   40.68,
+   -73.42,
+   1
+  ],
+  "Deerhunter": [
+   "Atlanta",
+   "USA",
+   33.75,
+   -84.39,
+   1
+  ],
+  "Devendra Banhart": [
+   "Caracas",
+   "Venezuela",
+   10.48,
+   -66.9,
+   0
+  ],
+  "Diana Ross": [
+   "Detroit",
+   "USA",
+   42.33,
+   -83.05,
+   1
+  ],
+  "Disclosure": [
+   "Reigate",
+   "UK",
+   51.24,
+   -0.21,
+   1
+  ],
+  "Dizzy Gillespie": [
+   "Cheraw, South Carolina",
+   "USA",
+   34.7,
+   -79.88,
+   1
+  ],
+  "Don Letts": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Donna Summer": [
+   "Boston",
+   "USA",
+   42.36,
+   -71.06,
+   1
+  ],
+  "Drake": [
+   "Toronto",
+   "Canada",
+   43.65,
+   -79.38,
+   1
+  ],
+  "Duke Ellington": [
+   "Washington, D.C.",
+   "USA",
+   38.91,
+   -77.04,
+   1
+  ],
+  "Dumbo Gets Mad": [
+   "Milan",
+   "Italy",
+   45.46,
+   9.19,
+   0
+  ],
+  "Durand Jones & The Indications": [
+   "Bloomington, Indiana",
+   "USA",
+   39.17,
+   -86.53,
+   1
+  ],
+  "Earl Sweatshirt": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "El Michels Affair": [
+   "Staten Island, New York",
+   "USA",
+   40.58,
+   -74.15,
+   1
+  ],
+  "Erykah Badu": [
+   "Dallas",
+   "USA",
+   32.78,
+   -96.8,
+   1
+  ],
+  "Explosions In The Sky": [
+   "Austin",
+   "USA",
+   30.27,
+   -97.74,
+   1
+  ],
+  "Fats Domino": [
+   "New Orleans",
+   "USA",
+   29.95,
+   -90.07,
+   1
+  ],
+  "Foreigner": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   1
+  ],
+  "Frank Sinatra": [
+   "Hoboken, New Jersey",
+   "USA",
+   40.74,
+   -74.03,
+   1
+  ],
+  "Fred again..": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Freddie Gibbs": [
+   "Gary, Indiana",
+   "USA",
+   41.59,
+   -87.35,
+   1
+  ],
+  "Future": [
+   "Atlanta",
+   "USA",
+   33.75,
+   -84.39,
+   1
+  ],
+  "Future Islands": [
+   "Baltimore",
+   "USA",
+   39.29,
+   -76.61,
+   1
+  ],
+  "Gayngs": [
+   "Minneapolis",
+   "USA",
+   44.98,
+   -93.27,
+   1
+  ],
+  "Genesis": [
+   "Godalming",
+   "UK",
+   51.19,
+   -0.61,
+   1
+  ],
+  "George Carlin": [
+   "New York",
+   "USA",
+   40.81,
+   -73.96,
+   1
+  ],
+  "Gorillaz": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Gus Vali": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   0
+  ],
+  "Handsome Boy Modeling School": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   0
+  ],
+  "Helado Negro": [
+   "Fort Lauderdale, Florida",
+   "USA",
+   26.12,
+   -80.14,
+   0
+  ],
+  "Hermanos Gutiérrez": [
+   "Zurich",
+   "Switzerland",
+   47.38,
+   8.54,
+   1
+  ],
+  "Hole": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "IDK": [
+   "Prince George's County, Maryland",
+   "USA",
+   38.83,
+   -76.85,
+   1
+  ],
+  "Isaiah Rashad": [
+   "Chattanooga, Tennessee",
+   "USA",
+   35.05,
+   -85.31,
+   1
+  ],
+  "J. Cole": [
+   "Fayetteville, North Carolina",
+   "USA",
+   35.05,
+   -78.88,
+   1
+  ],
+  "J.I.D": [
+   "Atlanta",
+   "USA",
+   33.75,
+   -84.39,
+   1
+  ],
+  "Jack White": [
+   "Detroit",
+   "USA",
+   42.33,
+   -83.05,
+   1
+  ],
+  "James Blake": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Jamie xx": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Janelle Monáe": [
+   "Kansas City, Kansas",
+   "USA",
+   39.11,
+   -94.63,
+   1
+  ],
+  "Japanese Breakfast": [
+   "Philadelphia",
+   "USA",
+   39.95,
+   -75.17,
+   1
+  ],
+  "Jay Electronica": [
+   "New Orleans",
+   "USA",
+   29.95,
+   -90.07,
+   1
+  ],
+  "Jay-Z": [
+   "Brooklyn, New York",
+   "USA",
+   40.68,
+   -73.94,
+   1
+  ],
+  "Jeff Buckley": [
+   "Anaheim, California",
+   "USA",
+   33.84,
+   -117.91,
+   1
+  ],
+  "Jorge Renan": [
+   "Mexico City",
+   "Mexico",
+   19.43,
+   -99.13,
+   0
+  ],
+  "Kali Uchis": [
+   "Pereira",
+   "Colombia",
+   4.81,
+   -75.69,
+   0
+  ],
+  "Kanye West": [
+   "Chicago",
+   "USA",
+   41.88,
+   -87.63,
+   1
+  ],
+  "Kendrick Lamar": [
+   "Compton, California",
+   "USA",
+   33.9,
+   -118.22,
+   1
+  ],
+  "Khruangbin": [
+   "Houston",
+   "USA",
+   29.76,
+   -95.37,
+   1
+  ],
+  "Kid Cudi": [
+   "Cleveland",
+   "USA",
+   41.5,
+   -81.69,
+   1
+  ],
+  "Killer Mike": [
+   "Atlanta",
+   "USA",
+   33.75,
+   -84.39,
+   1
+  ],
+  "Kylie Minogue": [
+   "Melbourne",
+   "Australia",
+   -37.81,
+   144.96,
+   1
+  ],
+  "Lana Del Rey": [
+   "Lake Placid, New York",
+   "USA",
+   44.28,
+   -73.98,
+   1
+  ],
+  "Leonardo Marques": [
+   "Belo Horizonte",
+   "Brazil",
+   -19.92,
+   -43.94,
+   1
+  ],
+  "Les Imprimés": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   0
+  ],
+  "Lightnin' Hopkins": [
+   "Houston",
+   "USA",
+   29.76,
+   -95.37,
+   1
+  ],
+  "Lights": [
+   "Timmins, Ontario",
+   "Canada",
+   48.48,
+   -81.33,
+   1
+  ],
+  "Little Simz": [
+   "Islington, London",
+   "UK",
+   51.54,
+   -0.1,
+   1
+  ],
+  "Lorde": [
+   "Auckland",
+   "New Zealand",
+   -36.85,
+   174.76,
+   1
+  ],
+  "Lou Rawls": [
+   "Chicago",
+   "USA",
+   41.88,
+   -87.63,
+   1
+  ],
+  "Louis Armstrong": [
+   "New Orleans",
+   "USA",
+   29.95,
+   -90.07,
+   1
+  ],
+  "MF DOOM": [
+   "Long Beach, New York",
+   "USA",
+   40.59,
+   -73.66,
+   1
+  ],
+  "MGMT": [
+   "Middletown, Connecticut",
+   "USA",
+   41.56,
+   -72.65,
+   1
+  ],
+  "Mac DeMarco": [
+   "Edmonton",
+   "Canada",
+   53.55,
+   -113.49,
+   1
+  ],
+  "Mac Miller": [
+   "Pittsburgh",
+   "USA",
+   40.44,
+   -79.99,
+   1
+  ],
+  "Madlib": [
+   "Oxnard",
+   "USA",
+   34.2,
+   -119.18,
+   1
+  ],
+  "Madvillain": [
+   "Oxnard",
+   "USA",
+   34.2,
+   -119.18,
+   1
+  ],
+  "Majid Jordan": [
+   "Toronto",
+   "Canada",
+   43.65,
+   -79.38,
+   1
+  ],
+  "Massive Attack": [
+   "Bristol",
+   "UK",
+   51.45,
+   -2.59,
+   1
+  ],
+  "Maxwell": [
+   "Brooklyn, New York",
+   "USA",
+   40.68,
+   -73.94,
+   1
+  ],
+  "Melody's Echo Chamber": [
+   "Aix-en-Provence",
+   "France",
+   43.53,
+   5.45,
+   0
+  ],
+  "Men At Work": [
+   "Melbourne",
+   "Australia",
+   -37.81,
+   144.96,
+   1
+  ],
+  "Metro Boomin": [
+   "St. Louis",
+   "USA",
+   38.63,
+   -90.2,
+   1
+  ],
+  "Metronomy": [
+   "Totnes",
+   "UK",
+   50.43,
+   -3.69,
+   1
+  ],
+  "Michael Jackson": [
+   "Gary, Indiana",
+   "USA",
+   41.59,
+   -87.35,
+   1
+  ],
+  "Mild High Club": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "Mitski": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   0
+  ],
+  "Morcheeba": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Mort Garson": [
+   "Saint John, New Brunswick",
+   "Canada",
+   45.27,
+   -66.06,
+   1
+  ],
+  "Mos Def": [
+   "Brooklyn, New York",
+   "USA",
+   40.68,
+   -73.94,
+   1
+  ],
+  "Nas": [
+   "Queensbridge, New York",
+   "USA",
+   40.76,
+   -73.94,
+   1
+  ],
+  "Nat King Cole": [
+   "Chicago",
+   "USA",
+   41.88,
+   -87.63,
+   1
+  ],
+  "Nightmares On Wax": [
+   "Leeds",
+   "UK",
+   53.8,
+   -1.55,
+   1
+  ],
+  "Nu Genea": [
+   "Naples",
+   "Italy",
+   40.85,
+   14.27,
+   1
+  ],
+  "Nu Guinea": [
+   "Naples",
+   "Italy",
+   40.85,
+   14.27,
+   1
+  ],
+  "Nujabes": [
+   "Tokyo",
+   "Japan",
+   35.68,
+   139.69,
+   1
+  ],
+  "NxWorries": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "Omar Khorshid": [
+   "Cairo",
+   "Egypt",
+   30.04,
+   31.24,
+   1
+  ],
+  "OutKast": [
+   "Atlanta",
+   "USA",
+   33.75,
+   -84.39,
+   1
+  ],
+  "Pachyman": [
+   "San Juan",
+   "Puerto Rico",
+   18.47,
+   -66.11,
+   0
+  ],
+  "Paramore": [
+   "Franklin, Tennessee",
+   "USA",
+   35.93,
+   -86.87,
+   1
+  ],
+  "Peggy Gou": [
+   "Incheon",
+   "South Korea",
+   37.46,
+   126.71,
+   1
+  ],
+  "Phoenix": [
+   "Versailles",
+   "France",
+   48.8,
+   2.13,
+   1
+  ],
+  "Pink Floyd": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Protoje": [
+   "Kingston",
+   "Jamaica",
+   18.01,
+   -76.79,
+   1
+  ],
+  "Pusha T": [
+   "Virginia Beach",
+   "USA",
+   36.85,
+   -75.98,
+   1
+  ],
+  "Redman": [
+   "Newark, New Jersey",
+   "USA",
+   40.74,
+   -74.17,
+   1
+  ],
+  "Roger Waters": [
+   "Cambridge",
+   "UK",
+   52.21,
+   0.12,
+   1
+  ],
+  "SZA": [
+   "Maplewood, New Jersey",
+   "USA",
+   40.73,
+   -74.27,
+   1
+  ],
+  "Sade": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "ScHoolboy Q": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "Seals & Crofts": [
+   "Texas",
+   "USA",
+   31.93,
+   -98.76,
+   0
+  ],
+  "Sly & The Family Stone": [
+   "San Francisco",
+   "USA",
+   37.77,
+   -122.42,
+   1
+  ],
+  "Smith Westerns": [
+   "Chicago",
+   "USA",
+   41.88,
+   -87.63,
+   1
+  ],
+  "Sonny Lester Orchestra": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   0
+  ],
+  "Stephen Marley": [
+   "Kingston",
+   "Jamaica",
+   18.01,
+   -76.79,
+   1
+  ],
+  "Sublime": [
+   "Long Beach, California",
+   "USA",
+   33.77,
+   -118.19,
+   1
+  ],
+  "Sunny & The Sunliners": [
+   "San Antonio",
+   "USA",
+   29.42,
+   -98.49,
+   1
+  ],
+  "SuperHeavy": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   0
+  ],
+  "Swizz Beatz": [
+   "The Bronx, New York",
+   "USA",
+   40.84,
+   -73.86,
+   1
+  ],
+  "TOPS": [
+   "Montréal",
+   "Canada",
+   45.5,
+   -73.57,
+   1
+  ],
+  "Tame Impala": [
+   "Perth",
+   "Australia",
+   -31.95,
+   115.86,
+   1
+  ],
+  "The Altons": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "The Arcs": [
+   "Akron, Ohio",
+   "USA",
+   41.08,
+   -81.52,
+   0
+  ],
+  "The Avalanches": [
+   "Melbourne",
+   "Australia",
+   -37.81,
+   144.96,
+   1
+  ],
+  "The Beach Boys": [
+   "Hawthorne, California",
+   "USA",
+   33.92,
+   -118.35,
+   1
+  ],
+  "The Byrds": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "The Doors": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "The Killers": [
+   "Las Vegas",
+   "USA",
+   36.17,
+   -115.14,
+   1
+  ],
+  "The Melachrino Strings": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "The National": [
+   "Cincinnati",
+   "USA",
+   39.1,
+   -84.51,
+   0
+  ],
+  "The New Renaissance Society": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   0
+  ],
+  "The Pharcyde": [
+   "Los Angeles",
+   "USA",
+   34.05,
+   -118.24,
+   1
+  ],
+  "The Roots": [
+   "Philadelphia",
+   "USA",
+   39.95,
+   -75.17,
+   1
+  ],
+  "The Strokes": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   1
+  ],
+  "The Sure Fire Soul Ensemble": [
+   "San Diego",
+   "USA",
+   32.72,
+   -117.16,
+   1
+  ],
+  "The Weeknd": [
+   "Scarborough, Toronto",
+   "Canada",
+   43.77,
+   -79.26,
+   1
+  ],
+  "The xx": [
+   "London",
+   "UK",
+   51.51,
+   -0.13,
+   1
+  ],
+  "Thee Sacred Souls": [
+   "San Diego",
+   "USA",
+   32.72,
+   -117.16,
+   1
+  ],
+  "Thievery Corporation": [
+   "Washington, D.C.",
+   "USA",
+   38.91,
+   -77.04,
+   1
+  ],
+  "Toro Y Moi": [
+   "Columbia, South Carolina",
+   "USA",
+   34,
+   -81.03,
+   1
+  ],
+  "Unknown Mortal Orchestra": [
+   "Portland, Oregon",
+   "USA",
+   45.52,
+   -122.68,
+   0
+  ],
+  "Until The Ribbon Breaks": [
+   "Cardiff",
+   "UK",
+   51.48,
+   -3.18,
+   1
+  ],
+  "Vampire Weekend": [
+   "New York",
+   "USA",
+   40.71,
+   -74.01,
+   1
+  ],
+  "Vieux Farka Touré": [
+   "Niafunké",
+   "Mali",
+   15.93,
+   -3.99,
+   1
+  ],
+  "Vince Staples": [
+   "Long Beach, California",
+   "USA",
+   33.77,
+   -118.19,
+   1
+  ],
+  "Warren G": [
+   "Long Beach, California",
+   "USA",
+   33.77,
+   -118.19,
+   1
+  ],
+  "Washed Out": [
+   "Perry, Georgia",
+   "USA",
+   32.46,
+   -83.73,
+   1
+  ],
+  "Wild Nothing": [
+   "Blacksburg, Virginia",
+   "USA",
+   37.23,
+   -80.41,
+   1
+  ],
+  "Wu-Tang Clan": [
+   "Staten Island, New York",
+   "USA",
+   40.58,
+   -74.15,
+   1
+  ],
+  "Ya Tseen": [
+   "Sitka, Alaska",
+   "USA",
+   57.05,
+   -135.33,
+   1
+  ],
+  "Ziggy Marley And The Melody Makers": [
+   "Kingston",
+   "Jamaica",
+   18.01,
+   -76.79,
+   1
+  ],
+  "alt-J": [
+   "Leeds",
+   "UK",
+   53.8,
+   -1.55,
+   1
+  ],
+  "k-os": [
+   "Toronto",
+   "Canada",
+   43.65,
+   -79.38,
+   1
+  ],
+  "Σtella": [
+   "Athens",
+   "Greece",
+   37.98,
+   23.73,
+   1
+  ],
+  "Молчат Дома (Molchat Doma)": [
+   "Minsk",
+   "Belarus",
+   53.9,
+   27.56,
+   1
+  ],
+  "原由子 (Yuko Hara)": [
+   "Yokohama",
+   "Japan",
+   35.44,
+   139.64,
+   1
+  ],
+  "松山千春 (Chiharu Matsuyama)": [
+   "Ashoro, Hokkaido",
+   "Japan",
+   43.24,
+   143.55,
+   1
+  ]
  },
  "spotify": {}
 }

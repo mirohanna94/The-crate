@@ -13,6 +13,7 @@ const places = read('cache/places.json', {});
 const spotify = read('cache/spotify.json', {});
 const spAlbums = read('cache/spotify-albums.json', {});
 const genius = read('cache/genius.json', {});
+const spTracks = read('cache/spotify-tracks.json', {}); // artist|song -> Spotify track id, for records that use the Discogs tracklist
 
 // Discogs genres and styles -> the page's genre groups
 function group(b) {
@@ -55,11 +56,11 @@ const rows = collection.map(r => {
   const o = ov.releases?.[r.id] || {}, b = discogs[r.id];
   const pressYear = +(String(r.press).match(/^\d{4}/) || [0])[0];
   const year = o.year || masters[b?.master_id] || b?.year || pressYear || 0;
-  const rr = { ...r, ...o }, sa = spAlbums[ov.spotify?.[r.id] || spotify[r.id]];
+  const dt = o.tracks === 'discogs', rr = { ...r, ...o }, sa = dt ? null : spAlbums[ov.spotify?.[r.id] || spotify[r.id]];
   const img = o.cover || (ownCover(rr) ? '' : apple[r.id]?.art || sa?.i) || r.thumb || b?.images?.[0]?.uri || '';
   if (!img) missing++;
   return [r.id, o.title || r.title, o.artist || r.artist, r.press, r.fmt, o.note ?? r.note, r.label, img, year,
-    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', ov.spotify?.[r.id] || spotify[r.id] || '', (o.discs?.length > 1 ? o.discs : discNotes(r, b, o.note ?? r.note))];
+    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', dt ? '' : ov.spotify?.[r.id] || spotify[r.id] || '', (o.discs?.length > 1 ? o.discs : discNotes(r, b, o.note ?? r.note))];
 });
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
 const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
@@ -96,7 +97,8 @@ for (const row of rows) {
   const gArtist = latinName(String(row[2]).split(' / ')[0]), various = gArtist === 'Various';
   const tArtists = al?.t?.length ? al.t.map(t => t[5]?.[0]) : (b?.tracklist || []).map(t => t.artists?.[0]);
   if (d.t) d.t.forEach((t, k) => { const ta = various ? tArtists[k] && latinName(tArtists[k]) : gArtist; if (!ta) return;
-    const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; } });
+    const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; }
+    if (!t[3] && spTracks[songKey(ta, t[1])]) t[3] = spTracks[songKey(ta, t[1])]; });
   const roles = new Map();
   const add = (role, name, where) => { for (const r of String(role).split(',').map(roleClean).filter(Boolean)) { if (!roles.has(r)) roles.set(r, new Map()); const m = roles.get(r); m.set(name, [...new Set([...(m.get(name) || []), ...(where ? [where] : [])])]); } };
   (b?.extraartists || []).forEach(a => add(a.role, a.name, a.tracks || ''));

@@ -786,6 +786,8 @@ async function itunes(r){
 async function upgradeArt(r){if(r.ownArt||/mzstatic/.test(r.img)||store.get('cover:'+r.id))return;const it=await itunes(r);if(!it.art)return;document.querySelectorAll(`.cf-item[data-id="${r.id}"] img`).forEach(im=>im.src=it.art);if(cur===r&&dlg.open){const im=dlg.querySelector('.sleeve img');if(im)im.src=it.art}}
 async function spotifyId(r){
   const o=store.get('sp:'+r.id)||r.sp;if(o)return o;
+  // No album on Spotify, but its songs were found one by one: play them as a list.
+  if((DET?.[r.id]?.t||[]).some(x=>x[3]))return 'tracks';
   return null; // matches are worked out when the site is built
 }
 /* ---------- Spotify player (Premium): Web Playback SDK on computers, remote control of the Spotify app on phones ---------- */
@@ -953,7 +955,9 @@ async function putPlay(dev,body){const res=await api('/me/player/play?device_id=
   return res.ok||res.status===202||res.status===204?'ok':'fail'}
 // Try the last device straight away (no lookup), and only look around if it's gone.
 async function startOn(id,track,pos,devId){
-  const body={context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:pos!=null?{offset:{position:+pos}}:{})};
+  const tl=DET?.[np?.id]?.t||[],tu=id==='tracks'?(track||(pos!=null?tl[+pos]?.[3]:null)||tl.find(x=>x[3])?.[3]):null;
+  const body=id==='tracks'?{uris:tl.filter(x=>x[3]).map(x=>'spotify:track:'+x[3]),offset:{uri:'spotify:track:'+tu}}
+    :{context_uri:'spotify:album:'+id,...(track?{offset:{uri:'spotify:track:'+track}}:pos!=null?{offset:{position:+pos}}:{})};
   const first=devId||(!MOBILE&&sdkDev)||store.get('dev');
   if(first){const o=await putPlay(first,body);if(o!=='gone'&&o!=='fail'){if(o==='ok')store.set('dev',first);return o}}
   let ds=await listDevices();

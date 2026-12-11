@@ -30,7 +30,8 @@ const apple = read('cache/apple.json', {});       // release id -> { art, url } 
 const places = read('cache/places.json', {});     // artist -> [city, country, lat, lon, 0] or null
 const spotify = read('cache/spotify.json', {});   // release id -> Spotify album id, or '' if no match
 const spAlbums = read('cache/spotify-albums.json', {});
-const genius = read('cache/genius.json', {});     // artist|song -> Genius song id, -1 if instrumental, 0 if not found // Spotify album id -> { d: date, l: label, t: [[disc, no, name, ms, track id]] }
+const genius = read('cache/genius.json', {});
+const spTracks = read('cache/spotify-tracks.json', {}); // artist|song -> Spotify track id, for records set to use the Discogs tracklist     // artist|song -> Genius song id, -1 if instrumental, 0 if not found // Spotify album id -> { d: date, l: label, t: [[disc, no, name, ms, track id]] }
 
 async function get(url, { json = true, headers = {}, tries = 4 } = {}) {
   for (let i = 0; i < tries; i++) {
@@ -213,6 +214,7 @@ if (SP_ID && SP_SECRET) {
     const overlap = (a, b) => { const A = words(a), B = words(b); if (!A.size || !B.size) return 0; let k = 0; A.forEach(w => B.has(w) && k++); return k / Math.min(A.size, B.size); };
     for (const r0 of list) {
       if (r0.id in spotify && spotify[r0.id] !== '' || overrides.spotify?.[r0.id]) continue;
+      if (overrides.releases?.[r0.id]?.tracks === 'discogs') { spotify[r0.id] = ''; continue; }
       const r = { ...r0, ...overrides.releases?.[r0.id] };
       const parts = r.artist.split(' / '), various = parts[0] === 'Various';
       const names = new Set(parts.flatMap(p => { const raw = p.replace(/\s*\(([^)]+)\)$/, ''), lat = latin(p); return [n2(lat), n2(raw), ...(ALIASES[n2(lat)] || []).map(n2)]; }).filter(Boolean));
@@ -247,6 +249,26 @@ if (SP_ID && SP_SECRET) {
       await sleep(150);
     }
     log(`Spotify: ${got} of ${need.length} tracklists fetched`);
+
+    // Records set to use the Discogs tracklist (overrides "tracks": "discogs"): find each song on Spotify by itself.
+    const trackHits = async q => { for (let i = 0; i < 4; i++) { const res = await fetch('https://api.spotify.com/v1/search?type=track&limit=10&market=CA&q=' + encodeURIComponent(q), { headers: { Authorization: 'Bearer ' + tok.access_token } });
+      if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); continue; } return res.ok ? (await res.json()).tracks?.items || [] : []; } return []; };
+    let tf = 0;
+    for (const r0 of list) {
+      const o = overrides.releases?.[r0.id]; if (o?.tracks !== 'discogs') continue;
+      const aa = latin(((o.artist || r0.artist) || '').split(' / ')[0]);
+      for (const t of discogs[r0.id]?.tracklist || []) {
+        const a = aa === 'Various' ? latin(t.artists?.[0] || '') : aa, k = songKey(a, t.title);
+        if (k in spTracks) continue;
+        const song = songTitle(t.title).replace(/"/g, '').trim();
+        const ok = x => { const tn = n2(songTitle(x.name)), sn = n2(song); return (tn === sn || tn.startsWith(sn) || sn.startsWith(tn)) && !variantPenalty(x.name, t.title) && (!a || (x.artists || []).some(y => { const p = n2(y.name), q = n2(a); return p === q || p.includes(q) || q.includes(p) || overlap(p, q) >= .6; })); };
+        let hit = null;
+        for (const q of [a ? `track:"${song}" artist:"${a}"` : `track:"${song}"`, `${song} ${a}`.trim()]) { hit = (await trackHits(q)).find(ok); if (hit) break; await sleep(200); }
+        spTracks[k] = hit ? hit.id : ''; if (hit) tf++; else log(`  no Spotify song: ${a} – ${t.title}`);
+        await sleep(200);
+      }
+    }
+    log(`Spotify: ${tf} songs matched one by one`);
     // A match that turned out to be an instrumental, live or remix version is redone next run.
     for (const r0 of list) { const a = spAlbums[spotify[r0.id]], t = overrides.releases?.[r0.id]?.title || r0.title; if (a?.n && variantPenalty(a.n, t)) { log(`  dropping variant match for ${t}: ${a.n}`); spotify[r0.id] = ''; } }
   }
@@ -287,7 +309,7 @@ if (G_TOKEN) {
     if (stop) break;
     const r = { ...r0, ...overrides.releases?.[r0.id] };
     const albumArtist = latin(r.artist.split(' / ')[0]), various = albumArtist === 'Various';
-    const al = spAlbums[overrides.spotify?.[r0.id] || spotify[r0.id]];
+    const al = r.tracks === 'discogs' ? null : spAlbums[overrides.spotify?.[r0.id] || spotify[r0.id]];
     // On compilations each song has its own artist, from Spotify or Discogs.
     const rows = al?.t?.length ? al.t.map(t => [t[2], t[5]?.[0]]) : (discogs[r0.id]?.tracklist || []).map(t => [t.title, t.artists?.[0]]);
     for (const [t, ta] of rows) {
@@ -320,4 +342,5 @@ write('cache/apple.json', apple);
 write('cache/places.json', places);
 write('cache/spotify.json', spotify);
 write('cache/genius.json', genius);
+write('cache/spotify-tracks.json', spTracks);
 log('Saved.');
