@@ -415,6 +415,7 @@ dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,
 .dk{height:72px;--ds:56px;gap:12px}
 @media(max-width:600px){.dk{--ds:52px}}
 .mapbox{border-radius:16px;border:0}
+.edfoot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);text-align:center}.edlink{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 10px;font-size:13px;color:var(--mute);cursor:pointer}.edlink:hover{color:var(--ink)}
 .search input::placeholder{color:rgba(255,255,255,.55)}
 </style>
 
@@ -820,7 +821,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;setTint(r);
   const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
   dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv" style="--n:${r.nd||1}">${discs(r)}${cover(r)}</div></div><div>
    <p class="by">${esc(r.artist)}</p><h2>${esc(r.title)}</h2><p class="yr">${r.year}</p>
-   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button><button class="btn ghost" data-edit="${r.id}" aria-label="Edit or fix this record"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button></div>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
    <div id="trk"></div>
   </div></div>
   <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
@@ -829,7 +830,8 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;setTint(r);
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
    <a class="dlink" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">View on Discogs ↗</a>
 </section>
-   <section id="crd"></section></div>`;
+   <section id="crd"></section>
+   <div class="edfoot"><button class="edlink" data-edit="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit or fix this record</button></div></div>`;
   loadDetails(r);
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
