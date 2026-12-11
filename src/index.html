@@ -12,20 +12,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Crate">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a late-night listening room — warm, tactile, a bit of showmanship
    IDEA: a record crate you flip through; the disc is the hero
    PICTURE: 3D cover flow up top; every record also exists as its real-coloured disc
-   COLOUR and TYPE: ink-blue room #101317, paper #f1ebe2, needle-red accent #ff5a36; Archivo wide/condensed
+   COLOUR and TYPE: the room takes on the colour of the album in front (look C); iPhone system font; accent #ff6a45
    LAYOUT: header + tabs, one view at a time, a turntable dock pinned to the bottom */
 :root{--bg:#101317;--panel:#181c22;--panel2:#20252d;--ink:#f1ebe2;--mute:#9aa1ab;--line:#2b313a;--acc:#ff5a36;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:120px;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -383,6 +380,42 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
 .np .tl button:hover{background:rgba(255,255,255,.06)}
 @media(max-width:860px){.np{overflow-y:auto;overflow-x:hidden}.npmain{grid-template-columns:1fr;align-items:start;gap:18px}.deck{--dk:min(86vw,46vh)}.npside{max-height:none}.np .tl,.lyr{overflow:visible}}
 @media(max-width:600px){.dk{gap:10px;--ds:62px}.dk .btn{padding:0 14px}.hide-s{display:none}}
+
+/* ---------- Look C: Apple-style, the room takes on the colour of the album in front ---------- */
+@property --tintc{syntax:'<color>';inherits:true;initial-value:#22313b}
+:root{--tintc:#22313b;--bg:var(--tintc);--sheet:color-mix(in srgb,var(--tintc) 72%,#000);--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.13);--line:rgba(255,255,255,.12);--ink:#fff;--mute:rgba(255,255,255,.64);--acc:#ff6a45;
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;transition:--tintc 1.1s ease}
+body{font-family:var(--sys);font-stretch:normal;-webkit-font-smoothing:antialiased}
+*{font-stretch:normal!important}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1}
+h1 span{display:none}
+header{padding:18px 0 4px}
+.search input{height:38px;border-radius:11px;border:0;background:rgba(255,255,255,.12);font-size:16px}
+.search svg{top:11px}
+.bar{background:color-mix(in srgb,var(--tintc) 80%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-bottom:0;margin-top:10px}
+.tabs{display:flex;flex-wrap:nowrap;gap:0;background:rgba(255,255,255,.1);border-radius:10px;padding:2px;margin-top:8px;max-width:520px}
+.tab{flex:1;border:0;border-radius:8px;padding:6px 4px;min-height:32px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78);transition:background .2s}
+.tab[aria-selected=true]{background:rgba(255,255,255,.26);color:#fff;border:0}
+@media(max-width:480px){.tab{padding:6px 2px;font-size:13px}}
+.chip,select,.seg{border-color:transparent}
+.chip{background:rgba(255,255,255,.1)}
+.chip[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.seg{background:rgba(255,255,255,.1)}.seg button[aria-pressed=true]{color:#111}.seg .puck{background:#fff;box-shadow:none}
+.cf-item img,.cf-item .ph{border-radius:6px}
+.cf-cap h2{font-weight:700;letter-spacing:-.015em}
+.btn{border-radius:12px}
+dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ed,.ed .edbar{background:var(--sheet)}
+.scrim{background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.np{background:radial-gradient(120% 90% at 30% 40%,var(--tint,transparent) 0%,transparent 62%),color-mix(in srgb,var(--tintc) 55%,#000)}
+.lr{background:radial-gradient(120% 90% at 30% 10%,var(--ltint,transparent) 0%,transparent 60%),color-mix(in srgb,var(--tintc) 55%,#000)}.lr::backdrop{background:#000}
+.lrnav{background:linear-gradient(color-mix(in srgb,var(--tintc) 55%,#000) 70%,transparent)}
+.dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:20px;border:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,var(--tintc) 60%,rgba(20,20,22,.55));backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.dock .wrap{padding:0 14px}
+.dk{height:72px;--ds:56px;gap:12px}
+@media(max-width:600px){.dk{--ds:52px}}
+.mapbox{border-radius:16px;border:0}
+.search input::placeholder{color:rgba(255,255,255,.55)}
 </style>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -601,7 +634,7 @@ function drawFlow(){
     n.style.zIndex=100-a;n.style.filter=a>5?`brightness(${1-(a-5)*.15})`:'';n.classList.toggle('mid',d===0);n.dataset.i=i}
   keep.forEach(n=>n.remove());if($('#cfHint')&&$('#cfHint').parentNode!==cf)cf.appendChild($('#cfHint'));
   const r=FL[fi];$('#cfr').value=fi;
-  $('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)} · ${r.year}</p><div class="meta"><button class="btn ghost" data-play="${r.id}" style="height:34px;padding:0 16px;font-size:14px">▶ Play</button></div>`;
+  setTint(r);$('#cfcap').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.artist)} · ${r.year}</p><div class="meta"><button class="btn ghost" data-play="${r.id}" style="height:34px;padding:0 16px;font-size:14px">▶ Play</button></div>`;
 }
 let upT;
 function go(i){fi=Math.max(0,Math.min(FL.length-1,i));drawFlow()}
@@ -783,7 +816,7 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 /* ---------- detail ---------- */
 const dlg=$('#dlg');let cur=null;
-function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
+function openRec(id){const r=byId.get(id);if(!r)return;cur=r;setTint(r);
   const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
   dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv" style="--n:${r.nd||1}">${discs(r)}${cover(r)}</div></div><div>
    <p class="by">${esc(r.artist)}</p><h2>${esc(r.title)}</h2><p class="yr">${r.year}</p>
@@ -923,7 +956,7 @@ let LTAB=store.get('ltab')==='l'?'l':'t';
 function npPuck(){const b=$('#npSeg [aria-pressed=true]'),p=$('#npSeg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
 function setTab(t){LTAB=t;store.set('ltab',t);$('#npSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));npPuck();$('#npTracks').hidden=t!=='t';$('#npLyr').hidden=t!=='l';showLyrics()}
 $('#npSeg').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
-const LYCSS=`:root{color-scheme:dark}html,body{margin:0!important;padding:0!important;background:transparent!important;color:#e9e4dc!important;font:17px/1.7 Archivo,system-ui,sans-serif!important;overflow:hidden}
+const LYCSS=`:root{color-scheme:dark}html,body{margin:0!important;padding:0!important;background:transparent!important;color:#e9e4dc!important;font:17px/1.7 -apple-system,BlinkMacSystemFont,system-ui,sans-serif!important;overflow:hidden}
 body *{background:transparent!important;color:inherit!important;font-family:inherit!important;box-shadow:none!important;border:0!important;max-width:100%!important}
 .rg_embed,.rg_embed_body,[class*=body]{padding:0!important;margin:0!important;width:auto!important}
 [class*=header],img,iframe,[class*=annotation-icon]{display:none!important}
@@ -949,7 +982,7 @@ function lyricsInto(box,r,x){const k=r.id+'|'+(x?x[0]+x[1]:'');if(box._k===k)ret
   const dress=()=>{try{const d=f.contentDocument;if(!d?.documentElement||d.getElementById('lycss'))return;const h=d.head||d.documentElement;
       const st=d.createElement('style');st.id='lycss';st.textContent=LYCSS;h.appendChild(st);
       if(!d.querySelector('base')){const b=d.createElement('base');b.target='_blank';h.prepend(b)}
-      const fl=d.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400..800&display=swap';h.appendChild(fl);
+
       d.querySelectorAll('[style]').forEach(e=>{e.style.removeProperty('background');e.style.removeProperty('color');e.style.removeProperty('font-family')});tidy();fit()}catch(e){}};
   const check=()=>{if(box._k!==k)return;dress();if(done)return;let txt='';try{txt=f.contentDocument.body.innerText||''}catch(e){}
     if(txt.trim().length>40){done=true;tidy();bars.remove();f.classList.add('ok');fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}let n=0;const iv=setInterval(()=>{if(box._k!==k||++n>40)return clearInterval(iv);check()},750)}};
@@ -971,6 +1004,20 @@ $('#lrX').onclick=()=>lrd.close();lrd.addEventListener('close',()=>{$('#lrBody')
 {let sx=null,sy=0;lrd.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  lrd.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))(dx<0?$('#lrNext'):$('#lrPrev')).click()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lyrics]');if(b){e.stopPropagation();openLyrics(byId.get(+b.dataset.lyrics))}},true);
+// Look C: sample the front cover's colour and let the page drift to a dark, softened version of it.
+const TINTS=new Map();let tintT=0;
+function soften(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=d?d/(1-Math.abs(2*l-1)):0;
+  if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
+  return`hsl(${Math.round(h)} ${Math.round(Math.min(s,.42)*100)}% ${Math.round(Math.max(.15,Math.min(l*.5,.24))*100)}%)`}
+const hexRGB=h=>{const n=parseInt(String(h).trim().slice(1),16);return[n>>16,n>>8&255,n&255]};
+function fallbackTint(r){return soften(...hexRGB(r.coloured&&r.look.cols[0]?r.look.cols[0]:GEN[r.g][1]))}
+function sampleTint(url){return new Promise(res=>{if(!/mzstatic|scdn|spotifycdn/.test(url))return res(null);const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;
+    let R=0,G=0,B=0,W=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),w=.15+(mx-mn)/255*(mx>30&&mx<245?1:.2);R+=r*w;G+=g*w;B+=b*w;W+=w}
+    res(W?soften(R/W,G/W,B/W):null)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=url+(url.includes('?')?'&':'?')+'tint=1'})}
+function setTint(r){if(!r)return;clearTimeout(tintT);tintT=setTimeout(async()=>{let t=TINTS.get(r.id);
+  if(!t){t=await sampleTint(r.img)||fallbackTint(r);TINTS.set(r.id,t)}
+  document.documentElement.style.setProperty('--tintc',t);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--tintc')||t},140)}
 function openNP(){$('#np').hidden=false;document.body.style.overflow='hidden';pollConnect();requestAnimationFrame(npPuck)}
 function closeNP(){$('#np').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   const b=npBack;npBack=null;if(b&&!dlg.open){openRec(b.id);requestAnimationFrame(()=>{dlg.scrollTop=b.top})}}
