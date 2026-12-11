@@ -185,7 +185,7 @@ body:not(.v-shelf) .filters{display:none}
 .pin{cursor:pointer;stroke:#0b0e12;stroke-width:1.5;fill-opacity:.9}
 .pin:hover,.pin.on{fill-opacity:1;stroke:var(--ink);stroke-width:2.2}
 .mlead{stroke:rgba(241,235,226,.55);stroke-width:1;pointer-events:none}
-.mlab{fill:var(--ink);font-size:12px;font-weight:700;paint-order:stroke;stroke:#0b0e12;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.mlab{fill:var(--ink);font-size:12px;font-weight:700;paint-order:stroke;stroke:#0b0e12;stroke-width:3px;stroke-linejoin:round;pointer-events:auto;cursor:pointer}
 .mctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .mctl .ib{width:40px;height:40px;background:var(--panel)}
 .pop{position:absolute;left:12px;bottom:12px;width:min(300px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
@@ -194,7 +194,11 @@ body:not(.v-shelf) .filters{display:none}
 .pop button{padding:0;border:0;background:none;cursor:pointer}.pop img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}
 .pop .px{position:absolute;right:8px;top:8px;width:30px;height:30px;font-size:14px}
 .side{max-height:min(70vh,640px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:14px}
-.side h4{margin:0 0 10px;font-size:15px;font-weight:800}
+.side h4{margin:0;font-size:15px;font-weight:700}
+.side{align-self:start;max-height:none;padding:0 14px;border:0;background:var(--panel);border-radius:14px}
+.side summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px}.side summary::-webkit-details-marker{display:none}
+.side summary span{flex:1;text-align:right;color:var(--mute);font-size:13px}.side summary svg{color:var(--mute);transition:transform .2s}.side[open] summary svg{transform:rotate(180deg)}
+.side[open]{padding-bottom:12px}.side[open] #placeList{max-height:min(60vh,560px);overflow:auto}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;padding:5px 4px;border-radius:8px;cursor:pointer;font-size:14px;background:none;border:0;width:100%;text-align:left}
 .row:hover{background:var(--panel)}
 .row .bar2{grid-column:1/-1;height:4px;border-radius:2px;background:var(--panel2);overflow:hidden}.row .bar2 i{display:block;height:100%;background:var(--acc)}
@@ -205,7 +209,7 @@ body:not(.v-shelf) .filters{display:none}
 <section class="view" id="v-map">
   <div class="mapwrap">
     <div id="mapEl" class="mapbox" role="region" aria-label="Map of where the artists are from. Drag to pan, scroll or pinch to zoom."></div>
-    <aside class="side"><h4>Where the music comes from</h4><div id="placeList"></div><p class="note">Pins sit on each artist's home city. Ones marked ≈ are my best guess; tell me any that are off.</p></aside>
+    <details class="side" id="placeBox"><summary><h4 id="placeTitle">Where the music comes from</h4><span id="placeSum"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg></summary><div id="placeList"></div><p class="note">Pins sit on each artist's home city. Ones marked ≈ are a best guess.</p></details>
   </div>
 </section>
 
@@ -417,6 +421,8 @@ dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,
 .mapbox{border-radius:16px;border:0}
 .edfoot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);text-align:center}.edlink{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 10px;font-size:13px;color:var(--mute);cursor:pointer}.edlink:hover{color:var(--ink)}
 .search input::placeholder{color:rgba(255,255,255,.55)}
+.pop{background:var(--sheet)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pop .pg button{background:var(--panel2)}
 
 /* Light covers (white, cream, pale grey): the room goes light too, with dark text. The players stay dark. */
 @property --ink{syntax:'<color>';inherits:true;initial-value:#fff}
@@ -746,10 +752,12 @@ function drawMap(){
   M.svg.select('.pins').selectAll('circle').data(M.pins,d=>d.city+d.rs[0].country).join('circle').attr('class','pin').attr('fill',d=>d.c).attr('r',d=>d.r)
     .on('click',(e,d)=>{e.stopPropagation();stopSpin();showPop(d,e.currentTarget)})
     .selectAll('title').data(d=>[d]).join('title').text(d=>`${d.city} · ${d.n} record${d.n>1?'s':''}`);
-  M.svg.select('.labs').selectAll('text').data(M.pins,d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0]);
+  M.svg.select('.labs').selectAll('text').data(M.pins,d=>d.city+d.rs[0].country).join('text').attr('class','mlab').text(d=>d.city.split(',')[0])
+    .on('click',(e,d)=>{e.stopPropagation();stopSpin();showPop(d,M.svg.selectAll('.pin').filter(x=>x===d).node())});
   bindLand(M.k>2.5&&M.hi?M.hi:M.feats);bindRegions();
   renderMap();
   const c2=count(list,r=>r.country),mx=Math.max(1,...Object.values(c2));
+  $('#placeSum').textContent=`${Object.keys(c2).length} countries`;
   $('#placeList').innerHTML=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).map(c=>`<button class="row" data-country="${esc(c)}"><span>${esc(c)}</span><em>${c2[c]}</em><span class="bar2"><i style="width:${c2[c]/mx*100}%"></i></span></button>`).join('')+`<p class="note">${filtered().length-list.length} records aren't pinned: various-artist compilations, or artists whose home town isn't known yet.</p>`;
 }
 let rafQ=0;function renderMap(){if(!rafQ)rafQ=requestAnimationFrame(()=>{rafQ=0;renderNow()})}
