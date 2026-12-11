@@ -31,6 +31,7 @@ if ('discs' in fix) {
 if ('spotify' in fix) { if (fix.spotify === null) { if (ov.spotify) delete ov.spotify[id]; done.push('Spotify reset'); } else if (/^[A-Za-z0-9]{22}$/.test(fix.spotify)) { (ov.spotify ||= {})[id] = fix.spotify; done.push('Spotify album'); } }
 if ('genius' in fix) { if (fix.genius === null) { if (ov.genius) delete ov.genius[id]; done.push('lyrics link reset'); } else if (/^https:\/\/genius\.com\/[A-Za-z0-9\-_/%.]+$/.test(fix.genius)) { (ov.genius ||= {})[id] = fix.genius; done.push('Genius link'); } }
 if ('tracks' in fix) { if (fix.tracks === 'discogs') { rel().tracks = 'discogs'; done.push('Discogs tracklist'); } else if (fix.tracks === null) { delete rel().tracks; done.push('tracklist reset'); } }
+if ('fileAs' in fix) { if (fix.fileAs === null || fix.fileAs === '') { delete rel().fileAs; done.push('filing reset'); } else if (short(fix.fileAs)) { rel().fileAs = fix.fileAs; done.push('filed under ' + fix.fileAs); } }
 if (ov.releases?.[id] && !Object.keys(ov.releases[id]).length) delete ov.releases[id];
 
 if (!done.length) { console.log('Nothing usable in the fix.'); out('ok=false'); process.exit(0); }

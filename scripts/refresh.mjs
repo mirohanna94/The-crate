@@ -337,6 +337,18 @@ if (G_TOKEN) {
     let albumId = (html.match(/genius:\/\/albums\/(\d+)/) || html.match(/"albumId":(\d+)/) || html.match(/content="\/albums\/(\d+)"/) || [])[1];
     const songId = !albumId && (html.match(/genius:\/\/songs\/(\d+)/) || [])[1];
     if (!albumId && songId) albumId = (await fetch(`https://api.genius.com/songs/${songId}`, { headers: { Authorization: 'Bearer ' + G_TOKEN } }).then(r => r.json()).catch(() => ({}))).response?.song?.album?.id;
+    // Genius sometimes refuses page fetches from GitHub's servers: then find the album through the API, from the link's own words.
+    const slug = url.match(/genius\.com\/albums\/([^/?#]+)\/([^/?#]+)/);
+    if (!albumId && slug) {
+      const words = x => decodeURIComponent(x).replace(/-/g, ' ');
+      const want = gnorm(words(slug[2])).replace(/ /g, '');
+      const hits = await gs(`${words(slug[1])} ${words(slug[2])}`);
+      for (const h of hits.slice(0, 6)) {
+        const al = (await fetch(`https://api.genius.com/songs/${h.id}`, { headers: { Authorization: 'Bearer ' + G_TOKEN } }).then(r => r.ok ? r.json() : null).catch(() => null))?.response?.song?.album;
+        if (al && (String(al.url).toLowerCase() === url.toLowerCase() || gnorm(al.name).replace(/ /g, '') === want)) { albumId = al.id; break; }
+        await sleep(200);
+      }
+    }
     if (!albumId) { log(`  Genius: couldn't read ${url}`); continue; }
     const songs = [];
     for (let page = 1; page && page < 6;) {
