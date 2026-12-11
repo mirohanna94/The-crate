@@ -35,9 +35,6 @@ h1{margin:0;font-size:clamp(40px,7vw,72px);line-height:.92;font-weight:900;font-
 h1 span{color:var(--acc)}
 .stats{color:var(--mute);margin:10px 0 0;font-size:15px}
 .stats b{color:var(--ink);font-weight:700}
-.search{position:relative;flex:0 1 340px}
-.search input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);padding:0 18px 0 42px;font-size:16px}
-.search svg{position:absolute;left:15px;top:14px;opacity:.6}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* tabs + filters */
@@ -81,18 +78,22 @@ body:not(.v-shelf) .filters{display:none}
     <div>
       <h1>The Crate<span>.</span></h1>
     </div>
-    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search records, artists, cities, labels" aria-label="Search the collection"></label>
   </div>
 </header>
 
 <div class="bar">
   <div class="wrap">
+    <div class="tabrow" id="tabrow">
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" data-v="flow">Cover flow</button>
       <button class="tab" role="tab" data-v="shelf">Browse</button>
       <button class="tab" role="tab" data-v="map">Map</button>
       <button class="tab" role="tab" data-v="timeline">Timeline</button>
     </nav>
+    <label class="sfield"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the collection" autocomplete="off" enterkeyhint="search"></label>
+    <button class="sbtn" id="sOpen" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    <button class="scancel" id="sClose">Cancel</button>
+    </div>
     <div class="filters">
       <select id="genres" aria-label="Genre"></select>
       <select id="decade" aria-label="Decade"></select>
@@ -429,8 +430,6 @@ body{font-family:var(--sys);font-stretch:normal;-webkit-font-smoothing:antialias
 h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1}
 h1 span{display:none}
 header{padding:18px 0 4px}
-.search input{height:38px;border-radius:11px;border:0;background:rgba(255,255,255,.12);font-size:16px}
-.search svg{top:11px}
 .bar{background:color-mix(in srgb,var(--tintc) 80%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-bottom:0;margin-top:10px}
 .tabs{display:flex;flex-wrap:nowrap;gap:0;background:rgba(255,255,255,.1);border-radius:10px;padding:2px;margin-top:8px;max-width:520px}
 .tab{flex:1;border:0;border-radius:8px;padding:6px 4px;min-height:32px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78);transition:background .2s}
@@ -456,7 +455,7 @@ dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,
 .mapbox{border-radius:16px;border:0}
 .mmode{display:flex;justify-content:center;margin:2px 0 12px}.mseg button{height:32px;padding:0 16px;font-size:13px}
 .edfoot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);text-align:center}.edlink{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 10px;font-size:13px;color:var(--mute);cursor:pointer}.edlink:hover{color:var(--ink)}
-.search input::placeholder{color:rgba(255,255,255,.55)}
+.sfield input::placeholder{color:rgba(255,255,255,.55)}
 .pop{background:var(--sheet)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .pop .pg button{background:var(--panel2)}
 
@@ -465,7 +464,7 @@ dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,
 @property --mute{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.64)}
 :root{transition:--tintc 1.1s ease,--ink .6s ease,--mute .6s ease}
 :root.lite{--ink:#1d1d1f;--mute:rgba(0,0,0,.55);--panel:rgba(0,0,0,.05);--panel2:rgba(0,0,0,.08);--line:rgba(0,0,0,.1);--sheet:color-mix(in srgb,var(--tintc) 90%,#fff);color-scheme:light}
-.lite .search input{background:rgba(0,0,0,.07)}.lite .search input::placeholder{color:rgba(0,0,0,.45)}
+.lite .sfield input::placeholder{color:rgba(0,0,0,.45)}
 .lite .tabs,.lite .seg,.lite .chip{background:rgba(0,0,0,.07)}
 .lite .tab{color:rgba(0,0,0,.6)}.lite .tab[aria-selected=true]{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .lite .chip[aria-pressed=true]{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
@@ -476,6 +475,22 @@ dialog{background:var(--sheet);border-radius:22px;box-shadow:0 30px 80px rgba(0,
 .lite .np{background:radial-gradient(120% 90% at 30% 40%,var(--tint,transparent) 0%,transparent 62%),color-mix(in srgb,var(--tintc) 22%,#141416)}
 .lite .lr{background:radial-gradient(120% 90% at 30% 10%,var(--ltint,transparent) 0%,transparent 60%),color-mix(in srgb,var(--tintc) 22%,#141416)}
 .lite .lrnav{background:linear-gradient(color-mix(in srgb,var(--tintc) 22%,#141416) 70%,transparent)}
+
+/* Search hides behind a magnifying glass next to the tabs */
+.tabrow{display:flex;align-items:center;gap:8px;margin-top:8px}.tabrow .tabs{flex:1;margin-top:0;max-width:none}
+.sbtn{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lite .sbtn{background:rgba(0,0,0,.07)}
+.sfield,.scancel{display:none}
+.tabrow.searching .tabs,.tabrow.searching .sbtn{display:none}
+.tabrow.searching .sfield{display:flex;flex:1;align-items:center;gap:8px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);padding:0 12px;color:var(--mute)}
+.lite .tabrow.searching .sfield{background:rgba(0,0,0,.07)}
+.sfield input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:100%}
+.tabrow.searching .scancel{display:block;flex:none;border:0;background:none;color:var(--ink);font-size:15px;cursor:pointer;padding:0 2px}
+.tabrow.has .sbtn{background:var(--acc);color:#16100e}
+/* Filters: three dropdowns on one row */
+.filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.filters select{width:100%;min-width:0;height:34px;font-size:13px;padding:0 6px;border:0;background:rgba(255,255,255,.1);text-overflow:ellipsis}
+.lite .filters select{background:rgba(0,0,0,.07)}
 </style>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -697,6 +712,9 @@ const count=(arr,k)=>arr.reduce((m,r)=>(m[k(r)]=(m[k(r)]||0)+1,m),{});
 $('#genres').onchange=e=>{F.g=e.target.value;render()};
 $('#decade').onchange=e=>{F.dec=e.target.value;render()};
 $('#country').onchange=e=>{F.country=e.target.value;render()};
+{const row=$('#tabrow'),close=()=>{row.classList.remove('searching');if($('#q').value){$('#q').value='';F.q='';render()}row.classList.remove('has')};
+ $('#sOpen').onclick=()=>{row.classList.add('searching');$('#q').focus()};$('#sClose').onclick=close;
+ $('#q').addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter')$('#q').blur()})}
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim().toLowerCase();render()},140)});
 
 /* ---------- cards ---------- */
