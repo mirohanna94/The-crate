@@ -5,6 +5,8 @@ name: Refresh from Discogs and deploy
 on:
   schedule:
     - cron: '43 7 * * *'   # 2:43am Toronto time in winter, 3:43am in summer
+  issues:
+    types: [opened]     # fixes sent from the site's Edit panel
   workflow_dispatch:
     inputs:
       refresh:
@@ -14,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -23,6 +26,8 @@ concurrency:
 
 jobs:
   build:
+    # Issues only count when they are fixes opened by the repo owner.
+    if: ${{ github.event_name != 'issues' || (startsWith(github.event.issue.title, 'Crate fix:') && github.event.issue.user.login == github.repository_owner) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
@@ -34,8 +39,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Apply the fix from the issue
+        id: fix
+        if: ${{ github.event_name == 'issues' }}
+        run: node scripts/apply-fix.mjs
+
       - name: Refresh data from Discogs, MusicBrainz, Apple, Spotify and Genius
-        if: ${{ github.event_name == 'schedule' || inputs.refresh }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'issues' || inputs.refresh }}
         env:
           DISCOGS_USER: mirohanna94
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
@@ -46,7 +56,7 @@ jobs:
 
       - name: Save refreshed data to the repo
         id: save
-        if: ${{ github.event_name == 'schedule' || inputs.refresh }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'issues' || inputs.refresh }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
@@ -55,7 +65,7 @@ jobs:
             echo "No data changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Refresh collection data" && git push
+            git commit -m "${{ github.event_name == 'issues' && format('Fix from issue #{0}', github.event.issue.number) || 'Refresh collection data' }}" && git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -82,6 +92,17 @@ jobs:
         if: ${{ steps.decide.outputs.publish == 'true' }}
         with:
           path: site
+
+      - name: Reply to the fix and close it
+        if: ${{ always() && github.event_name == 'issues' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.fix.outputs.ok }}" = "true" ]; then
+            gh issue close ${{ github.event.issue.number }} -R ${{ github.repository }} -c "Done: ${{ steps.fix.outputs.done }}. The site updates in a minute or two."
+          else
+            gh issue close ${{ github.event.issue.number }} -R ${{ github.repository }} -c "I couldn't read a fix in this issue, so nothing changed." --reason "not planned"
+          fi
 
   deploy:
     needs: build

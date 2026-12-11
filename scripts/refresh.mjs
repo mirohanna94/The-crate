@@ -328,6 +328,28 @@ if (G_TOKEN) {
       await sleep(200);
     }
   }
+
+  // Genius album links pasted as fixes (overrides "genius": { release id: link }). Album pages or song pages both work.
+  const gAlbums = read('cache/genius-albums.json', {}); // release id -> { url, s: [[song id, title, instrumental]] }
+  for (const [rid, url] of Object.entries(overrides.genius || {})) {
+    if (stop || gAlbums[rid]?.url === url) continue;
+    const html = await fetch(url, { headers: { 'User-Agent': UA } }).then(r => r.ok ? r.text() : '').catch(() => '');
+    let albumId = (html.match(/genius:\/\/albums\/(\d+)/) || html.match(/"albumId":(\d+)/) || html.match(/content="\/albums\/(\d+)"/) || [])[1];
+    const songId = !albumId && (html.match(/genius:\/\/songs\/(\d+)/) || [])[1];
+    if (!albumId && songId) albumId = (await fetch(`https://api.genius.com/songs/${songId}`, { headers: { Authorization: 'Bearer ' + G_TOKEN } }).then(r => r.json()).catch(() => ({}))).response?.song?.album?.id;
+    if (!albumId) { log(`  Genius: couldn't read ${url}`); continue; }
+    const songs = [];
+    for (let page = 1; page && page < 6;) {
+      const j = await fetch(`https://api.genius.com/albums/${albumId}/tracks?per_page=50&page=${page}`, { headers: { Authorization: 'Bearer ' + G_TOKEN } }).then(r => r.ok ? r.json() : null).catch(() => null)
+        || await fetch(`https://genius.com/api/albums/${albumId}/tracks?per_page=50&page=${page}`, { headers: { 'User-Agent': UA } }).then(r => r.ok ? r.json() : null).catch(() => null);
+      const tr = j?.response?.tracks || [];
+      tr.forEach(t => t.song && songs.push([t.song.id, t.song.title, t.song.instrumental ? 1 : 0]));
+      page = j?.response?.next_page || 0;
+    }
+    if (songs.length) { gAlbums[rid] = { url, s: songs }; log(`  Genius album for ${rid}: ${songs.length} songs`); } else log(`  Genius: no songs found for album ${albumId}`);
+    await sleep(300);
+  }
+  write('cache/genius-albums.json', gAlbums);
   log(`Genius: ${found} songs found, ${missed} not found${left ? `, ${left} still to do (next run continues)` : ''}`);
 }
 

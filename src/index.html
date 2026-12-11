@@ -289,7 +289,18 @@ dialog[open] .sleeve.pull .disc{animation:slideOut .8s cubic-bezier(.34,1.56,.64
 dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;margin:0 0 18px;font-size:15px}
 dt{color:var(--mute)}dd{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
-.vfx .vbody{margin-top:10px;color:var(--ink)}.vrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ed[open]{inset:0;margin:auto;width:min(560px,100%);height:auto;max-height:min(92dvh,900px);border-radius:20px;z-index:80;overflow-y:auto;overflow-x:hidden;background:var(--panel)}
+@media(max-width:600px){.ed[open]{width:100%;max-width:none;max-height:none;height:100%;border-radius:0}}
+.ed::backdrop{background:rgba(0,0,0,.6)}
+.edbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 18px 12px;background:var(--panel);border-bottom:1px solid var(--line)}.edbar>div{min-width:0;display:flex;flex-direction:column}.edbar span{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edbody{padding:6px 18px 30px}
+.eds{border-bottom:1px solid var(--line);padding:4px 0}.eds summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;padding:12px 0}.eds summary::-webkit-details-marker{display:none}.eds summary span{font-size:13px;color:var(--mute)}.eds[open] summary{padding-bottom:4px}.eds>*:last-child{margin-bottom:14px}
+.edl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute);margin:8px 0}.edl input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.edc{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0}.edc input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.edcv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0}.edcv button{display:flex;flex-direction:column;gap:6px;background:none;border:2px solid transparent;border-radius:10px;padding:4px;color:var(--mute);font-size:12px;cursor:pointer}.edcv button.on{border-color:var(--acc);color:var(--ink)}.edcv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.edgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ederr{color:var(--acc);font-size:14px;min-height:1em;margin:12px 0 0}
+.acts .btn svg{margin-right:6px;vertical-align:-2px}
+.vfx .vbody,.eds .vbody{margin-top:10px;color:var(--ink)}.vrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:var(--acc);border-color:var(--acc);color:#16100e}
 .vprev{width:140px;height:140px;margin:6px 0;position:relative}.vprev .disc{position:absolute;inset:0;width:100%;height:100%}
 .vsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:8px;max-width:420px}.vsw button{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:var(--c);cursor:pointer;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}.vsw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc)}
@@ -387,6 +398,7 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
   </div>
 </div>
 
+<dialog class="ed" id="ed" aria-label="Edit this record"></dialog>
 <dialog class="lr" id="lr" aria-label="Lyrics"><div class="lrbar"><button class="ib" id="lrX" aria-label="Close lyrics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button><div class="lrrec"><b id="lrAlb"></b><span id="lrArt"></span></div></div>
   <div class="lrnav"><button class="ib" id="lrPrev" aria-label="Previous song"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg></button><label class="lrpick"><span id="lrSong"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg><select id="lrSel" aria-label="Choose a song"></select></label><button class="ib" id="lrNext" aria-label="Next song"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="lyr lrbody" id="lrBody"></div></dialog>
@@ -465,27 +477,58 @@ function vState(L){if(!L||L.kind==='black')return{black:1,cols:[],sty:'',see:0};
 function vinPill(r){const ls=r.looks||[r.look];
   if(!r.vinEdit)return r.coloured?`<span class="pill" style="--c:${r.look.cols[0]}"><i></i>${esc(r.note.split(',')[0])}</span>`:'Black';
   return ls.map((L,i)=>`<span class="pill" style="--c:${L.kind==='black'?'#3a3a40':L.cols[0]}"><i></i>${ls.length>1?`Disc ${i+1}: `:''}${esc(L.kind==='black'?'Black':L.name)}</span>`).join(' ')+' <span style="color:var(--mute)">(your edit)</span>'}
-function vinEditor(r){const n=r.nd||1,box=dlg.querySelector('#vfx .vbody');let di=0;
-  const st=Array.from({length:n},(_,i)=>vState((r.looks&&r.looks[i])||r.look));
+function vinEditor(r,box,st,changed){const n=st.length;let di=0;
   const draw=()=>{const d=st[di];
     box.innerHTML=`${n>1?`<div class="vrow">${st.map((_,i)=>`<button class="chip${i===di?' on':''}" data-vd="${i}">Disc ${i+1}</button>`).join('')}</div>`:''}
      <div class="vprev">${disc({...r,looks:null,look:look({note:vNote(d),fmt:''})},'',0)}</div>
      <div class="vrow"><button class="chip${d.black?' on':''}" data-vk="black">Black</button>${VSTY.map(([v,l])=>`<button class="chip${!d.black&&!d.galaxy&&d.sty===v?' on':''}" data-vs="${v}">${l}</button>`).join('')}<button class="chip${d.galaxy?' on':''}" data-vk="galaxy">Galaxy</button><button class="chip${d.see?' on':''}" data-vk="see">See-through</button></div>
      <p class="vhint">${d.black||d.galaxy?'':'Tap one colour, or two for a mix'}</p>
-     <div class="vsw">${VPAL.map(c=>{const k=d.cols.indexOf(c);return`<button data-vc="${c}" title="${cap(c)}" aria-label="${cap(c)}" class="${k>-1?'on':''}" style="--c:${vhex(c)}">${k>-1&&d.cols.length>1?k+1:''}</button>`}).join('')}</div>
-     <div class="vrow"><button class="btn" data-vsave>Save</button>${r.vinEdit?'<button class="btn ghost" data-vreset>Back to Discogs’ colour</button>':''}</div>
-     <p class="vhint">Saved on this device.</p>`};
-  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=st[di];
+     <div class="vsw">${VPAL.map(c=>{const k=d.cols.indexOf(c);return`<button data-vc="${c}" title="${cap(c)}" aria-label="${cap(c)}" class="${k>-1?'on':''}" style="--c:${vhex(c)}">${k>-1&&d.cols.length>1?k+1:''}</button>`}).join('')}</div>`};
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const d=st[di];
     if(b.dataset.vd)di=+b.dataset.vd;
-    else if(b.dataset.vk==='black'){d.black=1;d.galaxy=0}
+    else{changed();if(b.dataset.vk==='black'){d.black=1;d.galaxy=0}
     else if(b.dataset.vk==='galaxy'){d.galaxy=1;d.black=0}
     else if(b.dataset.vk==='see'){d.see=d.see?0:1;d.black=0;d.galaxy=0;if(!d.cols.length)d.cols=['red']}
     else if('vs' in b.dataset){d.sty=b.dataset.vs;d.black=0;d.galaxy=0;if(!d.cols.length)d.cols=['red']}
-    else if(b.dataset.vc){const c=b.dataset.vc,k=d.cols.indexOf(c);d.black=0;d.galaxy=0;if(k>-1){if(d.cols.length>1)d.cols.splice(k,1)}else d.cols=d.cols.length>=2?[d.cols[1],c]:[...d.cols,c]}
-    else if('vsave' in b.dataset){store.set('vin:'+r.id,st.map(vNote));applyVin(r);openRec(r.id);return}
-    else if('vreset' in b.dataset){store.set('vin:'+r.id,null);applyVin(r);openRec(r.id);return}
+    else if(b.dataset.vc){const c=b.dataset.vc,k=d.cols.indexOf(c);d.black=0;d.galaxy=0;if(k>-1){if(d.cols.length>1)d.cols.splice(k,1)}else d.cols=d.cols.length>=2?[d.cols[1],c]:[...d.cols,c]}}
     draw()};
   draw()}
+// One Edit panel for every fix. "Save" keeps the change on this device; "Save for everyone" also opens GitHub
+// with the fix filled in, and the site's workflow writes it into data/overrides.json and republishes.
+const REPO='mirohanna94/The-crate';
+async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+  const ed=$('#ed'),cv=DET[r.id]?.cv||[],n=r.nd||1,draft={cover:null,vin:Array.from({length:n},(_,i)=>vState((r.looks&&r.looks[i])||r.look)),vinT:false,vinReset:false};
+  ed.innerHTML=`<div class="edbar"><button class="ib" data-edx aria-label="Close">✕</button><div><b>Edit</b><span>${esc(r.artist)} – ${esc(r.title)}</span></div></div>
+   <div class="edbody">
+   ${cv.length>1?`<details class="eds"><summary><b>Cover</b><span>Pick a different cover picture</span></summary><div class="opts edcv">${cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===r.img?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`:''}
+   <details class="eds"><summary><b>Vinyl colour</b><span>${esc(r.vinEdit?'Changed by you':r.coloured?r.look.name:'Black')}</span></summary><div class="vbody"></div>${r.vinEdit?'<button class="chip" data-vreset>Back to Discogs’ colour</button>':''}</details>
+   <details class="eds"><summary><b>Spotify album</b><span>If the wrong album plays</span></summary><label class="edl">Spotify album link<input id="edSp" placeholder="https://open.spotify.com/album/…" inputmode="url" autocomplete="off"></label><label class="edc"><input type="checkbox" id="edTr"> Use Discogs’ tracklist instead (for compilations Spotify gets wrong)</label></details>
+   <details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>
+   <p class="ederr" id="edErr"></p>
+   <div class="edgo"><button class="btn ghost" data-edsave>Save on this device</button><button class="btn" data-edall>Save for everyone ↗</button></div>
+   <p class="vhint">“Save for everyone” opens GitHub with your fix filled in. Tap <b>Create</b> there and the site updates in a few minutes. Lyrics and tracklist fixes only work this way.</p></div>`;
+  vinEditor(r,ed.querySelector('.vbody'),draft.vin,()=>{draft.vinT=true;draft.vinReset=false});
+  const collect=()=>{const e={},sp=$('#edSp').value.trim(),ge=$('#edGe').value.trim();$('#edErr').textContent='';
+    if(draft.cover)e.cover=draft.cover;
+    if(draft.vinT)e.discs=draft.vin.map(vNote);else if(draft.vinReset)e.discs=null;
+    if(sp){const m=sp.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#edErr').textContent='That doesn’t look like a Spotify album link.';return null}e.spotify=m[1]}
+    if(ge){if(!/^https:\/\/(www\.)?genius\.com\/[^\s]+$/.test(ge)){$('#edErr').textContent='That doesn’t look like a Genius link.';return null}e.genius=ge.replace('//www.','//').split(/[?#]/)[0]}
+    if($('#edTr').checked)e.tracks='discogs';
+    return e};
+  const local=e=>{if(e.cover)setCover(r,e.cover);if('discs' in e){store.set('vin:'+r.id,e.discs);applyVin(r)}if(e.spotify)store.set('sp:'+r.id,e.spotify)};
+  ed.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if('edx' in b.dataset)return ed.close();
+    if(b.dataset.cover){draft.cover=b.dataset.cover;ed.querySelectorAll('[data-cover]').forEach(x=>x.classList.toggle('on',x===b));return}
+    if('vreset' in b.dataset){draft.vinT=false;draft.vinReset=true;b.textContent='Will go back to Discogs’ colour';return}
+    if('edsave' in b.dataset||'edall' in b.dataset){const x=collect();if(!x)return;
+      if(!Object.keys(x).length){$('#edErr').textContent='Nothing changed yet.';return}
+      local(x);
+      if('edall' in b.dataset){const body=`Sent from The Crate's Edit panel. Tap **Create** to apply it.\n\n\`\`\`json\n${JSON.stringify({id:r.id,...x})}\n\`\`\`\n`;
+        open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('Crate fix: '+r.artist+' – '+r.title)}&body=${encodeURIComponent(body)}`,'_blank','noopener')}
+      else if(x.genius||x.tracks){$('#edErr').textContent='Lyrics and tracklist fixes need “Save for everyone”. The rest is saved.';openRec(r.id);return}
+      ed.close();openRec(r.id)}};
+  ed.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b){e.stopPropagation();openEdit(byId.get(+b.dataset.edit))}},true);
 const discs=(r,cls='')=>Array.from({length:r.nd||1},(_,i)=>disc(r,cls,i)).join('');
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
@@ -720,29 +763,26 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 const dlg=$('#dlg');let cur=null;
 function openRec(id){const r=byId.get(id);if(!r)return;cur=r;
   const flags=['Limited Edition','Record Store Day','Numbered','Signed','Picture Disc','Club Edition','Promo','Unofficial Release'].filter(f=>(r.fmt+' '+r.note).includes(f));
-  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv" style="--n:${r.nd||1}">${discs(r)}${cover(r)}</div><div id="cvpick"></div></div><div>
+  dlg.innerHTML=`<button class="ib x" id="dx" aria-label="Close">✕</button><div class="dt"><div><div class="sleeve" id="slv" style="--n:${r.nd||1}">${discs(r)}${cover(r)}</div></div><div>
    <p class="by">${esc(r.artist)}</p><h2>${esc(r.title)}</h2><p class="yr">${r.year}</p>
-   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
+   <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button><button class="btn ghost" data-edit="${r.id}" aria-label="Edit or fix this record"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button></div>
    <div id="trk"></div>
   </div></div>
   <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd><span class="pill" style="--c:${GEN[r.g][1]}"><i></i>${GEN[r.g][0]}</span> ${esc(r.style)}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
-   <details class="fix vfx" id="vfx"><summary>Wrong vinyl colour? Change it</summary><div class="vbody"></div></details>
    <a class="dlink" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">View on Discogs ↗</a>
-   <details class="fix"><summary>Wrong album on Spotify? Paste the right link</summary><form id="fixf"><input id="fixi" placeholder="https://open.spotify.com/album/…" aria-label="Spotify album link"><button class="btn ghost">Save</button></form></details></section>
+</section>
    <section id="crd"></section></div>`;
   loadDetails(r);
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
   $('#slv').onclick=e=>{if(e.target.closest('img,.ph,.disc'))play(r)};
-  $('#vfx').addEventListener('toggle',e=>{if(e.target.open)vinEditor(r)});
-  $('#fixf').onsubmit=e=>{e.preventDefault();const m=$('#fixi').value.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#fixi').value='';$('#fixi').placeholder='That doesn\'t look like a Spotify album link';return}store.set('sp:'+r.id,m[1]);play(r)};
 }
 dlg.addEventListener('close',()=>{$('#scrim').hidden=true});
 $('#scrim').onclick=()=>dlg.close();
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open&&!$('#lr').open)dlg.close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open&&!$('#lr').open&&!$('#ed').open)dlg.close()});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dockH',$('#dock').offsetHeight+'px')).observe($('#dock'));
 let DET=null;
 
@@ -761,8 +801,6 @@ async function loadDetails(r){
   const tracks=d.t?`<ol class="tl">${trackRows(r,d.t)}</ol>`:'';
   const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
   $('#trk').innerHTML=tracks;$('#crd').innerHTML=credits;markTrack();
-  if(d.cv){const cur0=r.img;$('#cvpick').innerHTML=`<details class="cvp"><summary>Change cover</summary><div class="opts">${d.cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===cur0?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`;
-    $('#cvpick').onclick=e=>{const b=e.target.closest('[data-cover]');if(!b)return;setCover(r,b.dataset.cover);$('#cvpick').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 }
 // A cover picked by hand is remembered in this browser and wins over the built-in choice.
 function setCover(r,u){r.img=u;store.set('cover:'+r.id,u);const p=r.copies?0:0;

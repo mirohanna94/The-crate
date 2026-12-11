@@ -1,6 +1,6 @@
 // Build site/index.html from src/index.html and the data in data/.
 import fs from 'node:fs';
-import { songKey } from './genius-key.mjs';
+import { songKey, songTitle, norm } from './genius-key.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(root + 'data/' + f, 'utf8')); } catch { return d; } };
@@ -13,7 +13,8 @@ const places = read('cache/places.json', {});
 const spotify = read('cache/spotify.json', {});
 const spAlbums = read('cache/spotify-albums.json', {});
 const genius = read('cache/genius.json', {});
-const spTracks = read('cache/spotify-tracks.json', {}); // artist|song -> Spotify track id, for records that use the Discogs tracklist
+const spTracks = read('cache/spotify-tracks.json', {});
+const gAlbums = read('cache/genius-albums.json', {}); // release id -> songs from a Genius album link pasted as a fix // artist|song -> Spotify track id, for records that use the Discogs tracklist
 
 // Discogs genres and styles -> the page's genre groups
 function group(b) {
@@ -99,6 +100,12 @@ for (const row of rows) {
   if (d.t) d.t.forEach((t, k) => { const ta = various ? tArtists[k] && latinName(tArtists[k]) : gArtist; if (!ta) return;
     const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; }
     if (!t[3] && spTracks[songKey(ta, t[1])]) t[3] = spTracks[songKey(ta, t[1])]; });
+  // A Genius album pasted as a fix wins: match its songs to ours by title.
+  const ga = ov.genius?.[id] && gAlbums[id]?.url === ov.genius[id] ? gAlbums[id].s : null;
+  if (d.t && ga) { const nt = x => norm(songTitle(x)).replace(/ /g, ''); const used = new Set();
+    d.t.forEach(t => { const k = ga.findIndex((s, j) => !used.has(j) && nt(s[1]) === nt(t[1])) ?? -1;
+      const k2 = k > -1 ? k : ga.findIndex((s, j) => !used.has(j) && (nt(s[1]).startsWith(nt(t[1])) || nt(t[1]).startsWith(nt(s[1]))) && nt(s[1]).length > 2);
+      if (k2 > -1) { used.add(k2); t[4] = ga[k2][2] ? -1 : ga[k2][0]; } else t[4] = 0; }); }
   const roles = new Map();
   const add = (role, name, where) => { for (const r of String(role).split(',').map(roleClean).filter(Boolean)) { if (!roles.has(r)) roles.set(r, new Map()); const m = roles.get(r); m.set(name, [...new Set([...(m.get(name) || []), ...(where ? [where] : [])])]); } };
   (b?.extraartists || []).forEach(a => add(a.role, a.name, a.tracks || ''));
