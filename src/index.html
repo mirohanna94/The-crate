@@ -94,7 +94,7 @@ body:not(.v-shelf) .filters{display:none}
       <button class="tab" role="tab" data-v="timeline">Timeline</button>
     </nav>
     <div class="filters">
-      <div class="chips" id="genres"></div>
+      <select id="genres" aria-label="Genre"></select>
       <select id="decade" aria-label="Decade"></select>
       <select id="country" aria-label="Artist's home country"></select>
     </div>
@@ -687,14 +687,14 @@ function filtered(){const fa=view==='shelf';return R.filter(r=>(!fa||F.g==='all'
 const count=(arr,k)=>arr.reduce((m,r)=>(m[k(r)]=(m[k(r)]||0)+1,m),{});
 {
   const gc=count(R,r=>r.g);
-  $('#genres').innerHTML=`<button class="chip" data-g="all" aria-pressed="true">All <small>${R.length}</small></button>`+Object.keys(GEN).filter(k=>gc[k]).sort((a,b)=>gc[b]-gc[a]).map(k=>`<button class="chip" data-g="${k}" aria-pressed="false" style="--c:${GEN[k][1]}"><i></i>${GEN[k][0]} <small>${gc[k]}</small></button>`).join('');
+  $('#genres').innerHTML=`<option value="all">All genres</option>`+Object.keys(GEN).filter(k=>gc[k]).sort((a,b)=>gc[b]-gc[a]).map(k=>`<option value="${k}">${GEN[k][0]} (${gc[k]})</option>`).join('');
   const dc=count(R,r=>Math.floor(r.year/10)*10);
   $('#decade').innerHTML='<option value="all">All decades</option>'+Object.keys(dc).sort().map(d=>`<option value="${d}">${d}s (${dc[d]})</option>`).join('');
   const cc=count(R.filter(r=>r.country),r=>r.country);
   $('#country').innerHTML='<option value="all">All countries</option>'+Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<option value="${esc(c)}">${esc(c)} (${cc[c]})</option>`).join('');
   const cities=new Set(R.filter(r=>r.city).map(r=>r.city)),yrs=R.map(r=>r.year);
 }
-$('#genres').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.g=b.dataset.g;document.querySelectorAll('#genres .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+$('#genres').onchange=e=>{F.g=e.target.value;render()};
 $('#decade').onchange=e=>{F.dec=e.target.value;render()};
 $('#country').onchange=e=>{F.country=e.target.value;render()};
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim().toLowerCase();render()},140)});
