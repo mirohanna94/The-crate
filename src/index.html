@@ -226,10 +226,42 @@ body:not(.v-shelf) .filters{display:none}
 .yr .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}
 .dec{font-size:clamp(44px,8vw,80px);font-weight:900;font-stretch:125%;color:var(--panel2);margin:26px 0 0;line-height:1}
 @media(max-width:600px){.yr{grid-template-columns:1fr;gap:10px}.yr h3{position:static}}
+
+/* Timeline, line layout: one line down the middle, a stack of covers per year on alternating sides;
+   the year crossing the middle of the screen is the spotlight. */
+.tline{position:relative;max-width:720px;margin:10px auto 0;padding:20px 0 40vh}
+.tline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.tn{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;min-height:96px;transition:opacity .3s}
+.tn .ty{grid-column:2;text-align:center;font-size:12px;color:var(--mute);font-weight:600;position:relative;z-index:1;background:var(--bg);padding:3px 0;border-radius:8px;transition:font-size .25s,color .25s}
+.tn .tsd{grid-row:1;display:flex;align-items:center;gap:12px;min-width:0;padding:0 10px}
+.tn .tsd{flex-direction:column;gap:8px}.tn.L .tsd{grid-column:1;align-items:flex-end;text-align:right}.tn.R .tsd{align-items:flex-start}
+.tn.R .tsd{grid-column:3}
+.stk{position:relative;width:56px;height:56px;flex:none;cursor:pointer;transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1);touch-action:pan-y}
+.tn.L .stk{transform-origin:right center}.tn.R .stk{transform-origin:left center}
+.stk img,.stk .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;background:var(--panel2);box-shadow:0 6px 16px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.stk .ph{display:flex;align-items:center;justify-content:center;font-size:9px;text-align:center;padding:4px;color:var(--mute)}
+.stk .k1{transform:translate(4px,-4px) rotate(3deg);z-index:-1;opacity:.75}.stk .k2{transform:translate(8px,-8px) rotate(6deg);z-index:-2;opacity:.5}.stk .kx{opacity:0;z-index:-3}
+.tn.L .stk .k1{transform:translate(-4px,-4px) rotate(-3deg)}.tn.L .stk .k2{transform:translate(-8px,-8px) rotate(-6deg)}
+.stk b{position:absolute;top:-7px;right:-7px;z-index:2;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#16100e;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.tn.L .stk b{right:auto;left:-7px}
+.tcap{min-width:0;max-width:100%;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s}
+.tcap p{margin:0;font-size:14px;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tcap span{font-size:12px;color:var(--mute)}
+.tn:not(.spot):not(.open){opacity:.62}
+.tn.spot .stk{width:104px;height:104px}.tn.spot .tcap{opacity:1;max-height:80px}
+.tn.spot .ty{font-size:17px;color:var(--ink)}
+.spread{grid-column:1/-1;position:relative;z-index:2;background:var(--sheet);border-radius:16px;margin:8px 6px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px;padding:12px 10px 4px;animation:spIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes spIn{from{opacity:0;transform:scale(.9)}}
+.spread button{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);min-width:0}
+.spread img,.spread .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:var(--panel2)}
+.spread b{display:block;font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spread span{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn.open .stk{opacity:.35}
 </style>
 <section class="view" id="v-timeline">
+  <div class="mmode"><div class="seg mseg" id="tlMode" role="group" aria-label="Timeline layout"><span class="puck"></span><button data-tm="line" aria-pressed="true">Line</button><button data-tm="list" aria-pressed="false">List</button></div></div>
   <div class="hist" id="hist" aria-label="Records per original release year"></div>
-  <div id="years"></div>
+  <div id="tline" class="tline"></div>
+  <div id="years" hidden></div>
 </section>
 
 <style>
@@ -696,7 +728,7 @@ $('#cfprev').onclick=()=>go(fi-1);$('#cfnext').onclick=()=>go(fi+1);$('#cfr').on
 function placePuck(){const b=$('#seg [aria-pressed=true]'),p=$('#seg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
 $('#seg').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b||b.dataset.sort===SORT)return;SORT=b.dataset.sort;store.set('sort',SORT);
   document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));placePuck();const keep=FL[fi];buildFlow();go(0);hint(true)};
-addEventListener('resize',()=>{placePuck();npPuck();mmPuck()});
+addEventListener('resize',()=>{placePuck();npPuck();mmPuck();tlPuck()});
 // While scrubbing, flash where you are: the letter, year, genre or country.
 const hintKey=r=>SORT==='artist'?(r.sortName[0]||'').toUpperCase().replace(/[^A-Z]/,'#'):SORT==='year'?String(r.year):SORT==='genre'?GEN[r.g][0]:SORT==='place'?(r.country||'Various'):'';
 let hintT;function hint(force){const r=FL[fi];if(!r)return;const k=hintKey(r);if(!k)return;let h=$('#cfHint');if(!h){h=document.createElement('div');h.id='cfHint';h.className='cf-hint';cf.appendChild(h)}
@@ -851,16 +883,47 @@ $('#placeList').addEventListener('click',e=>{const b=e.target.closest('[data-cou
   flyTo(c,Math.max(1,Math.min(30,.55/Math.sin(Math.min(1.2,spread+.04)))));
   if(innerWidth<820)$('#mapEl').scrollIntoView({behavior:'smooth',block:'center'})});
 /* ---------- timeline ---------- */
+let TLM=store.get('tlm')==='list'?'list':'line';
+function tlPuck(){const b=$('#tlMode [aria-pressed=true]'),p=$('#tlMode .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
+$('#tlMode').onclick=e=>{const b=e.target.closest('[data-tm]');if(!b||b.dataset.tm===TLM)return;TLM=b.dataset.tm;store.set('tlm',TLM);buildTimeline()};
+const tcov=(r,cls='')=>r.img?`<img class="${cls}" src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph ${cls}">${esc(r.title)}</div>`;
 function buildTimeline(){
-  const list=filtered(),yc=count(list,r=>r.year);if(!list.length){$('#hist').innerHTML='';$('#years').innerHTML='<p class="empty">No records match these filters.</p>';return}
+  $('#tlMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tm===TLM));requestAnimationFrame(tlPuck);
+  $('#years').hidden=TLM!=='list';$('#tline').hidden=TLM!=='line';
+  const list=filtered(),yc=count(list,r=>r.year);if(!list.length){$('#hist').innerHTML='';$('#years').innerHTML=$('#tline').innerHTML='<p class="empty">No records match these filters.</p>';return}
   const lo=Math.min(...R.map(r=>r.year)),hi=Math.max(...R.map(r=>r.year)),mx=Math.max(...Object.values(yc));let h='';
   for(let y=lo;y<=hi;y++){const n=yc[y]||0;h+=`<button class="${n?'':'z'}" style="height:${n?8+n/mx*92:3}%" title="${y}: ${n} record${n===1?'':'s'}" data-y="${y}" aria-label="${y}, ${n} records">${y%10===0?`<span class="dl">${y}</span>`:''}</button>`}
   $('#hist').innerHTML=h;
-  const ys=Object.keys(yc).map(Number).sort((a,b)=>a-b);let out='',dec=null;
-  ys.forEach(y=>{const d=Math.floor(y/10)*10;if(d!==dec){dec=d;out+=`<div class="dec">${d}s</div>`}const rs=list.filter(r=>r.year===y);
-    out+=`<div class="yr" id="y${y}"><h3>${y}<small>${rs.length} record${rs.length>1?'s':''}</small></h3><div class="grid">${rs.map(card).join('')}</div></div>`});
-  $('#years').innerHTML=out;
-}
+  const ys=Object.keys(yc).map(Number).sort((a,b)=>a-b);
+  if(TLM==='list'){let out='',dec=null;
+    ys.forEach(y=>{const d=Math.floor(y/10)*10;if(d!==dec){dec=d;out+=`<div class="dec">${d}s</div>`}const rs=list.filter(r=>r.year===y);
+      out+=`<div class="yr" id="y${y}"><h3>${y}<small>${rs.length} record${rs.length>1?'s':''}</small></h3><div class="grid">${rs.map(card).join('')}</div></div>`});
+    $('#years').innerHTML=out;$('#tline').innerHTML='';return}
+  $('#years').innerHTML='';
+  TL={};$('#tline').innerHTML=ys.map((y,k)=>{const rs=list.filter(r=>r.year===y);TL[y]=rs;return`<div class="tn ${k%2?'R':'L'}" id="y${y}" data-y="${y}"><div class="tsd">${stackHTML(rs)}<div class="tcap">${capHTML(rs[0])}</div></div><div class="ty">${y}</div></div>`}).join('');
+  tlSpot()}
+let TL={};
+const capHTML=r=>`<p>${esc(r.title)}</p><span>${esc(r.artist)}</span>`;
+const stackHTML=rs=>`<div class="stk" role="button" tabindex="0" aria-label="${esc(rs.length>1?rs.length+' records: tap to spread':rs[0].title)}">${rs.slice(0,4).map((r,j)=>tcov(r,j===0?'':j<3?'k'+j:'kx')).join('')}${rs.length>1?`<b>${rs.length}</b>`:''}</div>`;
+// Spotlight: the year nearest the middle of the screen grows and shows its name.
+let tlQ=0;function tlSpot(){if(tlQ||view!=='timeline'||TLM!=='line')return;tlQ=requestAnimationFrame(()=>{tlQ=0;const mid=innerHeight*.45;let best=null,bd=1e9;
+  document.querySelectorAll('#tline .tn').forEach(n=>{const b=n.getBoundingClientRect();if(b.bottom<-200||b.top>innerHeight+200)return;const d=Math.abs(b.top+48-mid);if(d<bd){bd=d;best=n}});
+  document.querySelectorAll('#tline .tn.spot').forEach(n=>n!==best&&n.classList.remove('spot'));best&&best.classList.add('spot')})}
+addEventListener('scroll',tlSpot,{passive:true});
+// Stacks: tap to spread (or open a single record); swipe sideways to flip through.
+function tlTurn(n,dir){const y=+n.dataset.y,rs=TL[y];if(!rs||rs.length<2)return;if(dir>0)rs.push(rs.shift());else rs.unshift(rs.pop());
+  n.querySelector('.stk').outerHTML=stackHTML(rs);n.querySelector('.tcap').innerHTML=capHTML(rs[0]);const s=n.querySelector('.stk img,.stk .ph');s&&s.animate([{transform:`translateX(${dir*24}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}
+$('#tline').addEventListener('click',e=>{const n=e.target.closest('.tn');if(!n)return;const y=+n.dataset.y,rs=TL[y];
+  const pick=e.target.closest('[data-open]');if(pick)return openRec(+pick.dataset.open);
+  if(!e.target.closest('.stk,.tcap'))return;
+  if(rs.length===1)return openRec(rs[0].id);
+  const sp=n.querySelector('.spread');if(sp){sp.remove();n.classList.remove('open');return}
+  document.querySelectorAll('#tline .spread').forEach(x=>{x.parentNode.classList.remove('open');x.remove()});
+  n.classList.add('open');n.insertAdjacentHTML('beforeend',`<div class="spread">${rs.map(r=>`<button data-open="${r.id}">${tcov(r)}<b>${esc(r.title)}</b><span>${esc(r.artist)}</span></button>`).join('')}</div>`)});
+{let sx=null,sy=0,sn=null;const tl=$('#tline');
+ tl.addEventListener('touchstart',e=>{const k=e.target.closest('.stk');sn=k&&k.closest('.tn');if(sn){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+ tl.addEventListener('touchend',e=>{if(!sn||sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>36&&Math.abs(dx)>1.5*Math.abs(dy)){e.preventDefault();tlTurn(sn,dx<0?1:-1)}sx=null;sn=null});
+ tl.addEventListener('keydown',e=>{const n=e.target.closest('.tn');if(!n)return;if(e.key==='ArrowRight')tlTurn(n,1);if(e.key==='ArrowLeft')tlTurn(n,-1);if(e.key==='Enter')e.target.click()})}
 $('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-y]');const t=b&&document.getElementById('y'+b.dataset.y);if(t)t.scrollIntoView({behavior:'smooth'})});
 
 /* ---------- coloured vinyl ---------- */
