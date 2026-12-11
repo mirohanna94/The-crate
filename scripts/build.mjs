@@ -64,7 +64,7 @@ const rows = collection.map(r => {
     o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', dt ? '' : ov.spotify?.[r.id] || spotify[r.id] || '', (o.discs?.length > 1 ? o.discs : discNotes(r, b, o.note ?? r.note)), ...(o.fileAs ? [o.fileAs] : [])];
 });
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
-const PLACES = { ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
+const PLACES = { ...Object.fromEntries(Object.entries(ov.releases || {}).filter(([, o]) => o.place).map(([id, o]) => ['#' + id, o.place])), ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };
 
 // Recording studios: STUDIOS = studio name -> [city, country, lat, lon]; REC = release id -> studio names.
 const studios = { ...read('cache/studios.json', {}), ...ov.studios };
