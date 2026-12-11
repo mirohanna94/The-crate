@@ -348,7 +348,7 @@ dialog{overflow-x:hidden}.dt>div{min-width:0}
 .lseg{align-self:flex-start;margin-top:16px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}.lseg button{height:32px;font-size:13px;padding:0 16px}
 .lyr{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}.lyr[hidden]{display:none}
 .lyr .lyhd{margin:0 0 10px;font-size:13px;color:var(--mute)}.lyr .lyhd em{font-style:normal;margin-right:6px}
-.lyr iframe{display:block;width:100%;height:120px;border:0;background:none;opacity:0;transition:opacity .3s}.lyr iframe.ok{opacity:1}
+.lyr iframe{color-scheme:dark;display:block;width:100%;height:120px;border:0;background:none;opacity:0;transition:opacity .3s}.lyr iframe.ok{opacity:1}
 .lyr .lyno{color:var(--mute);text-align:center;padding:36px 0;margin:0}.lyr .lyno a{color:var(--ink);font-size:14px}
 .lyr .bars{display:flex;flex-direction:column;gap:9px;padding:4px 0}.lyr .bars i{height:9px;border-radius:5px;background:rgba(255,255,255,.08);animation:shim 1.2s ease-in-out infinite alternate}@keyframes shim{to{opacity:.4}}
 .np .tl{margin-top:14px;overflow:auto;min-height:0;flex:1;border-top-color:rgba(255,255,255,.1)}
@@ -802,8 +802,8 @@ let LTAB=store.get('ltab')==='l'?'l':'t',lyrShown=null;
 function npPuck(){const b=$('#npSeg [aria-pressed=true]'),p=$('#npSeg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
 function setTab(t){LTAB=t;store.set('ltab',t);$('#npSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));npPuck();$('#npTracks').hidden=t!=='t';$('#npLyr').hidden=t!=='l';showLyrics()}
 $('#npSeg').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
-const LYCSS=`html,body{margin:0;background:transparent;color:#e9e4dc;font:17px/1.7 Archivo,system-ui,sans-serif;overflow:hidden}
-*{background:transparent!important;color:inherit!important;font-family:inherit!important;box-shadow:none!important;border:0!important;max-width:100%!important}
+const LYCSS=`:root{color-scheme:dark}html,body{margin:0!important;padding:0!important;background:transparent!important;color:#e9e4dc!important;font:17px/1.7 Archivo,system-ui,sans-serif!important;overflow:hidden}
+body *{background:transparent!important;color:inherit!important;font-family:inherit!important;box-shadow:none!important;border:0!important;max-width:100%!important}
 .rg_embed,.rg_embed_body,[class*=body]{padding:0!important;margin:0!important;width:auto!important}
 [class*=header],img,iframe,[class*=annotation-icon]{display:none!important}
 a{text-decoration:none!important;cursor:text}
@@ -822,8 +822,14 @@ function showLyrics(){if(!np||LTAB!=='l')return;const box=$('#npLyr'),x=lyrRow()
   const fit=()=>{try{const d=f.contentDocument;if(!d?.body)return;f.style.height=d.documentElement.scrollHeight+'px'}catch(e){}};
   const tidy=()=>{try{const d=f.contentDocument,w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),hits=[];while(w.nextNode()){const v=w.currentNode.nodeValue.trim();if(/^\[[^\]]{1,60}\]$/.test(v))hits.push(w.currentNode)}
       hits.forEach(n=>{const s=d.createElement('span');s.className='sec';s.textContent=n.nodeValue.trim().slice(1,-1);const nx=n.nextSibling;if(nx&&nx.nodeName==='BR')nx.remove();n.replaceWith(s)})}catch(e){}};
-  const check=()=>{if(done||lyrShown!==k)return;let txt='';try{txt=f.contentDocument.body.innerText||''}catch(e){}
-    if(txt.trim().length>40){done=true;tidy();bars.remove();f.classList.add('ok');fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}}};
+  // Genius's script rewrites the frame after it loads, wiping our styles, so put them back whenever it does.
+  const dress=()=>{try{const d=f.contentDocument;if(!d?.documentElement||d.getElementById('lycss'))return;const h=d.head||d.documentElement;
+      const st=d.createElement('style');st.id='lycss';st.textContent=LYCSS;h.appendChild(st);
+      if(!d.querySelector('base')){const b=d.createElement('base');b.target='_blank';h.prepend(b)}
+      const fl=d.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400..800&display=swap';h.appendChild(fl);
+      d.querySelectorAll('[style]').forEach(e=>{e.style.removeProperty('background');e.style.removeProperty('color');e.style.removeProperty('font-family')});tidy();fit()}catch(e){}};
+  const check=()=>{if(lyrShown!==k)return;dress();if(done)return;let txt='';try{txt=f.contentDocument.body.innerText||''}catch(e){}
+    if(txt.trim().length>40){done=true;tidy();bars.remove();f.classList.add('ok');fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}let n=0;const iv=setInterval(()=>{if(lyrShown!==k||++n>40)return clearInterval(iv);check()},750)}};
   f.onload=()=>{check();setTimeout(check,600);setTimeout(check,1500)};
   setTimeout(()=>{check();if(!done&&lyrShown===k)box.innerHTML=`${head}<p class="lyno">Couldn’t load the lyrics<br><a href="https://genius.com/songs/${g}" target="_blank" rel="noopener">Open on Genius ↗</a></p>`},9000);
   f.srcdoc=`<!doctype html><meta charset="utf-8"><base target="_blank"><style>${LYCSS}</style><div id="rg_embed_link_${g}" class="rg_embed_link" data-song-id="${g}"></div><script crossorigin src="https://genius.com/songs/${g}/embed.js"><\/script>`}
