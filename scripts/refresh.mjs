@@ -295,7 +295,8 @@ if (SP_ID && SP_SECRET) {
       for (const t of discogs[r0.id]?.tracklist || []) {
         const a = aa === 'Various' ? latin(t.artists?.[0] || '') : aa, k = songKey(a, t.title);
         if (k in spTracks) continue;
-        const song = songTitle(t.title).replace(/"/g, '').trim();
+        // Search without bracketed parts: Spotify writes "High & Holy - Warryn's Groove" where Discogs has "High & Holy [Warryn's Groove]".
+        const song = songTitle(t.title).replace(/\s*[[(].*?[\])]/g, '').replace(/"/g, '').trim();
         const ok = x => { const tn = n2(songTitle(x.name)), sn = n2(song); return (tn === sn || tn.startsWith(sn) || sn.startsWith(tn)) && !variantPenalty(x.name, t.title) && (!a || (x.artists || []).some(y => { const p = n2(y.name), q = n2(a); return p === q || p.includes(q) || q.includes(p) || overlap(p, q) >= .6; })); };
         let hit = null;
         // Also try the sort artist and the artist Spotify uses on the album it found (e.g. Killer Mike for MICHAEL & the Mighty Midnight Revival).

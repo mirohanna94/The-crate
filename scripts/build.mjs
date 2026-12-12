@@ -104,6 +104,8 @@ for (const row of rows) {
   if (d.t) d.t.forEach((t, k) => { const ta = various ? tArtists[k] && latinName(tArtists[k]) : gArtist; if (!ta) return;
     const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; }
     if (!t[3] && spTracks[songKey(ta, t[1])]) t[3] = spTracks[songKey(ta, t[1])]; });
+  // Single songs pinned by hand (overrides trackIds: { A1: Spotify song id }).
+  const pin = ov.releases?.[id]?.trackIds; if (d.t && pin) d.t.forEach(t => { if (pin[t[0]]) t[3] = pin[t[0]]; });
   // Discogs tracklist, but a Spotify album was found too: play its songs where the titles match.
   const dtAl = ov.releases?.[id]?.tracks === 'discogs' && spAlbums[ov.spotify?.[id] || spotify[id]];
   if (d.t && dtAl?.t?.length) { const nt = x => norm(songTitle(String(x).replace(/[[(].*?[\])]/g, ''))).replace(/ /g, ''); const used = new Set();

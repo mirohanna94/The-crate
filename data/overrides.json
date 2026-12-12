@@ -1,5 +1,5 @@
 {
- "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL, discs = one vinyl description per disc, in order, fileAs = sort artist (like iTunes), the name to sort it under in A–Z, tracks = \"discogs\" to use the Discogs tracklist and find each song on Spotify separately, for compilations Spotify has wrong). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
+ "_readme": "Hand edits. Anything here wins over data pulled from Discogs, MusicBrainz or Apple. releases: keyed by Discogs release id (title, artist, year = original release year, g = genre group, style, note = vinyl description, cover = image URL, discs = one vinyl description per disc, in order, fileAs = sort artist (like iTunes), the name to sort it under in A–Z, trackIds = { side position: Spotify song id } for single songs, tracks = \"discogs\" to use the Discogs tracklist and find each song on Spotify separately, for compilations Spotify has wrong). artists: home city as [city, country, lat, lon, 1 = confirmed / 0 = guess]. spotify: Discogs release id -> Spotify album id.",
  "genres": {
   "hip": "Hip-Hop",
   "soul": "R&B & Soul",
@@ -2324,7 +2324,10 @@
   "32370375": {
    "fileAs": "Killer Mike",
    "artist": "Michael & the Mighty Midnight Revival",
-   "tracks": "discogs"
+   "tracks": "discogs",
+   "trackIds": {
+    "B11": "5tSAiGJ7in3P3S0LiYwHsv"
+   }
   }
  },
  "artists": {
