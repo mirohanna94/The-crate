@@ -4,7 +4,7 @@ name: Refresh from Discogs and deploy
 # The nightly run only rebuilds and republishes the site when something changed on Discogs.
 on:
   schedule:
-    - cron: '43 7 * * *'   # 2:43am Toronto time in winter, 3:43am in summer
+    - cron: '17 */4 * * *'   # every 4 hours: GitHub often runs scheduled jobs hours late or skips them (runs with no Discogs changes don't publish)
   issues:
     types: [opened]     # fixes sent from the site's Edit panel
   workflow_dispatch:
