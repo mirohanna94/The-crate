@@ -51604,6 +51604,294 @@
    }
   ]
  },
+ "19044766": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "studios": [],
+  "title": "This Is All Yours",
+  "artists": [
+   {
+    "name": "Alt-J",
+    "anv": ""
+   }
+  ],
+  "year": 0,
+  "country": "North America (inc Mexico)",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album"
+    ],
+    "text": "Red Transparent"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Atlantic"
+   }
+  ],
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Alternative Rock"
+  ],
+  "master_id": 734411,
+  "thumb": "https://i.discogs.com/1bPiPguBPQY4eVUCwUh9FmbjnJQDQ21YO8jEejo6VFQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MDQ0/NzY2LTE2MjMwMjIz/MjMtODEyMy5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/T3snJfk-FPQqkwmQpkAl3nFZJSCMeOVE0SynbBv0V8Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MDQ0/NzY2LTE2MjMwMjIz/MjMtODEyMy5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Alt-J",
+    "role": "Arranged By [Strings Arranged By]"
+   },
+   {
+    "name": "Kirsty Mangan",
+    "role": "Arranged By [Strings Arranged By]"
+   },
+   {
+    "name": "Brett Cox",
+    "role": "Engineer"
+   },
+   {
+    "name": "Charlie Andrew",
+    "role": "Engineer"
+   },
+   {
+    "name": "Dick Beetham",
+    "role": "Mastered By"
+   },
+   {
+    "name": "RCE",
+    "role": "Mastered By [Vinyl]"
+   },
+   {
+    "name": "Alt-J",
+    "role": "Performer"
+   },
+   {
+    "name": "Brett Cox",
+    "role": "Programmed By [Assisted By], Producer [Assisted By], Mixed By [Assisted By]"
+   },
+   {
+    "name": "Charlie Andrew",
+    "role": "Programmed By, Producer, Mixed By"
+   },
+   {
+    "name": "Edward Whiting",
+    "role": "Recorder [Treble Recorder]"
+   },
+   {
+    "name": "Sarah Andrew",
+    "role": "Recorder [Treble Recorder]"
+   },
+   {
+    "name": "Tim Rundle",
+    "role": "Whistle [Penny Whistle], Recorder [Tenor Recorder]"
+   },
+   {
+    "name": "Bill Withers",
+    "role": "Written-By",
+    "tracks": "D4"
+   },
+   {
+    "name": "Cornell Haynes Jnr",
+    "role": "Written-By",
+    "tracks": "C1"
+   },
+   {
+    "name": "Gus Unger-Hamilton",
+    "role": "Written-By",
+    "tracks": "A1 to D3"
+   },
+   {
+    "name": "Joe Newman",
+    "role": "Written-By",
+    "tracks": "A1 to D3"
+   },
+   {
+    "name": "Miley Cyrus",
+    "role": "Written-By",
+    "tracks": "C1"
+   },
+   {
+    "name": "Pharrell Williams",
+    "role": "Written-By",
+    "tracks": "C1"
+   },
+   {
+    "name": "Skip Scarborough",
+    "role": "Written-By",
+    "tracks": "D4"
+   },
+   {
+    "name": "Thom Green",
+    "role": "Written-By",
+    "tracks": "A1 to D3"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Intro",
+    "duration": "4:38"
+   },
+   {
+    "position": "A2",
+    "title": "Arrival In Nara",
+    "duration": "4:13",
+    "extraartists": [
+     {
+      "name": "Kirsty Mangan",
+      "role": "Violin, Viola"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Nara",
+    "duration": "4:56",
+    "extraartists": [
+     {
+      "name": "Kirsty Mangan",
+      "role": "Violin, Viola"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "Every Other Freckle",
+    "duration": "3:36",
+    "extraartists": [
+     {
+      "name": "Angela Ricci",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Deborah Hamilton",
+      "role": "Backing Vocals"
+     },
+     {
+      "name": "Laura Barnes",
+      "role": "Backing Vocals"
+     }
+    ]
+   },
+   {
+    "position": "B1",
+    "title": "Left Hand Free",
+    "duration": "2:53"
+   },
+   {
+    "position": "B2",
+    "title": "❦ (Garden Of England - Interlude)",
+    "duration": "1:07",
+    "extraartists": [
+     {
+      "name": "Will Gardner",
+      "role": "Arranged By [Recorders]"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "Choice Kingdom",
+    "duration": "4:17"
+   },
+   {
+    "position": "C1",
+    "title": "Hunger Of The Pine",
+    "duration": "4:59"
+   },
+   {
+    "position": "C2",
+    "title": "Warm Foothills",
+    "duration": "3:45",
+    "extraartists": [
+     {
+      "name": "John Bayley",
+      "role": "Lyrics By [Taken From Extracts By]"
+     },
+     {
+      "name": "Kirsty Mangan",
+      "role": "Violin, Viola"
+     },
+     {
+      "name": "Conor Oberst",
+      "role": "Vocals"
+     },
+     {
+      "name": "Lianne La Havas",
+      "role": "Vocals"
+     },
+     {
+      "name": "Marika Hackman",
+      "role": "Vocals"
+     },
+     {
+      "name": "Sivu",
+      "role": "Vocals"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "The Gospel Of John Hurt",
+    "duration": "5:15",
+    "extraartists": [
+     {
+      "name": "Brett Cox",
+      "role": "Guitar [Extra Guitar]"
+     },
+     {
+      "name": "Beth Higham-Edwards",
+      "role": "Marimba"
+     }
+    ]
+   },
+   {
+    "position": "D1",
+    "title": "Pusher",
+    "duration": "3:29"
+   },
+   {
+    "position": "D2",
+    "title": "Bloodflood Pt.II",
+    "duration": "5:15",
+    "extraartists": [
+     {
+      "name": "Rachael Lander",
+      "role": "Cello"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone [Bass Trombone, Tenor Trombone], Euphonium"
+     },
+     {
+      "name": "Kirsty Mangan",
+      "role": "Violin, Viola"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "Leaving Nara",
+    "duration": "3:00"
+   },
+   {
+    "position": "D4",
+    "title": "Lovely Day",
+    "duration": "4:01"
+   }
+  ]
+ },
  "19229920": {
   "v2": 1,
   "studios": [],
