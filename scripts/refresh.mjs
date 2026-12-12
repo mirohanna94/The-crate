@@ -298,7 +298,12 @@ if (SP_ID && SP_SECRET) {
         const song = songTitle(t.title).replace(/"/g, '').trim();
         const ok = x => { const tn = n2(songTitle(x.name)), sn = n2(song); return (tn === sn || tn.startsWith(sn) || sn.startsWith(tn)) && !variantPenalty(x.name, t.title) && (!a || (x.artists || []).some(y => { const p = n2(y.name), q = n2(a); return p === q || p.includes(q) || q.includes(p) || overlap(p, q) >= .6; })); };
         let hit = null;
-        for (const q of [a ? `track:"${song}" artist:"${a}"` : `track:"${song}"`, `${song} ${a}`.trim()]) { hit = (await trackHits(q)).find(ok); if (hit) break; await sleep(200); }
+        // Also try the sort artist and the artist Spotify uses on the album it found (e.g. Killer Mike for MICHAEL & the Mighty Midnight Revival).
+        const alts = [a, o.fileAs, spAlbums[spotify[r0.id]]?.t?.[0]?.[5]?.[0]].filter((x, i, all) => x && all.indexOf(x) === i);
+        for (const q of [...alts.map(x => `track:"${song}" artist:"${x}"`), a ? '' : `track:"${song}"`, `${song} ${a}`.trim()].filter(Boolean)) {
+          hit = (await trackHits(q)).find(x => ok(x) || alts.slice(1).some(al => (x.artists || []).some(y => n2(y.name) === n2(al)) && n2(songTitle(x.name)) === n2(song)));
+          if (hit) break; await sleep(200);
+        }
         spTracks[k] = hit ? hit.id : ''; if (hit) tf++; else log(`  no Spotify song: ${a} – ${t.title}`);
         await sleep(200);
       }

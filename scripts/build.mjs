@@ -104,6 +104,15 @@ for (const row of rows) {
   if (d.t) d.t.forEach((t, k) => { const ta = various ? tArtists[k] && latinName(tArtists[k]) : gArtist; if (!ta) return;
     const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; }
     if (!t[3] && spTracks[songKey(ta, t[1])]) t[3] = spTracks[songKey(ta, t[1])]; });
+  // Discogs tracklist, but a Spotify album was found too: play its songs where the titles match.
+  const dtAl = ov.releases?.[id]?.tracks === 'discogs' && spAlbums[ov.spotify?.[id] || spotify[id]];
+  if (d.t && dtAl?.t?.length) { const nt = x => norm(songTitle(String(x).replace(/[[(].*?[\])]/g, ''))).replace(/ /g, ''); const used = new Set();
+    d.t.forEach(t => { if (t[3]) return; const a = nt(t[1]);
+      const k = dtAl.t.findIndex(s => !used.has(s[4]) && nt(s[2]) === a) > -1 ? dtAl.t.findIndex(s => !used.has(s[4]) && nt(s[2]) === a)
+        : dtAl.t.findIndex(s => !used.has(s[4]) && (nt(s[2]).startsWith(a) || a.startsWith(nt(s[2]))) && nt(s[2]).length > 3);
+      if (k > -1) { used.add(dtAl.t[k][4]); t[3] = dtAl.t[k][4]; t[2] = t[2] || fmtMs(dtAl.t[k][3]); } });
+    // Anything still unmatched takes the album song in the same place, if that one is free (titles that differ, like "Had To Get It").
+    d.t.forEach((t, i) => { const s = dtAl.t[i]; if (!t[3] && s && !used.has(s[4])) { used.add(s[4]); t[3] = s[4]; t[2] = t[2] || fmtMs(s[3]); } }); }
   // A Genius album pasted as a fix wins: match its songs to ours by title.
   const ga = ov.genius?.[id] && gAlbums[id]?.url === ov.genius[id] ? gAlbums[id].s : null;
   if (d.t && ga) { const nt = x => norm(songTitle(x)).replace(/ /g, ''); const used = new Set();
