@@ -416,6 +416,52 @@ if (G_TOKEN) {
   log(`Genius: ${found} songs found, ${missed} not found${left ? `, ${left} still to do (next run continues)` : ''}`);
 }
 
+
+/* ---------- 7. album background from Wikipedia (summary + infobox facts), for the About screen ---------- */
+// Wikipedia text is CC BY-SA: the site shows it credited, with a link to the article.
+const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: summary, f: [[label, value]] } or null
+{
+  const W = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
+  const wget = q => fetch(W + q, { headers: { 'User-Agent': UA } }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const until = Date.now() + (+process.env.WIKI_MINUTES || 12) * 60000;
+  const clean = v => v.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
+    .replace(/\{\{\s*(?:start date|release date|film date)[^}]*?\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})[^}]*\}\}/gi, (m, y, mo, d) => new Date(Date.UTC(+y, +mo - 1, +d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))
+    .replace(/\{\{\s*(?:duration|length)[^}]*?(?:m=)?(\d+)\|(?:s=)?(\d+)[^}]*\}\}/gi, (m, a, b) => `${a}:${String(b).padStart(2, '0')}`)
+    .replace(/\{\{\s*(?:hlist|flatlist|plainlist|ubl|unbulleted list)\s*\|?/gi, '').replace(/\{\{[^{}]*\}\}/g, '').replace(/\}\}/g, '')
+    .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '')
+    .split(/\n\s*\*\s*|\s*\|\s*/).map(s => s.trim()).filter(Boolean).join(', ').replace(/\s+/g, ' ').replace(/^,\s*|,\s*$/g, '').trim();
+  const FIELDS = [['released', 'Released'], ['recorded', 'Recorded'], ['studio', 'Studio'], ['length', 'Length'], ['producer', 'Producer']];
+  let got = 0, none = 0;
+  for (const r0 of list) {
+    if (r0.id in wiki) continue;
+    if (Date.now() > until) break;
+    const r = { ...r0, ...overrides.releases?.[r0.id] }, artist = latin(r.artist.split(' / ')[0]), title = r.title.replace(/\s*\(.*?\)\s*$/, '');
+    wiki[r0.id] = null;
+    const s = await wget('action=query&list=search&srlimit=5&srsearch=' + encodeURIComponent(`"${title}" ${artist === 'Various' ? '' : artist} album`));
+    for (const h of s?.query?.search || []) {
+      if (!gnorm(h.title).startsWith(gnorm(title).slice(0, 12))) continue;
+      const w = await wget('action=parse&prop=wikitext&section=0&page=' + encodeURIComponent(h.title));
+      const txt = w?.parse?.wikitext || '';
+      const box = txt.match(/\{\{\s*Infobox album[\s\S]*?\n\}\}/i)?.[0];
+      if (!box) continue;
+      const field = k => (box.match(new RegExp('\\n\\s*\\|\\s*' + k + '\\s*=([\\s\\S]*?)(?=\\n\\s*\\|\\s*[a-z_ ]+\\s*=|\\n\\}\\})', 'i')) || [])[1] || '';
+      const by = clean(field('artist'));
+      if (artist !== 'Various' && !(gnorm(by).includes(gnorm(artist)) || gnorm(artist).includes(gnorm(by)) && by)) continue;
+      const ex = await wget('action=query&prop=extracts&exintro=1&explaintext=1&titles=' + encodeURIComponent(h.title));
+      let x = ex?.query?.pages?.[0]?.extract || '';
+      x = x.split('\n').filter(Boolean).join('\n\n');
+      if (x.length > 1400) x = x.slice(0, 1400).replace(/\s+\S*$/, '') + '…';
+      const f = FIELDS.map(([k, l]) => [l, clean(field(k))]).filter(([, v]) => v && v.length < 160);
+      wiki[r0.id] = { p: h.title, x, f };
+      got++; break;
+    }
+    if (!wiki[r0.id]) none++;
+    await sleep(150);
+  }
+  log(`Wikipedia: ${got} albums found, ${none} not found${list.some(r => !(r.id in wiki)) ? ' (more next run)' : ''}`);
+  write('cache/wiki.json', wiki);
+}
+
 /* ---------- save ---------- */
 write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
 const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}) }));

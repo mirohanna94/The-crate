@@ -494,6 +494,16 @@ body:not(.v-shelf) .filters{display:none!important}
 #v-timeline .hist{height:220px;margin-top:6px}.chy{margin-top:22px}.chy h3{margin:0 0 12px;font-size:22px;font-weight:800}.chy h3 small{font-size:13px;color:var(--mute);font-weight:500;margin-left:8px}.hist button.sel{opacity:1;background:var(--ink)}
 .filters select{width:100%;min-width:0;height:34px;font-size:13px;padding:0 4px;border:0;background:rgba(255,255,255,.1);text-overflow:ellipsis}
 .lite .filters select{background:rgba(0,0,0,.07)}
+
+/* The swipeable section under the tracklist: This copy · About · Your notes */
+.pgt{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .3s ease}
+.pgt::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding-right:4px}
+.dots{display:flex;justify-content:center;gap:2px;margin:10px 0 4px}.dots button{width:22px;height:22px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dots button::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.4;transition:opacity .2s,transform .2s}.dots button.on::after{opacity:1;transform:scale(1.15);background:var(--ink)}
+#pgAbout p{line-height:1.6;margin:0 0 12px}#pgAbout dl{margin-top:6px}
+.wcred{font-size:12px;color:var(--mute)}.wcred a{color:var(--mute)}
+#note{width:100%;box-sizing:border-box;min-height:140px;resize:vertical;border:0;border-radius:14px;background:var(--panel);color:var(--ink);padding:12px 14px;font:16px/1.5 var(--sys);outline:none}
 </style>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -982,15 +992,18 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;setTint(r);
    <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
    <div id="trk"></div>
   </div></div>
-  <div class="more" id="more"><section><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>${REC[r.id]?`<dt>Recorded at</dt><dd>${REC[r.id].map(n=>esc(n)+(STUDIOS[n][0]?`, ${esc(STUDIOS[n][0])}`:'')).join('<br>')}</dd>`:''}
+  <div class="more" id="more"><div class="pager" id="pager"><div class="pgt"><section class="pg"><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>${REC[r.id]?`<dt>Recorded at</dt><dd>${REC[r.id].map(n=>esc(n)+(STUDIOS[n][0]?`, ${esc(STUDIOS[n][0])}`:'')).join('<br>')}</dd>`:''}
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd>${[GEN[r.g][0],...String(r.style||'').split(/\s*,\s*/)].filter((x,i,a)=>x&&a.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i).map(esc).join(', ')}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
    <a class="dlink" href="https://www.discogs.com/release/${r.id}" target="_blank" rel="noopener">View on Discogs ↗</a>
 </section>
+   <section class="pg" id="pgAbout"><h3>About</h3><p class="note">Loading…</p></section>
+   <section class="pg"><h3>Your notes</h3><textarea id="note" rows="5" placeholder="Write about this record…">${esc(store.get('note:'+r.id)||'')}</textarea><p class="vhint" id="noteSaved">Saved on this phone only.</p></section>
+   </div><div class="dots" role="tablist" aria-label="Sections"><button class="on" aria-label="This copy"></button><button aria-label="About"></button><button aria-label="Your notes"></button></div></div>
    <section id="crd"></section>
    <div class="edfoot"><button class="edlink" data-edit="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit or fix this record</button></div></div>`;
-  loadDetails(r);
+  pagerInit(r);loadDetails(r);
   if(!dlg.open){dlg.show();$('#scrim').hidden=false;dlg.scrollTop=0}requestAnimationFrame(()=>requestAnimationFrame(()=>$('#slv').classList.add('out')));
   $('#dx').onclick=()=>dlg.close();
   $('#slv').onclick=e=>{if(e.target.closest('img,.ph,.disc'))play(r)};
@@ -1016,7 +1029,20 @@ async function loadDetails(r){
   const tracks=d.t?`<ol class="tl">${trackRows(r,d.t)}</ol>`:'';
   const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
   $('#trk').innerHTML=tracks;$('#crd').innerHTML=credits;markTrack();
+  const w=d.w,ab=$('#pgAbout');
+  if(ab)ab.innerHTML=`<h3>About</h3>${w?`${w.x?w.x.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join(''):''}${w.f?.length?`<dl>${w.f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+    <p class="wcred">From Wikipedia’s article <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(w.p.replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(w.p)} ↗</a>, shared under CC BY-SA.</p>`
+    :`<p class="note">Wikipedia doesn’t seem to have an article on this album. <a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(r.title+' '+(r.artist==='Various'?'':r.artist)+' album')}" target="_blank" rel="noopener">Search Wikipedia ↗</a></p>`}`;
+  pagerFit();
 }
+// Pager: swipe between the three screens; the box takes the height of the one showing.
+function pagerFit(){const t=$('#pager .pgt');if(!t)return;const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth)),pg=t.children[i];if(pg)t.style.height=pg.offsetHeight+'px';
+  $('#pager .dots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+function pagerInit(r){const t=$('#pager .pgt');if(!t)return;let q;t.addEventListener('scroll',()=>{clearTimeout(q);q=setTimeout(pagerFit,90)},{passive:true});
+  $('#pager .dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=[...b.parentNode.children].indexOf(b);t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})};
+  const n=$('#note');let nq;n.addEventListener('input',()=>{clearTimeout(nq);$('#noteSaved').textContent='Saving…';nq=setTimeout(()=>{store.set('note:'+r.id,n.value.trim()?n.value:null);$('#noteSaved').textContent='Saved on this phone only.'},400);
+    n.style.height='auto';n.style.height=Math.max(140,n.scrollHeight)+'px';pagerFit()});
+  requestAnimationFrame(pagerFit)}
 // A cover picked by hand is remembered in this browser and wins over the built-in choice.
 function setCover(r,u){r.img=u;store.set('cover:'+r.id,u);const p=r.copies?0:0;
   document.querySelectorAll(`[data-id="${r.id}"] img, .cf-item[data-id="${r.id}"] img`).forEach(im=>{if(!im.closest('.cvp'))im.src=u});

@@ -14,7 +14,8 @@ const spotify = read('cache/spotify.json', {});
 const spAlbums = read('cache/spotify-albums.json', {});
 const genius = read('cache/genius.json', {});
 const spTracks = read('cache/spotify-tracks.json', {});
-const gAlbums = read('cache/genius-albums.json', {}); // release id -> songs from a Genius album link pasted as a fix // artist|song -> Spotify track id, for records that use the Discogs tracklist
+const gAlbums = read('cache/genius-albums.json', {});
+const wiki = read('cache/wiki.json', {}); // release id -> Wikipedia summary and facts // release id -> songs from a Genius album link pasted as a fix // artist|song -> Spotify track id, for records that use the Discogs tracklist
 
 // Discogs genres and styles -> the page's genre groups
 function group(b) {
@@ -104,6 +105,7 @@ for (const row of rows) {
   if (d.t) d.t.forEach((t, k) => { const ta = various ? tArtists[k] && latinName(tArtists[k]) : gArtist; if (!ta) return;
     const g = genius[songKey(ta, t[1])]; if (g) t[4] = g; if (various) { t[4] = t[4] || 0; t[5] = ta; }
     if (!t[3] && spTracks[songKey(ta, t[1])]) t[3] = spTracks[songKey(ta, t[1])]; });
+  if (wiki[id]) d.w = wiki[id];
   // Single songs pinned by hand (overrides trackIds: { A1: Spotify song id }).
   const pin = ov.releases?.[id]?.trackIds; if (d.t && pin) d.t.forEach(t => { if (pin[t[0]]) t[3] = pin[t[0]]; });
   // Discogs tracklist, but a Spotify album was found too: play its songs where the titles match.
