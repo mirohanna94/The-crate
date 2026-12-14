@@ -434,7 +434,7 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
   // What the album is like and how it was made: the article's own sections on that, not its opening
   // (which is mostly charts and sales). The opening paragraph is kept for albums whose article has no such sections.
   const WANT = /background|recording|production|composition|music|lyric|theme|concept|style|writing|development|sound|songs|inspiration|making|artwork/i;
-  const SKIP = /release|reception|commercial|track ?listing|personnel|chart|certification|accolade|legacy|promotion|tour|critical|single|sales|reissue|controvers|lawsuit|notes|references|external|see also/i;
+  const SKIP = /musician|performer|staff|release|reception|commercial|track ?listing|personnel|chart|certification|accolade|legacy|promotion|tour|critical|single|sales|reissue|controvers|lawsuit|notes|references|external|see also/i;
   const about = async page => {
     const ex = await wget('action=query&prop=extracts&explaintext=1&exsectionformat=wiki&titles=' + encodeURIComponent(page));
     const all = ex?.query?.pages?.[0]?.extract || '';
