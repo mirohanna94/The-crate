@@ -95696,6 +95696,227 @@
    }
   ]
  },
+ "34505806": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "studios": [
+   "Pony Studios, UK"
+  ],
+  "title": "Loner",
+  "artists": [
+   {
+    "name": "Barry Can't Swim",
+    "anv": ""
+   }
+  ],
+  "year": 2025,
+  "released": "2025-07-11",
+  "country": "UK",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "1",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Limited Edition"
+    ],
+    "text": "Gold & Red Ink Spot"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Ninja Tune"
+   }
+  ],
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Garage House",
+   "Downtempo",
+   "UK Garage",
+   "House"
+  ],
+  "master_id": 3904858,
+  "thumb": "https://i.discogs.com/TJ6iMI51GHxWBT3reLlmf4DSV7Ge4MCgyiv1iAe6_sw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NTA1/ODA2LTE3NTI4OTgz/MjYtODQ1NS5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/PRhQhfXqm9DQQ93mIsl2t1iEgNtgFeZ404cm2K7Put0/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NTA1/ODA2LTE3NTI4OTgz/MjYtODQ1NS5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Rory Dewar",
+    "role": "Creative Director, Photography By, Design"
+   },
+   {
+    "name": "Kr",
+    "role": "Lacquer Cut By"
+   },
+   {
+    "name": "Matt Colton",
+    "role": "Mastered By"
+   },
+   {
+    "name": "Joshua Mainnie",
+    "role": "Written-By, Producer, Mixed By"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "The Person You'd Like To Be",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Jamie Livingstone",
+      "role": "Words By"
+     },
+     {
+      "name": "Oli Bayston",
+      "role": "Written-By, Producer [Additional]"
+     }
+    ]
+   },
+   {
+    "position": "A2",
+    "title": "Different",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Hannah Jacobs",
+      "role": "Performer [Additional Performance]"
+     },
+     {
+      "name": "Oli Bayston",
+      "role": "Written-By, Producer [Additional]"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Kimpton",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "O'Flynn",
+      "role": "Featuring [With]"
+     },
+     {
+      "name": "Bolting Strings",
+      "role": "Strings"
+     },
+     {
+      "name": "Mike LeSirge",
+      "role": "Written-By [Additional Strings]"
+     },
+     {
+      "name": "Ben Norris",
+      "role": "Written-By, Co-producer"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "All My Friends",
+    "duration": ""
+   },
+   {
+    "position": "A5",
+    "title": "About To Begin",
+    "duration": ""
+   },
+   {
+    "position": "A6",
+    "title": "Still Riding",
+    "duration": ""
+   },
+   {
+    "position": "B1",
+    "title": "Cars Pass By Like Childhood Sweethearts",
+    "duration": "3:05",
+    "extraartists": [
+     {
+      "name": "Bolting Strings",
+      "role": "Strings"
+     },
+     {
+      "name": "Mike LeSirge",
+      "role": "Written-By [Additional Strings]"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Machine Noise For A Quiet Daydream",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Séamus",
+      "role": "Featuring"
+     },
+     {
+      "name": "Jamie Livingstone",
+      "role": "Words By"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "Like It's Part of the Dance",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Gadi Sassoon",
+      "role": "Performer [Additional Performance]"
+     }
+    ]
+   },
+   {
+    "position": "B4",
+    "title": "Childhood",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Oli Bayston",
+      "role": "Written-By, Producer [Additional]"
+     }
+    ]
+   },
+   {
+    "position": "B5",
+    "title": "Marriage",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Bolting Strings",
+      "role": "Strings"
+     },
+     {
+      "name": "Mike LeSirge",
+      "role": "Written-By [Additional Strings]"
+     }
+    ]
+   },
+   {
+    "position": "B6",
+    "title": "Wandering Mt. Moon",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Bolting Strings",
+      "role": "Strings"
+     },
+     {
+      "name": "Mike LeSirge",
+      "role": "Written-By [Additional Strings]"
+     }
+    ]
+   }
+  ]
+ },
  "34766183": {
   "v2": 1,
   "v3": 1,
