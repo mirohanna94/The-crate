@@ -430,9 +430,32 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
     .replace(/\{\{\s*(?:hlist|flatlist|plainlist|ubl|unbulleted list)\s*\|?/gi, '').replace(/\{\{[^{}]*\}\}/g, '').replace(/\}\}/g, '')
     .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '')
     .split(/\n\s*\*\s*|\s*\|\s*/).map(s => s.trim()).filter(Boolean).join(', ').replace(/\s+/g, ' ').replace(/^,\s*|,\s*$/g, '').trim();
+
+  // What the album is like and how it was made: the article's own sections on that, not its opening
+  // (which is mostly charts and sales). The opening paragraph is kept for albums whose article has no such sections.
+  const WANT = /background|recording|production|composition|music|lyric|theme|concept|style|writing|development|sound|songs|inspiration|making|artwork/i;
+  const SKIP = /release|reception|commercial|track ?listing|personnel|chart|certification|accolade|legacy|promotion|tour|critical|single|sales|reissue|controvers|lawsuit|notes|references|external|see also/i;
+  const about = async page => {
+    const ex = await wget('action=query&prop=extracts&explaintext=1&exsectionformat=wiki&titles=' + encodeURIComponent(page));
+    const all = ex?.query?.pages?.[0]?.extract || '';
+    const parts = all.split(/\n(={2,3}) *([^=\n]+?) *\1\n/);
+    const lead = (parts[0] || '').split('\n').filter(Boolean)[0] || '';
+    const secs = []; let total = 0;
+    for (let i = 1; i < parts.length; i += 3) {
+      const head = parts[i + 1].trim(), body = (parts[i + 2] || '').split('\n').map(x => x.trim()).filter(x => x.length > 60);
+      if (!WANT.test(head) || SKIP.test(head) || !body.length) continue;
+      let t = body.slice(0, 2).join('\n\n');
+      if (t.length > 900) t = t.slice(0, 900).replace(/\s+\S*$/, '') + '…';
+      if (total + t.length > 2000) break;
+      secs.push([head, t]); total += t.length;
+      if (secs.length >= 3) break;
+    }
+    return { x: lead.length > 700 ? lead.slice(0, 700).replace(/\s+\S*$/, '') + '…' : lead, s: secs };
+  };
   const FIELDS = [['released', 'Released'], ['recorded', 'Recorded'], ['studio', 'Studio'], ['length', 'Length'], ['producer', 'Producer']];
   let got = 0, none = 0;
   for (const r0 of list) {
+    if (wiki[r0.id]?.p && !wiki[r0.id].v) { if (Date.now() > until) break; Object.assign(wiki[r0.id], await about(wiki[r0.id].p), { v: 2 }); got++; await sleep(150); continue; }
     if (r0.id in wiki) continue;
     if (Date.now() > until) break;
     const r = { ...r0, ...overrides.releases?.[r0.id] }, artist = latin(r.artist.split(' / ')[0]), title = r.title.replace(/\s*\(.*?\)\s*$/, '');
@@ -447,12 +470,8 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
       const field = k => (box.match(new RegExp('\\n\\s*\\|\\s*' + k + '\\s*=([\\s\\S]*?)(?=\\n\\s*\\|\\s*[a-z_ ]+\\s*=|\\n\\}\\})', 'i')) || [])[1] || '';
       const by = clean(field('artist'));
       if (artist !== 'Various' && !(gnorm(by).includes(gnorm(artist)) || gnorm(artist).includes(gnorm(by)) && by)) continue;
-      const ex = await wget('action=query&prop=extracts&exintro=1&explaintext=1&titles=' + encodeURIComponent(h.title));
-      let x = ex?.query?.pages?.[0]?.extract || '';
-      x = x.split('\n').filter(Boolean).join('\n\n');
-      if (x.length > 1400) x = x.slice(0, 1400).replace(/\s+\S*$/, '') + '…';
       const f = FIELDS.map(([k, l]) => [l, clean(field(k))]).filter(([, v]) => v && v.length < 160);
-      wiki[r0.id] = { p: h.title, x, f };
+      wiki[r0.id] = { p: h.title, f, ...(await about(h.title)), v: 2 };
       got++; break;
     }
     if (!wiki[r0.id]) none++;

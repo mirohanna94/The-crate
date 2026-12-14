@@ -501,7 +501,7 @@ body:not(.v-shelf) .filters{display:none!important}
 .pg{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding-right:4px}
 .dots{display:flex;justify-content:center;gap:2px;margin:10px 0 4px}.dots button{width:22px;height:22px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .dots button::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.4;transition:opacity .2s,transform .2s}.dots button.on::after{opacity:1;transform:scale(1.15);background:var(--ink)}
-#pgAbout p{line-height:1.6;margin:0 0 12px}#pgAbout dl{margin-top:6px}
+#pgAbout p{line-height:1.6;margin:0 0 12px}#pgAbout .wh{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}#pgAbout dl{margin-top:6px}
 .wcred{font-size:12px;color:var(--mute)}.wcred a{color:var(--mute)}
 #note{width:100%;box-sizing:border-box;min-height:140px;resize:vertical;border:0;border-radius:14px;background:var(--panel);color:var(--ink);padding:12px 14px;font:16px/1.5 var(--sys);outline:none}
 </style>
@@ -992,7 +992,7 @@ function openRec(id){const r=byId.get(id);if(!r)return;cur=r;setTint(r);
    <div class="acts"><button class="btn" data-play="${r.id}">▶ Play</button><button class="btn ghost" data-lyrics="${r.id}">Lyrics</button></div>
    <div id="trk"></div>
   </div></div>
-  <div class="more" id="more"><div class="pager" id="pager"><div class="pgt"><section class="pg"><h3>This copy</h3><dl><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>${REC[r.id]?`<dt>Recorded at</dt><dd>${REC[r.id].map(n=>esc(n)+(STUDIOS[n][0]?`, ${esc(STUDIOS[n][0])}`:'')).join('<br>')}</dd>`:''}
+  <div class="more" id="more"><div class="pager" id="pager"><div class="pgt"><section class="pg"><h3>This copy</h3><dl><dt>Released</dt><dd id="relDd">${r.year}</dd><dt>Your pressing</dt><dd>${esc([r.pressYear,r.pressWhere].filter(Boolean).join(' · ')||'—')}</dd><dt>Vinyl</dt><dd>${vinPill(r)}${r.note&&r.note.includes(',')?` <span style="color:var(--mute)">${esc(r.note.split(',').slice(1).join(','))}</span>`:''}${!r.coloured&&r.note?` · ${esc(r.note)}`:''}</dd>${REC[r.id]?`<dt>Recorded at</dt><dd>${REC[r.id].map(n=>esc(n)+(STUDIOS[n][0]?`, ${esc(STUDIOS[n][0])}`:'')).join('<br>')}</dd>`:''}
    <dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Label</dt><dd>${esc(r.label||'—')}</dd>
    <dt>From</dt><dd>${r.city?`${esc(r.city)}, ${esc(r.country)}${r.sure?'':' <span style="color:var(--mute)">(my best guess)</span>'}`:'Various artists'}</dd>
    <dt>Genre</dt><dd>${[GEN[r.g][0],...String(r.style||'').split(/\s*,\s*/)].filter((x,i,a)=>x&&a.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i).map(esc).join(', ')}</dd>${flags.length?`<dt>Special</dt><dd>${flags.map(esc).join(' · ')}</dd>`:''}${r.copies.length>1?`<dt>Your copies</dt><dd><div class="copies">${r.copies.map(c=>`<button data-id="${c.id}" class="${c===r?'me':''}" title="${esc(c.note||c.press)}">${cover(c)}<small>${esc(c.look.name||c.note.split(',')[0]||c.pressWhere||'Black')}</small></button>`).join('')}</div></dd>`:''}</dl>
@@ -1030,7 +1030,9 @@ async function loadDetails(r){
   const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
   $('#trk').innerHTML=tracks;$('#crd').innerHTML=credits;markTrack();
   const w=d.w,ab=$('#pgAbout');
-  if(ab)ab.innerHTML=`<h3>About</h3>${w?`${w.x?w.x.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join(''):''}${w.f?.length?`<dl>${w.f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+  const rel=w?.f?.find(f=>f[0]==='Released');if(rel&&$('#relDd'))$('#relDd').textContent=rel[1];
+  const paras=t=>t.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join('');
+  if(ab)ab.innerHTML=`<h3>About</h3>${w?`${w.s?.length?w.s.map(([h,t])=>`<h4 class="wh">${esc(h)}</h4>${paras(t)}`).join(''):w.x?paras(w.x):''}${w.f?.filter(f=>f[0]!=='Released').length?`<dl>${w.f.filter(f=>f[0]!=='Released').map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
     <p class="wcred">From Wikipedia’s article <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(w.p.replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(w.p)} ↗</a>, shared under CC BY-SA.</p>`
     :`<p class="note">Wikipedia doesn’t seem to have an article on this album. <a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(r.title+' '+(r.artist==='Various'?'':r.artist)+' album')}" target="_blank" rel="noopener">Search Wikipedia ↗</a></p>`}`;
   pagerFit();
