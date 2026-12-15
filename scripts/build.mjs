@@ -1,10 +1,13 @@
-// Build site/index.html from src/index.html and the data in data/.
+// Build one person's crate: site/u/<name>/data.js and details.json, plus the shared page (site/index.html).
+// CRATE_USER picks whose crate (default: the owner). scripts/build-all.mjs runs this for everyone.
 import fs from 'node:fs';
 import { songKey, songTitle, norm } from './genius-key.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(root + 'data/' + f, 'utf8')); } catch { return d; } };
-const collection = read('collection.json', []);
+const OWNER = 'mirohanna94', USER = (process.env.CRATE_USER || OWNER).toLowerCase();
+const collection = read(USER === OWNER ? 'collection.json' : `users/${USER}/collection.json`, []);
+const OUT = root + `site/u/${USER}/`;
 const ov = read('overrides.json', {});
 const discogs = read('cache/discogs.json', {});
 const masters = read('cache/masters.json', {});
@@ -71,9 +74,11 @@ const PLACES = { ...Object.fromEntries(Object.entries(ov.releases || {}).filter(
 const studios = { ...read('cache/studios.json', {}), ...ov.studios };
 const REC = {}, STUDIOS = {}, HAVE = new Set(collection.map(r => String(r.id)));
 for (const [id, b] of Object.entries(discogs)) { const ss = (b?.studios || []).filter(n => studios[n]); if (ss.length && HAVE.has(id)) { REC[id] = ss; ss.forEach(n => STUDIOS[n] = studios[n]); } }
-const data = 'const BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nconst RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nconst PLACES=' + JSON.stringify(PLACES) + ';\nconst STUDIOS=' + JSON.stringify(STUDIOS) + ';\nconst REC=' + JSON.stringify(REC) + ';';
-const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('/*__DATA__*/', () => data).replace('__SPOTIFY_CLIENT_ID__', process.env.SPOTIFY_CLIENT_ID || '__SPOTIFY_CLIENT_ID__');
-fs.mkdirSync(root + 'site', { recursive: true });
+const data = 'var BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nvar RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nvar PLACES=' + JSON.stringify(PLACES) + ';\nvar STUDIOS=' + JSON.stringify(STUDIOS) + ';\nvar REC=' + JSON.stringify(REC) + ';\n';
+fs.mkdirSync(OUT, { recursive: true });
+fs.writeFileSync(OUT + 'data.js', data);
+// The page itself is the same for everyone; it loads u/<name>/data.js for whoever is signed in.
+const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('__SPOTIFY_CLIENT_ID__', process.env.SPOTIFY_CLIENT_ID || '__SPOTIFY_CLIENT_ID__').replace('__CRATE_WORKER__', process.env.CRATE_WORKER || '').replace('__PAGE_BUILT__', new Date().toISOString());
 fs.writeFileSync(root + 'site/index.html', html);
 fs.writeFileSync(root + 'site/.nojekyll', '');
 fs.copyFileSync(root + 'src/regions.json', root + 'site/regions.json');
@@ -139,5 +144,5 @@ for (const row of rows) {
   if (cands.length > 1 && !(apple[id]?.art && row[7] === apple[id].art && nt(apple[id].n) === nt(row[1]))) d.u = 1;
   if (d.t || d.c) details[id] = d;
 }
-fs.writeFileSync(root + 'site/details.json', JSON.stringify(details));
-console.log(`Built site/index.html: ${rows.length} records, ${Object.keys(details).length} with tracklists or credits, ${Object.keys(PLACES).length} placed artists, ${missing} without a cover.`);
+fs.writeFileSync(OUT + 'details.json', JSON.stringify(details));
+console.log(`Built ${USER}: ${rows.length} records, ${Object.keys(details).length} with tracklists or credits, ${Object.keys(PLACES).length} placed artists, ${missing} without a cover.`);

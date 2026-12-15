@@ -8,7 +8,12 @@ import fs from 'node:fs';
 const repo = process.env.GITHUB_REPOSITORY, tok = process.env.GH_TOKEN;
 const api = (path, opt = {}) => fetch('https://api.github.com/repos/' + repo + path, { ...opt, headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } });
 const owner = repo.split('/')[0];
-const issues = (await (await api('/issues?state=open&per_page=50')).json()).filter(x => !x.pull_request && x.user?.login === owner && /^Crate fix:/.test(x.title)).reverse();
+const issues = (await (await api('/issues?state=open&per_page=50')).json()).filter(x => !x.pull_request && x.user?.login === owner && /^Crate (fix|signup):/.test(x.title)).reverse();
+// Sign-ups come from the site's doorbell service (a Cloudflare Worker using the owner's key); the members list is data/users.json.
+const UF = new URL('../data/users.json', import.meta.url).pathname;
+const users = (() => { try { return JSON.parse(fs.readFileSync(UF, 'utf8')); } catch { return []; } })();
+let usersChanged = false;
+const NAME = /^[A-Za-z0-9._-]{1,40}$/;
 const out = m => { fs.appendFileSync(process.env.GITHUB_OUTPUT || '/dev/null', m + '\n'); };
 const reply = (n, text, ok) => api(`/issues/${n}/comments`, { method: 'POST', body: JSON.stringify({ body: text }) })
   .then(() => api(`/issues/${n}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed', state_reason: ok ? 'completed' : 'not_planned' }) }));
@@ -47,10 +52,19 @@ return done;
 
 let any = false;
 for (const is of issues) {
+  if (/^Crate signup:/.test(is.title)) {
+    const name = is.title.replace(/^Crate signup:\s*/, '').trim().toLowerCase();
+    if (!NAME.test(name) || name === owner.toLowerCase()) { await reply(is.number, 'Not a usable Discogs username.', false); continue; }
+    if (!users.some(u => u.name === name)) { users.push({ name, added: new Date().toISOString().slice(0, 10) }); usersChanged = true; }
+    console.log(`#${is.number}: sign-up ${name}`); await reply(is.number, `Added ${name}. Their crate builds in this run.`, true); continue;
+  }
   const m = (is.body || '').match(/```json\s*([\s\S]*?)```/);
-  let done = []; try { done = applyOne(JSON.parse(m[1])); } catch {}
+  let done = []; try { const fx = JSON.parse(m[1]);
+    if (fx.removeUser) { const k = users.findIndex(u => u.name === String(fx.removeUser).toLowerCase()); if (k > -1) { users.splice(k, 1); usersChanged = true; fs.rmSync(new URL(`../data/users/${fx.removeUser.toLowerCase()}`, import.meta.url).pathname, { recursive: true, force: true }); done = ['removed ' + fx.removeUser]; } }
+    else done = applyOne(fx); } catch {}
   if (done.length) { any = true; console.log(`#${is.number}: ${done.join(', ')}`); await reply(is.number, `Done: ${done.join(', ')}. The site updates in a minute or two.`, true); }
   else { console.log(`#${is.number}: nothing usable`); await reply(is.number, "I couldn't read a fix in this issue, so nothing changed.", false); }
 }
+if (usersChanged) { fs.writeFileSync(UF, JSON.stringify(users, null, 1) + '\n'); any = true; }
 if (any) fs.writeFileSync(D + 'overrides.json', JSON.stringify(ov, null, 1) + '\n');
 out('ok=' + any);

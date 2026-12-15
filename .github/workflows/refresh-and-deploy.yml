@@ -27,9 +27,9 @@ concurrency:
 jobs:
   build:
     # Issues only count when they are fixes opened by the repo owner.
-    if: ${{ github.event_name != 'issues' || (startsWith(github.event.issue.title, 'Crate fix:') && github.event.issue.user.login == github.repository_owner) }}
+    if: ${{ github.event_name != 'issues' || ((startsWith(github.event.issue.title, 'Crate fix:') || startsWith(github.event.issue.title, 'Crate signup:')) && github.event.issue.user.login == github.repository_owner) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
     steps:
@@ -54,6 +54,16 @@ jobs:
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           GENIUS_TOKEN: ${{ secrets.GENIUS_TOKEN }}
         run: node scripts/refresh.mjs
+
+      - name: Refresh other people's crates (new sign-ups first, everyone else about daily)
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'issues' || inputs.refresh }}
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          GENIUS_TOKEN: ${{ secrets.GENIUS_TOKEN }}
+          OTHERS_MINUTES: '30'
+        run: node scripts/refresh-users.mjs
 
       - name: Save refreshed data to the repo
         id: save
@@ -84,7 +94,8 @@ jobs:
         if: ${{ steps.decide.outputs.publish == 'true' }}
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-        run: node scripts/build.mjs
+          CRATE_WORKER: ${{ vars.CRATE_WORKER }}
+        run: node scripts/build-all.mjs
 
       - uses: actions/configure-pages@v5
         if: ${{ steps.decide.outputs.publish == 'true' }}

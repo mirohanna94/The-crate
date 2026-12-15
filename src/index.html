@@ -73,6 +73,18 @@ body:not(.v-shelf) .filters{display:none}
 </style>
 </head>
 <body>
+<div class="signin" id="signin" hidden>
+  <form id="siForm" autocomplete="off">
+    <h1>The Crate</h1>
+    <p>Your record collection, from Discogs: cover flow, a map of where the music comes from, a timeline, lyrics and more.</p>
+    <label for="siName">Your Discogs username or collection link</label>
+    <input id="siName" placeholder="discogs.com/user/…" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <button class="btn" id="siGo" type="submit">Open my crate</button>
+    <p class="sierr" id="siErr"></p>
+    <p class="sihint">Your Discogs collection needs to be public. <button type="button" class="edlink" id="siDemo">Or look around an example crate</button></p>
+  </form>
+</div>
+<div class="umenu" id="umenu" hidden></div>
 <header class="wrap">
   <div class="top">
     <div>
@@ -504,6 +516,21 @@ body:not(.v-shelf) .filters{display:none!important}
 #pgAbout p{line-height:1.6;margin:0 0 12px}#pgAbout .wh{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}#pgAbout dl{margin-top:6px}
 .wcred{font-size:12px;color:var(--mute)}.wcred a{color:var(--mute)}
 #note{width:100%;box-sizing:border-box;min-height:140px;resize:vertical;border:0;border-radius:14px;background:var(--panel);color:var(--ink);padding:12px 14px;font:16px/1.5 var(--sys);outline:none}
+
+/* Sign-in screen, account menu, members list, and the "still building" note */
+.signin{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 30% 20%,#2b4a5c 0%,#14202a 70%);color:#fff;font-family:var(--sys)}
+.signin form{width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
+.signin h1{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:0}
+.signin p{margin:0;color:rgba(255,255,255,.72);line-height:1.5}
+.signin label{font-size:13px;color:rgba(255,255,255,.7);margin-top:14px}
+.signin input{height:50px;border-radius:14px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px;padding:0 16px;outline:none}
+.signin .btn{height:50px;font-size:17px}.sierr{color:#ffb4a0!important;min-height:1.2em;font-size:14px}.sihint{font-size:13px}.signin .edlink{color:#fff;text-decoration:underline;padding:0;font-size:13px}
+header h1{cursor:pointer}
+.umenu{position:fixed;z-index:85;top:calc(env(safe-area-inset-top) + 64px);left:max(4vw,16px);min-width:230px;background:var(--sheet);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:8px;color:var(--ink)}
+.umenu p{margin:6px 10px 8px;font-size:13px;color:var(--mute)}.umenu p b{color:var(--ink)}
+.umenu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font-size:15px;padding:10px;border-radius:10px;cursor:pointer}.umenu button:hover{background:var(--panel)}
+.building{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px auto 0;max-width:520px;font-size:13px;color:var(--mute);text-align:center}.building b{color:var(--ink)}
+.mem{list-style:none;margin:8px 0;padding:0}.mem li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.mem li div{flex:1;min-width:0}.mem li span{display:block;font-size:12px;color:var(--mute)}
 </style>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -542,11 +569,12 @@ body:not(.v-shelf) .filters{display:none!important}
   </div>
 </section>
 
-<script>/*__DATA__*/</script>
+<script>var OWNER='mirohanna94',WORKER='__CRATE_WORKER__',PAGE_BUILT='__PAGE_BUILT__';</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
-{
+// The whole app. It starts once the signed-in person's crate (u/<name>/data.js) has loaded; see the bootstrap below.
+function CRATE(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem('crate:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('crate:'+k,JSON.stringify(v))}catch(e){}}};
@@ -621,20 +649,20 @@ function vinEditor(r,box,st,changed){const n=st.length;let di=0,linked=st.every(
 // One Edit panel for every fix. "Save" keeps the change on this device; "Save for everyone" also opens GitHub
 // with the fix filled in, and the site's workflow writes it into data/overrides.json and republishes.
 const REPO='mirohanna94/The-crate',ghTok=()=>store.get('ghfix');
-async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+async function openEdit(r){const OWN=USER===OWNER&&!GUEST;try{DET??=await fetch(DPATH).then(x=>x.json())}catch(e){DET={}}
   const ed=$('#ed'),cv=DET[r.id]?.cv||[],n=r.nd||1,draft={cover:null,vin:Array.from({length:n},(_,i)=>vState((r.looks&&r.looks[i])||r.look)),vinT:false,vinReset:false};
   ed.innerHTML=`<div class="edbar"><button class="ib" data-edx aria-label="Close">✕</button><div><b>Edit</b><span>${esc(r.artist)} – ${esc(r.title)}</span></div></div>
    <div class="edbody">
    ${cv.length>1?`<details class="eds"><summary><b>Cover</b><span>Pick a different cover picture</span></summary><div class="opts edcv">${cv.map(([src,u])=>`<button data-cover="${esc(u)}" class="${u===r.img?'on':''}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(src)}</button>`).join('')}</div></details>`:''}
    <details class="eds"><summary><b>Vinyl colour</b><span>${esc(r.vinEdit?'Changed by you':r.coloured?r.look.name:'Black')}</span></summary><div class="vbody"></div>${r.vinEdit?'<button class="chip" data-vreset>Back to Discogs’ colour</button>':''}</details>
-   <details class="eds"><summary><b>Spotify album</b><span>If the wrong album plays</span></summary><label class="edl">Spotify album link<input id="edSp" placeholder="https://open.spotify.com/album/…" inputmode="url" autocomplete="off"></label><label class="edc"><input type="checkbox" id="edTr"> Use Discogs’ tracklist instead (for compilations Spotify gets wrong)</label></details>
+   <details class="eds"><summary><b>Spotify album</b><span>If the wrong album plays</span></summary><label class="edl">Spotify album link<input id="edSp" placeholder="https://open.spotify.com/album/…" inputmode="url" autocomplete="off"></label>${OWN?`<label class="edc"><input type="checkbox" id="edTr"> Use Discogs’ tracklist instead (for compilations Spotify gets wrong)</label>`:''}</details>
    ${`<details class="eds"><summary><b>${r.artist==='Various'?'Origin':'Hometown'}</b><span>${r.city?esc(r.city+', '+r.country):'Not on the map yet'}</span></summary><label class="edl">${r.artist==='Various'?'Where this compilation is from':'Where '+esc(r.artist.split(' / ')[0])+' is from'}<span class="edrow"><input id="edCity" placeholder="City, country" autocomplete="off"><button class="chip" data-findcity>Find</button></span></label><p class="vhint" id="edCityOut">${r.artist==='Various'?'Puts this record on the map.':'Moves the pin for every record by this artist.'}</p></details>`}
    <details class="eds"><summary><b>Sorting</b><span>${r.fileAs?'Sort artist: '+esc(r.fileAs):'Where it sits in A–Z'}</span></summary><label class="edl">Sort artist<input id="edFile" placeholder="${esc(r.artist)}" value="${esc(r.fileAs||'')}" autocomplete="off"></label><p class="vhint">Like iTunes’ Sort Artist: the record still shows its own artist, but sorts as this one. Leave empty to sort by its own artist.</p></details>
-   <details class="eds"><summary><b>About</b><span>If the Wikipedia info is missing or wrong</span></summary><label class="edl">Wikipedia article link<input id="edWi" placeholder="https://en.wikipedia.org/wiki/…" inputmode="url" autocomplete="off"></label></details>
-   <details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>
+   ${OWN?`<details class="eds"><summary><b>About</b><span>If the Wikipedia info is missing or wrong</span></summary><label class="edl">Wikipedia article link<input id="edWi" placeholder="https://en.wikipedia.org/wiki/…" inputmode="url" autocomplete="off"></label></details>`:''}
+   ${OWN?`<details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>`:''}
    <p class="ederr" id="edErr"></p>
-   <p class="vhint edref">Data last updated ${typeof BUILT!=='undefined'?new Date(BUILT).toLocaleDateString(undefined,{day:'numeric',month:'short'}):''} · it refreshes from Discogs every night. <a href="https://github.com/${REPO}/actions/workflows/refresh-and-deploy.yml" target="_blank" rel="noopener">Refresh now ↗</a></p>
-   ${ghTok()?`<div class="edgo"><button class="btn" data-edsend>Save</button></div>
+   ${OWN?`<p class="vhint edref">Data last updated ${typeof BUILT!=='undefined'?new Date(BUILT).toLocaleDateString(undefined,{day:'numeric',month:'short'}):''} · it refreshes from Discogs every night. <a href="https://github.com/${REPO}/actions/workflows/refresh-and-deploy.yml" target="_blank" rel="noopener">Refresh now ↗</a></p>`:''}
+   ${!OWN?`<div class="edgo"><button class="btn" data-edsave>Save</button></div><p class="vhint">Saved on this phone.</p>`:ghTok()?`<div class="edgo"><button class="btn" data-edsend>Save</button></div>
    <p class="vhint">Saved for everyone, for good. The site updates in a few minutes. <button class="edlink" data-edsave>Only on this phone</button> · <button class="edlink" data-ghoff>Disconnect GitHub</button></p>`
    :`<div class="edgo"><button class="btn ghost" data-edsave>Save on this device</button><button class="btn" data-edall>Save for everyone ↗</button></div>
    <p class="vhint">“Save for everyone” opens GitHub with your fix filled in. Tap <b>Create</b> there and the site updates in a few minutes. Lyrics and tracklist fixes only work this way. <button class="edlink" data-ghon>Skip the GitHub step from now on</button></p>
@@ -643,13 +671,13 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
      <label class="edl">GitHub key<input id="ghKey" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn" data-ghsave>Connect</button>
      <p class="vhint">The key stays on this phone only. It can open fix requests on The Crate and nothing else.</p></div>`}</div>`;
   vinEditor(r,ed.querySelector('.vbody'),draft.vin,()=>{draft.vinT=true;draft.vinReset=false});
-  const collect=()=>{const e={},sp=$('#edSp').value.trim(),ge=$('#edGe').value.trim();$('#edErr').textContent='';
+  const collect=()=>{const e={},sp=$('#edSp').value.trim(),ge=($('#edGe')?.value||'').trim();$('#edErr').textContent='';
     if(draft.cover)e.cover=draft.cover;
     if(draft.vinT)e.discs=draft.vin.map(vNote);else if(draft.vinReset)e.discs=null;
     if(sp){const m=sp.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#edErr').textContent='That doesn’t look like a Spotify album link.';return null}e.spotify=m[1]}
     if(ge){if(!/^https:\/\/(www\.)?genius\.com\/[^\s]+$/.test(ge)){$('#edErr').textContent='That doesn’t look like a Genius link.';return null}e.genius=ge.replace('//www.','//').split(/[?#]/)[0]}
-    const wi=$('#edWi').value.trim();if(wi){if(!/^https:\/\/(en\.)?(m\.)?wikipedia\.org\/wiki\/\S+$/.test(wi)){$('#edErr').textContent='That doesn’t look like an English Wikipedia link.';return null}e.wiki=wi.split(/[?#]/)[0]}
-    if($('#edTr').checked)e.tracks='discogs';
+    const wi=($('#edWi')?.value||'').trim();if(wi){if(!/^https:\/\/(en\.)?(m\.)?wikipedia\.org\/wiki\/\S+$/.test(wi)){$('#edErr').textContent='That doesn’t look like an English Wikipedia link.';return null}e.wiki=wi.split(/[?#]/)[0]}
+    if($('#edTr')?.checked)e.tracks='discogs';
     if(draft.place)e.place=draft.place;
     const fa=$('#edFile').value.trim();if(fa!==(r.fileAs||'')){if(fa.length>80){$('#edErr').textContent='That name is too long.';return null}e.fileAs=fa||null}
     return e};
@@ -1029,7 +1057,7 @@ function trackRows(r,t,quiet){const sp=!!r.sp||!!store.get('sp:'+r.id),multi=r.l
     out+=`<li><button ${x[3]?`data-play="${r.id}" data-track="${x[3]}"`:sp?`data-play="${r.id}" data-pos="${k}"`:'disabled'} title="${x[3]||sp?'Play this track':'Not on Spotify'}"><em>${esc(x[0])}</em><span>${esc(x[1])}${x[5]?`<small class="ta">${esc(x[5])}</small>`:''}</span><i>${esc(x[2])}</i></button></li>`});
   return out}
 async function loadDetails(r){
-  try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+  try{DET??=await fetch(DPATH).then(x=>x.json())}catch(e){DET={}}
   const d=DET[r.id];if(!$('#trk')||cur!==r||!d)return;
   const tracks=d.t?`<ol class="tl">${trackRows(r,d.t)}</ol>`:'';
   const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
@@ -1140,7 +1168,7 @@ async function renderNP(r){
   document.documentElement.style.setProperty('--tint',r.coloured?hexA(r.look.cols[0],.55):'rgba(40,52,66,.8)');
   $('#npTitle').textContent=r.title;$('#npBy').textContent=`${r.artist} · ${r.year}`;
   $('#npVinyl').innerHTML='';
-  try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+  try{DET??=await fetch(DPATH).then(x=>x.json())}catch(e){DET={}}
   const t=DET[r.id]?.t||[];LENS=t.map(x=>secs(x[2]));drawDisc(0);
   SIDES=t.map(x=>sideOf(x[0]));$('#npTracks').innerHTML=trackRows(r,t,true);markTrack();$('#npLyr')._k=null;setTab(LTAB);
 }
@@ -1184,7 +1212,7 @@ function lyricsInto(box,r,x){const k=r.id+'|'+(x?x[0]+x[1]:'');if(box._k===k)ret
   f.srcdoc=`<!doctype html><meta charset="utf-8"><base target="_blank"><style>${LYCSS}</style><div id="rg_embed_link_${g}" class="rg_embed_link" data-song-id="${g}"></div><script crossorigin src="https://genius.com/songs/${g}/embed.js"><\/script>`}
 // Lyrics reader: flip through a record's songs without playing anything.
 const lrd=$('#lr');let lrRec=null,lrList=[],lrI=0;
-async function openLyrics(r,startPos){try{DET??=await fetch('details.json').then(x=>x.json())}catch(e){DET={}}
+async function openLyrics(r,startPos){try{DET??=await fetch(DPATH).then(x=>x.json())}catch(e){DET={}}
   lrRec=r;lrList=(DET[r.id]?.t||[]);lrI=Math.max(0,lrList.findIndex(x=>x[0]===startPos));
   $('#lrAlb').textContent=r.title;$('#lrArt').textContent=`${r.artist} · ${r.year}`;lrd.style.setProperty('--ltint',r.coloured?hexA(r.look.cols[0],.45):'rgba(40,52,66,.8)');
   $('#lrSel').innerHTML=lrList.map((x,i)=>`<option value="${i}">${esc(x[0])} · ${esc(x[1])}${x[5]?' – '+esc(x[5]):''}${x[4]===-1?' (instrumental)':!x[4]?' (no lyrics)':''}</option>`).join('');
@@ -1227,8 +1255,15 @@ async function pullOut(r){
   await wait(1050);dropNext=true;
   if(dlg.open)dlg.close();setTimeout(()=>el.classList.remove('pull'),400);
 }
+// Other people get the hand-off: Play opens the album (or the song) in their own Spotify app. Spotify only
+// lets this site control playback for a handful of accounts the owner adds, so the full player is for those.
+const FULL=(USER===OWNER&&!GUEST)||!!store.get('fullplayer');
+function handoff(r,track,pos){const t=(DET&&DET[r.id]?.t)||[],tid=track||(pos!=null?t[+pos]?.[3]:null),alb=store.get('sp:'+r.id)||r.sp,first=t.find(x=>x[3]);
+  const url=tid?'https://open.spotify.com/track/'+tid:alb&&alb!=='tracks'?'https://open.spotify.com/album/'+alb:first?'https://open.spotify.com/track/'+first[3]:'https://open.spotify.com/search/'+encodeURIComponent(r.artist+' '+r.title);
+  const w=window.open(url,'_blank','noopener');if(!w)location.href=url}
 async function play(r,track,pos){
   if(!r)return;
+  if(!FULL)return handoff(r,track,pos);
   // Remember the record page you played from, so closing the player brings you back to it.
   if(dlg.open&&cur)npBack={id:cur.id,top:dlg.scrollTop,more:!!dlg.querySelector('#more')&&dlg.querySelector('#more').scrollTop};else if($('#np').hidden)npBack=null;
   const same=np===r;np=r;npTrack=track||null;
@@ -1307,18 +1342,72 @@ $('#npPlay').innerHTML=$('#dockPlay').innerHTML=PLAY_I;
 handleRedirect().then(p=>{if(!p)return;initSDK();if(p.err){openNP();msg('Spotify sign-in didn\'t finish: '+p.err);return}if(p.id&&byId.get(p.id))play(byId.get(p.id),p.track)});
 initSDK();
 
+/* Account menu (tap the title): who's signed in, sign out; the owner also gets the members list. */
+const um=$('#umenu');
+document.querySelector('header h1').onclick=e=>{e.stopPropagation();if(!um.hidden){um.hidden=true;return}
+  um.innerHTML=`<p>${GUEST?'Looking around':'Signed in as'} <b>${esc(USER)}</b></p>${USER===OWNER&&!GUEST?'<button data-um="members">Members</button>':''}${USER!==OWNER?`<button data-um="full">${store.get('fullplayer')?'✓ ':''}Full Spotify player</button>`:''}<button data-um="out">${GUEST?'Sign in':'Sign out'}</button>`;um.hidden=false};
+document.addEventListener('click',e=>{if(!um.hidden&&!e.target.closest('#umenu'))um.hidden=true});
+um.onclick=e=>{const b=e.target.closest('[data-um]');if(!b)return;um.hidden=true;
+  if(b.dataset.um==='out'){try{localStorage.removeItem('crate:user');sessionStorage.removeItem('crate:guest')}catch(x){}location.href=location.pathname}
+  if(b.dataset.um==='full'){if(store.get('fullplayer')){store.set('fullplayer',null);location.reload()}else if(confirm('The full player only works if '+OWNER+' has added your Spotify account to the site. Turn it on?')){store.set('fullplayer',1);location.reload()}}
+  if(b.dataset.um==='members')openMembers()};
+async function openMembers(){const ed=$('#ed');let list=[];try{list=await fetch('users.json?v='+Date.now()).then(r=>r.json())}catch(e){}
+  ed.innerHTML=`<div class="edbar"><button class="ib" data-edx aria-label="Close">✕</button><div><b>Members</b><span>${list.length} ${list.length===1?'person':'people'} besides you</span></div></div><div class="edbody">
+   <ul class="mem">${list.map(u=>`<li><div><b>${esc(u.name)}</b><span>${u.count!=null?u.count+' records · ':''}joined ${esc(u.added||'')}${u.ready?'':' · still building'}</span></div><a class="edlink" href="https://www.discogs.com/user/${encodeURIComponent(u.name)}/collection" target="_blank" rel="noopener">Discogs ↗</a><button class="chip" data-rm="${esc(u.name)}">Remove</button></li>`).join('')||'<li><div>No one else yet.</div></li>'}</ul>
+   <p class="ederr" id="edErr"></p></div>`;
+  ed.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if('edx' in b.dataset)return ed.close();const n=b.dataset.rm;if(!n||!confirm(`Remove ${n}'s crate?`))return;
+    const body=`Sent from The Crate's members list.\n\n\`\`\`json\n${JSON.stringify({id:0,removeUser:n})}\n\`\`\`\n`,title='Crate fix: remove '+n;
+    if(ghTok()){const r=await fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title,body})});
+      $('#edErr').textContent=r.ok?`${n} will be removed in a few minutes.`:'GitHub turned that down.';if(r.ok)b.closest('li').style.opacity=.4}
+    else open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,'_blank','noopener')};
+  ed.showModal()}
+if(BASIC){$('header').insertAdjacentHTML('beforeend',`<p class="building" id="building">Quick version from Discogs. <b>Your full crate (covers, Spotify, lyrics, map) is being built</b> and appears here by itself, usually within 30–60 minutes.</p>`);
+  const poll=setInterval(async()=>{try{const r=await fetch(`u/${USER}/data.js?v=`+Date.now(),{method:'HEAD',cache:'no-store'});if(r.ok){clearInterval(poll);$('#building').innerHTML='<b>Your full crate is ready.</b> <button class="edlink" onclick="location.reload()">Open it</button>'}}catch(e){}},90000)}
 /* go */
 $('#dockDisc').innerHTML=disc({id:1,img:'',look:{kind:'black',cols:['#121212']}});
 
 /* New version check: when you come back to the app, quietly see if the site has been rebuilt since this copy loaded. */
-{let last=0;const check=async()=>{if(typeof BUILT==='undefined'||Date.now()-last<20000||$('#upd'))return;last=Date.now();
-    try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILT="([^"]+)"/);
-      if(m&&m[1]>BUILT){document.body.insertAdjacentHTML('beforeend','<button class="upd" id="upd">New version · tap to update</button>');$('#upd').onclick=()=>location.reload()}}catch(e){}};
+{let last=0;const check=async()=>{if(BASIC||Date.now()-last<20000||$('#upd'))return;last=Date.now();
+    try{const [t,p]=await Promise.all([fetch(`u/${USER}/data.js?v=`+Date.now(),{cache:'no-store'}).then(r=>r.text()),fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text())]);
+      const m=t.match(/var BUILT="([^"]+)"/),pm=p.match(/PAGE_BUILT='([^']+)'/);
+      if((m&&m[1]>BUILT)||(pm&&pm[1]>PAGE_BUILT)){document.body.insertAdjacentHTML('beforeend','<button class="upd" id="upd">New version · tap to update</button>');$('#upd').onclick=()=>location.reload()}}catch(e){}};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});setInterval(check,10*60000)}
 store.set('gh',null);
 document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===SORT));
 render();show(location.hash.slice(1)||'flow');requestAnimationFrame(placePuck);
 }
+
+/* Bootstrap: whose crate is this? Signed-in people stay signed in on this device until they sign out. */
+var USER=null,DPATH='',BASIC=false,GUEST=false;
+(function(){
+  const get=k=>{try{return JSON.parse(localStorage.getItem('crate:'+k))}catch(e){return null}};
+  const put=k=>v=>{try{localStorage.setItem('crate:'+k,JSON.stringify(v))}catch(e){}};
+  let u=get('user');
+  // A device that was already using the site before sign-in existed belongs to the owner.
+  if(!u&&(get('sort')||get('auth')||get('tlm')||get('ltab')))put('user')(u=OWNER);
+  if(!u&&sessionStorage.getItem('crate:guest')){u=OWNER;GUEST=true}
+  if(u)return load(u);
+  const si=document.getElementById('signin'),err=document.getElementById('siErr'),go=document.getElementById('siGo');si.hidden=false;
+  document.getElementById('siDemo').onclick=()=>{sessionStorage.setItem('crate:guest','1');location.reload()};
+  document.getElementById('siForm').onsubmit=async e=>{e.preventDefault();err.textContent='';
+    const raw=document.getElementById('siName').value.trim(),m=raw.match(/discogs\.com\/(?:[a-z]{2}\/)?user\/([^/?#]+)/i),name=decodeURIComponent(m?m[1]:raw).replace(/^@/,'').trim();
+    if(!/^[A-Za-z0-9._-]{1,40}$/.test(name)){err.textContent='That doesn’t look like a Discogs username.';return}
+    go.disabled=true;go.textContent='Checking…';
+    try{
+      const have=await fetch(`u/${name.toLowerCase()}/data.js`,{method:'HEAD',cache:'no-store'}).then(r=>r.ok).catch(()=>false);
+      if(!have){if(!WORKER)throw new Error('New crates can’t be made yet. Ask '+OWNER+' to finish setting up sign-ups.');
+        const r=await fetch(WORKER+'/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:name})}),j=await r.json().catch(()=>({}));
+        if(!r.ok)throw new Error(j.error||'Couldn’t start your crate. Try again in a minute.')}
+      put('user')(name.toLowerCase());location.reload();
+    }catch(x){err.textContent=x.message;go.disabled=false;go.textContent='Open my crate'}};
+  function load(u){USER=String(u).toLowerCase();DPATH=`u/${USER}/details.json`;const sc=document.createElement('script');
+    sc.src=`u/${USER}/data.js?v=${Date.now()}`;sc.onload=()=>CRATE();sc.onerror=()=>basic();document.head.appendChild(sc)}
+  // Not built yet: show a quick version straight from Discogs (via the sign-up service) while GitHub builds the full one.
+  async function basic(){try{const j=await fetch(WORKER+'/basic?user='+encodeURIComponent(USER)).then(r=>r.ok?r.json():Promise.reject());
+      window.RAW=j.rows;window.PLACES={};window.STUDIOS={};window.REC={};window.BUILT='';BASIC=true;CRATE()}
+    catch(e){document.getElementById('signin').hidden=false;document.getElementById('siErr').textContent='Couldn’t load the crate for '+USER+'. Check the username, or try again in a minute.';
+      try{localStorage.removeItem('crate:user')}catch(x){}}}
+})();
 </script>
 </body>
 </html>

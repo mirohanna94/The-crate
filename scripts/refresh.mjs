@@ -12,17 +12,20 @@
 import fs from 'node:fs';
 import { songKey, songTitle, norm as gnorm } from './genius-key.mjs';
 
-const USER = process.env.DISCOGS_USER || 'mirohanna94';
+const OWNER = 'mirohanna94', USER = process.env.DISCOGS_USER || OWNER;
+// The owner's list lives in data/collection.json; everyone else's in data/users/<name>/collection.json.
+const COLL = USER.toLowerCase() === OWNER ? 'collection.json' : `users/${USER.toLowerCase()}/collection.json`;
 const TOKEN = process.env.DISCOGS_TOKEN || '';
 const UA = 'TheCrate/1.0 +https://github.com/mirohanna94/The-crate';
 const D = new URL('../data/', import.meta.url).pathname;
 fs.mkdirSync(D + 'cache', { recursive: true });
+fs.mkdirSync(D + 'users', { recursive: true });
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { return d; } };
-const write = (f, v) => fs.writeFileSync(D + f, f === 'collection.json' ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');
+const write = (f, v) => fs.writeFileSync(D + f, f.endsWith('collection.json') ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 
-const last = read('collection.json', []);
+const last = read(COLL, []);
 const overrides = read('overrides.json', { releases: {}, artists: {} });
 const discogs = read('cache/discogs.json', {});   // release id -> release details
 const masters = read('cache/masters.json', {});   // master id -> original year
@@ -90,7 +93,7 @@ async function viaPublicPage() {
 }
 
 function viaCsv() {
-  if (!fs.existsSync(D + 'collection.csv')) return null;
+  if (COLL !== 'collection.json' || !fs.existsSync(D + 'collection.csv')) return null;
   const rows = []; let row = [], cell = '', q = false; const t = fs.readFileSync(D + 'collection.csv', 'utf8');
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
@@ -501,7 +504,8 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
 }
 
 /* ---------- save ---------- */
-write('collection.json', list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
+fs.mkdirSync(D + COLL.replace(/[^/]+$/, ''), { recursive: true });
+write(COLL, list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
 const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}) }));
 write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, v3: b.v3, v4: b.v4, studios: recAt(b), title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
   extraartists: crew(b.extraartists), tracklist: (b.tracklist || []).filter(t => t.type_ !== 'heading').map(t => ({ position: t.position, title: t.title, duration: t.duration, ...(t.artists?.length ? { artists: t.artists.map(a => typeof a === 'string' ? a : cleanName(a.anv || a.name)) } : {}), ...(t.extraartists?.length ? { extraartists: crew(t.extraartists) } : {}) })) }])));
