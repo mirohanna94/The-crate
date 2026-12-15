@@ -454,16 +454,35 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
   };
   const FIELDS = [['released', 'Released'], ['recorded', 'Recorded'], ['studio', 'Studio'], ['length', 'Length'], ['producer', 'Producer']];
   let got = 0, none = 0;
+  const infobox = async page => {
+    const w = await wget('action=parse&prop=wikitext&section=0&redirects=1&page=' + encodeURIComponent(page));
+    if (!w) return null;
+    const txt = w.parse?.wikitext || '', box = txt.match(/\{\{\s*Infobox album[\s\S]*?\n\}\}/i)?.[0] || '';
+    const field = k => (box.match(new RegExp('\\n\\s*\\|\\s*' + k + '\\s*=([\\s\\S]*?)(?=\\n\\s*\\|\\s*[a-z_ ]+\\s*=|\\n\\}\\})', 'i')) || [])[1] || '';
+    return { title: w.parse?.title || page, box, field };
+  };
+  // Wikipedia links pasted as fixes (overrides "wiki": { release id: link }) win over the search.
+  for (const [rid, url] of Object.entries(overrides.wiki || {})) {
+    const page = decodeURIComponent(url.split('/wiki/')[1] || '').replace(/_/g, ' ').split('#')[0];
+    if (!page || wiki[rid]?.u === url) continue;
+    const ib = await infobox(page); if (!ib) continue;
+    wiki[rid] = { p: ib.title, u: url, f: FIELDS.map(([k, l]) => [l, clean(ib.field(k))]).filter(([, v]) => v && v.length < 160), ...(await about(ib.title)), v: 2 };
+    log(`  Wikipedia link for ${rid}: ${ib.title}`); got++;
+  }
   for (const r0 of list) {
+    // "Not found" is only trusted for a month; a failed request is never saved as "not found".
+    if (wiki[r0.id] === null || (wiki[r0.id]?.none && Date.now() - wiki[r0.id].none > 30 * 864e5)) delete wiki[r0.id];
     if (wiki[r0.id]?.p && !wiki[r0.id].v) { if (Date.now() > until) break; Object.assign(wiki[r0.id], await about(wiki[r0.id].p), { v: 2 }); got++; await sleep(150); continue; }
     if (r0.id in wiki) continue;
     if (Date.now() > until) break;
     const r = { ...r0, ...overrides.releases?.[r0.id] }, artist = latin(r.artist.split(' / ')[0]), title = r.title.replace(/\s*\(.*?\)\s*$/, '');
-    wiki[r0.id] = null;
+    let failed = false;
     const s = await wget('action=query&list=search&srlimit=5&srsearch=' + encodeURIComponent(`"${title}" ${artist === 'Various' ? '' : artist} album`));
+    if (!s) failed = true;
     for (const h of s?.query?.search || []) {
       if (!gnorm(h.title).startsWith(gnorm(title).slice(0, 12))) continue;
       const w = await wget('action=parse&prop=wikitext&section=0&page=' + encodeURIComponent(h.title));
+      if (!w) { failed = true; continue; }
       const txt = w?.parse?.wikitext || '';
       const box = txt.match(/\{\{\s*Infobox album[\s\S]*?\n\}\}/i)?.[0];
       if (!box) continue;
@@ -474,7 +493,7 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
       wiki[r0.id] = { p: h.title, f, ...(await about(h.title)), v: 2 };
       got++; break;
     }
-    if (!wiki[r0.id]) none++;
+    if (!wiki[r0.id] && !failed) { wiki[r0.id] = { none: Date.now() }; none++; }
     await sleep(150);
   }
   log(`Wikipedia: ${got} albums found, ${none} not found${list.some(r => !(r.id in wiki)) ? ' (more next run)' : ''}`);

@@ -627,6 +627,7 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
    <details class="eds"><summary><b>Spotify album</b><span>If the wrong album plays</span></summary><label class="edl">Spotify album link<input id="edSp" placeholder="https://open.spotify.com/album/…" inputmode="url" autocomplete="off"></label><label class="edc"><input type="checkbox" id="edTr"> Use Discogs’ tracklist instead (for compilations Spotify gets wrong)</label></details>
    ${`<details class="eds"><summary><b>${r.artist==='Various'?'Origin':'Hometown'}</b><span>${r.city?esc(r.city+', '+r.country):'Not on the map yet'}</span></summary><label class="edl">${r.artist==='Various'?'Where this compilation is from':'Where '+esc(r.artist.split(' / ')[0])+' is from'}<span class="edrow"><input id="edCity" placeholder="City, country" autocomplete="off"><button class="chip" data-findcity>Find</button></span></label><p class="vhint" id="edCityOut">${r.artist==='Various'?'Puts this record on the map.':'Moves the pin for every record by this artist.'}</p></details>`}
    <details class="eds"><summary><b>Sorting</b><span>${r.fileAs?'Sort artist: '+esc(r.fileAs):'Where it sits in A–Z'}</span></summary><label class="edl">Sort artist<input id="edFile" placeholder="${esc(r.artist)}" value="${esc(r.fileAs||'')}" autocomplete="off"></label><p class="vhint">Like iTunes’ Sort Artist: the record still shows its own artist, but sorts as this one. Leave empty to sort by its own artist.</p></details>
+   <details class="eds"><summary><b>About</b><span>If the Wikipedia info is missing or wrong</span></summary><label class="edl">Wikipedia article link<input id="edWi" placeholder="https://en.wikipedia.org/wiki/…" inputmode="url" autocomplete="off"></label></details>
    <details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>
    <p class="ederr" id="edErr"></p>
    <p class="vhint edref">Data last updated ${typeof BUILT!=='undefined'?new Date(BUILT).toLocaleDateString(undefined,{day:'numeric',month:'short'}):''} · it refreshes from Discogs every night. <a href="https://github.com/${REPO}/actions/workflows/refresh-and-deploy.yml" target="_blank" rel="noopener">Refresh now ↗</a></p>
@@ -644,6 +645,7 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
     if(draft.vinT)e.discs=draft.vin.map(vNote);else if(draft.vinReset)e.discs=null;
     if(sp){const m=sp.match(/album[/:]([A-Za-z0-9]{22})/);if(!m){$('#edErr').textContent='That doesn’t look like a Spotify album link.';return null}e.spotify=m[1]}
     if(ge){if(!/^https:\/\/(www\.)?genius\.com\/[^\s]+$/.test(ge)){$('#edErr').textContent='That doesn’t look like a Genius link.';return null}e.genius=ge.replace('//www.','//').split(/[?#]/)[0]}
+    const wi=$('#edWi').value.trim();if(wi){if(!/^https:\/\/(en\.)?(m\.)?wikipedia\.org\/wiki\/\S+$/.test(wi)){$('#edErr').textContent='That doesn’t look like an English Wikipedia link.';return null}e.wiki=wi.split(/[?#]/)[0]}
     if($('#edTr').checked)e.tracks='discogs';
     if(draft.place)e.place=draft.place;
     const fa=$('#edFile').value.trim();if(fa!==(r.fileAs||'')){if(fa.length>80){$('#edErr').textContent='That name is too long.';return null}e.fileAs=fa||null}
@@ -674,7 +676,7 @@ async function openEdit(r){try{DET??=await fetch('details.json').then(x=>x.json(
       local(x);
       if('edall' in b.dataset){const body=`Sent from The Crate's Edit panel. Tap **Create** to apply it.\n\n\`\`\`json\n${JSON.stringify({id:r.id,...x})}\n\`\`\`\n`;
         open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('Crate fix: '+r.artist+' – '+r.title)}&body=${encodeURIComponent(body)}`,'_blank','noopener')}
-      else if(x.genius||x.tracks){$('#edErr').textContent='Lyrics and tracklist fixes need “Save for everyone”. The rest is saved.';openRec(r.id);return}
+      else if(x.genius||x.tracks||x.wiki){$('#edErr').textContent='Lyrics, tracklist and Wikipedia fixes need “Save for everyone”. The rest is saved.';openRec(r.id);return}
       ed.close();openRec(r.id)}};
   ed.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b){e.stopPropagation();openEdit(byId.get(+b.dataset.edit))}},true);

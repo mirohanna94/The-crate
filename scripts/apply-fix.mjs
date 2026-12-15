@@ -38,6 +38,7 @@ if (fix.place && fix.place.release && short(fix.place.city) && short(fix.place.c
 } else if (fix.place && short(fix.place.artist) && short(fix.place.city) && short(fix.place.country) && isFinite(fix.place.lat) && isFinite(fix.place.lon) && Math.abs(fix.place.lat) <= 90 && Math.abs(fix.place.lon) <= 180) {
   (ov.artists ||= {})[fix.place.artist] = [fix.place.city, fix.place.country, +fix.place.lat, +fix.place.lon, 1]; done.push(`${fix.place.artist} from ${fix.place.city}`);
 }
+if ('wiki' in fix) { if (fix.wiki === null) { if (ov.wiki) delete ov.wiki[id]; done.push('Wikipedia link reset'); } else if (/^https:\/\/(en\.)?(m\.)?wikipedia\.org\/wiki\/[^\s"'<>]+$/.test(fix.wiki)) { (ov.wiki ||= {})[id] = fix.wiki.replace('//en.m.', '//en.'); done.push('Wikipedia link'); } }
 if ('fileAs' in fix) { if (fix.fileAs === null || fix.fileAs === '') { delete rel().fileAs; done.push('filing reset'); } else if (short(fix.fileAs)) { rel().fileAs = fix.fileAs; done.push('filed under ' + fix.fileAs); } }
 if (ov.releases?.[id] && !Object.keys(ov.releases[id]).length) delete ov.releases[id];
 
