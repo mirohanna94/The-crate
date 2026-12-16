@@ -44,17 +44,20 @@ export default {
       const f = await fetch(`https://api.discogs.com/users/${encodeURIComponent(user)}/collection/folders/0`, { headers: DG });
       if (f.status === 404) return out({ error: `There’s no Discogs user called ${user}.` }, 404);
       if (f.status === 401 || f.status === 403) return out({ error: 'That collection is private. Make it public in your Discogs privacy settings, then try again.' }, 403);
-      if (!f.ok) return out({ error: 'Discogs didn’t answer. Try again in a minute.' }, 502);
-      const count = (await f.json()).count || 0;
-      if (!count) return out({ error: 'That collection is empty.' }, 400);
+      // Discogs sometimes turns away requests from Cloudflare's servers. That's not the person's fault: sign them up anyway;
+      // GitHub checks the collection again when it builds the crate.
+      let count = null;
+      if (f.ok) count = (await f.json()).count || 0;
+      else console.log('Discogs answered', f.status, (await f.text()).slice(0, 200));
+      if (count === 0) return out({ error: 'That collection is empty.' }, 400);
       if (count > 5000) return out({ error: 'That collection is too big for The Crate for now.' }, 400);
       const name = user.toLowerCase(), title = 'Crate signup: ' + name;
       const GH = { Authorization: 'Bearer ' + env.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'TheCrate', 'Content-Type': 'application/json' };
       const open = await fetch(`https://api.github.com/repos/${env.REPO}/issues?state=open&per_page=100`, { headers: GH }).then(r => r.json()).catch(() => []);
       const members = await fetch(`${env.SITE}/users.json?v=${Date.now()}`).then(r => r.json()).catch(() => []);
       if (!(Array.isArray(open) && open.some(i => i.title === title)) && !(Array.isArray(members) && members.some(m => m.name === name))) {
-        const r = await fetch(`https://api.github.com/repos/${env.REPO}/issues`, { method: 'POST', headers: GH, body: JSON.stringify({ title, body: `Signed up on The Crate: ${count} records.` }) });
-        if (!r.ok) return out({ error: 'Couldn’t start your crate. Try again later.' }, 502);
+        const r = await fetch(`https://api.github.com/repos/${env.REPO}/issues`, { method: 'POST', headers: GH, body: JSON.stringify({ title, body: `Signed up on The Crate${count ? `: ${count} records` : ''}.` }) });
+        if (!r.ok) { console.log('GitHub answered', r.status, (await r.text()).slice(0, 200)); return out({ error: `Couldn’t start your crate (GitHub said ${r.status}). Try again later.` }, 502); }
       }
       return out({ ok: true, count });
     }
@@ -67,7 +70,7 @@ export default {
       const rows = [];
       for (let page = 1; page <= 30; page++) {
         const r = await fetch(`https://api.discogs.com/users/${encodeURIComponent(user)}/collection/folders/0/releases?per_page=100&page=${page}&sort=added&sort_order=desc`, { headers: DG });
-        if (!r.ok) { if (page === 1) return out({ error: 'Couldn’t read that collection.' }, r.status === 404 ? 404 : 502); break; }
+        if (!r.ok) { if (page === 1) { console.log('Discogs answered', r.status); return out({ error: `Couldn’t read that collection (Discogs said ${r.status}).` }, r.status === 404 ? 404 : 502); } break; }
         const d = await r.json();
         for (const it of d.releases || []) {
           const b = it.basic_information || {}, fm = b.formats || [];

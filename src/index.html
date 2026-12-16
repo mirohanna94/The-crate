@@ -1405,8 +1405,10 @@ var USER=null,DPATH='',BASIC=false,GUEST=false;
   // Not built yet: show a quick version straight from Discogs (via the sign-up service) while GitHub builds the full one.
   async function basic(){try{const j=await fetch(WORKER+'/basic?user='+encodeURIComponent(USER)).then(r=>r.ok?r.json():Promise.reject());
       window.RAW=j.rows;window.PLACES={};window.STUDIOS={};window.REC={};window.BUILT='';BASIC=true;CRATE()}
-    catch(e){document.getElementById('signin').hidden=false;document.getElementById('siErr').textContent='Couldn’t load the crate for '+USER+'. Check the username, or try again in a minute.';
-      try{localStorage.removeItem('crate:user')}catch(x){}}}
+    catch(e){const si=document.getElementById('signin');si.hidden=false;
+      si.querySelector('form').innerHTML=`<h1>The Crate</h1><p><b style="color:#fff">${USER}’s crate is being built.</b> It usually takes 30–60 minutes the first time. This page opens it by itself when it’s ready, or come back later.</p><p class="sihint"><button type="button" class="edlink" id="siOut">Use a different username</button></p>`;
+      document.getElementById('siOut').onclick=()=>{try{localStorage.removeItem('crate:user')}catch(x){}location.reload()};
+      setInterval(async()=>{try{const r=await fetch(`u/${USER}/data.js?v=`+Date.now(),{method:'HEAD',cache:'no-store'});if(r.ok)location.reload()}catch(x){}},90000)}}
 })();
 </script>
 </body>
