@@ -1,3 +1,4 @@
+// Deployed by Cloudflare Workers Builds from this folder.
 // The Crate's "doorbell": a free Cloudflare Worker that lets people sign up from the site.
 // It holds a GitHub key the page can't (anyone could copy it from a page), and does two things:
 //   POST /signup {user}  checks the Discogs collection is real and public, then opens a "Crate signup: <name>"
