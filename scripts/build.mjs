@@ -78,7 +78,7 @@ const data = 'var BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nvar R
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(OUT + 'data.js', data);
 // The page itself is the same for everyone; it loads u/<name>/data.js for whoever is signed in.
-const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('__SPOTIFY_CLIENT_ID__', process.env.SPOTIFY_CLIENT_ID || '__SPOTIFY_CLIENT_ID__').replace('__CRATE_WORKER__', process.env.CRATE_WORKER || '').replace('__PAGE_BUILT__', new Date().toISOString());
+const html = fs.readFileSync(root + 'src/index.html', 'utf8').replace('__SPOTIFY_CLIENT_ID__', process.env.SPOTIFY_CLIENT_ID || '__SPOTIFY_CLIENT_ID__').replace('__CRATE_WORKER__', (process.env.CRATE_WORKER || '').trim().replace(/\/+$/, '')).replace('__PAGE_BUILT__', new Date().toISOString());
 fs.writeFileSync(root + 'site/index.html', html);
 fs.writeFileSync(root + 'site/.nojekyll', '');
 fs.copyFileSync(root + 'src/regions.json', root + 'site/regions.json');
