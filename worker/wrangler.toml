@@ -1,0 +1,9 @@
+# Lets Cloudflare build the doorbell straight from this repo (Workers > Settings > Build > Connect repository,
+# root directory: worker). Secrets (GITHUB_TOKEN, DISCOGS_TOKEN) are set in the Cloudflare dashboard, not here.
+name = "crate-doorbell"
+main = "crate-doorbell.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "mirohanna94/The-crate"
+SITE = "https://mirohanna94.github.io/The-crate"
