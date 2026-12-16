@@ -2013,6 +2013,14 @@
    "g": "hip",
    "style": "Conscious hip-hop"
   },
+  "32370375": {
+   "fileAs": "Killer Mike",
+   "artist": "Michael & the Mighty Midnight Revival",
+   "tracks": "discogs",
+   "trackIds": {
+    "B11": "5tSAiGJ7in3P3S0LiYwHsv"
+   }
+  },
   "32800803": {
    "title": "Big Calm",
    "artist": "Morcheeba",
@@ -2320,14 +2328,6 @@
    "year": 2016,
    "g": "indie",
    "style": "Experimental folk"
-  },
-  "32370375": {
-   "fileAs": "Killer Mike",
-   "artist": "Michael & the Mighty Midnight Revival",
-   "tracks": "discogs",
-   "trackIds": {
-    "B11": "5tSAiGJ7in3P3S0LiYwHsv"
-   }
   }
  },
  "artists": {
