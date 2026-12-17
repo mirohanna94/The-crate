@@ -250,10 +250,17 @@ if (SP_ID && SP_SECRET) {
   const tok = await fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { Authorization: 'Basic ' + Buffer.from(SP_ID + ':' + SP_SECRET).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=client_credentials' }).then(r => r.json()).catch(() => ({}));
   if (!tok.access_token) log('  Spotify sign-in failed: check the SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET secrets');
   else {
+    // When Spotify says "slow down" for more than a minute (it can ask for hours), skip Spotify for the rest of
+    // this run instead of waiting: the next run carries on. A long wait like this once held a run for 2 hours.
+    let spBlocked = false;
+    const spWait = async res => { const secs = +res.headers.get('retry-after') || 5;
+      if (secs > 60) { if (!spBlocked) log(`  Spotify asked to wait ${Math.round(secs / 60)} min; skipping Spotify until the next run`); spBlocked = true; return false; }
+      await sleep(secs * 1000 + 500); return true; };
     const sp = async q => {
+      if (spBlocked) return [];
       for (let i = 0; i < 4; i++) {
         const res = await fetch('https://api.spotify.com/v1/search?type=album&limit=10&market=CA&q=' + encodeURIComponent(q), { headers: { Authorization: 'Bearer ' + tok.access_token } });
-        if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); continue; }
+        if (res.status === 429) { if (await spWait(res)) continue; return []; }
         return res.ok ? (await res.json()).albums?.items || [] : [];
       }
       return [];
@@ -292,7 +299,8 @@ if (SP_ID && SP_SECRET) {
     let got = 0;
     for (let i = 0; i < need.length; i++) {
       const res = await fetch(`https://api.spotify.com/v1/albums/${need[i]}?market=CA`, { headers: { Authorization: 'Bearer ' + tok.access_token } });
-      if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); i--; continue; }
+      if (spBlocked) break;
+      if (res.status === 429) { if (await spWait(res)) { i--; continue; } break; }
       if (!res.ok) { log(`  Spotify album ${need[i]}: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`); if (res.status === 401 || res.status === 403) break; continue; }
       const a = await res.json();
       spAlbums[a.id] = { a: 1, n: a.name, i: a.images?.[0]?.url || '', d: a.release_date, l: a.label, t: (a.tracks?.items || []).map(t => [t.disc_number, t.track_number, t.name, t.duration_ms, t.id, (t.artists || []).map(x => x.name)]) };
@@ -302,8 +310,8 @@ if (SP_ID && SP_SECRET) {
     log(`Spotify: ${got} of ${need.length} tracklists fetched`);
 
     // Records set to use the Discogs tracklist (overrides "tracks": "discogs"): find each song on Spotify by itself.
-    const trackHits = async q => { for (let i = 0; i < 4; i++) { const res = await fetch('https://api.spotify.com/v1/search?type=track&limit=10&market=CA&q=' + encodeURIComponent(q), { headers: { Authorization: 'Bearer ' + tok.access_token } });
-      if (res.status === 429) { await sleep((+res.headers.get('retry-after') || 5) * 1000 + 500); continue; } return res.ok ? (await res.json()).tracks?.items || [] : []; } return []; };
+    const trackHits = async q => { if (spBlocked) return []; for (let i = 0; i < 4; i++) { const res = await fetch('https://api.spotify.com/v1/search?type=track&limit=10&market=CA&q=' + encodeURIComponent(q), { headers: { Authorization: 'Bearer ' + tok.access_token } });
+      if (res.status === 429) { if (await spWait(res)) continue; return []; } return res.ok ? (await res.json()).tracks?.items || [] : []; } return []; };
     let tf = 0;
     for (const r0 of list) {
       const o = overrides.releases?.[r0.id]; if (o?.tracks !== 'discogs') continue;
