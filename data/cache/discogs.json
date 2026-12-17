@@ -135814,6 +135814,267 @@
    }
   ]
  },
+ "35598133": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "studios": [
+   "Valentine Studios"
+  ],
+  "title": "Mid Spiral",
+  "artists": [
+   {
+    "name": "BadBadNotGood",
+    "anv": ""
+   }
+  ],
+  "year": 2025,
+  "released": "2025",
+  "country": "US",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Limited Edition",
+     "Stereo"
+    ],
+    "text": "Yellow"
+   }
+  ],
+  "labels": [
+   {
+    "name": "XL Recordings"
+   }
+  ],
+  "genres": [
+   "Jazz",
+   "Funk / Soul"
+  ],
+  "styles": [
+   "Jazz-Funk"
+  ],
+  "master_id": 3633768,
+  "thumb": "https://i.discogs.com/veOt3hzOn9zuL45WNb2ZH7qHy7_Rf3x00tG0KXnXlHw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk4/MTMzLTE3NjI1NDgz/MDAtNTE0My5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/MCEuLh6bfcdvrc9A_jgVDA-AKpIHYakh33b8nkzZYFA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk4/MTMzLTE3NjI1NDgz/MDAtNTE0My5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Matthew Langille",
+    "role": "A&R"
+   },
+   {
+    "name": "Patrick North",
+    "role": "A&R"
+   },
+   {
+    "name": "Chester Hansen",
+    "role": "Bass, Keyboards"
+   },
+   {
+    "name": "Juan Carlos Medrano Magallanes",
+    "role": "Bongos, Congas, Percussion"
+   },
+   {
+    "name": "PETTYCRIMES",
+    "role": "Design [Limited Edition]"
+   },
+   {
+    "name": "Alaska Alaska",
+    "role": "Design [Origianl]"
+   },
+   {
+    "name": "Al Sow",
+    "role": "Drums, Synthesizer, Chimes"
+   },
+   {
+    "name": "KTUFF",
+    "role": "Lacquer Cut By"
+   },
+   {
+    "name": "João Carvalho",
+    "role": "Mastered By"
+   },
+   {
+    "name": "Felix Fox-Pappas",
+    "role": "Organ [Wurlitzer], Organ, Piano, Synthesizer"
+   },
+   {
+    "name": "BadBadNotGood",
+    "role": "Producer"
+   },
+   {
+    "name": "Andy Petr",
+    "role": "Recorded By [Assistant]"
+   },
+   {
+    "name": "Kyle Henderson",
+    "role": "Recorded By [Assistant]"
+   },
+   {
+    "name": "Travis Pavur",
+    "role": "Recorded By, Mixed By"
+   },
+   {
+    "name": "Leland Whitty",
+    "role": "Soprano Saxophone, Tenor Saxophone, Flute, Bass Clarinet, Electric Guitar, Acoustic Guitar"
+   },
+   {
+    "name": "Kae Murphy",
+    "role": "Trumpet, Trombone, Oboe, Electronic Wind Instrument [EVI]"
+   },
+   {
+    "name": "BadBadNotGood",
+    "role": "Written-By"
+   },
+   {
+    "name": "Felix Fox-Pappas",
+    "role": "Written-By"
+   },
+   {
+    "name": "Juan Carlos Medrano Magallanes",
+    "role": "Written-By"
+   },
+   {
+    "name": "Kae Murphy",
+    "role": "Written-By"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Eyes On Me",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "Take Me With You",
+    "duration": ""
+   },
+   {
+    "position": "A3",
+    "title": "Weird & Wonderful",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Al Sow",
+      "role": "Chimes"
+     },
+     {
+      "name": "Tyler Lott",
+      "role": "Electric Guitar"
+     },
+     {
+      "name": "Chester Hansen",
+      "role": "Keyboards"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "Mid Spiral",
+    "duration": ""
+   },
+   {
+    "position": "A5",
+    "title": "Last Laugh",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Al Sow",
+      "role": "Synthesizer"
+     }
+    ]
+   },
+   {
+    "position": "B1",
+    "title": "Your Soul & Mine",
+    "duration": ""
+   },
+   {
+    "position": "B2",
+    "title": "Playgroup",
+    "duration": ""
+   },
+   {
+    "position": "B3",
+    "title": "Juan’s World",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Chester Hansen",
+      "role": "Keyboards"
+     }
+    ]
+   },
+   {
+    "position": "B4",
+    "title": "Taco Taco",
+    "duration": ""
+   },
+   {
+    "position": "C1",
+    "title": "Sétima Regra",
+    "duration": ""
+   },
+   {
+    "position": "C2",
+    "title": "Sunday Afternoon’s Dream",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Chester Hansen",
+      "role": "Keyboards"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "Rewind Your Mind",
+    "duration": ""
+   },
+   {
+    "position": "C4",
+    "title": "First Love",
+    "duration": ""
+   },
+   {
+    "position": "D1",
+    "title": "Audacia",
+    "duration": ""
+   },
+   {
+    "position": "D2",
+    "title": "Celestial Hands",
+    "duration": ""
+   },
+   {
+    "position": "D3",
+    "title": "Ways of Seeing",
+    "duration": ""
+   },
+   {
+    "position": "D4",
+    "title": "White Light",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Tyler Lott",
+      "role": "Acoustic Guitar"
+     },
+     {
+      "name": "Chester Hansen",
+      "role": "Keyboards"
+     }
+    ]
+   }
+  ]
+ },
  "35783581": {
   "v2": 1,
   "studios": [],
