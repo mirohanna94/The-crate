@@ -54,6 +54,8 @@ jobs:
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           GENIUS_TOKEN: ${{ secrets.GENIUS_TOKEN }}
         run: node scripts/refresh.mjs
+        timeout-minutes: 50        # a stuck lookup can't hold up the whole run
+        continue-on-error: true    # still publish other people's crates if this step is stopped
 
       - name: Refresh other people's crates (new sign-ups first, everyone else about daily)
         if: ${{ github.event_name == 'schedule' || github.event_name == 'issues' || inputs.refresh }}

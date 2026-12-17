@@ -21,6 +21,8 @@ const D = new URL('../data/', import.meta.url).pathname;
 fs.mkdirSync(D + 'cache', { recursive: true });
 fs.mkdirSync(D + 'users', { recursive: true });
 // Caches read here are remembered so they can be saved if the run is stopped for time (see the SIGTERM handler below).
+// Every web request gives up after 30 seconds: a service that never answers once hung a whole run for 2 hours.
+{ const f0 = globalThis.fetch; globalThis.fetch = (u, o = {}) => f0(u, { ...o, signal: o.signal || AbortSignal.timeout(30000) }); }
 const OPEN = {};
 const read = (f, d) => { let v; try { v = JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { v = d; } if (f.startsWith('cache/')) OPEN[f] = v; return v; };
 const write = (f, v) => fs.writeFileSync(D + f, f.endsWith('collection.json') ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');
