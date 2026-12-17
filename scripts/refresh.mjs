@@ -20,7 +20,9 @@ const UA = 'TheCrate/1.0 +https://github.com/mirohanna94/The-crate';
 const D = new URL('../data/', import.meta.url).pathname;
 fs.mkdirSync(D + 'cache', { recursive: true });
 fs.mkdirSync(D + 'users', { recursive: true });
-const read = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { return d; } };
+// Caches read here are remembered so they can be saved if the run is stopped for time (see the SIGTERM handler below).
+const OPEN = {};
+const read = (f, d) => { let v; try { v = JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { v = d; } if (f.startsWith('cache/')) OPEN[f] = v; return v; };
 const write = (f, v) => fs.writeFileSync(D + f, f.endsWith('collection.json') ? '[\n' + v.map(x => JSON.stringify(x)).join(',\n') + '\n]\n' : JSON.stringify(v, null, 1) + '\n');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
@@ -116,6 +118,15 @@ for (const [name, fn] of [['Discogs API', viaApi], ['public collection page', vi
 }
 if (!list) { list = last.map(r => ({ id: r.id })); source = 'last saved list (nothing new could be read)'; }
 log(`Collection: ${list.length} records from ${source}`);
+// Stopped for time (a big new collection can take longer than one run): save everything found so far,
+// so the next run carries on instead of starting over.
+process.on('SIGTERM', () => {
+  for (const [f, v] of Object.entries(OPEN)) write(f, v);
+  fs.mkdirSync(D + COLL.replace(/[^/]+$/, ''), { recursive: true });
+  write(COLL, list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
+  log('Stopped for time; progress saved, the next run continues.');
+  process.exit(0);
+});
 
 /* ---------- 2. details for each record ---------- */
 const prev = new Map(last.map(r => [r.id, r]));

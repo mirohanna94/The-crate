@@ -12,10 +12,16 @@ for (const u of due) {
   const fresh = !u.refreshed;
   console.log(`\n=== ${u.name}${fresh ? ' (new)' : ''} ===`);
   try {
-    execFileSync('node', [root + 'scripts/refresh.mjs'], { stdio: 'inherit', timeout: 40 * 60000,
+    execFileSync('node', [root + 'scripts/refresh.mjs'], { stdio: 'inherit', timeout: Math.max(5 * 60000, Math.min(40 * 60000, until - Date.now())), killSignal: 'SIGTERM',
       env: { ...process.env, DISCOGS_USER: u.name, GENIUS_MINUTES: fresh ? '10' : '5', WIKI_MINUTES: fresh ? '6' : '3', STUDIOS: '' } });
     const list = JSON.parse(fs.readFileSync(root + `data/users/${u.name}/collection.json`, 'utf8'));
     Object.assign(u, { refreshed: new Date().toISOString(), count: list.length });
-  } catch (e) { console.log(`  ${u.name}: refresh failed (${e.message.split('\n')[0]})`); u.failed = (u.failed || 0) + 1; }
+    delete u.partial; delete u.failed;
+  } catch (e) {
+    // Stopped for time: what it found is saved; the crate gets published now and finished next run.
+    const f = root + `data/users/${u.name}/collection.json`;
+    if (e.code === 'ETIMEDOUT' && fs.existsSync(f)) { u.count = JSON.parse(fs.readFileSync(f, 'utf8')).length; u.partial = true; console.log(`  ${u.name}: saved partway; continues next run`); }
+    else { console.log(`  ${u.name}: refresh failed (${e.message.split('\n')[0]})`); u.failed = (u.failed || 0) + 1; }
+  }
   fs.writeFileSync(F, JSON.stringify(users, null, 1) + '\n');
 }
