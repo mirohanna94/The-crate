@@ -80,19 +80,26 @@ const dgArtists = read('cache/dg-artists.json', {});
 const PEOPLE = {};
 {
   const rc = r => String(r).replace(/\s*\[[^\]]*\]/g, '').trim();
-  const P = new Map(), put = (pid, name, rid, role) => { if (!pid || pid === 194) return; if (!P.has(pid)) P.set(pid, { n: name, r: new Map() }); const p = P.get(pid);
-    if (!p.r.has(rid)) p.r.set(rid, new Set()); String(role).split(',').map(rc).filter(Boolean).forEach(x => p.r.get(rid).add(x)); };
+  // Songs each person worked on: Discogs gives either a track list on the credit ("A1 to A3, B2") or credits on the track itself.
+  // No songs = the whole album. p.r: record -> role -> Set of positions ('*' = whole album).
+  const P = new Map(), put = (pid, name, rid, role, pos) => { if (!pid || pid === 194) return; if (!P.has(pid)) P.set(pid, { n: name, r: new Map() }); const p = P.get(pid);
+    if (!p.r.has(rid)) p.r.set(rid, new Map()); const m = p.r.get(rid);
+    String(role).split(',').map(rc).filter(Boolean).forEach(x => { if (!m.has(x)) m.set(x, new Set()); (pos && pos.length ? pos : ['*']).forEach(q => m.get(x).add(q)); }); };
+  const expand = (spec, order) => String(spec || '').split(',').flatMap(part => { const m = part.trim().match(/^(\S+)\s+to\s+(\S+)$/i);
+    if (m) { const a = order.indexOf(m[1]), b = order.indexOf(m[2]); return a > -1 && b >= a ? order.slice(a, b + 1) : [m[1], m[2]]; } return part.trim() ? [part.trim()] : []; });
   for (const r of collection) {
     const b = discogs[r.id]; if (!b) continue;
     (b.artistIds || []).forEach((aid, i) => put(aid, dgArtists[aid]?.n || b.artists?.[i]?.name || '', r.id, 'Artist'));
-    (b.extraartists || []).forEach(a => a.id && put(a.id, a.pn || a.name, r.id, a.role));
-    (b.tracklist || []).forEach(t => (t.extraartists || []).forEach(a => a.id && put(a.id, a.pn || a.name, r.id, a.role)));
+    const order = (b.tracklist || []).map(t => t.position);
+    (b.extraartists || []).forEach(a => a.id && put(a.id, a.pn || a.name, r.id, a.role, a.tracks ? expand(a.tracks, order) : null));
+    (b.tracklist || []).forEach(t => (t.extraartists || []).forEach(a => a.id && put(a.id, a.pn || a.name, r.id, a.role, [t.position])));
   }
   const keep = new Set([...P].filter(([, p]) => p.r.size >= 2).map(([id]) => id));
   // A band and a member both in the crate link each other, even if each is on only one record.
   for (const [bid, a] of Object.entries(dgArtists)) if (P.has(+bid)) for (const [mid] of a.m || []) if (P.has(mid)) { keep.add(+bid); keep.add(mid); }
   for (const id of keep) { const p = P.get(id), a = dgArtists[id];
-    PEOPLE[id] = [p.n, [...p.r].map(([rid, roles]) => [rid, [...roles].join(', ')]), (a?.g || []).map(([g]) => g).filter(g => keep.has(g)), (a?.m || [])]; }
+    PEOPLE[id] = [p.n, [...p.r].map(([rid, roles]) => { const songs = {}; for (const [role, set] of roles) if (!set.has('*')) songs[role] = [...set].join(' ');
+      return Object.keys(songs).length ? [rid, [...roles.keys()].join(', '), songs] : [rid, [...roles.keys()].join(', ')]; }), (a?.g || []).map(([g]) => g).filter(g => keep.has(g)), (a?.m || [])]; }
   for (const [id, a] of Object.entries(dgArtists)) for (const [mid] of a.m || []) if (PEOPLE[mid] && keep.has(+id) && !PEOPLE[mid][2].includes(+id)) PEOPLE[mid][2].push(+id);
 }
 const data = 'var BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nvar RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nvar PLACES=' + JSON.stringify(PLACES) + ';\nvar STUDIOS=' + JSON.stringify(STUDIOS) + ';\nvar REC=' + JSON.stringify(REC) + ';\nvar PEOPLE=' + JSON.stringify(PEOPLE) + ';\n';

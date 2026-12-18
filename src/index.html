@@ -540,6 +540,9 @@ header h1{cursor:pointer}
 .pfan{display:flex;margin-bottom:8px;height:46px}.pfan img,.pfan .ph{width:46px;height:46px;border-radius:4px;object-fit:cover;box-shadow:0 3px 8px rgba(0,0,0,.25);flex:none;font-size:8px;overflow:hidden;background:var(--panel2)}.pfan>*+*{margin-left:-18px}
 .pmeta{margin:16px 0 6px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .pcovs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.pcovs button{border:0;padding:0;background:none;cursor:pointer}.pcovs img,.pcovs .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;display:block;background:var(--panel2);font-size:8px;overflow:hidden}
+.pcovs button.sel img,.pcovs button.sel .ph{outline:2px solid var(--ink);outline-offset:2px}
+.psong{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:var(--panel);animation:spIn .25s ease}.psong b{display:block;font-size:15px}.psong>span{font-size:12px;color:var(--mute)}
+.psong ul{list-style:none;margin:8px 0 6px;padding:0}.psong li{display:flex;gap:10px;font-size:14px;padding:3px 0}.psong li em{font-style:normal;color:var(--mute);min-width:26px}.psong p{margin:6px 0;font-size:14px;color:var(--mute)}
 .chip.ghost{opacity:.55;display:inline-flex;align-items:center;cursor:default}
 .pn{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
 .conn{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;overscroll-behavior-x:contain}.conn::-webkit-scrollbar{display:none}
@@ -1383,8 +1386,18 @@ function openPerson(pid){const p=PEOPLE[pid];if(!p)return;const ps=$('#ps'),by={
   ps.innerHTML=`<div class="edbar"><button class="ib" data-psx aria-label="Close">✕</button><div><b>${esc(p[0])}</b><span>${p[1].length} record${p[1].length>1?'s':''} in your crate</span></div></div><div class="edbody">
    ${p[2].length?`<p class="pmeta">Member of</p><div class="vrow">${p[2].map(g=>chip(g)).join('')}</div>`:''}
    ${p[3].length?`<p class="pmeta">Members</p><div class="vrow">${p[3].map(([m,n])=>chip(m,n)).join('')}</div>`:''}
-   ${order.map(role=>`<p class="pmeta">${role==='Artist'?'Their records':esc(role)}</p><div class="pcovs">${[...new Set(by[role])].map(rid=>{const r=byId.get(rid);return r?`<button data-open="${rid}" title="${esc(r.title)}">${tcov(r)}</button>`:''}).join('')}</div>`).join('')}</div>`;
-  ps.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('psx' in b.dataset)return ps.close();if(b.dataset.open){ps.close();openRec(+b.dataset.open)}};
+   ${order.map(role=>`<p class="pmeta">${role==='Artist'?'Their records':esc(role)}</p><div class="pcovs" data-role="${esc(role)}">${[...new Set(by[role])].map(rid=>{const r=byId.get(rid);return r?`<button data-open="${rid}" title="${esc(r.title)}">${tcov(r)}</button>`:''}).join('')}</div>`).join('')}</div>`;
+  // First tap on a cover shows the songs they worked on; a second tap opens the record.
+  ps.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if('psx' in b.dataset)return ps.close();
+    if(!b.dataset.open)return;const rid=+b.dataset.open;
+    if(b.classList.contains('sel')){ps.close();return openRec(rid)}
+    ps.querySelectorAll('.pcovs .sel').forEach(x=>x.classList.remove('sel'));ps.querySelectorAll('.psong').forEach(x=>x.remove());b.classList.add('sel');
+    const grid=b.closest('.pcovs'),role=grid.dataset.role,ent=p[1].find(x=>x[0]===rid),r=byId.get(rid);
+    try{DET??=await fetch(DPATH).then(x=>x.json())}catch(x){DET={}}
+    const tl=DET?.[rid]?.t||[],pos=role==='Artist'?null:ent?.[2]?.[role]?.split(' ');
+    const songs=pos?pos.map(q=>{const t=tl.find(x=>x[0]===q);return`<li><em>${esc(q)}</em>${esc(t?t[1]:'')}</li>`}).join(''):'';
+    grid.insertAdjacentHTML('afterend',`<div class="psong"><b>${esc(r.title)}</b><span>${esc(r.artist)} · ${r.year}</span>${songs?`<ul>${songs}</ul>`:`<p>${role==='Artist'?'Their own record':'The whole album'}</p>`}<button class="edlink" data-open="${rid}" data-go>Open the record ›</button></div>`)};
+  ps.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopImmediatePropagation();ps.close();openRec(+g.dataset.open)}},true);
   if(!ps.open)ps.showModal();ps.scrollTop=0}
 // "Connected in your crate": other records sharing people with this one (not just the same artist).
 function connected(r){const mine=PBY.get(r.id)||[];if(!mine.length)return'';const score=new Map();
