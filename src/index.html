@@ -106,11 +106,11 @@ body:not(.v-shelf) .filters{display:none}
     <button class="sbtn" id="sOpen" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     <button class="scancel" id="sClose">Cancel</button>
     </div>
+    <div class="brbar"><div class="seg mseg" id="brMode" role="group" aria-label="Browse"><span class="puck"></span><button data-bm="records" aria-pressed="true">Records</button><button data-bm="people" aria-pressed="false">People</button></div><span class="sortw"><label class="sortlbl" for="groupBy">Sort by</label><select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Country</option><option value="city">City</option><option value="label">Label</option><option value="colour">Colour</option></select></span></div>
     <div class="filters">
       <select id="genres" aria-label="Genre"></select>
       <select id="decade" aria-label="Decade"></select>
       <select id="country" aria-label="Artist's home country"></select>
-      <select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Country</option><option value="city">City</option><option value="label">Label</option><option value="colour">Colour</option><option value="people">People</option></select>
     </div>
     <div class="tlbar"><div class="seg mseg" id="tlMode" role="group" aria-label="Timeline layout"><span class="puck"></span><button data-tm="line" aria-pressed="true">Line</button><button data-tm="list" aria-pressed="false">List</button><button data-tm="chart" aria-pressed="false">Chart</button></div></div>
   </div>
@@ -499,9 +499,12 @@ body:has(#dock[hidden]){padding-bottom:40px}
 .tabrow.searching .scancel{display:block;flex:none;border:0;background:none;color:var(--ink);font-size:15px;cursor:pointer;padding:0 2px}
 .tabrow.has .sbtn{background:var(--acc);color:#16100e}
 /* Filters: three dropdowns on one row */
-.filters{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.sortlbl{font-size:12px;color:var(--mute);white-space:nowrap;padding-left:4px}
+.brbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0 10px}.sortw{display:flex;align-items:center;gap:6px}.sortw #groupBy{background:none!important;border:0;color:var(--acc);font-weight:600;font-size:14px;padding:0 2px}body:not(.v-shelf) .brbar{display:none}
+body.ppl .sortw{visibility:hidden}
 body:not(.v-shelf) .filters{display:none!important}
-.filters #groupBy{background:none!important;color:var(--acc);font-weight:600;text-align:right;text-align-last:right}
+
 .tlbar{display:flex;justify-content:center;padding:10px 0 12px}body:not(.v-timeline) .tlbar{display:none}
 #v-timeline .hist{height:220px;margin-top:6px}.chy{margin-top:22px}.chy h3{margin:0 0 12px;font-size:22px;font-weight:800}.chy h3 small{font-size:13px;color:var(--mute);font-weight:500;margin-left:8px}.hist button.sel{opacity:1;background:var(--ink)}
 .filters select{width:100%;min-width:0;height:34px;font-size:13px;padding:0 4px;border:0;background:rgba(255,255,255,.1);text-overflow:ellipsis}
@@ -811,7 +814,7 @@ $('#cfr').oninput=e=>{go(+e.target.value);hint()};
 function placePuck(){const b=$('#seg [aria-pressed=true]'),p=$('#seg .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
 $('#seg').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b||b.dataset.sort===SORT)return;SORT=b.dataset.sort;store.set('sort',SORT);
   document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));placePuck();const keep=FL[fi];buildFlow();go(0);hint(true)};
-addEventListener('resize',()=>{placePuck();npPuck();mmPuck();tlPuck()});
+addEventListener('resize',()=>{placePuck();npPuck();mmPuck();tlPuck();brPuck()});
 // While scrubbing, flash where you are: the letter, year, genre or country.
 const hintKey=r=>SORT==='artist'?(r.sortName[0]||'').toUpperCase().replace(/[^A-Z]/,'#'):SORT==='year'?String(r.year):SORT==='genre'?GEN[r.g][0]:SORT==='place'?(r.country||'Various'):'';
 let hintT;function hint(force){const r=FL[fi];if(!r)return;const k=hintKey(r);if(!k)return;let h=$('#cfHint');if(!h){h=document.createElement('div');h.id='cfHint';h.className='cf-hint';cf.appendChild(h)}
@@ -835,7 +838,7 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if
 const groupers={decade:r=>Math.floor(r.year/10)*10+'s',year:r=>r.year,genre:r=>GEN[r.g][0],country:r=>r.country||'Various artists',city:r=>r.city?(r.city+', '+r.country):'Various artists',label:r=>r.label||'Unknown label'};
 function buildShelf(){
   if($('#groupBy').value==='colour'){buildColours();return}
-  if($('#groupBy').value==='people'){buildPeople();return}
+  if(BM==='people'){buildPeople();return}
   const k=$('#groupBy').value,list=filtered(),g={};list.forEach(r=>(g[groupers[k](r)]??=[]).push(r));
   let keys=Object.keys(g);keys.sort(k==='decade'||k==='year'?(a,b)=>parseInt(a)-parseInt(b):(a,b)=>g[b].length-g[a].length||a.localeCompare(b));
   $('#shelf').innerHTML=keys.length?keys.map(x=>`<div class="grp"><h3>${esc(x)} <small>${g[x].length} record${g[x].length>1?'s':''}</small></h3><div class="grid">${g[x].sort((a,b)=>a.year-b.year).map(card).join('')}</div></div>`).join(''):'<p class="empty">No records match these filters.</p>';
@@ -1030,7 +1033,7 @@ function buildColours(){
 
 /* ---------- views ---------- */
 let view='flow';const builders={flow:buildFlow,shelf:buildShelf,map:buildMap,timeline:buildTimeline,colours:buildColours};
-function show(v){if(v==='colours'){$('#groupBy').value='colour';v='shelf'}if(!builders[v])v='flow';view=v;document.body.className='v-'+v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(v==='flow')requestAnimationFrame(placePuck);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+function show(v){if(v==='colours'){$('#groupBy').value='colour';v='shelf'}if(!builders[v])v='flow';view=v;document.body.className='v-'+v+(BM==='people'?' ppl':'');requestAnimationFrame(brPuck);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));builders[v]();if(v==='flow')requestAnimationFrame(placePuck);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 function render(){builders[view]()}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -1367,7 +1370,12 @@ initSDK();
 const PBY=new Map();Object.entries(typeof PEOPLE!=='undefined'?PEOPLE:{}).forEach(([pid,p])=>p[1].forEach(([rid,roles])=>{if(!PBY.has(rid))PBY.set(rid,[]);PBY.get(rid).push([+pid,roles])}));
 const PCAT=[['all','All',()=>true],['prod','Producers',r=>/produc/i.test(r)],['play','Players',r=>/guitar|bass|drum|keyboard|piano|synth|percussion|horn|sax|trumpet|trombone|string|violin|viola|cello|organ|flute|clarinet|harp|programm|turntable|scratch/i.test(r)],
   ['eng','Engineers',r=>/master|engineer|mix|lacquer|cut by|recorded by|remaster/i.test(r)],['voc','Vocals',r=>/vocal|featuring|rap/i.test(r)],['writ','Writers',r=>/written|lyric|compos|songwriter|arrang/i.test(r)],['band','Bands',null]];
-let PFIL='all';
+let PFIL='all',BM=store.get('bm')==='people'?'people':'records';
+// Browse switch: Records or People.
+function brPuck(){const b=$('#brMode [aria-pressed=true]'),p=$('#brMode .puck');if(b&&b.offsetWidth){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
+function setBM(m){BM=m;store.set('bm',m);document.body.classList.toggle('ppl',m==='people');$('#brMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bm===m));brPuck();render()}
+$('#brMode').onclick=e=>{const b=e.target.closest('[data-bm]');if(b&&b.dataset.bm!==BM)setBM(b.dataset.bm)};
+document.body.classList.toggle('ppl',BM==='people');$('#brMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bm===BM));
 const pRoles=p=>[...new Set(p[1].flatMap(([,r])=>r.split(', ')))];
 const roleTop=p=>{const c={};p[1].forEach(([,r])=>r.split(', ').forEach(x=>{if(x!=='Artist')c[x]=(c[x]||0)+1}));const t=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,2);return t.length?t.join(', '):'Artist'};
 function buildPeople(){const ids=new Set(filtered().map(r=>r.id)),cat=PCAT.find(c=>c[0]===PFIL);
