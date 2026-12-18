@@ -228,7 +228,8 @@ write('cache/studios.json', studios);
 
 /* ---------- 4. sharper covers from Apple ---------- */
 const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
-const latin = a => { const m = a.match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; };
+// Freshly fetched Discogs data has artist objects where the saved copy has names; accept either.
+const latin = a => { if (typeof a !== 'string') a = cleanName(a?.anv || a?.name || ''); const m = a.match(/\(([^)]+)\)$/); return m && /[^\x00-\x7f]/.test(a) ? m[1] : a; };
 const qTitle = (t, artist) => t.replace(/\s*\((10 Year|10th|Collector|Red|Soundtrack|Version|Kish).*?\)\s*/gi, ' ').replace(/\s+–\s+.*$/, '').replace(/^LateNightTales:.*/, 'LateNightTales ' + artist).trim();
 // Versions that aren't the album itself, unless the record's own title says so.
 const VARIANT = /instrumental|remix|remixed|live\b|karaoke|a cappella|acapella|acoustic|demo|reprise|8-bit|lullaby|tribute|made famous|piano version|orchestral|chopped|slowed|sped up|re-?recorded|commentary/i;
