@@ -110,7 +110,7 @@ body:not(.v-shelf) .filters{display:none}
       <select id="genres" aria-label="Genre"></select>
       <select id="decade" aria-label="Decade"></select>
       <select id="country" aria-label="Artist's home country"></select>
-      <select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Country</option><option value="city">City</option><option value="label">Label</option><option value="colour">Colour</option></select>
+      <select id="groupBy" aria-label="Group records by"><option value="decade">Decade</option><option value="year">Year</option><option value="genre">Genre</option><option value="country">Country</option><option value="city">City</option><option value="label">Label</option><option value="colour">Colour</option><option value="people">People</option></select>
     </div>
     <div class="tlbar"><div class="seg mseg" id="tlMode" role="group" aria-label="Timeline layout"><span class="puck"></span><button data-tm="line" aria-pressed="true">Line</button><button data-tm="list" aria-pressed="false">List</button><button data-tm="chart" aria-pressed="false">Chart</button></div></div>
   </div>
@@ -531,6 +531,20 @@ header h1{cursor:pointer}
 .umenu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font-size:15px;padding:10px;border-radius:10px;cursor:pointer}.umenu button:hover{background:var(--panel)}
 .building{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px auto 0;max-width:520px;font-size:13px;color:var(--mute);text-align:center}.building b{color:var(--ink)}
 .mem{list-style:none;margin:8px 0;padding:0}.mem li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.mem li div{flex:1;min-width:0}.mem li span{display:block;font-size:12px;color:var(--mute)}
+
+/* People */
+.pfil{display:flex;align-items:center;gap:12px;margin:2px 0 14px;font-size:13px;color:var(--mute)}.pfil select{height:32px;border:0;border-radius:10px;background:var(--panel);color:var(--ink);font-size:13px;padding:0 8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;border-radius:14px;background:var(--panel);color:var(--ink);padding:12px;cursor:pointer;min-width:0}
+.pcard b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pcard span:last-child{font-size:12px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfan{display:flex;margin-bottom:8px;height:46px}.pfan img,.pfan .ph{width:46px;height:46px;border-radius:4px;object-fit:cover;box-shadow:0 3px 8px rgba(0,0,0,.25);flex:none;font-size:8px;overflow:hidden;background:var(--panel2)}.pfan>*+*{margin-left:-18px}
+.pmeta{margin:16px 0 6px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.pcovs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.pcovs button{border:0;padding:0;background:none;cursor:pointer}.pcovs img,.pcovs .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;display:block;background:var(--panel2);font-size:8px;overflow:hidden}
+.chip.ghost{opacity:.55;display:inline-flex;align-items:center;cursor:default}
+.pn{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+.conn{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;overscroll-behavior-x:contain}.conn::-webkit-scrollbar{display:none}
+.cn{flex:0 0 92px;border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer;min-width:0}.cn img,.cn .ph{width:92px;height:92px;object-fit:cover;border-radius:6px;display:block;background:var(--panel2);font-size:9px;overflow:hidden}
+.cn b{display:block;font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn span{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -548,6 +562,7 @@ header h1{cursor:pointer}
 </div>
 
 <dialog class="ed" id="ed" aria-label="Edit this record"></dialog>
+<dialog class="ed ps" id="ps" aria-label="Person"></dialog>
 <dialog class="lr" id="lr" aria-label="Lyrics"><div class="lrbar"><button class="ib" id="lrX" aria-label="Close lyrics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button><div class="lrrec"><b id="lrAlb"></b><span id="lrArt"></span></div></div>
   <div class="lrnav"><button class="ib" id="lrPrev" aria-label="Previous song"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg></button><label class="lrpick"><span id="lrSong"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg><select id="lrSel" aria-label="Choose a song"></select></label><button class="ib" id="lrNext" aria-label="Next song"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="lyr lrbody" id="lrBody"></div></dialog>
@@ -817,6 +832,7 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if
 const groupers={decade:r=>Math.floor(r.year/10)*10+'s',year:r=>r.year,genre:r=>GEN[r.g][0],country:r=>r.country||'Various artists',city:r=>r.city?(r.city+', '+r.country):'Various artists',label:r=>r.label||'Unknown label'};
 function buildShelf(){
   if($('#groupBy').value==='colour'){buildColours();return}
+  if($('#groupBy').value==='people'){buildPeople();return}
   const k=$('#groupBy').value,list=filtered(),g={};list.forEach(r=>(g[groupers[k](r)]??=[]).push(r));
   let keys=Object.keys(g);keys.sort(k==='decade'||k==='year'?(a,b)=>parseInt(a)-parseInt(b):(a,b)=>g[b].length-g[a].length||a.localeCompare(b));
   $('#shelf').innerHTML=keys.length?keys.map(x=>`<div class="grp"><h3>${esc(x)} <small>${g[x].length} record${g[x].length>1?'s':''}</small></h3><div class="grid">${g[x].sort((a,b)=>a.year-b.year).map(card).join('')}</div></div>`).join(''):'<p class="empty">No records match these filters.</p>';
@@ -1060,7 +1076,8 @@ async function loadDetails(r){
   try{DET??=await fetch(DPATH).then(x=>x.json())}catch(e){DET={}}
   const d=DET[r.id];if(!$('#trk')||cur!==r||!d)return;
   const tracks=d.t?`<ol class="tl">${trackRows(r,d.t)}</ol>`:'';
-  const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(esc).join(', ')}</dd>`).join('')}</dl>`:'';
+  const pn=n=>{const base=n.replace(/\s*\([^)]*\)$/,''),pid=d.p?.[base];return pid?`<button class="pn" data-pid="${pid}">${esc(base)}</button>${esc(n.slice(base.length))}`:esc(n)};
+  const credits=d.c?`<h3>Credits</h3><dl class="cr">${d.c.map(([role,names])=>`<dt>${esc(role)}</dt><dd>${names.map(pn).join(', ')}</dd>`).join('')}</dl>${connected(r)}`:connected(r);
   $('#trk').innerHTML=tracks;$('#crd').innerHTML=credits;markTrack();
   const w=d.w,ab=$('#pgAbout');
   const rel=w?.f?.find(f=>f[0]==='Released');if(rel&&$('#relDd'))$('#relDd').textContent=rel[1];
@@ -1342,6 +1359,40 @@ $('#npPlay').innerHTML=$('#dockPlay').innerHTML=PLAY_I;
 handleRedirect().then(p=>{if(!p)return;initSDK();if(p.err){openNP();msg('Spotify sign-in didn\'t finish: '+p.err);return}if(p.id&&byId.get(p.id))play(byId.get(p.id),p.track)});
 initSDK();
 
+/* ---------- people: who connects your records (Discogs credits, by Discogs id) ---------- */
+// PEOPLE[id] = [name, [[record id, "roles"]...], [band ids], [[member id, name]...]]
+const PBY=new Map();Object.entries(typeof PEOPLE!=='undefined'?PEOPLE:{}).forEach(([pid,p])=>p[1].forEach(([rid,roles])=>{if(!PBY.has(rid))PBY.set(rid,[]);PBY.get(rid).push([+pid,roles])}));
+const PCAT=[['all','All',()=>true],['prod','Producers',r=>/produc/i.test(r)],['play','Players',r=>/guitar|bass|drum|keyboard|piano|synth|percussion|horn|sax|trumpet|trombone|string|violin|viola|cello|organ|flute|clarinet|harp|programm|turntable|scratch/i.test(r)],
+  ['eng','Engineers',r=>/master|engineer|mix|lacquer|cut by|recorded by|remaster/i.test(r)],['voc','Vocals',r=>/vocal|featuring|rap/i.test(r)],['writ','Writers',r=>/written|lyric|compos|songwriter|arrang/i.test(r)],['band','Bands',null]];
+let PFIL='all';
+const pRoles=p=>[...new Set(p[1].flatMap(([,r])=>r.split(', ')))];
+const roleTop=p=>{const c={};p[1].forEach(([,r])=>r.split(', ').forEach(x=>{if(x!=='Artist')c[x]=(c[x]||0)+1}));const t=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,2);return t.length?t.join(', '):'Artist'};
+function buildPeople(){const ids=new Set(filtered().map(r=>r.id)),cat=PCAT.find(c=>c[0]===PFIL);
+  const list=Object.entries(PEOPLE).map(([id,p])=>[id,p,p[1].filter(([rid])=>ids.has(rid))]).filter(([,p,rs])=>rs.length&&(PFIL==='band'?p[3].length:cat[2]?pRoles(p).some(cat[2]):true)&&(rs.length>=2||p[2].length||p[3].length))
+    .sort((a,b)=>b[2].length-a[2].length||a[1][0].localeCompare(b[1][0]));
+  $('#shelf').innerHTML=`<div class="pfil"><select id="pfSel" aria-label="Show">${PCAT.map(([k,l])=>`<option value="${k}"${k===PFIL?' selected':''}>${k==='all'?'Everyone':l}</option>`).join('')}</select><span>${list.length} ${list.length===1?'person':'people'}</span></div>
+   <div class="pgrid">${list.slice(0,300).map(([id,p,rs])=>`<button class="pcard" data-pid="${id}"><span class="pfan">${rs.slice(0,3).map(([rid])=>{const r=byId.get(rid);return r?tcov(r):''}).join('')}</span><b>${esc(p[0])}</b><span>${rs.length} · ${esc(roleTop(p))}</span></button>`).join('')||'<p class="empty">No one matches.</p>'}</div>`}
+$('#shelf').addEventListener('change',e=>{if(e.target.id==='pfSel'){PFIL=e.target.value;buildPeople()}});
+$('#shelf').addEventListener('click',e=>{const c=e.target.closest('.pcard');if(c)openPerson(+c.dataset.pid)});
+document.addEventListener('click',e=>{const b=e.target.closest('.pn,[data-goperson]');if(b){e.stopPropagation();openPerson(+(b.dataset.pid||b.dataset.goperson))}},true);
+// Person sheet: bands they're in (or members), then their records grouped by what they did.
+function openPerson(pid){const p=PEOPLE[pid];if(!p)return;const ps=$('#ps'),by={};
+  p[1].forEach(([rid,roles])=>roles.split(', ').forEach(x=>(by[x]??=[]).push(rid)));
+  const order=Object.keys(by).sort((a,b)=>(a==='Artist')-(b==='Artist')||by[b].length-by[a].length);
+  const chip=(id,n)=>PEOPLE[id]?`<button class="chip" data-goperson="${id}">${esc(n||PEOPLE[id][0])}</button>`:`<span class="chip ghost">${esc(n)}</span>`;
+  ps.innerHTML=`<div class="edbar"><button class="ib" data-psx aria-label="Close">✕</button><div><b>${esc(p[0])}</b><span>${p[1].length} record${p[1].length>1?'s':''} in your crate</span></div></div><div class="edbody">
+   ${p[2].length?`<p class="pmeta">Member of</p><div class="vrow">${p[2].map(g=>chip(g)).join('')}</div>`:''}
+   ${p[3].length?`<p class="pmeta">Members</p><div class="vrow">${p[3].map(([m,n])=>chip(m,n)).join('')}</div>`:''}
+   ${order.map(role=>`<p class="pmeta">${role==='Artist'?'Their records':esc(role)}</p><div class="pcovs">${[...new Set(by[role])].map(rid=>{const r=byId.get(rid);return r?`<button data-open="${rid}" title="${esc(r.title)}">${tcov(r)}</button>`:''}).join('')}</div>`).join('')}</div>`;
+  ps.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('psx' in b.dataset)return ps.close();if(b.dataset.open){ps.close();openRec(+b.dataset.open)}};
+  if(!ps.open)ps.showModal();ps.scrollTop=0}
+// "Connected in your crate": other records sharing people with this one (not just the same artist).
+function connected(r){const mine=PBY.get(r.id)||[];if(!mine.length)return'';const score=new Map();
+  for(const [pid,roles] of mine){for(const [rid,roles2] of PEOPLE[pid][1]){if(rid===r.id||!byId.get(rid))continue;if(roles==='Artist'&&roles2==='Artist')continue;
+    const s=score.get(rid)||{n:0,via:null};s.n++;s.via??=PEOPLE[pid][0];score.set(rid,s)}}
+  const top=[...score].sort((a,b)=>b[1].n-a[1].n).slice(0,12);if(!top.length)return'';
+  return`<h3>Connected in your crate</h3><div class="conn">${top.map(([rid,s])=>{const x=byId.get(rid);return`<button data-open="${rid}" class="cn">${tcov(x)}<b>${esc(x.title)}</b><span>via ${esc(s.via)}${s.n>1?` +${s.n-1}`:''}</span></button>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.conn [data-open]');if(b){e.stopPropagation();openRec(+b.dataset.open)}},true);
 /* Account menu (tap the title): who's signed in, sign out; the owner also gets the members list. */
 const um=$('#umenu');
 document.querySelector('header h1').onclick=e=>{e.stopPropagation();if(!um.hidden){um.hidden=true;return}

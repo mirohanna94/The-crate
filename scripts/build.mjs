@@ -74,7 +74,28 @@ const PLACES = { ...Object.fromEntries(Object.entries(ov.releases || {}).filter(
 const studios = { ...read('cache/studios.json', {}), ...ov.studios };
 const REC = {}, STUDIOS = {}, HAVE = new Set(collection.map(r => String(r.id)));
 for (const [id, b] of Object.entries(discogs)) { const ss = (b?.studios || []).filter(n => studios[n]); if (ss.length && HAVE.has(id)) { REC[id] = ss; ss.forEach(n => STUDIOS[n] = studios[n]); } }
-const data = 'var BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nvar RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nvar PLACES=' + JSON.stringify(PLACES) + ';\nvar STUDIOS=' + JSON.stringify(STUDIOS) + ';\nvar REC=' + JSON.stringify(REC) + ';\n';
+// People: everyone credited on 2+ records in this crate (by Discogs id), plus bands and members who link up.
+// PEOPLE = { id: [name, [[record id, "Role, Role"], ...], [band ids they're in], [[member id, name], ...]] }
+const dgArtists = read('cache/dg-artists.json', {});
+const PEOPLE = {};
+{
+  const rc = r => String(r).replace(/\s*\[[^\]]*\]/g, '').trim();
+  const P = new Map(), put = (pid, name, rid, role) => { if (!pid || pid === 194) return; if (!P.has(pid)) P.set(pid, { n: name, r: new Map() }); const p = P.get(pid);
+    if (!p.r.has(rid)) p.r.set(rid, new Set()); String(role).split(',').map(rc).filter(Boolean).forEach(x => p.r.get(rid).add(x)); };
+  for (const r of collection) {
+    const b = discogs[r.id]; if (!b) continue;
+    (b.artistIds || []).forEach((aid, i) => put(aid, dgArtists[aid]?.n || b.artists?.[i]?.name || '', r.id, 'Artist'));
+    (b.extraartists || []).forEach(a => a.id && put(a.id, a.pn || a.name, r.id, a.role));
+    (b.tracklist || []).forEach(t => (t.extraartists || []).forEach(a => a.id && put(a.id, a.pn || a.name, r.id, a.role)));
+  }
+  const keep = new Set([...P].filter(([, p]) => p.r.size >= 2).map(([id]) => id));
+  // A band and a member both in the crate link each other, even if each is on only one record.
+  for (const [bid, a] of Object.entries(dgArtists)) if (P.has(+bid)) for (const [mid] of a.m || []) if (P.has(mid)) { keep.add(+bid); keep.add(mid); }
+  for (const id of keep) { const p = P.get(id), a = dgArtists[id];
+    PEOPLE[id] = [p.n, [...p.r].map(([rid, roles]) => [rid, [...roles].join(', ')]), (a?.g || []).map(([g]) => g).filter(g => keep.has(g)), (a?.m || [])]; }
+  for (const [id, a] of Object.entries(dgArtists)) for (const [mid] of a.m || []) if (PEOPLE[mid] && keep.has(+id) && !PEOPLE[mid][2].includes(+id)) PEOPLE[mid][2].push(+id);
+}
+const data = 'var BUILT=' + JSON.stringify(new Date().toISOString()) + ';\nvar RAW=' + JSON.stringify(rows).replace(/\],\[/g, '],\n[') + ';\nvar PLACES=' + JSON.stringify(PLACES) + ';\nvar STUDIOS=' + JSON.stringify(STUDIOS) + ';\nvar REC=' + JSON.stringify(REC) + ';\nvar PEOPLE=' + JSON.stringify(PEOPLE) + ';\n';
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(OUT + 'data.js', data);
 // The page itself is the same for everyone; it loads u/<name>/data.js for whoever is signed in.
@@ -132,6 +153,8 @@ for (const row of rows) {
   const add = (role, name, where) => { for (const r of String(role).split(',').map(roleClean).filter(Boolean)) { if (!roles.has(r)) roles.set(r, new Map()); const m = roles.get(r); m.set(name, [...new Set([...(m.get(name) || []), ...(where ? [where] : [])])]); } };
   (b?.extraartists || []).forEach(a => add(a.role, a.name, a.tracks || ''));
   (b?.tracklist || []).forEach(t => (t.extraartists || []).forEach(a => add(a.role, a.name, t.position)));
+  const pidOf = {}; [...(b?.extraartists || []), ...(b?.tracklist || []).flatMap(t => t.extraartists || [])].forEach(a => { if (a.id && PEOPLE[a.id]) pidOf[a.name] = a.id; });
+  if (Object.keys(pidOf).length) d.p = pidOf;
   if (roles.size) d.c = [...roles].map(([role, m]) => [role, [...m].map(([n, w]) => w.filter(Boolean).length ? `${n} (${w.filter(Boolean).join(', ')})` : n)]);
   if (b?.released) d.r = b.released;
   // Cover options for the picker, and whether the chosen one is a sure match.

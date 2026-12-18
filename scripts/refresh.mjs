@@ -146,12 +146,32 @@ for (const item of list) {
 }
 // Full release details (genres, styles, tracklist, credits) for every record, and the original year.
 for (const r of list) {
-  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3) || (STUDIO_ON && !discogs[r.id].v4)) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1 }; fresh++; await sleep(DISCOGS_GAP); }
+  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3) || (STUDIO_ON && !discogs[r.id].v4) || !discogs[r.id].v5) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1, v5: 1 }; fresh++; await sleep(DISCOGS_GAP); }
   if (overrides.releases?.[r.id]?.year) continue;
   const m = discogs[r.id]?.master_id;
   if (m && masters[m] === undefined) { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; await sleep(DISCOGS_GAP); }
 }
 log(`Discogs: ${fresh} new lookups`);
+
+
+/* ---------- 2b. band line-ups (Discogs artist pages), for linking bands and members on the People page ---------- */
+const dgArtists = read('cache/dg-artists.json', {}); // Discogs artist id -> { n: name, m: [[id, name]] members, g: [[id, name]] groups }
+{
+  const until = Date.now() + (+process.env.BAND_MINUTES || 8) * 60000;
+  const ids = [...new Set(list.flatMap(r => discogs[r.id]?.artistIds || (discogs[r.id]?.artists || []).map(a => a.id)).filter(Boolean))];
+  let got = 0;
+  for (const aid of ids) {
+    if (aid in dgArtists || aid === 194) continue; // 194 = "Various"
+    if (Date.now() > until) break;
+    const a = await dget('/artists/' + aid);
+    if (!a) continue;
+    await sleep(DISCOGS_GAP);
+    dgArtists[aid] = { n: cleanName(a.name), m: (a.members || []).map(x => [x.id, cleanName(x.name)]), g: (a.groups || []).map(x => [x.id, cleanName(x.name)]) };
+    got++;
+  }
+  if (got) log(`Bands and members: ${got} artists looked up`);
+  write('cache/dg-artists.json', dgArtists);
+}
 
 /* ---------- 3. artist home towns (MusicBrainz + OpenStreetMap) ---------- */
 const primary = r => (overrides.releases?.[r.id]?.artist || r.artist || '').split(' / ')[0];
@@ -527,8 +547,9 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
 /* ---------- save ---------- */
 fs.mkdirSync(D + COLL.replace(/[^/]+$/, ''), { recursive: true });
 write(COLL, list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
-const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}) }));
-write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, v3: b.v3, v4: b.v4, studios: recAt(b), title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
+// Credits keep Discogs' id for each person, so the People page can tell two "RJ"s apart and join one person's spellings.
+const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}), ...(a.id ? { id: a.id, pn: cleanName(a.name) } : {}) }));
+write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, v3: b.v3, v4: b.v4, v5: b.v5, artistIds: b.artistIds || (b.artists || []).map(a => a.id).filter(Boolean), studios: recAt(b), title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
   extraartists: crew(b.extraartists), tracklist: (b.tracklist || []).filter(t => t.type_ !== 'heading').map(t => ({ position: t.position, title: t.title, duration: t.duration, ...(t.artists?.length ? { artists: t.artists.map(a => typeof a === 'string' ? a : cleanName(a.anv || a.name)) } : {}), ...(t.extraartists?.length ? { extraartists: crew(t.extraartists) } : {}) })) }])));
 write('cache/spotify-albums.json', spAlbums);
 write('cache/masters.json', masters);
