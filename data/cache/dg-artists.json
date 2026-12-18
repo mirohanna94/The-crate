@@ -380,6 +380,11 @@
   ],
   "g": []
  },
+ "10584": {
+  "n": "Nina Simone",
+  "m": [],
+  "g": []
+ },
  "10995": {
   "n": "Erykah Badu",
   "m": [],
@@ -436,14 +441,107 @@
   "m": [],
   "g": []
  },
+ "12596": {
+  "n": "James Brown",
+  "m": [],
+  "g": [
+   [
+    30182,
+    "Fred Wesley & The JB's"
+   ],
+   [
+    61402,
+    "The J.B.'s"
+   ],
+   [
+    227924,
+    "The Last Word"
+   ],
+   [
+    227925,
+    "The First Family"
+   ],
+   [
+    227926,
+    "The James Brown Soul Train"
+   ],
+   [
+    258004,
+    "Nat Kendrick & The Swans"
+   ],
+   [
+    287209,
+    "Friends Of Earth"
+   ],
+   [
+    332598,
+    "The Famous Flames"
+   ],
+   [
+    332609,
+    "The James Brown Band"
+   ],
+   [
+    386724,
+    "James Brown & The Famous Flames"
+   ],
+   [
+    398279,
+    "The Poets"
+   ],
+   [
+    418195,
+    "J.B.'s Internationals"
+   ],
+   [
+    1484242,
+    "The James Brown Dancers"
+   ],
+   [
+    3426298,
+    "James Brown Productions"
+   ],
+   [
+    3960890,
+    "James Brown and His Orchestra"
+   ],
+   [
+    5459715,
+    "James Brown & The Soul Generals"
+   ],
+   [
+    6481253,
+    "Various Artists For Children's Promise"
+   ]
+  ]
+ },
  "13608": {
   "n": "Kylie Minogue",
+  "m": [],
+  "g": []
+ },
+ "13733": {
+  "n": "Aaliyah",
   "m": [],
   "g": []
  },
  "14743": {
   "n": "Redman",
   "m": [],
+  "g": []
+ },
+ "15449": {
+  "n": "Arab Strap",
+  "m": [
+   [
+    58275,
+    "Aidan Moffat"
+   ],
+   [
+    280016,
+    "Malcolm Middleton"
+   ]
+  ],
   "g": []
  },
  "15885": {
@@ -517,6 +615,124 @@
    [
     482893,
     "Sade Adu"
+   ]
+  ],
+  "g": []
+ },
+ "20700": {
+  "n": "Aswad",
+  "m": [
+   [
+    134022,
+    "George Oban"
+   ],
+   [
+    237616,
+    "Eddie \"Tan Tan\" Thornton"
+   ],
+   [
+    346303,
+    "Michael \"Bami\" Rose"
+   ],
+   [
+    348455,
+    "Clifton \"Bigga\" Morrison"
+   ],
+   [
+    356273,
+    "Brinsley Forde"
+   ],
+   [
+    390476,
+    "Donald Griffiths"
+   ],
+   [
+    390478,
+    "Angus Gaye"
+   ],
+   [
+    390479,
+    "Courtney Hemmings"
+   ],
+   [
+    442329,
+    "Michael \"Reuben\" Campbell"
+   ],
+   [
+    517222,
+    "Tony Robinson"
+   ],
+   [
+    983900,
+    "Biddy"
+   ],
+   [
+    1142174,
+    "Cecil Haynes"
+   ],
+   [
+    7190136,
+    "Sulaiman Gaye-Clarke"
+   ]
+  ],
+  "g": []
+ },
+ "20991": {
+  "n": "The Rolling Stones",
+  "m": [
+   [
+    90541,
+    "Mick Jagger"
+   ],
+   [
+    166570,
+    "Keith Richards"
+   ],
+   [
+    255182,
+    "Ian Stewart"
+   ],
+   [
+    271311,
+    "Ron Wood"
+   ],
+   [
+    272814,
+    "Bill Wyman"
+   ],
+   [
+    299325,
+    "Charlie Watts"
+   ],
+   [
+    300117,
+    "Mick Taylor"
+   ],
+   [
+    409290,
+    "Brian Jones"
+   ],
+   [
+    414255,
+    "Dick Taylor"
+   ],
+   [
+    677434,
+    "Tony Chapman"
+   ]
+  ],
+  "g": []
+ },
+ "21097": {
+  "n": "Tiny Panx Organization",
+  "m": [
+   [
+    10818,
+    "Hiroshi Fujiwara"
+   ],
+   [
+    22879,
+    "Takagi Kan"
    ]
   ],
   "g": []
@@ -596,6 +812,76 @@
   ],
   "g": []
  },
+ "21767": {
+  "n": "UB40",
+  "m": [
+   [
+    121759,
+    "Jim Brown"
+   ],
+   [
+    188261,
+    "Ali Campbell"
+   ],
+   [
+    331689,
+    "Brian Travers"
+   ],
+   [
+    380314,
+    "Michael Virtue"
+   ],
+   [
+    380316,
+    "Robin Campbell"
+   ],
+   [
+    380317,
+    "Earl Falconer"
+   ],
+   [
+    380318,
+    "Norman Hassan"
+   ],
+   [
+    435356,
+    "Graeme Hamilton"
+   ],
+   [
+    500324,
+    "Laurence Parry"
+   ],
+   [
+    500325,
+    "Martin Meredith"
+   ],
+   [
+    759703,
+    "Duncan Campbell"
+   ],
+   [
+    876188,
+    "Max Elliott"
+   ],
+   [
+    2133707,
+    "Terence Wilson"
+   ],
+   [
+    4497000,
+    "Tony Mullings"
+   ],
+   [
+    10116883,
+    "Gilbert Gordon"
+   ],
+   [
+    13817062,
+    "Matt Doyle"
+   ]
+  ],
+  "g": []
+ },
  "22020": {
   "n": "Maxwell",
   "m": [],
@@ -606,10 +892,1567 @@
   "m": [],
   "g": []
  },
+ "27518": {
+  "n": "Elvis Presley",
+  "m": [],
+  "g": [
+   [
+    1063060,
+    "The Million Dollar Quartet"
+   ],
+   [
+    5129637,
+    "The Blue Moon Boys"
+   ],
+   [
+    7930229,
+    "Elvis And Band"
+   ]
+  ]
+ },
+ "27519": {
+  "n": "The Philadelphia Orchestra",
+  "m": [
+   [
+    270028,
+    "Jan Savitt"
+   ],
+   [
+    270858,
+    "Paul Gershman"
+   ],
+   [
+    272745,
+    "Max Pollikoff"
+   ],
+   [
+    361091,
+    "Harry Zaratzian"
+   ],
+   [
+    366912,
+    "Marcella DeCray"
+   ],
+   [
+    368348,
+    "Tibor Zelig"
+   ],
+   [
+    395909,
+    "Samuel Mayes"
+   ],
+   [
+    395914,
+    "Joseph De Pasquale"
+   ],
+   [
+    396013,
+    "William Schoen"
+   ],
+   [
+    396255,
+    "Renard Edwards"
+   ],
+   [
+    396354,
+    "Virginia Halfmann"
+   ],
+   [
+    398634,
+    "Paul Shure"
+   ],
+   [
+    435321,
+    "Victor Bay"
+   ],
+   [
+    435334,
+    "Emmet Sargeant"
+   ],
+   [
+    491875,
+    "Judy Geist"
+   ],
+   [
+    543673,
+    "Bob de Pasquale"
+   ],
+   [
+    617133,
+    "Leopold Stokowski"
+   ],
+   [
+    732770,
+    "Clement Barone"
+   ],
+   [
+    745013,
+    "Juliette Kang"
+   ],
+   [
+    760946,
+    "Noah Geller"
+   ],
+   [
+    762680,
+    "Joseph Silverstein"
+   ],
+   [
+    833084,
+    "James Chambers"
+   ],
+   [
+    833159,
+    "Gilbert Johnson"
+   ],
+   [
+    839412,
+    "Christoph Eschenbach"
+   ],
+   [
+    839498,
+    "Bernard Garfield"
+   ],
+   [
+    839500,
+    "Carlton Cooley"
+   ],
+   [
+    839504,
+    "Anthony Gigliotti"
+   ],
+   [
+    839507,
+    "John De Lancie"
+   ],
+   [
+    839508,
+    "Murray Panitz"
+   ],
+   [
+    839510,
+    "Mason Jones"
+   ],
+   [
+    841585,
+    "Lucien Cailliet"
+   ],
+   [
+    852714,
+    "Rosario Bourdon"
+   ],
+   [
+    865617,
+    "Frank Kaderabek"
+   ],
+   [
+    874821,
+    "Winifred Mayes"
+   ],
+   [
+    890360,
+    "Barbara Haffner"
+   ],
+   [
+    916597,
+    "Christopher Rex"
+   ],
+   [
+    927501,
+    "Melvyn Broiles"
+   ],
+   [
+    942451,
+    "Charles Jaffe"
+   ],
+   [
+    982018,
+    "Jeffrey Khaner"
+   ],
+   [
+    1015647,
+    "Jeffery Kirschen"
+   ],
+   [
+    1025548,
+    "Frank Miller"
+   ],
+   [
+    1086439,
+    "Carrie Dennis"
+   ],
+   [
+    1086440,
+    "Efe Baltacigil"
+   ],
+   [
+    1111129,
+    "Max Goberman"
+   ],
+   [
+    1131071,
+    "Yuan Tung"
+   ],
+   [
+    1137908,
+    "Norman Carol"
+   ],
+   [
+    1173812,
+    "Jacob Krachmalnick"
+   ],
+   [
+    1174461,
+    "Robert Bloom"
+   ],
+   [
+    1208908,
+    "Elsa Hilger"
+   ],
+   [
+    1217191,
+    "Denise Tryon"
+   ],
+   [
+    1245065,
+    "John Minsker"
+   ],
+   [
+    1246963,
+    "Anshel Brusilow"
+   ],
+   [
+    1265211,
+    "Victor Gottlieb"
+   ],
+   [
+    1272579,
+    "Holly Blake"
+   ],
+   [
+    1272583,
+    "Jonathan Blumenfeld"
+   ],
+   [
+    1279345,
+    "Joseph Alessi"
+   ],
+   [
+    1327230,
+    "Lorne Munroe"
+   ],
+   [
+    1347015,
+    "Louis Rosenblatt"
+   ],
+   [
+    1395652,
+    "John Simonelli"
+   ],
+   [
+    1404063,
+    "Charles Vernon"
+   ],
+   [
+    1404167,
+    "Anthony Zungolo"
+   ],
+   [
+    1507176,
+    "Edmund Schuëcker"
+   ],
+   [
+    1541657,
+    "Arnold Grossi"
+   ],
+   [
+    1541662,
+    "Luis Biava"
+   ],
+   [
+    1541663,
+    "Louis Lanza"
+   ],
+   [
+    1548139,
+    "Arthur Berv"
+   ],
+   [
+    1548143,
+    "Harry Glantz"
+   ],
+   [
+    1550564,
+    "Deborah Reeder"
+   ],
+   [
+    1595864,
+    "William McGlaughlin"
+   ],
+   [
+    1620495,
+    "Jeffrey Curnow"
+   ],
+   [
+    1649528,
+    "Nancy Bean"
+   ],
+   [
+    1691173,
+    "Sheppard Lehnhoff"
+   ],
+   [
+    1735690,
+    "Wayne Rapier"
+   ],
+   [
+    1743263,
+    "Alexander Hilsberg"
+   ],
+   [
+    1766675,
+    "Howard Wall"
+   ],
+   [
+    1770904,
+    "William Kincaid"
+   ],
+   [
+    1778434,
+    "Anthony Orlando"
+   ],
+   [
+    1784779,
+    "Francis J. Lapitino"
+   ],
+   [
+    1787216,
+    "Yoko Takebe"
+   ],
+   [
+    1787218,
+    "Hai-Ye Ni"
+   ],
+   [
+    1787244,
+    "Charles Rex"
+   ],
+   [
+    1841568,
+    "Jean Rogister"
+   ],
+   [
+    1940047,
+    "Roger Scott"
+   ],
+   [
+    1957722,
+    "Frank Sinatra"
+   ],
+   [
+    1957724,
+    "Neil Courtney"
+   ],
+   [
+    1958976,
+    "Marcel Tabuteau"
+   ],
+   [
+    1960816,
+    "Gordon Pulis"
+   ],
+   [
+    1970423,
+    "Henry Charles Smith"
+   ],
+   [
+    1970424,
+    "M. Dee Stewart"
+   ],
+   [
+    1970425,
+    "Abe Torchinsky"
+   ],
+   [
+    1970426,
+    "Seymour Rosenfeld"
+   ],
+   [
+    1986634,
+    "Marilyn Costello"
+   ],
+   [
+    1994933,
+    "Charles Griffin"
+   ],
+   [
+    2034031,
+    "Hans Kindler"
+   ],
+   [
+    2057459,
+    "Gerald Carlyss"
+   ],
+   [
+    2092649,
+    "Glenn Dodson"
+   ],
+   [
+    2092652,
+    "Tyrone Breuninger"
+   ],
+   [
+    2166891,
+    "Meng Wang"
+   ],
+   [
+    2176135,
+    "Paul Arnold"
+   ],
+   [
+    2195829,
+    "Michael Ludwig"
+   ],
+   [
+    2261367,
+    "Clarence Karella"
+   ],
+   [
+    2266385,
+    "Mark Gigliotti"
+   ],
+   [
+    2307057,
+    "Benar Heifetz"
+   ],
+   [
+    2314245,
+    "Mischa Mischakoff"
+   ],
+   [
+    2316606,
+    "Edna Phillips"
+   ],
+   [
+    2324412,
+    "David Wetherill"
+   ],
+   [
+    2324413,
+    "Blair Bollinger"
+   ],
+   [
+    2324415,
+    "Roger Blackburn"
+   ],
+   [
+    2324419,
+    "Daniel Williams"
+   ],
+   [
+    2324420,
+    "Eric Carlson"
+   ],
+   [
+    2328554,
+    "Richard Ranti"
+   ],
+   [
+    2376623,
+    "Sol Schoenbach"
+   ],
+   [
+    2392551,
+    "Daniel Saidenberg"
+   ],
+   [
+    2566067,
+    "Michelle Djokic"
+   ],
+   [
+    2594979,
+    "Michel Penha"
+   ],
+   [
+    2604445,
+    "Joseph Pepper"
+   ],
+   [
+    2626721,
+    "David Madison"
+   ],
+   [
+    2634185,
+    "Loren N. Lind"
+   ],
+   [
+    2649972,
+    "William Torello"
+   ],
+   [
+    2696868,
+    "David Grupp"
+   ],
+   [
+    2705958,
+    "Richard Harlow"
+   ],
+   [
+    2730384,
+    "Nolan E. Miller"
+   ],
+   [
+    2773821,
+    "Adam Unsworth"
+   ],
+   [
+    2874250,
+    "Paul Olefsky"
+   ],
+   [
+    2895691,
+    "Max Aronoff"
+   ],
+   [
+    2923332,
+    "Hugo Kreisler"
+   ],
+   [
+    2962586,
+    "Samuel Krauss"
+   ],
+   [
+    3009666,
+    "Ling Tung"
+   ],
+   [
+    3009667,
+    "Sidney Curtiss"
+   ],
+   [
+    3043791,
+    "Arthur Bennett Lipkin"
+   ],
+   [
+    3053810,
+    "Leon Frengut"
+   ],
+   [
+    3058446,
+    "William Stokking"
+   ],
+   [
+    3103110,
+    "Erez Ofer"
+   ],
+   [
+    3108417,
+    "Kendall Betts"
+   ],
+   [
+    3150994,
+    "Jeffrey Lang"
+   ],
+   [
+    3156237,
+    "Howard Rattay"
+   ],
+   [
+    3162168,
+    "James Pellerite"
+   ],
+   [
+    3177106,
+    "Oscar Zimmerman"
+   ],
+   [
+    3209057,
+    "Frederick Vogelgesang"
+   ],
+   [
+    3209696,
+    "Che-Hung Chen"
+   ],
+   [
+    3298999,
+    "Derek Barnes"
+   ],
+   [
+    3303013,
+    "William Gruner"
+   ],
+   [
+    3306907,
+    "David Bilger"
+   ],
+   [
+    3321104,
+    "Donald Montanaro"
+   ],
+   [
+    3321105,
+    "Marcel Farago"
+   ],
+   [
+    3400183,
+    "John Witzmann"
+   ],
+   [
+    3400185,
+    "Fred Schrader"
+   ],
+   [
+    3508320,
+    "Donald E. McComas"
+   ],
+   [
+    3508321,
+    "Stevens Hewitt"
+   ],
+   [
+    3508322,
+    "Charles M. Morris"
+   ],
+   [
+    3508323,
+    "William De Pasquale"
+   ],
+   [
+    3530757,
+    "George Goslee"
+   ],
+   [
+    3648397,
+    "Patrick Williams"
+   ],
+   [
+    3689743,
+    "Albert Tipton"
+   ],
+   [
+    3772047,
+    "Daniel Bonade"
+   ],
+   [
+    3824287,
+    "Ricardo Morales"
+   ],
+   [
+    3843522,
+    "Milton Prinz"
+   ],
+   [
+    3863832,
+    "Herbert Baumel"
+   ],
+   [
+    3894101,
+    "Nitzan Haroz"
+   ],
+   [
+    3921395,
+    "Walter Oesterreicher"
+   ],
+   [
+    3942633,
+    "Saul Caston"
+   ],
+   [
+    4072171,
+    "Gardell Simons"
+   ],
+   [
+    4091358,
+    "Louis Gesensway"
+   ],
+   [
+    4220429,
+    "John Krell"
+   ],
+   [
+    4222627,
+    "Michael Stairs"
+   ],
+   [
+    4228405,
+    "Bert Phillips"
+   ],
+   [
+    4228407,
+    "Davyd Booth"
+   ],
+   [
+    4280667,
+    "Herman Weinberg"
+   ],
+   [
+    4329301,
+    "Alfred Lennartz"
+   ],
+   [
+    4419071,
+    "Margarita Csonka Montanaro"
+   ],
+   [
+    4426162,
+    "Julius Schulman"
+   ],
+   [
+    4439318,
+    "Richard Woodhams"
+   ],
+   [
+    4625546,
+    "Samuel Caviezel"
+   ],
+   [
+    4625547,
+    "Rachel Ku"
+   ],
+   [
+    4625549,
+    "Anna Marie Ahn Petersen"
+   ],
+   [
+    4625550,
+    "Carol Jantsch"
+   ],
+   [
+    4625551,
+    "Elina Kalendareva"
+   ],
+   [
+    4625552,
+    "Alex Veltman"
+   ],
+   [
+    4625554,
+    "Daniel Han"
+   ],
+   [
+    4625555,
+    "Daniel Matsukawa"
+   ],
+   [
+    4625556,
+    "Stephen Wyrczynski"
+   ],
+   [
+    4625557,
+    "Hirono Oka"
+   ],
+   [
+    4625558,
+    "Jerome Wigler"
+   ],
+   [
+    4625559,
+    "Kimberly Fisher"
+   ],
+   [
+    4625560,
+    "Matthew Vaughn"
+   ],
+   [
+    4625561,
+    "John Hood"
+   ],
+   [
+    4625562,
+    "Robert W. Earley"
+   ],
+   [
+    4625563,
+    "Zachary de Pue"
+   ],
+   [
+    4625564,
+    "Yumi Kendall"
+   ],
+   [
+    4625565,
+    "Kathryn Picht Read"
+   ],
+   [
+    4625566,
+    "Shelley Showers"
+   ],
+   [
+    4625567,
+    "Jonathan Beiler"
+   ],
+   [
+    4625568,
+    "Dmitri Levin"
+   ],
+   [
+    4625569,
+    "Herbert Light"
+   ],
+   [
+    4625570,
+    "Burchard Tang"
+   ],
+   [
+    4625571,
+    "Elizabeth Hainen"
+   ],
+   [
+    4625572,
+    "Choong-Jin Chang"
+   ],
+   [
+    4625573,
+    "Booker Rowe"
+   ],
+   [
+    4625574,
+    "Kiyoko Takeuti"
+   ],
+   [
+    4625575,
+    "Henry G. Scott"
+   ],
+   [
+    4625576,
+    "Duane Rosengard"
+   ],
+   [
+    4625577,
+    "Ohad Bar-David"
+   ],
+   [
+    4625578,
+    "Christopher Deviney"
+   ],
+   [
+    4625579,
+    "Richard Amoroso"
+   ],
+   [
+    4625580,
+    "Angela Zator Nelson"
+   ],
+   [
+    4625581,
+    "Albert Filosa"
+   ],
+   [
+    4625582,
+    "Harold Robinson"
+   ],
+   [
+    4625583,
+    "Don S. Liuzzi"
+   ],
+   [
+    4625584,
+    "Paul Roby"
+   ],
+   [
+    4625585,
+    "Michael Shahan"
+   ],
+   [
+    4625586,
+    "Angela Anderson"
+   ],
+   [
+    4625587,
+    "Jennifer Haas"
+   ],
+   [
+    4625588,
+    "Boris Balter"
+   ],
+   [
+    4625589,
+    "Emilio Gravagno"
+   ],
+   [
+    4625590,
+    "David Kim"
+   ],
+   [
+    4625591,
+    "Herold Klein"
+   ],
+   [
+    4625592,
+    "Barbara Govatos"
+   ],
+   [
+    4625593,
+    "David Nicastro"
+   ],
+   [
+    4625594,
+    "Jennifer Montone"
+   ],
+   [
+    4625595,
+    "Yumi Ninomiya Scott"
+   ],
+   [
+    4625596,
+    "Raoul Querze"
+   ],
+   [
+    4625597,
+    "David Cramer"
+   ],
+   [
+    4625598,
+    "Paul R. Demers"
+   ],
+   [
+    4625599,
+    "Lisa-Beth Lambert"
+   ],
+   [
+    4625601,
+    "Miyo Curnow"
+   ],
+   [
+    4625602,
+    "Robert Kesselman"
+   ],
+   [
+    4625603,
+    "Robert Cafaro"
+   ],
+   [
+    4625604,
+    "Gloria De Pasquale"
+   ],
+   [
+    4625605,
+    "Yayoi Numazawa"
+   ],
+   [
+    4625606,
+    "Kazuo Tokito"
+   ],
+   [
+    4625607,
+    "Philip Kates"
+   ],
+   [
+    4625608,
+    "Stephane Dalschaert"
+   ],
+   [
+    4625609,
+    "John Koen"
+   ],
+   [
+    4628687,
+    "Mark Peskanov"
+   ],
+   [
+    4681474,
+    "David Fay"
+   ],
+   [
+    4748714,
+    "Boris Koutzen"
+   ],
+   [
+    4807369,
+    "Kirsten Johnson"
+   ],
+   [
+    5076455,
+    "Sol Ruden"
+   ],
+   [
+    5076456,
+    "Anton Torello"
+   ],
+   [
+    5076457,
+    "Samuel Roens"
+   ],
+   [
+    5189001,
+    "Cynthia Koledo DeAlmeida"
+   ],
+   [
+    5294065,
+    "Christopher Dwyer"
+   ],
+   [
+    5980729,
+    "Ary van Leeuwen"
+   ],
+   [
+    6184048,
+    "Thaddeus Rich"
+   ],
+   [
+    6255485,
+    "Irvin Rosen"
+   ],
+   [
+    6793936,
+    "Eliot Heaton"
+   ],
+   [
+    6876217,
+    "P. Bianculli"
+   ],
+   [
+    6995371,
+    "Philippe Tondre"
+   ],
+   [
+    7184633,
+    "William Polk"
+   ],
+   [
+    7247919,
+    "Mei-Ching Huang"
+   ],
+   [
+    7288344,
+    "Priscilla Lee"
+   ],
+   [
+    7383072,
+    "Marc Rovetti"
+   ],
+   [
+    7633058,
+    "Dara Morales"
+   ],
+   [
+    7690245,
+    "Willa Finck"
+   ],
+   [
+    7763960,
+    "Jason Depue"
+   ],
+   [
+    8093383,
+    "Bibi Black"
+   ],
+   [
+    8113596,
+    "Joseph Conyers"
+   ],
+   [
+    8889805,
+    "Christian Gray"
+   ],
+   [
+    9356548,
+    "Anthony Prisk"
+   ],
+   [
+    9410128,
+    "Erica Peel"
+   ],
+   [
+    12330877,
+    "MuChen Hsieh"
+   ],
+   [
+    13869493,
+    "Jack Grimm"
+   ],
+   [
+    15806661,
+    "Elizabeth Starr Masoudnia"
+   ],
+   [
+    17173282,
+    "Alfred Doucet"
+   ]
+  ],
+  "g": []
+ },
+ "27803": {
+  "n": "Branford Marsalis",
+  "m": [],
+  "g": [
+   [
+    90680,
+    "Buckshot LeFonque"
+   ],
+   [
+    295958,
+    "Branford Marsalis Quartet"
+   ],
+   [
+    1736167,
+    "Uncle Remus"
+   ],
+   [
+    1869049,
+    "Branford Marsalis Trio"
+   ],
+   [
+    1890638,
+    "The Tonight Show Band"
+   ],
+   [
+    1963836,
+    "The Wynton Marsalis Quintet"
+   ],
+   [
+    1996912,
+    "Liberation Music Orchestra"
+   ],
+   [
+    3140076,
+    "The Marsalis Family"
+   ],
+   [
+    3499198,
+    "Artists & Friends For Hurricane Relief"
+   ],
+   [
+    3816988,
+    "Joanne Brackeen And Special Friends"
+   ],
+   [
+    10242853,
+    "The Andy Jaffe Sextet"
+   ],
+   [
+    10598911,
+    "V.S.O.P. II"
+   ],
+   [
+    11563514,
+    "Charlie Haden Quartet"
+   ],
+   [
+    12876470,
+    "Makoto Ozone Super Quartet"
+   ]
+  ]
+ },
+ "29815": {
+  "n": "Steve Miller Band",
+  "m": [
+   [
+    58862,
+    "Steve Miller"
+   ],
+   [
+    255399,
+    "Tim Davis"
+   ],
+   [
+    268583,
+    "Boz Scaggs"
+   ],
+   [
+    270888,
+    "Ben Sidran"
+   ],
+   [
+    271643,
+    "Norton Buffalo"
+   ],
+   [
+    304434,
+    "Kenny Lee Lewis"
+   ],
+   [
+    306264,
+    "Gary Mallaber"
+   ],
+   [
+    312628,
+    "Leo Sidran"
+   ],
+   [
+    325999,
+    "Billy Peterson"
+   ],
+   [
+    402537,
+    "Lonnie Turner"
+   ],
+   [
+    414824,
+    "Gerald Johnson"
+   ],
+   [
+    426558,
+    "Curley Cooke"
+   ],
+   [
+    442625,
+    "Byron Allred"
+   ],
+   [
+    475202,
+    "Dick Thompson"
+   ],
+   [
+    475203,
+    "John King"
+   ],
+   [
+    481378,
+    "Greg Douglass"
+   ],
+   [
+    511828,
+    "David Denny"
+   ],
+   [
+    546774,
+    "Jim Peterman"
+   ],
+   [
+    580999,
+    "John Massaro"
+   ],
+   [
+    941291,
+    "Bobby Winkelman"
+   ],
+   [
+    1173463,
+    "Joseph Wooten"
+   ],
+   [
+    1905920,
+    "Ron Wikso"
+   ],
+   [
+    3563050,
+    "Milton Levy Company"
+   ],
+   [
+    7630469,
+    "Jacob Petersen"
+   ]
+  ],
+  "g": []
+ },
+ "29931": {
+  "n": "Moods Of Madness",
+  "m": [],
+  "g": []
+ },
+ "29990": {
+  "n": "Bobby McFerrin",
+  "m": [],
+  "g": [
+   [
+    991902,
+    "Voicestra"
+   ],
+   [
+    5867018,
+    "Vocal Summit"
+   ]
+  ]
+ },
+ "30724": {
+  "n": "Santana",
+  "m": [
+   [
+    18126,
+    "Francisco Aguabella"
+   ],
+   [
+    79340,
+    "Carlos Santana"
+   ],
+   [
+    112804,
+    "Greg Walker"
+   ],
+   [
+    123412,
+    "Armando Peraza"
+   ],
+   [
+    150409,
+    "Alphonso Johnson"
+   ],
+   [
+    181208,
+    "Leon Thomas"
+   ],
+   [
+    192112,
+    "Leon Ndugu Chancler"
+   ],
+   [
+    195321,
+    "Bill Ortiz"
+   ],
+   [
+    227461,
+    "Michael Shrieve"
+   ],
+   [
+    253440,
+    "Rico Reyes"
+   ],
+   [
+    253441,
+    "Gregg Rolie"
+   ],
+   [
+    253469,
+    "David Brown"
+   ],
+   [
+    264996,
+    "Mingo Lewis"
+   ],
+   [
+    265055,
+    "Dennis Chambers"
+   ],
+   [
+    268298,
+    "Cindy Blackman"
+   ],
+   [
+    271939,
+    "Raul Rekow"
+   ],
+   [
+    282174,
+    "Orestes Vilato"
+   ],
+   [
+    286983,
+    "Chris Solberg"
+   ],
+   [
+    286984,
+    "Pete Escovedo"
+   ],
+   [
+    286985,
+    "Chris Rhyne"
+   ],
+   [
+    286986,
+    "David Margen"
+   ],
+   [
+    286987,
+    "Graham Lear"
+   ],
+   [
+    289023,
+    "David Sancious"
+   ],
+   [
+    302399,
+    "Tom Coster"
+   ],
+   [
+    327538,
+    "Benny Rietveld"
+   ],
+   [
+    327996,
+    "Karl Perazzo"
+   ],
+   [
+    331720,
+    "Tony Lindsay"
+   ],
+   [
+    331722,
+    "Andy Vargas"
+   ],
+   [
+    341446,
+    "Richard Baker"
+   ],
+   [
+    351619,
+    "Neal Schon"
+   ],
+   [
+    359099,
+    "Michael Carabello"
+   ],
+   [
+    367337,
+    "Chester Thompson"
+   ],
+   [
+    374036,
+    "Doug Rauch"
+   ],
+   [
+    387846,
+    "Gaylord Birch"
+   ],
+   [
+    392364,
+    "Walfredo De Los Reyes, Jr."
+   ],
+   [
+    393082,
+    "Leon Patillo"
+   ],
+   [
+    411838,
+    "Richard Kermode"
+   ],
+   [
+    411850,
+    "Jules Broussard"
+   ],
+   [
+    434810,
+    "Greg Errico"
+   ],
+   [
+    447300,
+    "Mario Ochoa"
+   ],
+   [
+    452005,
+    "Jeff Cressman"
+   ],
+   [
+    488218,
+    "Myron Dove"
+   ],
+   [
+    491613,
+    "Rodney Holmes"
+   ],
+   [
+    493177,
+    "Alex Ligertwood"
+   ],
+   [
+    513566,
+    "Pablo Tellez"
+   ],
+   [
+    565362,
+    "Wendy Haas"
+   ],
+   [
+    578592,
+    "David Prater"
+   ],
+   [
+    578629,
+    "Keith Jones"
+   ],
+   [
+    717989,
+    "Sterling Crew"
+   ],
+   [
+    833928,
+    "Tommy Anthony"
+   ],
+   [
+    862110,
+    "Paoli Mejias"
+   ],
+   [
+    902031,
+    "Thomas Rutley"
+   ],
+   [
+    972765,
+    "Marcus Malone"
+   ],
+   [
+    1042363,
+    "Bob \"Doc\" Livingston"
+   ],
+   [
+    1488220,
+    "David K. Mathews"
+   ],
+   [
+    2627980,
+    "Ray Greene"
+   ],
+   [
+    2814443,
+    "Jose \"Pepe\" Jimenez"
+   ],
+   [
+    3636177,
+    "José \"Chepito\" Areas"
+   ],
+   [
+    4774736,
+    "Thomas Escovedo"
+   ]
+  ],
+  "g": []
+ },
  "31995": {
   "n": "Fat Jon",
   "m": [],
   "g": []
+ },
+ "34278": {
+  "n": "Led Zeppelin",
+  "m": [
+   [
+    180585,
+    "Jimmy Page"
+   ],
+   [
+    180586,
+    "Robert Plant"
+   ],
+   [
+    457468,
+    "John Bonham"
+   ],
+   [
+    521909,
+    "John Baldwin"
+   ]
+  ],
+  "g": []
+ },
+ "37729": {
+  "n": "B.B. King",
+  "m": [],
+  "g": [
+   [
+    437878,
+    "The Louisiana Gator Boys"
+   ],
+   [
+    655884,
+    "B.B. King Orchestra"
+   ],
+   [
+    1880868,
+    "Gary Burton & Friends"
+   ],
+   [
+    4004561,
+    "B.B. King & Ensemble"
+   ],
+   [
+    6481253,
+    "Various Artists For Children's Promise"
+   ],
+   [
+    18574032,
+    "B.B. King Blues Explosion"
+   ]
+  ]
  },
  "38201": {
   "n": "Louis Armstrong",
@@ -779,9 +2622,37 @@
   ],
   "g": []
  },
+ "38863": {
+  "n": "Aretha Franklin",
+  "m": [],
+  "g": [
+   [
+    3321801,
+    "Divas"
+   ]
+  ]
+ },
  "38905": {
   "n": "Alicia Keys",
   "m": [],
+  "g": []
+ },
+ "39765": {
+  "n": "Emerson, Lake & Palmer",
+  "m": [
+   [
+    252850,
+    "Keith Emerson"
+   ],
+   [
+    259120,
+    "Greg Lake"
+   ],
+   [
+    387884,
+    "Carl Palmer"
+   ]
+  ],
   "g": []
  },
  "39768": {
@@ -872,9 +2743,64 @@
   "m": [],
   "g": []
  },
+ "39940": {
+  "n": "Tycoon Tosh",
+  "m": [],
+  "g": []
+ },
  "39956": {
   "n": "Big L",
   "m": [],
+  "g": []
+ },
+ "40152": {
+  "n": "Third World",
+  "m": [
+   [
+    386500,
+    "Michael Cooper"
+   ],
+   [
+    407783,
+    "Willie Stewart"
+   ],
+   [
+    440318,
+    "Steven \"Cat\" Coore"
+   ],
+   [
+    466248,
+    "Richie Daley"
+   ],
+   [
+    472114,
+    "Maurice Gregory"
+   ],
+   [
+    479904,
+    "Irving \"Carrot\" Jarrett"
+   ],
+   [
+    506257,
+    "Norris Webb"
+   ],
+   [
+    564911,
+    "A. J. Brown"
+   ],
+   [
+    1337888,
+    "Milton Hamilton"
+   ],
+   [
+    1736636,
+    "William Clarke"
+   ],
+   [
+    4896941,
+    "Tony \"Ruption\" Williams"
+   ]
+  ],
   "g": []
  },
  "42412": {
@@ -954,6 +2880,44 @@
    [
     874619,
     "The Primettes"
+   ]
+  ]
+ },
+ "48432": {
+  "n": "Isaac Hayes",
+  "m": [],
+  "g": [
+   [
+    191623,
+    "Isaac Hayes Movement"
+   ],
+   [
+    212655,
+    "The Mar-Keys"
+   ],
+   [
+    398889,
+    "Baracudas"
+   ],
+   [
+    398899,
+    "Sir Isaac & The Do-Dads"
+   ],
+   [
+    437878,
+    "The Louisiana Gator Boys"
+   ],
+   [
+    494889,
+    "The Stax Staff"
+   ],
+   [
+    711528,
+    "The Cast Of South Park"
+   ],
+   [
+    779261,
+    "Hayes & Porter"
    ]
   ]
  },
@@ -1085,6 +3049,138 @@
    [
     1076354,
     "Three Beautiful Brothers"
+   ]
+  ]
+ },
+ "59792": {
+  "n": "Bob Dylan",
+  "m": [],
+  "g": [
+   [
+    143887,
+    "Artists United Against Apartheid"
+   ],
+   [
+    151313,
+    "USA For Africa"
+   ],
+   [
+    444636,
+    "Traveling Wilburys"
+   ],
+   [
+    2512672,
+    "Bob Dylan & His Band"
+   ],
+   [
+    3172917,
+    "Bob Dylan & Friends"
+   ],
+   [
+    5571417,
+    "Robert Zimmer And Group"
+   ],
+   [
+    7671375,
+    "Bob Dylan And The Never Ending Tour Band"
+   ],
+   [
+    7827557,
+    "The Gentleman's Club of Spalding"
+   ],
+   [
+    11160755,
+    "The Basement Singers"
+   ]
+  ]
+ },
+ "61585": {
+  "n": "Cannonball Adderley",
+  "m": [],
+  "g": [
+   [
+    59659,
+    "Gil Evans And His Orchestra"
+   ],
+   [
+    260757,
+    "The Miles Davis Sextet"
+   ],
+   [
+    268074,
+    "Cannonball Adderley Sextet"
+   ],
+   [
+    277633,
+    "The Cannonball Adderley Quintet"
+   ],
+   [
+    374022,
+    "Nat Adderley Sextet"
+   ],
+   [
+    640305,
+    "Ray Brown All-Star Big Band"
+   ],
+   [
+    857203,
+    "Nat Adderley Quintet"
+   ],
+   [
+    1832252,
+    "Cannonball Adderley And His Orchestra"
+   ],
+   [
+    2000009,
+    "Cannonball Adderley Quartet"
+   ],
+   [
+    2214261,
+    "Kenny Dorham Septet"
+   ],
+   [
+    2635603,
+    "Nat Adderley And The Big Sax Section"
+   ],
+   [
+    3430652,
+    "The Adderley Brothers"
+   ],
+   [
+    3652736,
+    "Sam Jones Plus 10"
+   ],
+   [
+    4030210,
+    "Spider Johnson And His Popeye Band"
+   ],
+   [
+    4342197,
+    "Cannonball Adderley And His Soultet"
+   ],
+   [
+    4358989,
+    "Wes Montgomery All-Stars"
+   ],
+   [
+    4881028,
+    "Kenny Clarke Septet"
+   ],
+   [
+    5389344,
+    "Cannonball Adderley All Stars"
+   ],
+   [
+    6111125,
+    "Junat Productions"
+   ],
+   [
+    6604898,
+    "Stan Getz Septet"
+   ],
+   [
+    11444675,
+    "The Cannonball Adderley Quintet & Orchestra"
    ]
   ]
  },
@@ -1385,6 +3481,60 @@
    ]
   ]
  },
+ "64748": {
+  "n": "Traffic",
+  "m": [
+   [
+    92842,
+    "Michael McEvoy"
+   ],
+   [
+    151369,
+    "Jim Capaldi"
+   ],
+   [
+    201571,
+    "Steve Winwood"
+   ],
+   [
+    255372,
+    "Jim Gordon"
+   ],
+   [
+    255430,
+    "Barry Beckett"
+   ],
+   [
+    260852,
+    "Chris Wood"
+   ],
+   [
+    267654,
+    "Dave Mason"
+   ],
+   [
+    301096,
+    "David Hood"
+   ],
+   [
+    301100,
+    "Roger Hawkins"
+   ],
+   [
+    347591,
+    "Rosko Gee"
+   ],
+   [
+    414036,
+    "Rebop Kwaku Baah"
+   ],
+   [
+    770225,
+    "Rick Grech"
+   ]
+  ],
+  "g": []
+ },
  "67126": {
   "n": "Ziggy Marley And The Melody Makers",
   "m": [
@@ -1509,6 +3659,84 @@
   ],
   "g": []
  },
+ "70826": {
+  "n": "Mahavishnu Orchestra",
+  "m": [
+   [
+    21073,
+    "Jan Hammer"
+   ],
+   [
+    33737,
+    "Jonas Hellborg"
+   ],
+   [
+    35199,
+    "Billy Cobham"
+   ],
+   [
+    49530,
+    "Narada Michael Walden"
+   ],
+   [
+    136179,
+    "John McLaughlin"
+   ],
+   [
+    220594,
+    "Jean-Luc Ponty"
+   ],
+   [
+    252397,
+    "Jerry Goodman"
+   ],
+   [
+    252398,
+    "Rick Laird"
+   ],
+   [
+    253239,
+    "Carol Shive"
+   ],
+   [
+    253240,
+    "Gayle Moran"
+   ],
+   [
+    253242,
+    "Ralphe Armstrong"
+   ],
+   [
+    253243,
+    "Philip Hirschi"
+   ],
+   [
+    253244,
+    "Marsha Westbrook"
+   ],
+   [
+    260958,
+    "Stu Goldberg"
+   ],
+   [
+    280191,
+    "Danny Gottlieb"
+   ],
+   [
+    339679,
+    "Steven Kindler"
+   ],
+   [
+    503619,
+    "Bill Evans"
+   ],
+   [
+    2565552,
+    "Eve McLaughlin"
+   ]
+  ],
+  "g": []
+ },
  "70829": {
   "n": "The Beach Boys",
   "m": [
@@ -1547,6 +3775,72 @@
    [
     1178098,
     "David Marks"
+   ]
+  ],
+  "g": []
+ },
+ "74984": {
+  "n": "dEUS",
+  "m": [
+   [
+    112377,
+    "Mauro Pawlowski"
+   ],
+   [
+    237711,
+    "Rudy Trouvé"
+   ],
+   [
+    264874,
+    "Craig Ward"
+   ],
+   [
+    333170,
+    "Danny Mommens"
+   ],
+   [
+    345031,
+    "Tim Vanhamel"
+   ],
+   [
+    385729,
+    "Stef Kamil Carlens"
+   ],
+   [
+    389116,
+    "Tom Barman"
+   ],
+   [
+    403683,
+    "Kris Dane"
+   ],
+   [
+    435061,
+    "Stéphane Misseghers"
+   ],
+   [
+    444715,
+    "Alan Gevaert"
+   ],
+   [
+    444716,
+    "Klaas Janzoons"
+   ],
+   [
+    498726,
+    "Jules De Borgher"
+   ],
+   [
+    848349,
+    "Mark Meyers"
+   ],
+   [
+    883558,
+    "Bruno De Groote"
+   ],
+   [
+    1968859,
+    "Simen Følstad Nilsen"
    ]
   ],
   "g": []
@@ -1667,6 +3961,82 @@
   ],
   "g": []
  },
+ "79759": {
+  "n": "Black Eyed Peas",
+  "m": [
+   [
+    123810,
+    "Kim Hill"
+   ],
+   [
+    175367,
+    "Allan Pineda"
+   ],
+   [
+    175369,
+    "Will Adams"
+   ],
+   [
+    175373,
+    "Dante Santiago"
+   ],
+   [
+    175385,
+    "Sierra Swan"
+   ],
+   [
+    318655,
+    "Keith Harris"
+   ],
+   [
+    438162,
+    "Terence Yoshiaki"
+   ],
+   [
+    498454,
+    "Stacy Ferguson"
+   ],
+   [
+    659462,
+    "Jaime Gomez"
+   ],
+   [
+    6702347,
+    "Joshua Alvarez"
+   ]
+  ],
+  "g": []
+ },
+ "82730": {
+  "n": "The Beatles",
+  "m": [
+   [
+    35301,
+    "Paul McCartney"
+   ],
+   [
+    46481,
+    "John Lennon"
+   ],
+   [
+    243955,
+    "George Harrison"
+   ],
+   [
+    298525,
+    "Richard Starkey"
+   ],
+   [
+    337031,
+    "Pete Best"
+   ],
+   [
+    459513,
+    "Stuart Sutcliffe"
+   ]
+  ],
+  "g": []
+ },
  "92476": {
   "n": "Red Hot Chili Peppers",
   "m": [
@@ -1725,6 +4095,97 @@
    [
     4782987,
     "Blackbyrd McKnight"
+   ]
+  ],
+  "g": []
+ },
+ "95537": {
+  "n": "Johann Sebastian Bach",
+  "m": [],
+  "g": []
+ },
+ "96218": {
+  "n": "The Mars Volta",
+  "m": [
+   [
+    79827,
+    "John Frusciante"
+   ],
+   [
+    163568,
+    "Cedric Bixler-Zavala"
+   ],
+   [
+    210843,
+    "Isaiah Owens"
+   ],
+   [
+    230711,
+    "Jeremy Michael Ward"
+   ],
+   [
+    230715,
+    "Blake Fleming"
+   ],
+   [
+    254223,
+    "Jon Theodore"
+   ],
+   [
+    274511,
+    "Omar Rodriguez-Lopez"
+   ],
+   [
+    291750,
+    "Deantoni Parks"
+   ],
+   [
+    320854,
+    "Adrian Terrazas"
+   ],
+   [
+    408658,
+    "Juan Alderete de la Pena"
+   ],
+   [
+    408661,
+    "Marcel Rodriguez-Lopez"
+   ],
+   [
+    565173,
+    "Paul Hinojos"
+   ],
+   [
+    591488,
+    "Ralph Dominique Jasso"
+   ],
+   [
+    700584,
+    "Michael Balzary"
+   ],
+   [
+    771839,
+    "Eva Gardner"
+   ],
+   [
+    1031636,
+    "Thomas Pridgen"
+   ],
+   [
+    1288069,
+    "Leo Genovese"
+   ],
+   [
+    2112636,
+    "David Elitch"
+   ],
+   [
+    2454953,
+    "Linda Good"
+   ],
+   [
+    6245316,
+    "Willy Rodriguez"
    ]
   ],
   "g": []
@@ -1919,6 +4380,11 @@
   ],
   "g": []
  },
+ "102506": {
+  "n": "Carl Orff",
+  "m": [],
+  "g": []
+ },
  "105728": {
   "n": "Hole",
   "m": [
@@ -2007,6 +4473,28 @@
  "109799": {
   "n": "K-OS",
   "m": [],
+  "g": []
+ },
+ "110252": {
+  "n": "Derek & The Dominos",
+  "m": [
+   [
+    17827,
+    "Eric Clapton"
+   ],
+   [
+    255372,
+    "Jim Gordon"
+   ],
+   [
+    255376,
+    "Bobby Whitlock"
+   ],
+   [
+    255377,
+    "Carl Radle"
+   ]
+  ],
   "g": []
  },
  "110862": {
@@ -2173,6 +4661,84 @@
   ],
   "g": []
  },
+ "120623": {
+  "n": "Toots Thielemans",
+  "m": [],
+  "g": [
+   [
+    58355,
+    "Quincy Jones And His Orchestra"
+   ],
+   [
+    320803,
+    "The George Shearing Quintet"
+   ],
+   [
+    359079,
+    "Henry Mancini And His Orchestra"
+   ],
+   [
+    537300,
+    "Jaco Pastorius Big Band"
+   ],
+   [
+    576581,
+    "Artiesten Voor Levenslijn"
+   ],
+   [
+    1350338,
+    "The Oscar Peterson Big 6"
+   ],
+   [
+    1716767,
+    "Toots Thielemans Quartet"
+   ],
+   [
+    2110337,
+    "Toots Thielemans And His Orchestra"
+   ],
+   [
+    2311552,
+    "Toots Thielemans Duo"
+   ],
+   [
+    2328806,
+    "The Bob Shots"
+   ],
+   [
+    2568717,
+    "Gary McFarland & Co."
+   ],
+   [
+    2909861,
+    "The Secret 7"
+   ],
+   [
+    3682347,
+    "Toots Thielemans And His American Band"
+   ],
+   [
+    3834352,
+    "Jazz Workshop, Ruhr Festival 1962"
+   ],
+   [
+    4977003,
+    "Toots Thielemans Trio"
+   ],
+   [
+    13433392,
+    "Jaco Pastorius Band"
+   ],
+   [
+    14221399,
+    "Toots Thielemans & Son Ensemble"
+   ],
+   [
+    14299321,
+    "Toots Thielemans European Quartet"
+   ]
+  ]
+ },
  "122792": {
   "n": "Stephen Marley",
   "m": [],
@@ -2190,6 +4756,32 @@
     "The Melody Makers"
    ]
   ]
+ },
+ "124489": {
+  "n": "Bangles",
+  "m": [
+   [
+    58358,
+    "Susanna Hoffs"
+   ],
+   [
+    328974,
+    "Vicki Peterson"
+   ],
+   [
+    452205,
+    "Debbi Peterson"
+   ],
+   [
+    452206,
+    "Michael Steele"
+   ],
+   [
+    640644,
+    "Annette Zilinskas"
+   ]
+  ],
+  "g": []
  },
  "124506": {
   "n": "Genesis",
@@ -2237,8 +4829,191 @@
   ],
   "g": []
  },
+ "125246": {
+  "n": "Nirvana",
+  "m": [
+   [
+    203017,
+    "Dave Grohl"
+   ],
+   [
+    251654,
+    "Chad Channing"
+   ],
+   [
+    252301,
+    "Dan Peters"
+   ],
+   [
+    261337,
+    "Dale Crover"
+   ],
+   [
+    275118,
+    "Kurt Cobain"
+   ],
+   [
+    281754,
+    "Krist Novoselic"
+   ],
+   [
+    441072,
+    "Jason Everman"
+   ],
+   [
+    455772,
+    "Aaron Burckhard"
+   ],
+   [
+    975603,
+    "Georg Ruthenberg"
+   ],
+   [
+    5525291,
+    "Dave Foster"
+   ]
+  ],
+  "g": []
+ },
+ "129348": {
+  "n": "Booker T & The MG's",
+  "m": [
+   [
+    248403,
+    "Booker T. Jones"
+   ],
+   [
+    292375,
+    "Steve Cropper"
+   ],
+   [
+    298089,
+    "Donald \"Duck\" Dunn"
+   ],
+   [
+    358683,
+    "Al Jackson Jr."
+   ],
+   [
+    364594,
+    "Lewis Steinberg"
+   ],
+   [
+    446404,
+    "Steve Potts"
+   ]
+  ],
+  "g": []
+ },
  "137880": {
   "n": "Kanye West",
+  "m": [],
+  "g": []
+ },
+ "140646": {
+  "n": "Camel",
+  "m": [
+   [
+    18160,
+    "Mel Collins"
+   ],
+   [
+    65784,
+    "Anthony Phillips"
+   ],
+   [
+    95872,
+    "Kit Watkins"
+   ],
+   [
+    108687,
+    "Peter Bardens"
+   ],
+   [
+    246095,
+    "David Paton"
+   ],
+   [
+    266835,
+    "Richard Sinclair"
+   ],
+   [
+    283046,
+    "Jan Schelhaas"
+   ],
+   [
+    292123,
+    "Doug Ferguson"
+   ],
+   [
+    293372,
+    "Andy Ward"
+   ],
+   [
+    300121,
+    "David Sinclair"
+   ],
+   [
+    300420,
+    "Jason Hart"
+   ],
+   [
+    318623,
+    "Ton Scherpenzeel"
+   ],
+   [
+    383440,
+    "Stuart Tosh"
+   ],
+   [
+    385580,
+    "Mickey Simmonds"
+   ],
+   [
+    393504,
+    "Paul Burgess"
+   ],
+   [
+    427634,
+    "Colin Bass"
+   ],
+   [
+    472617,
+    "Chris Harley"
+   ],
+   [
+    516299,
+    "Foss Patterson"
+   ],
+   [
+    578998,
+    "Andrew Latimer"
+   ],
+   [
+    883553,
+    "Dave Stewart"
+   ],
+   [
+    997603,
+    "Tom Brislin"
+   ],
+   [
+    1269949,
+    "Denis Clement"
+   ],
+   [
+    1269951,
+    "Guy LeBlanc"
+   ],
+   [
+    4528586,
+    "Peter Jones"
+   ]
+  ],
+  "g": []
+ },
+ "141549": {
+  "n": "M.I.A.",
   "m": [],
   "g": []
  },
@@ -2544,6 +5319,11 @@
   ],
   "g": []
  },
+ "161091": {
+  "n": "Tracy Chapman",
+  "m": [],
+  "g": []
+ },
  "168029": {
   "n": "Don Letts",
   "m": [],
@@ -2674,6 +5454,144 @@
   ],
   "g": []
  },
+ "180586": {
+  "n": "Robert Plant",
+  "m": [],
+  "g": [
+   [
+    34278,
+    "Led Zeppelin"
+   ],
+   [
+    220763,
+    "The Honeydrippers"
+   ],
+   [
+    451983,
+    "Robert Plant And The Strange Sensation"
+   ],
+   [
+    785951,
+    "The Fabulous Brill Brothers"
+   ],
+   [
+    1095321,
+    "Band Of Joy"
+   ],
+   [
+    1130605,
+    "Listen"
+   ],
+   [
+    1186030,
+    "Rockestra"
+   ],
+   [
+    2004735,
+    "The Crawling King Snakes"
+   ],
+   [
+    3775394,
+    "Robert Plant Band"
+   ],
+   [
+    4081496,
+    "Robert Plant And The Sensational Space Shifters"
+   ],
+   [
+    12350440,
+    "The RD Crusaders"
+   ]
+  ]
+ },
+ "187919": {
+  "n": "Modest Mouse",
+  "m": [
+   [
+    37120,
+    "Johnny Marr"
+   ],
+   [
+    213689,
+    "Ben Massarella"
+   ],
+   [
+    258630,
+    "Joe Plummer"
+   ],
+   [
+    260713,
+    "Eric Judy"
+   ],
+   [
+    260714,
+    "Jeremiah Green"
+   ],
+   [
+    260715,
+    "Isaac Brock"
+   ],
+   [
+    272919,
+    "Tom Peloso"
+   ],
+   [
+    281539,
+    "Dann Gallucci"
+   ],
+   [
+    371246,
+    "Lisa Molinaro"
+   ],
+   [
+    475752,
+    "Jim Fairchild"
+   ],
+   [
+    617553,
+    "John Wickhart"
+   ],
+   [
+    781158,
+    "Benjamin Weikel"
+   ],
+   [
+    949452,
+    "Davey Brozowski"
+   ],
+   [
+    1222372,
+    "Russell Higbee"
+   ],
+   [
+    1585650,
+    "Keith Karman"
+   ],
+   [
+    2434834,
+    "Damon Cox"
+   ],
+   [
+    5233129,
+    "Simon O'Connor"
+   ]
+  ],
+  "g": []
+ },
+ "188983": {
+  "n": "Nana Mouskouri",
+  "m": [],
+  "g": [
+   [
+    619543,
+    "Noël Ensemble"
+   ],
+   [
+    619547,
+    "Les Enfoirés"
+   ]
+  ]
+ },
  "190408": {
   "n": "Explosions In The Sky",
   "m": [
@@ -2700,6 +5618,102 @@
   "n": "Nujabes",
   "m": [],
   "g": []
+ },
+ "198282": {
+  "n": "Foo Fighters",
+  "m": [
+   [
+    203017,
+    "Dave Grohl"
+   ],
+   [
+    253212,
+    "Taylor Hawkins"
+   ],
+   [
+    273986,
+    "Josh Freese"
+   ],
+   [
+    329876,
+    "Rami Jaffee"
+   ],
+   [
+    365787,
+    "Nate Mendel"
+   ],
+   [
+    438315,
+    "William Goldsmith"
+   ],
+   [
+    519870,
+    "Franz Stahl"
+   ],
+   [
+    529024,
+    "Chris Shiflett"
+   ],
+   [
+    975603,
+    "Georg Ruthenberg"
+   ],
+   [
+    1489966,
+    "Ilan Rubin"
+   ]
+  ],
+  "g": []
+ },
+ "201571": {
+  "n": "Steve Winwood",
+  "m": [],
+  "g": [
+   [
+    64748,
+    "Traffic"
+   ],
+   [
+    86618,
+    "The Spencer Davis Group"
+   ],
+   [
+    269050,
+    "Blind Faith"
+   ],
+   [
+    298082,
+    "Stomu Yamashta's Go"
+   ],
+   [
+    298085,
+    "Eric Clapton And The Powerhouse"
+   ],
+   [
+    321005,
+    "Hope Collective"
+   ],
+   [
+    437878,
+    "The Louisiana Gator Boys"
+   ],
+   [
+    770222,
+    "Ginger Baker's Air Force"
+   ],
+   [
+    2312529,
+    "One World Project"
+   ],
+   [
+    4059773,
+    "Third World"
+   ],
+   [
+    4082470,
+    "Spencer Davis R & B Quartet"
+   ]
+  ]
  },
  "202595": {
   "n": "Devendra Banhart",
@@ -2836,6 +5850,52 @@
    ]
   ],
   "g": []
+ },
+ "219986": {
+  "n": "Bruce Springsteen",
+  "m": [],
+  "g": [
+   [
+    143887,
+    "Artists United Against Apartheid"
+   ],
+   [
+    151313,
+    "USA For Africa"
+   ],
+   [
+    760706,
+    "Bruce Springsteen & The E-Street Band"
+   ],
+   [
+    899524,
+    "Jersey Artists For Mankind"
+   ],
+   [
+    1600019,
+    "Dr. Zoom & The Sonic Boom"
+   ],
+   [
+    2901159,
+    "The Castiles"
+   ],
+   [
+    3103063,
+    "Steel Mill"
+   ],
+   [
+    5044975,
+    "Bruce Springsteen & Friends"
+   ],
+   [
+    5274954,
+    "The Bruce Springsteen Band"
+   ],
+   [
+    14313710,
+    "Mark Knopfler's Guitar Heroes"
+   ]
+  ]
  },
  "220651": {
   "n": "The Killers",
@@ -2986,9 +6046,2111 @@
   ],
   "g": []
  },
+ "228833": {
+  "n": "Orpheus",
+  "m": [
+   [
+    44138,
+    "Bernard Purdie"
+   ],
+   [
+    760105,
+    "Steve Martin"
+   ],
+   [
+    1426405,
+    "Jack McKenes"
+   ],
+   [
+    1426406,
+    "Harry Sandler"
+   ],
+   [
+    1426407,
+    "Eric Gulliksen"
+   ],
+   [
+    2311647,
+    "Bruce Arnold"
+   ]
+  ],
+  "g": []
+ },
  "229665": {
   "n": "Akon",
   "m": [],
+  "g": []
+ },
+ "232157": {
+  "n": "Simon & Garfunkel",
+  "m": [
+   [
+    106474,
+    "Paul Simon"
+   ],
+   [
+    253432,
+    "Art Garfunkel"
+   ]
+  ],
+  "g": []
+ },
+ "243020": {
+  "n": "Savoy Brown",
+  "m": [
+   [
+    95454,
+    "Tony Stevens"
+   ],
+   [
+    129858,
+    "Bill Bruford"
+   ],
+   [
+    311961,
+    "Jackie Lynton"
+   ],
+   [
+    403112,
+    "Ian Ellis"
+   ],
+   [
+    434002,
+    "Jim Leverton"
+   ],
+   [
+    434205,
+    "Dave Peverett"
+   ],
+   [
+    434206,
+    "Roger Earl"
+   ],
+   [
+    434243,
+    "Andy Pyle"
+   ],
+   [
+    444282,
+    "Paul Raymond"
+   ],
+   [
+    501290,
+    "Miller Anderson"
+   ],
+   [
+    631227,
+    "Kim Simmonds"
+   ],
+   [
+    634544,
+    "Chris Youlden"
+   ],
+   [
+    678156,
+    "T. Xiques"
+   ],
+   [
+    692463,
+    "Ron Berg"
+   ],
+   [
+    764366,
+    "John Humphrey"
+   ],
+   [
+    832420,
+    "David Olson"
+   ],
+   [
+    849090,
+    "Martin Stone"
+   ],
+   [
+    974771,
+    "Chris Romanelli"
+   ],
+   [
+    980290,
+    "Bob Hall"
+   ],
+   [
+    1027957,
+    "Eric Dillon"
+   ],
+   [
+    1169098,
+    "Dave Bidwell"
+   ],
+   [
+    1213731,
+    "Stan Webb"
+   ],
+   [
+    1248108,
+    "Andy Silvester"
+   ],
+   [
+    1369871,
+    "Rivers Jobe"
+   ],
+   [
+    1556051,
+    "Leo Mannings"
+   ],
+   [
+    1556052,
+    "Ray Chappell"
+   ],
+   [
+    1556053,
+    "Brice Portius"
+   ],
+   [
+    1585234,
+    "Dave Walker"
+   ],
+   [
+    1631082,
+    "Ralph Morman"
+   ],
+   [
+    1839728,
+    "Nathaniel Peterson"
+   ],
+   [
+    1964144,
+    "Barry Paul"
+   ],
+   [
+    1964521,
+    "Al Macomber"
+   ],
+   [
+    2010866,
+    "Joe Whiting"
+   ],
+   [
+    2338297,
+    "Tom Farnell"
+   ],
+   [
+    2782770,
+    "John O'Leary"
+   ],
+   [
+    3485421,
+    "Dennis Cotton"
+   ],
+   [
+    3811439,
+    "Pete Mendillo"
+   ],
+   [
+    3959547,
+    "Pat DeSalvo"
+   ],
+   [
+    4045784,
+    "Garnet Grimm"
+   ]
+  ],
+  "g": []
+ },
+ "251593": {
+  "n": "Green Day",
+  "m": [
+   [
+    401507,
+    "Jason White"
+   ],
+   [
+    411847,
+    "Billie Joe Armstrong"
+   ],
+   [
+    745670,
+    "Frank E. Wright"
+   ],
+   [
+    745674,
+    "Michael Pritchard"
+   ],
+   [
+    1340186,
+    "John Kiffmeyer"
+   ],
+   [
+    3719884,
+    "Jeff Matika"
+   ]
+  ],
+  "g": []
+ },
+ "252310": {
+  "n": "Bill Evans",
+  "m": [],
+  "g": [
+   [
+    260757,
+    "The Miles Davis Sextet"
+   ],
+   [
+    262152,
+    "The Miles Davis Quintet"
+   ],
+   [
+    277633,
+    "The Cannonball Adderley Quintet"
+   ],
+   [
+    301147,
+    "The Bill Evans Trio"
+   ],
+   [
+    344335,
+    "Tadd Dameron And His Orchestra"
+   ],
+   [
+    383830,
+    "Tony Scott And His Orchestra"
+   ],
+   [
+    499141,
+    "Dave Pike Quartet"
+   ],
+   [
+    541926,
+    "Chet Baker Sextet"
+   ],
+   [
+    638408,
+    "The Tony Scott Quartet"
+   ],
+   [
+    849163,
+    "Charles Mingus Sextet"
+   ],
+   [
+    903646,
+    "George Russell & His Smalltet"
+   ],
+   [
+    1201626,
+    "The Prestige All Stars"
+   ],
+   [
+    1728275,
+    "The Oliver Nelson Sextet"
+   ],
+   [
+    1868577,
+    "George Russell Orchestra"
+   ],
+   [
+    1929180,
+    "Bill Evans Quintet"
+   ],
+   [
+    1975244,
+    "Bill Evans & Orchestra"
+   ],
+   [
+    2096004,
+    "Don Elliott Quartet"
+   ],
+   [
+    2307135,
+    "The Eddie Costa Quartet"
+   ],
+   [
+    2369716,
+    "Bill Evans-Lee Konitz Quartet"
+   ],
+   [
+    2495727,
+    "Tony Scott Tentet"
+   ],
+   [
+    3508181,
+    "Oliver Nelson Septet"
+   ],
+   [
+    3878432,
+    "The Bill Potts Big Band"
+   ],
+   [
+    4256090,
+    "The Joe Puma Quartet"
+   ],
+   [
+    8236177,
+    "Bill Evans Duo"
+   ],
+   [
+    10234306,
+    "Hal McKusick Sextet"
+   ]
+  ]
+ },
+ "253392": {
+  "n": "Wynton Marsalis",
+  "m": [],
+  "g": [
+   [
+    251766,
+    "Wynton Marsalis Septet"
+   ],
+   [
+    314972,
+    "The Lincoln Center Jazz Orchestra"
+   ],
+   [
+    331632,
+    "Wynton Marsalis Quartet"
+   ],
+   [
+    1496370,
+    "Jon Hendricks And The All-Stars"
+   ],
+   [
+    1963836,
+    "The Wynton Marsalis Quintet"
+   ],
+   [
+    2280604,
+    "Wynton Marsalis Big Band"
+   ],
+   [
+    2758419,
+    "Herbie Hancock Quartet"
+   ],
+   [
+    3126307,
+    "Ted Nash Double Quartet"
+   ],
+   [
+    3140076,
+    "The Marsalis Family"
+   ],
+   [
+    5950066,
+    "Ali Jackson Quartet"
+   ],
+   [
+    6384491,
+    "Jazz At Lincoln Center Orchestra"
+   ],
+   [
+    8319501,
+    "Wynton Marsalis Ensemble"
+   ],
+   [
+    8759767,
+    "V.S.O.P."
+   ],
+   [
+    10178464,
+    "Jazz At Lincoln Center Orchestra Septet"
+   ],
+   [
+    10598911,
+    "V.S.O.P. II"
+   ]
+  ]
+ },
+ "254990": {
+  "n": "The Modern Jazz Quartet",
+  "m": [
+   [
+    149254,
+    "Milt Jackson"
+   ],
+   [
+    228917,
+    "Kenny Clarke"
+   ],
+   [
+    251782,
+    "Connie Kay"
+   ],
+   [
+    252998,
+    "Ray Brown"
+   ],
+   [
+    253445,
+    "Percy Heath"
+   ],
+   [
+    267675,
+    "John Lewis"
+   ],
+   [
+    271155,
+    "Mickey Roker"
+   ]
+  ],
+  "g": []
+ },
+ "255672": {
+  "n": "The Jimi Hendrix Experience",
+  "m": [
+   [
+    110593,
+    "Jimi Hendrix"
+   ],
+   [
+    252848,
+    "Noel Redding"
+   ],
+   [
+    252849,
+    "Mitch Mitchell"
+   ],
+   [
+    271220,
+    "Billy Cox"
+   ]
+  ],
+  "g": []
+ },
+ "255740": {
+  "n": "Fiona Apple",
+  "m": [],
+  "g": [
+   [
+    4513049,
+    "Watkins Family Hour"
+   ],
+   [
+    15374613,
+    "The Boltcutters"
+   ]
+  ]
+ },
+ "257123": {
+  "n": "Ellis Marsalis",
+  "m": [],
+  "g": [
+   [
+    286383,
+    "Ellis Marsalis Trio"
+   ],
+   [
+    374022,
+    "Nat Adderley Sextet"
+   ],
+   [
+    1592554,
+    "Ellis Marsalis and the UAB SuperJazz Big Band"
+   ],
+   [
+    3140076,
+    "The Marsalis Family"
+   ],
+   [
+    3345527,
+    "The Ellis Marsalis Quartet"
+   ],
+   [
+    3423330,
+    "The American Jazz Quintet"
+   ],
+   [
+    6401895,
+    "The Ellis Marsalis Quintet"
+   ],
+   [
+    6431012,
+    "Bob French's Storyville Jazz Band"
+   ]
+  ]
+ },
+ "258120": {
+  "n": "George Thorogood & The Destroyers",
+  "m": [
+   [
+    283557,
+    "George Thorogood"
+   ],
+   [
+    481482,
+    "Steve Chrismar"
+   ],
+   [
+    481483,
+    "Hank \"Hurricane\" Carter"
+   ],
+   [
+    481485,
+    "Bill Blough"
+   ],
+   [
+    481486,
+    "Jeff Simon"
+   ],
+   [
+    1046442,
+    "Jim Suhler"
+   ],
+   [
+    1896166,
+    "Buddy Leach"
+   ]
+  ],
+  "g": []
+ },
+ "259799": {
+  "n": "Buddy Guy",
+  "m": [],
+  "g": [
+   [
+    3644934,
+    "Buddy Guy And His Band"
+   ],
+   [
+    14313710,
+    "Mark Knopfler's Guitar Heroes"
+   ],
+   [
+    14898562,
+    "The Blues Brothers"
+   ]
+  ]
+ },
+ "260744": {
+  "n": "Berliner Philharmoniker",
+  "m": [
+   [
+    58335,
+    "Gerhard Stempnik"
+   ],
+   [
+    58337,
+    "Brett Dean"
+   ],
+   [
+    247567,
+    "Manfred Eicher"
+   ],
+   [
+    302078,
+    "Aurèle Nicolet"
+   ],
+   [
+    304478,
+    "Martin Owen"
+   ],
+   [
+    304515,
+    "Jonathan Tunnell"
+   ],
+   [
+    325672,
+    "James Galway"
+   ],
+   [
+    368137,
+    "Claudio Abbado"
+   ],
+   [
+    386760,
+    "Dietmar Schwalke"
+   ],
+   [
+    424582,
+    "Emmanuel Pahud"
+   ],
+   [
+    461445,
+    "Olaf Ott"
+   ],
+   [
+    461451,
+    "Albrecht Mayer"
+   ],
+   [
+    461456,
+    "Martin Kretzer"
+   ],
+   [
+    461464,
+    "Hermann Bäumer"
+   ],
+   [
+    567751,
+    "Blasorchester der Berliner Philharmoniker"
+   ],
+   [
+    646868,
+    "Wolfgang Meyer"
+   ],
+   [
+    833770,
+    "Michel Schwalbé"
+   ],
+   [
+    840069,
+    "Sergiu Celibidache"
+   ],
+   [
+    840160,
+    "Attila Balogh"
+   ],
+   [
+    844317,
+    "Daniel Stabrawa"
+   ],
+   [
+    845174,
+    "Sebastian Krunnies"
+   ],
+   [
+    845752,
+    "Gerd Seifert"
+   ],
+   [
+    861274,
+    "Karlheinz Zöller"
+   ],
+   [
+    874944,
+    "Andreas Blau"
+   ],
+   [
+    881443,
+    "Wolfram Christ"
+   ],
+   [
+    882762,
+    "Karl Leister"
+   ],
+   [
+    882768,
+    "Thomas Brandis"
+   ],
+   [
+    882794,
+    "Wilfried Strehle"
+   ],
+   [
+    882796,
+    "Wolfgang Boettcher"
+   ],
+   [
+    882800,
+    "Lothar Koch"
+   ],
+   [
+    882826,
+    "Peter Brem"
+   ],
+   [
+    895152,
+    "André Cluytens"
+   ],
+   [
+    896978,
+    "Gregor Piatigorsky"
+   ],
+   [
+    902988,
+    "Helmut Heller"
+   ],
+   [
+    903359,
+    "Bryn Lewis"
+   ],
+   [
+    909271,
+    "Ottomar Borwitzky"
+   ],
+   [
+    913039,
+    "Nicanor Zabaleta"
+   ],
+   [
+    915266,
+    "Georg Hilser"
+   ],
+   [
+    928271,
+    "Giusto Cappone"
+   ],
+   [
+    930973,
+    "Günther Piesk"
+   ],
+   [
+    931338,
+    "David Guerrier"
+   ],
+   [
+    931394,
+    "Georg Faust"
+   ],
+   [
+    946192,
+    "Leon Spierer"
+   ],
+   [
+    946193,
+    "Hanns-Joachim Westphal"
+   ],
+   [
+    946195,
+    "Emil Maas"
+   ],
+   [
+    970339,
+    "Olaf Maninger"
+   ],
+   [
+    995764,
+    "David Bell"
+   ],
+   [
+    998824,
+    "Neithard Resa"
+   ],
+   [
+    998825,
+    "Rainer Zepperitz"
+   ],
+   [
+    998946,
+    "Matthias Rütters"
+   ],
+   [
+    1006206,
+    "Heinz Friedrich Hartig"
+   ],
+   [
+    1016008,
+    "Hans Priem-Bengrath"
+   ],
+   [
+    1025074,
+    "Gerhard Taschner"
+   ],
+   [
+    1048401,
+    "Willy Walther"
+   ],
+   [
+    1069931,
+    "Eberhard Finke"
+   ],
+   [
+    1092534,
+    "Tanja Christ"
+   ],
+   [
+    1092535,
+    "Bernhard Hartog"
+   ],
+   [
+    1092607,
+    "Hermann Menninghaus"
+   ],
+   [
+    1116780,
+    "Rainer Moog"
+   ],
+   [
+    1116785,
+    "Rainer Kussmaul"
+   ],
+   [
+    1135201,
+    "Werner Haupt"
+   ],
+   [
+    1138261,
+    "Frank Maus"
+   ],
+   [
+    1145547,
+    "William Tim Read"
+   ],
+   [
+    1146252,
+    "Helmut Nicolai"
+   ],
+   [
+    1159088,
+    "Christoph Von Der Nahmer"
+   ],
+   [
+    1162514,
+    "Stefan Dohr"
+   ],
+   [
+    1181717,
+    "Linus Wilhelm"
+   ],
+   [
+    1181718,
+    "Dietrich Gerhardt"
+   ],
+   [
+    1183592,
+    "Fritz Wesenigk"
+   ],
+   [
+    1235016,
+    "Ferdinand Mezger"
+   ],
+   [
+    1238737,
+    "Hansjörg Schellenberger"
+   ],
+   [
+    1264023,
+    "Janne Saksala"
+   ],
+   [
+    1269999,
+    "Karl-Heinz Steffens"
+   ],
+   [
+    1278364,
+    "Siegfried Borries"
+   ],
+   [
+    1278365,
+    "Oskar Rothensteiner"
+   ],
+   [
+    1278366,
+    "Hans Bastiaan"
+   ],
+   [
+    1291821,
+    "Horst Eichler"
+   ],
+   [
+    1320043,
+    "Hans-Peter Schmitz"
+   ],
+   [
+    1320715,
+    "Solène Kermarrec"
+   ],
+   [
+    1348871,
+    "Werner Berndsen"
+   ],
+   [
+    1353163,
+    "Kunio Tsuchiya"
+   ],
+   [
+    1353164,
+    "Peter Steiner"
+   ],
+   [
+    1353167,
+    "Herbert Stähr"
+   ],
+   [
+    1353170,
+    "Eduard Drolc"
+   ],
+   [
+    1365485,
+    "Leo Borchard"
+   ],
+   [
+    1400009,
+    "Heinrich Kärcher"
+   ],
+   [
+    1400011,
+    "Henning Trog"
+   ],
+   [
+    1400012,
+    "Günter Prill"
+   ],
+   [
+    1400177,
+    "Toru Yasunaga"
+   ],
+   [
+    1450896,
+    "Fritz Helmis"
+   ],
+   [
+    1457056,
+    "Kolja Blacher"
+   ],
+   [
+    1474801,
+    "Walter Lutz"
+   ],
+   [
+    1476042,
+    "Hector McDonald"
+   ],
+   [
+    1483709,
+    "Die 12 Cellisten Der Berliner Philharmoniker"
+   ],
+   [
+    1532297,
+    "Karl Steins"
+   ],
+   [
+    1568324,
+    "Shirley Hopkins"
+   ],
+   [
+    1586974,
+    "Wilhelm Posegga"
+   ],
+   [
+    1593272,
+    "Gernot Schulz"
+   ],
+   [
+    1605311,
+    "Wolfgang Dünschede"
+   ],
+   [
+    1656813,
+    "Rainer Mehne"
+   ],
+   [
+    1684569,
+    "Ulrich Knörzer"
+   ],
+   [
+    1684572,
+    "Klaus Wallendorf"
+   ],
+   [
+    1689792,
+    "Norbert Hauptmann"
+   ],
+   [
+    1689794,
+    "Jörg Baumann"
+   ],
+   [
+    1689795,
+    "Burkhard Rohde"
+   ],
+   [
+    1689796,
+    "Götz Teutsch"
+   ],
+   [
+    1689797,
+    "Siegbert Ueberschaer"
+   ],
+   [
+    1718019,
+    "Erich Röhn"
+   ],
+   [
+    1743574,
+    "Waldemar Döling"
+   ],
+   [
+    1744860,
+    "Otto Steinkopf"
+   ],
+   [
+    1767448,
+    "Heinz Kirchner"
+   ],
+   [
+    1811742,
+    "Die Hornisten Der Berliner Philharmoniker"
+   ],
+   [
+    1823707,
+    "Walter Seyfarth"
+   ],
+   [
+    1829743,
+    "Andreas Wittmann"
+   ],
+   [
+    1829744,
+    "Sebastian Lipman"
+   ],
+   [
+    1829749,
+    "Stefan Jezierski"
+   ],
+   [
+    1853148,
+    "Michael Hasel"
+   ],
+   [
+    1853154,
+    "Fergus McWilliam"
+   ],
+   [
+    1895018,
+    "Manfred Klier"
+   ],
+   [
+    1897204,
+    "Martin Menking"
+   ],
+   [
+    1901274,
+    "Irmgard Poppen"
+   ],
+   [
+    1917198,
+    "Louis Persinger"
+   ],
+   [
+    1930895,
+    "Amichai Grosz"
+   ],
+   [
+    1944662,
+    "Sarah Willis"
+   ],
+   [
+    1951778,
+    "Otto Marienhagen"
+   ],
+   [
+    1953797,
+    "Hugo Kolberg"
+   ],
+   [
+    2000867,
+    "Alexander Von Puttkamer"
+   ],
+   [
+    2010269,
+    "David Riniker"
+   ],
+   [
+    2021376,
+    "Bernd Gellermann"
+   ],
+   [
+    2102283,
+    "Ludwig Quandt"
+   ],
+   [
+    2102284,
+    "Esko Laine"
+   ],
+   [
+    2147383,
+    "Radek Baborák"
+   ],
+   [
+    2182371,
+    "Wolfgang Talirz"
+   ],
+   [
+    2182372,
+    "Romano Tommasini"
+   ],
+   [
+    2185819,
+    "Alexander Bader"
+   ],
+   [
+    2192985,
+    "Günter Köpp"
+   ],
+   [
+    2192986,
+    "Peter Geisler"
+   ],
+   [
+    2192988,
+    "Manfred Braun"
+   ],
+   [
+    2192989,
+    "Alfred Malecek"
+   ],
+   [
+    2192990,
+    "Mitglieder der Berliner Philharmoniker"
+   ],
+   [
+    2192991,
+    "Heinrich Majowski"
+   ],
+   [
+    2225536,
+    "Ulrich Wolff"
+   ],
+   [
+    2239504,
+    "Marie-Pierre Langlamet"
+   ],
+   [
+    2242146,
+    "Frank-Ulrich Wurlitzer"
+   ],
+   [
+    2242149,
+    "Karl-Heinz Duse-Utesch"
+   ],
+   [
+    2242150,
+    "Klaus Stoll"
+   ],
+   [
+    2242152,
+    "Karl-Friedrich Jungk"
+   ],
+   [
+    2255202,
+    "Rachel Schmidt"
+   ],
+   [
+    2255203,
+    "Alessandro Cappone"
+   ],
+   [
+    2255204,
+    "Aleksandar Ivić"
+   ],
+   [
+    2255208,
+    "Julia Gartemann"
+   ],
+   [
+    2258485,
+    "Karl Rucht"
+   ],
+   [
+    2344541,
+    "Siegfried Schäfrich"
+   ],
+   [
+    2363091,
+    "Matthew McDonald"
+   ],
+   [
+    2363517,
+    "Joseph Schuster"
+   ],
+   [
+    2373858,
+    "Volker Worlitzsch"
+   ],
+   [
+    2410308,
+    "Marlene Ito"
+   ],
+   [
+    2427713,
+    "Andreas Ottensamer"
+   ],
+   [
+    2433943,
+    "Rudolf Watzel"
+   ],
+   [
+    2443586,
+    "Guy Braunstein"
+   ],
+   [
+    2484405,
+    "Jesper Busk Sørensen"
+   ],
+   [
+    2526459,
+    "Konradin Groth"
+   ],
+   [
+    2526461,
+    "Paul Hümpel"
+   ],
+   [
+    2533153,
+    "Wieland Welzel"
+   ],
+   [
+    2533154,
+    "Wenzel Fuchs"
+   ],
+   [
+    2533155,
+    "Dominik Wollenweber"
+   ],
+   [
+    2533156,
+    "Stefan Schweigert"
+   ],
+   [
+    2534361,
+    "Daishin Kashimoto"
+   ],
+   [
+    2535102,
+    "Máté Szücs"
+   ],
+   [
+    2607327,
+    "Benjamin Forster"
+   ],
+   [
+    2632530,
+    "Bettina Sartorius"
+   ],
+   [
+    2647352,
+    "Manfred Preis"
+   ],
+   [
+    2702083,
+    "Helmut Mebert"
+   ],
+   [
+    2712547,
+    "Hans Gieseler"
+   ],
+   [
+    2756764,
+    "Peter Riegelbauer"
+   ],
+   [
+    2770146,
+    "Hermann Hirschfelder"
+   ],
+   [
+    2780279,
+    "Rudolf Prick"
+   ],
+   [
+    2790796,
+    "Fritz Demmler"
+   ],
+   [
+    2805886,
+    "Knut Weber"
+   ],
+   [
+    2887653,
+    "Jan Diesselhorst"
+   ],
+   [
+    2887654,
+    "Gerhard Woschny"
+   ],
+   [
+    2887655,
+    "Rudolf Weinsheimer"
+   ],
+   [
+    2887656,
+    "Klaus Häussler"
+   ],
+   [
+    2887657,
+    "Alexander Wedow"
+   ],
+   [
+    2887658,
+    "Christoph Kapler"
+   ],
+   [
+    2944019,
+    "Reinhard Wolf"
+   ],
+   [
+    3026590,
+    "Holm Birkholz"
+   ],
+   [
+    3041747,
+    "Raimar Orlovsky"
+   ],
+   [
+    3060739,
+    "Ulrich Fritze"
+   ],
+   [
+    3066661,
+    "Edicson Ruiz"
+   ],
+   [
+    3068466,
+    "Helmut Schlövogt"
+   ],
+   [
+    3090747,
+    "Heinz Böttger"
+   ],
+   [
+    3141533,
+    "Kurt Wallner"
+   ],
+   [
+    3164237,
+    "Armin Brunner"
+   ],
+   [
+    3211393,
+    "Veronika Passin"
+   ],
+   [
+    3234665,
+    "Christhard Gössling"
+   ],
+   [
+    3234672,
+    "Siegfried Cieslik"
+   ],
+   [
+    3234673,
+    "Wolfram Arndt"
+   ],
+   [
+    3234675,
+    "Thomas Clamor"
+   ],
+   [
+    3241115,
+    "Stephan Koncz"
+   ],
+   [
+    3254423,
+    "Edward Zienkowski"
+   ],
+   [
+    3254508,
+    "Walter Müller"
+   ],
+   [
+    3254668,
+    "Rainer Seegers"
+   ],
+   [
+    3293085,
+    "Arthur Troester"
+   ],
+   [
+    3332853,
+    "Christoph Wyneken"
+   ],
+   [
+    3342089,
+    "Andrej Žust"
+   ],
+   [
+    3351807,
+    "Henrik Schaefer"
+   ],
+   [
+    3355449,
+    "Martin Löhr"
+   ],
+   [
+    3355455,
+    "Martin Heinze"
+   ],
+   [
+    3356167,
+    "Heinz Ortleb"
+   ],
+   [
+    3399273,
+    "Jonathan Kelly"
+   ],
+   [
+    3417078,
+    "Naoko Shimizu"
+   ],
+   [
+    3420236,
+    "Rolf Ranke"
+   ],
+   [
+    3431682,
+    "Heinz-Dieter Schwarz"
+   ],
+   [
+    3432627,
+    "Alvaro Parra"
+   ],
+   [
+    3441418,
+    "Barbara Kehrig"
+   ],
+   [
+    3449175,
+    "Robert Platt"
+   ],
+   [
+    3514359,
+    "Erich Hartmann"
+   ],
+   [
+    3520410,
+    "Hermann Bethmann"
+   ],
+   [
+    3520411,
+    "Alfred Bürkner"
+   ],
+   [
+    3520412,
+    "Die Kammermusikvereinigung Der Berliner Philharmoniker"
+   ],
+   [
+    3571833,
+    "Jan Schlichte"
+   ],
+   [
+    3572457,
+    "Richard Stegmann"
+   ],
+   [
+    3584685,
+    "Daniel Bell"
+   ],
+   [
+    3616041,
+    "Eckart Wiewinner"
+   ],
+   [
+    3622117,
+    "Andre Schoch"
+   ],
+   [
+    3622121,
+    "Paolo Mendes"
+   ],
+   [
+    3629984,
+    "Johann Doms"
+   ],
+   [
+    3636537,
+    "Ernst Heidrich"
+   ],
+   [
+    3636538,
+    "Heinz Walter Thiele"
+   ],
+   [
+    3662926,
+    "Kotowa Machida"
+   ],
+   [
+    3662929,
+    "Christoph Hartmann"
+   ],
+   [
+    3662930,
+    "Martin Von Der Nahmer"
+   ],
+   [
+    3679569,
+    "Karl Freund"
+   ],
+   [
+    3687237,
+    "Heinz-Henning Perschel"
+   ],
+   [
+    3687239,
+    "Hans-Dieter Lembens"
+   ],
+   [
+    3687243,
+    "Rainer Sonne"
+   ],
+   [
+    3687244,
+    "Herbert Rotzoll"
+   ],
+   [
+    3687249,
+    "Axel Gerhardt"
+   ],
+   [
+    3687250,
+    "Horst Rosenberger"
+   ],
+   [
+    3687253,
+    "Walter Scholefield"
+   ],
+   [
+    3687259,
+    "Gustav Zimmermann"
+   ],
+   [
+    3687262,
+    "Wolfgang Herzfeld"
+   ],
+   [
+    3687264,
+    "Peter Dohms"
+   ],
+   [
+    3687269,
+    "Peter Muck"
+   ],
+   [
+    3687271,
+    "Johannes Klapka"
+   ],
+   [
+    3754945,
+    "Nikolaus Römisch"
+   ],
+   [
+    3754947,
+    "Christoph Igelbrink"
+   ],
+   [
+    3754950,
+    "Richard Duven"
+   ],
+   [
+    3755001,
+    "Franz Schindlbeck"
+   ],
+   [
+    3816235,
+    "Georg Schreckenberger"
+   ],
+   [
+    3816236,
+    "Zoltan Almasi"
+   ],
+   [
+    3816237,
+    "Christoph Streuli"
+   ],
+   [
+    3816240,
+    "Sebastian Heesch"
+   ],
+   [
+    3816259,
+    "Markus Weidmann"
+   ],
+   [
+    3828052,
+    "Manfred Rotzoll"
+   ],
+   [
+    3832239,
+    "Vineta Sareika"
+   ],
+   [
+    3843793,
+    "Ursula Schoch"
+   ],
+   [
+    3863520,
+    "Matthew Hunter"
+   ],
+   [
+    3872266,
+    "Karl Rammelt"
+   ],
+   [
+    3888734,
+    "Aage Wallin"
+   ],
+   [
+    3906749,
+    "Daniele Damiano"
+   ],
+   [
+    4000621,
+    "Wolfram Brandl"
+   ],
+   [
+    4000622,
+    "Stanley Dodds"
+   ],
+   [
+    4000623,
+    "Christian Stadelmann"
+   ],
+   [
+    4000624,
+    "Martin Stegner"
+   ],
+   [
+    4000625,
+    "Eva - Maria Tomasi"
+   ],
+   [
+    4000627,
+    "Maja Avramovic"
+   ],
+   [
+    4000628,
+    "Armin Schubert"
+   ],
+   [
+    4000630,
+    "Walter Küssner"
+   ],
+   [
+    4000631,
+    "Bastian Schäfer"
+   ],
+   [
+    4000632,
+    "Laurentiu Dinca"
+   ],
+   [
+    4000633,
+    "Zdzislaw Polonek"
+   ],
+   [
+    4000635,
+    "Felicitas Hofmeister"
+   ],
+   [
+    4000636,
+    "Amadeus Heutling"
+   ],
+   [
+    4000637,
+    "Madeleine Carruzzo"
+   ],
+   [
+    4000638,
+    "Aline Champion"
+   ],
+   [
+    4000639,
+    "Andreas Neufeld"
+   ],
+   [
+    4000640,
+    "Rüdiger Liebermann"
+   ],
+   [
+    4003569,
+    "Jelka Weber"
+   ],
+   [
+    4003571,
+    "Marion Reinhard"
+   ],
+   [
+    4003572,
+    "Fredi Müller"
+   ],
+   [
+    4003573,
+    "Wolfgang Kohly"
+   ],
+   [
+    4051653,
+    "Thomas Ruge"
+   ],
+   [
+    4074815,
+    "Mayumi Taniguchi"
+   ],
+   [
+    4117565,
+    "Nabil Shehata"
+   ],
+   [
+    4117567,
+    "Thomas Timm"
+   ],
+   [
+    4134223,
+    "Christoph Kohler"
+   ],
+   [
+    4171416,
+    "Velenczei Tamás"
+   ],
+   [
+    4172962,
+    "Michael Dauth"
+   ],
+   [
+    4259788,
+    "Friedrich Witt"
+   ],
+   [
+    4272606,
+    "Johanna Pichlmair"
+   ],
+   [
+    4301584,
+    "Mor Biron"
+   ],
+   [
+    4372620,
+    "Henry Holst"
+   ],
+   [
+    4410460,
+    "Alain Civil"
+   ],
+   [
+    4444263,
+    "Lutz Steiner"
+   ],
+   [
+    4516740,
+    "Raphael Häger"
+   ],
+   [
+    4516798,
+    "Stefan Schulz"
+   ],
+   [
+    4521139,
+    "Marie-Christine Zupancíc"
+   ],
+   [
+    4559183,
+    "Werner Thärichen"
+   ],
+   [
+    4880812,
+    "Danusha Waśkiewicz"
+   ],
+   [
+    4960496,
+    "Philipp Bohnen"
+   ],
+   [
+    4987515,
+    "Christophe Horák"
+   ],
+   [
+    4987517,
+    "Micha Afkham"
+   ],
+   [
+    4987518,
+    "Bruno Delepelaire"
+   ],
+   [
+    5047892,
+    "Mathieu Dufour"
+   ],
+   [
+    5105162,
+    "Gertrude Rossbacher"
+   ],
+   [
+    5173116,
+    "Alan Nilles"
+   ],
+   [
+    5197937,
+    "Simon Roturier"
+   ],
+   [
+    5244035,
+    "Paul Schröer"
+   ],
+   [
+    5399399,
+    "Stephan Schulze"
+   ],
+   [
+    5554945,
+    "Géza de Kresz"
+   ],
+   [
+    5636838,
+    "Winfried Liebermann"
+   ],
+   [
+    5667103,
+    "Martin Frutiger"
+   ],
+   [
+    5680289,
+    "Martin Ziller"
+   ],
+   [
+    5680290,
+    "Otto Machut"
+   ],
+   [
+    5804888,
+    "Matthais Rütters"
+   ],
+   [
+    5980729,
+    "Ary van Leeuwen"
+   ],
+   [
+    6130730,
+    "Kilian Herold"
+   ],
+   [
+    6145432,
+    "Simone Bernardini"
+   ],
+   [
+    6165181,
+    "Max Zimolong"
+   ],
+   [
+    6225292,
+    "Sébastian Jacot"
+   ],
+   [
+    6290891,
+    "Uladzimir Sinkevich"
+   ],
+   [
+    6296723,
+    "Noah Bendix-Balgley"
+   ],
+   [
+    6298151,
+    "Joaquín Riquelme García"
+   ],
+   [
+    6328303,
+    "Alfred Indig"
+   ],
+   [
+    6486505,
+    "Oswald Vogler"
+   ],
+   [
+    6672254,
+    "Alfred Streiber"
+   ],
+   [
+    6722739,
+    "Johannes Mertens"
+   ],
+   [
+    6874646,
+    "Bläser der Berliner Philharmoniker"
+   ],
+   [
+    6995372,
+    "Gábor Tarkövi"
+   ],
+   [
+    6999697,
+    "Cornelia Gartemann"
+   ],
+   [
+    7009570,
+    "Sebastian Breuninger"
+   ],
+   [
+    7051762,
+    "Andreas Buschatz"
+   ],
+   [
+    7572848,
+    "Thomas Leyendecker"
+   ],
+   [
+    7572849,
+    "Janusz Widzyk"
+   ],
+   [
+    7573909,
+    "Rachel Helleur-Simcock"
+   ],
+   [
+    7573910,
+    "Guillaume Jehl"
+   ],
+   [
+    7573911,
+    "Krzysztof Polonek"
+   ],
+   [
+    7573912,
+    "Fora Baltacigil"
+   ],
+   [
+    7573913,
+    "Ignacy Miecznikowski"
+   ],
+   [
+    7573914,
+    "Dorian Xhoxhi"
+   ],
+   [
+    7574012,
+    "Simon Rössler"
+   ],
+   [
+    7574453,
+    "Helena Madoka Berg"
+   ],
+   [
+    7574454,
+    "Stanisław Pajak"
+   ],
+   [
+    7574455,
+    "Luis Esnaola"
+   ],
+   [
+    7574456,
+    "Anna Mehlin"
+   ],
+   [
+    7574457,
+    "Michael Karg"
+   ],
+   [
+    7574458,
+    "Luíz Fïlíp Coelho"
+   ],
+   [
+    7574459,
+    "Václav Vonášek"
+   ],
+   [
+    7574460,
+    "Gunars Upatnieks"
+   ],
+   [
+    7574461,
+    "Egor Egorkin"
+   ],
+   [
+    7679931,
+    "Karl Klingler"
+   ],
+   [
+    7679932,
+    "Fridolin Klingler"
+   ],
+   [
+    7732785,
+    "Angelo de Leo"
+   ],
+   [
+    7732786,
+    "Kyoungmin Park"
+   ],
+   [
+    7732787,
+    "Sophie Dervaux"
+   ],
+   [
+    7732788,
+    "Florian Pichler"
+   ],
+   [
+    8258139,
+    "David Cooper"
+   ],
+   [
+    8737753,
+    "Hande Küden"
+   ],
+   [
+    9241174,
+    "Christa-Maria Stangorra"
+   ],
+   [
+    10936727,
+    "Heike Janicke"
+   ],
+   [
+    11065955,
+    "Paula Ernesaks"
+   ],
+   [
+    11749523,
+    "Andraž Golob"
+   ],
+   [
+    11749526,
+    "Matic Kuder"
+   ],
+   [
+    11956685,
+    "Wilhelm Schimmel"
+   ],
+   [
+    12733676,
+    "Johannes Lamotke"
+   ],
+   [
+    14084767,
+    "Stefán Ragnar Höskuldsson"
+   ],
+   [
+    14829379,
+    "Minami Yoshida"
+   ],
+   [
+    15281715,
+    "Harry Ward"
+   ],
+   [
+    15675405,
+    "César Thomson"
+   ],
+   [
+    15684468,
+    "Diyang Mei"
+   ],
+   [
+    15699909,
+    "Erich Venzke"
+   ],
+   [
+    15982233,
+    "Rudolf Uschmann"
+   ],
+   [
+    16059735,
+    "Bertold Stecher"
+   ],
+   [
+    16612238,
+    "Hendrik de Vries"
+   ],
+   [
+    17211649,
+    "Paul Spörri"
+   ],
+   [
+    17212162,
+    "Jacques van Lier"
+   ],
+   [
+    17229346,
+    "Willi Rosenthal"
+   ],
+   [
+    17308483,
+    "Vincent Vogel"
+   ],
+   [
+    18008595,
+    "Eva Rabchevska"
+   ],
+   [
+    18008601,
+    "Roxana Wisniewska"
+   ]
+  ],
   "g": []
  },
  "261537": {
@@ -3017,6 +8179,217 @@
   ],
   "g": []
  },
+ "261760": {
+  "n": "Lynyrd Skynyrd",
+  "m": [
+   [
+    273554,
+    "Kenny Aronoff"
+   ],
+   [
+    448354,
+    "Johnny Colt"
+   ],
+   [
+    468029,
+    "Leon Wilkeson"
+   ],
+   [
+    468032,
+    "Gary Rossington"
+   ],
+   [
+    468034,
+    "Steve Gaines"
+   ],
+   [
+    468035,
+    "Artimus Pyle"
+   ],
+   [
+    468038,
+    "Ronnie Van Zant"
+   ],
+   [
+    468039,
+    "Billy Powell"
+   ],
+   [
+    468040,
+    "Bob Burns"
+   ],
+   [
+    468042,
+    "Allen Collins"
+   ],
+   [
+    475150,
+    "Ed King"
+   ],
+   [
+    500177,
+    "Rick Medlocke"
+   ],
+   [
+    500178,
+    "Greg T. Walker"
+   ],
+   [
+    595701,
+    "Carol Chase"
+   ],
+   [
+    652735,
+    "Keith Christopher"
+   ],
+   [
+    659334,
+    "Hughie Thomasson"
+   ],
+   [
+    662041,
+    "Owen Hale"
+   ],
+   [
+    662698,
+    "Michael Cartellone"
+   ],
+   [
+    697464,
+    "Mark Matejka"
+   ],
+   [
+    705195,
+    "Randall Hall"
+   ],
+   [
+    769715,
+    "Johnny Van Zant"
+   ],
+   [
+    815473,
+    "Jeffery McAllister"
+   ],
+   [
+    901151,
+    "Larry Junstrom"
+   ],
+   [
+    1085932,
+    "Dale Krantz Rossington"
+   ],
+   [
+    1133464,
+    "Carol Bristow"
+   ],
+   [
+    1338191,
+    "Kurt Custer"
+   ],
+   [
+    1350286,
+    "Robert Kearns"
+   ],
+   [
+    1657758,
+    "Mike Estes"
+   ],
+   [
+    1657759,
+    "Debbie Davis-Estes"
+   ],
+   [
+    3044569,
+    "Peter Pisarczyk"
+   ],
+   [
+    3290830,
+    "Ean Evans"
+   ],
+   [
+    8202644,
+    "Thomas D. Pyle"
+   ]
+  ],
+  "g": []
+ },
+ "262944": {
+  "n": "James Taylor",
+  "m": [],
+  "g": [
+   [
+    942233,
+    "The Mitchell/Taylor Boy & Girl Choir"
+   ],
+   [
+    1486881,
+    "The Flying Machine"
+   ],
+   [
+    2327532,
+    "The Simon-Taylor Family"
+   ],
+   [
+    2646589,
+    "Corsayers"
+   ],
+   [
+    5028819,
+    "Friends of Yo Yo Ma"
+   ]
+  ]
+ },
+ "264493": {
+  "n": "Chico Freeman",
+  "m": [],
+  "g": [
+   [
+    577882,
+    "Jack Dejohnette's Special Edition"
+   ],
+   [
+    756097,
+    "Cecil McBee Sextet"
+   ],
+   [
+    1075984,
+    "Idris Ackamoor Ensemble"
+   ],
+   [
+    1109205,
+    "Sam Rivers' Rivbea All-star Orchestra"
+   ],
+   [
+    1340647,
+    "Chico Freeman Quartet"
+   ],
+   [
+    1437778,
+    "The Leaders"
+   ],
+   [
+    1614331,
+    "Roots"
+   ],
+   [
+    3742842,
+    "Chico Freeman Quintet"
+   ],
+   [
+    4103796,
+    "The Chico Freeman Project"
+   ],
+   [
+    5080767,
+    "Abdullah"
+   ]
+  ]
+ },
+ "268272": {
+  "n": "Antonín Dvořák",
+  "m": [],
+  "g": []
+ },
  "268384": {
   "n": "Noah Georgeson",
   "m": [],
@@ -3024,6 +8397,93 @@
    [
     491384,
     "The Pleased"
+   ]
+  ]
+ },
+ "270025": {
+  "n": "The Benny Goodman Quartet",
+  "m": [
+   [
+    136133,
+    "Lionel Hampton"
+   ],
+   [
+    254768,
+    "Benny Goodman"
+   ],
+   [
+    254769,
+    "Teddy Wilson"
+   ],
+   [
+    258461,
+    "Milt Hinton"
+   ],
+   [
+    258689,
+    "Gene Krupa"
+   ],
+   [
+    258706,
+    "Jess Stacy"
+   ],
+   [
+    313059,
+    "Dave Tough"
+   ],
+   [
+    313576,
+    "Bobby Donaldson"
+   ]
+  ],
+  "g": []
+ },
+ "271392": {
+  "n": "Bonnie Raitt",
+  "m": [],
+  "g": [
+   [
+    143887,
+    "Artists United Against Apartheid"
+   ],
+   [
+    341227,
+    "Peace Choir"
+   ],
+   [
+    406643,
+    "Spirit Of The Forest"
+   ],
+   [
+    1982279,
+    "Doug Legacy & The Legends Of The West"
+   ],
+   [
+    6481253,
+    "Various Artists For Children's Promise"
+   ]
+  ]
+ },
+ "272142": {
+  "n": "Robert Johnson",
+  "m": [],
+  "g": []
+ },
+ "273817": {
+  "n": "Harry Belafonte",
+  "m": [],
+  "g": [
+   [
+    151313,
+    "USA For Africa"
+   ],
+   [
+    1771615,
+    "Belafonte And The Coconut Groove"
+   ],
+   [
+    1985667,
+    "Harry Thomas"
    ]
   ]
  },
@@ -3119,6 +8579,637 @@
   ],
   "g": []
  },
+ "283122": {
+  "n": "Herbert von Karajan",
+  "m": [],
+  "g": []
+ },
+ "284747": {
+  "n": "Duke Ellington And His Orchestra",
+  "m": [
+   [
+    43786,
+    "Richard Williams"
+   ],
+   [
+    145257,
+    "Duke Ellington"
+   ],
+   [
+    217242,
+    "Clark Terry"
+   ],
+   [
+    218974,
+    "Jimmy Johnson"
+   ],
+   [
+    251777,
+    "Billy Taylor"
+   ],
+   [
+    252605,
+    "Rolf Ericson"
+   ],
+   [
+    252608,
+    "Quentin Jackson"
+   ],
+   [
+    253358,
+    "Steve Little"
+   ],
+   [
+    254897,
+    "Joe Garland"
+   ],
+   [
+    254975,
+    "Joe Benjamin"
+   ],
+   [
+    255109,
+    "Johnny Coles"
+   ],
+   [
+    255152,
+    "Bill Graham"
+   ],
+   [
+    255471,
+    "Milt Grayson"
+   ],
+   [
+    255563,
+    "Don Byas"
+   ],
+   [
+    255767,
+    "Oscar Pettiford"
+   ],
+   [
+    257115,
+    "Ben Webster"
+   ],
+   [
+    258458,
+    "Jimmy Woode"
+   ],
+   [
+    258460,
+    "Johnny Hodges"
+   ],
+   [
+    258464,
+    "Billy Strayhorn"
+   ],
+   [
+    258465,
+    "Sam Woodyard"
+   ],
+   [
+    258466,
+    "Harold Ashby"
+   ],
+   [
+    258684,
+    "Russell Procope"
+   ],
+   [
+    258696,
+    "Cootie Williams"
+   ],
+   [
+    258705,
+    "Lawrence Brown"
+   ],
+   [
+    261974,
+    "Wendell Marshall"
+   ],
+   [
+    263794,
+    "Bennie Green"
+   ],
+   [
+    264871,
+    "Julian Priester"
+   ],
+   [
+    265631,
+    "Ivie Anderson"
+   ],
+   [
+    269594,
+    "Charlie Barnet"
+   ],
+   [
+    270862,
+    "Art Baron"
+   ],
+   [
+    271027,
+    "Ernie Royal"
+   ],
+   [
+    272026,
+    "Howard McGhee"
+   ],
+   [
+    272667,
+    "Bobby Durham"
+   ],
+   [
+    274988,
+    "Britt Woodman"
+   ],
+   [
+    282551,
+    "Harry Carney"
+   ],
+   [
+    282552,
+    "Ray Nance"
+   ],
+   [
+    282553,
+    "Aaron Bell"
+   ],
+   [
+    287994,
+    "Major Holley"
+   ],
+   [
+    295652,
+    "Matthew Gee"
+   ],
+   [
+    307148,
+    "Wellman Braud"
+   ],
+   [
+    307173,
+    "Juan Tizol"
+   ],
+   [
+    307176,
+    "Joe Nanton"
+   ],
+   [
+    307180,
+    "Jabbo Smith"
+   ],
+   [
+    307232,
+    "Lonnie Johnson"
+   ],
+   [
+    307241,
+    "Sonny Greer"
+   ],
+   [
+    307279,
+    "Claude Jones"
+   ],
+   [
+    307282,
+    "Louis Metcalf"
+   ],
+   [
+    307296,
+    "Rex Stewart"
+   ],
+   [
+    307304,
+    "Louis Bacon"
+   ],
+   [
+    307317,
+    "Bubber Miley"
+   ],
+   [
+    307318,
+    "Henry Edwards"
+   ],
+   [
+    307327,
+    "Hilton Jefferson"
+   ],
+   [
+    307331,
+    "Otto Hardwick"
+   ],
+   [
+    307335,
+    "Harry White"
+   ],
+   [
+    307365,
+    "Freddy Jenkins"
+   ],
+   [
+    307392,
+    "Fred Guy"
+   ],
+   [
+    307411,
+    "Teddy Bunn"
+   ],
+   [
+    307413,
+    "Bennie Payne"
+   ],
+   [
+    307414,
+    "Adelaide Hall"
+   ],
+   [
+    307419,
+    "Barney Bigard"
+   ],
+   [
+    307421,
+    "Hayes Alvis"
+   ],
+   [
+    307431,
+    "Shelton Hemphill"
+   ],
+   [
+    307441,
+    "Rudy Jackson"
+   ],
+   [
+    307446,
+    "Irving Mills"
+   ],
+   [
+    307452,
+    "Sandy Williams"
+   ],
+   [
+    309977,
+    "Taft Jordan"
+   ],
+   [
+    309978,
+    "Francis Williams"
+   ],
+   [
+    309982,
+    "Harold Baker"
+   ],
+   [
+    309983,
+    "Cat Anderson"
+   ],
+   [
+    309988,
+    "Paul Gonsalves"
+   ],
+   [
+    309989,
+    "Al Sears"
+   ],
+   [
+    311741,
+    "Kay Davis"
+   ],
+   [
+    312427,
+    "Jimmy Hamilton"
+   ],
+   [
+    312428,
+    "John Sanders"
+   ],
+   [
+    312429,
+    "Willie Cook"
+   ],
+   [
+    312517,
+    "John Cook"
+   ],
+   [
+    312519,
+    "Red Rodney"
+   ],
+   [
+    312537,
+    "Rick Henderson"
+   ],
+   [
+    312560,
+    "Dave Black"
+   ],
+   [
+    312954,
+    "Billy Taylor Sr."
+   ],
+   [
+    313086,
+    "Dick Vance"
+   ],
+   [
+    313100,
+    "Wilbur De Paris"
+   ],
+   [
+    313167,
+    "Chauncey Haughton"
+   ],
+   [
+    313178,
+    "Wallace Jones"
+   ],
+   [
+    314414,
+    "Ted Kelly"
+   ],
+   [
+    317850,
+    "Baby Cox"
+   ],
+   [
+    317856,
+    "Al Hibbler"
+   ],
+   [
+    318576,
+    "Victor Gaskin"
+   ],
+   [
+    320595,
+    "Lloyd Oldham"
+   ],
+   [
+    320606,
+    "Herb Jeffries"
+   ],
+   [
+    321930,
+    "Marshall Royal"
+   ],
+   [
+    322284,
+    "Jimmy Grissom"
+   ],
+   [
+    322328,
+    "Joya Sherrill"
+   ],
+   [
+    323068,
+    "Buster Cooper"
+   ],
+   [
+    323069,
+    "Mercer Ellington"
+   ],
+   [
+    323071,
+    "Herbie Jones"
+   ],
+   [
+    323072,
+    "John Lamb"
+   ],
+   [
+    325855,
+    "Tyree Glenn"
+   ],
+   [
+    328082,
+    "Al Killian"
+   ],
+   [
+    330138,
+    "Chuck Connors"
+   ],
+   [
+    332585,
+    "Al Lucas"
+   ],
+   [
+    335538,
+    "Junior Raglin"
+   ],
+   [
+    335660,
+    "Jimmy Blanton"
+   ],
+   [
+    338494,
+    "Wild Bill Davis"
+   ],
+   [
+    340865,
+    "Roy Burrowes"
+   ],
+   [
+    342141,
+    "Pete Clark"
+   ],
+   [
+    353291,
+    "Louis Bellson"
+   ],
+   [
+    355580,
+    "Haywood Henry"
+   ],
+   [
+    355701,
+    "Wilson Myers"
+   ],
+   [
+    356400,
+    "Eddie Preston"
+   ],
+   [
+    370226,
+    "June Clark"
+   ],
+   [
+    371107,
+    "Booty Wood"
+   ],
+   [
+    372552,
+    "Norris Turney"
+   ],
+   [
+    383623,
+    "Harmonica Charlie"
+   ],
+   [
+    384819,
+    "André Paquinet"
+   ],
+   [
+    388160,
+    "Bill Berry"
+   ],
+   [
+    401552,
+    "Butch Ballard"
+   ],
+   [
+    438242,
+    "Nelson Williams"
+   ],
+   [
+    553565,
+    "Ozzie Bailey"
+   ],
+   [
+    582790,
+    "Rocky White"
+   ],
+   [
+    582795,
+    "Vince Prudente"
+   ],
+   [
+    582798,
+    "Harold Minerve"
+   ],
+   [
+    582803,
+    "Lloyd Michels"
+   ],
+   [
+    634324,
+    "Arthur Whetsel"
+   ],
+   [
+    636503,
+    "Peck Morrison"
+   ],
+   [
+    639452,
+    "Rufus Jones"
+   ],
+   [
+    639469,
+    "Ed Mullens"
+   ],
+   [
+    666918,
+    "Perry Marion"
+   ],
+   [
+    681925,
+    "Andres Meringuito"
+   ],
+   [
+    683130,
+    "Elmer Williams"
+   ],
+   [
+    739316,
+    "Jeff Castleman"
+   ],
+   [
+    739322,
+    "Money Johnson"
+   ],
+   [
+    749721,
+    "Wilbur Bascomb Sr."
+   ],
+   [
+    767110,
+    "Malcolm Taylor"
+   ],
+   [
+    772749,
+    "Oett \"Sax\" Mallard"
+   ],
+   [
+    791675,
+    "Ernie Shepard"
+   ],
+   [
+    843806,
+    "Hillard Brown"
+   ],
+   [
+    900306,
+    "Andrew Ford"
+   ],
+   [
+    1004148,
+    "Dud Bascomb"
+   ],
+   [
+    1137844,
+    "Anita Moore"
+   ],
+   [
+    1231771,
+    "Barrie Lee Hall, Jr."
+   ],
+   [
+    1289462,
+    "Nat Woodard"
+   ],
+   [
+    1343113,
+    "Paul Kondziela"
+   ],
+   [
+    1413650,
+    "Charlie Allen"
+   ],
+   [
+    1413651,
+    "Fred Avendorf"
+   ],
+   [
+    1780245,
+    "Joe Cornell"
+   ],
+   [
+    1888014,
+    "Herb Fleming"
+   ],
+   [
+    2679430,
+    "Scat Powell"
+   ],
+   [
+    2865427,
+    "Frankie Marvin"
+   ],
+   [
+    3053148,
+    "Tricky Sam Nanton"
+   ],
+   [
+    4638046,
+    "Lyle Cox"
+   ],
+   [
+    5337258,
+    "Nat Jones"
+   ],
+   [
+    7069205,
+    "Ray Mitchell"
+   ],
+   [
+    8171014,
+    "William White"
+   ],
+   [
+    8693827,
+    "Nate Howard"
+   ]
+  ],
+  "g": []
+ },
  "290582": {
   "n": "Lightnin' Hopkins",
   "m": [],
@@ -3137,6 +9228,31 @@
    ]
   ]
  },
+ "294746": {
+  "n": "Richard Wagner",
+  "m": [],
+  "g": [
+   [
+    578737,
+    "Staatskapelle Dresden"
+   ]
+  ]
+ },
+ "297245": {
+  "n": "Peter Hofmann",
+  "m": [],
+  "g": [
+   [
+    1604991,
+    "Helping Hands"
+   ]
+  ]
+ },
+ "304975": {
+  "n": "Johannes Brahms",
+  "m": [],
+  "g": []
+ },
  "309140": {
   "n": "Fats Domino",
   "m": [],
@@ -3150,6 +9266,107 @@
     "Domino & Bartholomew"
    ]
   ]
+ },
+ "309976": {
+  "n": "Jelly Roll Morton",
+  "m": [],
+  "g": [
+   [
+    317883,
+    "Jelly Roll Morton's Red Hot Peppers"
+   ],
+   [
+    339918,
+    "Jelly Roll Morton Trio"
+   ],
+   [
+    373824,
+    "Jelly Roll Morton's New Orleans Jazzmen"
+   ],
+   [
+    1109516,
+    "Jelly Roll Morton's Hot Six"
+   ],
+   [
+    1109519,
+    "Jelly Roll Morton's Hot Seven"
+   ],
+   [
+    1338829,
+    "Jelly Roll Morton And His Orchestra"
+   ],
+   [
+    1770973,
+    "Jelly Roll Morton's Stomp Kings"
+   ],
+   [
+    2571076,
+    "Jelly Roll Morton's Quartet"
+   ],
+   [
+    2672403,
+    "Jelly Roll Morton's Kings Of Jazz"
+   ],
+   [
+    2672404,
+    "Jelly Roll Morton's Incomparables"
+   ],
+   [
+    2707357,
+    "Jelly Roll Morton All Stars"
+   ],
+   [
+    2736154,
+    "Johnny Dunn And His Jazz Band"
+   ],
+   [
+    2748823,
+    "Jelly Roll Morton's Steamboat Four"
+   ],
+   [
+    2760943,
+    "Jelly Roll Morton And His Jazz Trio"
+   ],
+   [
+    2841656,
+    "Levee Serenaders"
+   ],
+   [
+    3742935,
+    "St. Louis Levee Band"
+   ],
+   [
+    4664853,
+    "Johnny Dunn And His Band"
+   ],
+   [
+    4980326,
+    "The Morton Sextet"
+   ]
+  ]
+ },
+ "310762": {
+  "n": "Von Freeman",
+  "m": [],
+  "g": [
+   [
+    1265300,
+    "Von Freeman Quartet"
+   ],
+   [
+    4154795,
+    "Von Freeman's New Apartment Lounge Quartet"
+   ],
+   [
+    6239322,
+    "Von Freeman Combo"
+   ]
+  ]
+ },
+ "365248": {
+  "n": "Flying Lotus",
+  "m": [],
+  "g": []
  },
  "365264": {
   "n": "Sunny & The Sunliners",
@@ -3185,6 +9402,1160 @@
   ],
   "g": []
  },
+ "370344": {
+  "n": "Ashton, Gardner & Dyke",
+  "m": [
+   [
+    395491,
+    "Tony Ashton"
+   ],
+   [
+    477850,
+    "Roy Dyke"
+   ],
+   [
+    610095,
+    "Mick Liber"
+   ],
+   [
+    1075573,
+    "Kim Gardner"
+   ]
+  ],
+  "g": []
+ },
+ "374400": {
+  "n": "Benny Goodman And His Orchestra",
+  "m": [
+   [
+    30486,
+    "Stan Getz"
+   ],
+   [
+    40287,
+    "Jack Henderson"
+   ],
+   [
+    57620,
+    "Buddy Rich"
+   ],
+   [
+    79742,
+    "Peggy Lee"
+   ],
+   [
+    114050,
+    "Chuck Gentry"
+   ],
+   [
+    136133,
+    "Lionel Hampton"
+   ],
+   [
+    145262,
+    "Count Basie"
+   ],
+   [
+    161234,
+    "Doc Severinsen"
+   ],
+   [
+    182127,
+    "Helen Ward"
+   ],
+   [
+    200778,
+    "Jerry Dodgion"
+   ],
+   [
+    200781,
+    "John Frosk"
+   ],
+   [
+    231641,
+    "Mel Powell"
+   ],
+   [
+    251769,
+    "Coleman Hawkins"
+   ],
+   [
+    253064,
+    "Willie Dennis"
+   ],
+   [
+    253476,
+    "Barney Kessel"
+   ],
+   [
+    254768,
+    "Benny Goodman"
+   ],
+   [
+    254769,
+    "Teddy Wilson"
+   ],
+   [
+    254887,
+    "Al Klink"
+   ],
+   [
+    254892,
+    "John Best"
+   ],
+   [
+    254895,
+    "Bernie Privin"
+   ],
+   [
+    258423,
+    "Buck Washington"
+   ],
+   [
+    258433,
+    "Lester Young"
+   ],
+   [
+    258462,
+    "Mundell Lowe"
+   ],
+   [
+    258682,
+    "Dave Matthews"
+   ],
+   [
+    258686,
+    "Babe Russin"
+   ],
+   [
+    258689,
+    "Gene Krupa"
+   ],
+   [
+    258690,
+    "Harry Goodman"
+   ],
+   [
+    258692,
+    "Vido Musso"
+   ],
+   [
+    258693,
+    "Arthur Rollini"
+   ],
+   [
+    258696,
+    "Cootie Williams"
+   ],
+   [
+    258697,
+    "Jerry Jerome"
+   ],
+   [
+    258699,
+    "George Koenig"
+   ],
+   [
+    258702,
+    "Jo Jones"
+   ],
+   [
+    258703,
+    "Ziggy Elman"
+   ],
+   [
+    258706,
+    "Jess Stacy"
+   ],
+   [
+    258707,
+    "Hymie Schertzer"
+   ],
+   [
+    259081,
+    "Herb Geller"
+   ],
+   [
+    259088,
+    "Billy Bauer"
+   ],
+   [
+    260718,
+    "Danny Bank"
+   ],
+   [
+    260721,
+    "Barry Galbraith"
+   ],
+   [
+    260723,
+    "Urbie Green"
+   ],
+   [
+    261288,
+    "Nick Travis"
+   ],
+   [
+    262160,
+    "George Duvivier"
+   ],
+   [
+    263096,
+    "Don Lamond"
+   ],
+   [
+    263796,
+    "Zoot Sims"
+   ],
+   [
+    264565,
+    "Seldon Powell"
+   ],
+   [
+    265629,
+    "Hank Jones"
+   ],
+   [
+    265637,
+    "Buck Clayton"
+   ],
+   [
+    267186,
+    "Kai Winding"
+   ],
+   [
+    269601,
+    "Bunny Berigan"
+   ],
+   [
+    269804,
+    "Dick McDonough"
+   ],
+   [
+    269869,
+    "Aaron Sachs"
+   ],
+   [
+    270026,
+    "Bud Freeman"
+   ],
+   [
+    271022,
+    "Bernie Glow"
+   ],
+   [
+    271033,
+    "Louis R. Mucci"
+   ],
+   [
+    272019,
+    "Wardell Gray"
+   ],
+   [
+    272615,
+    "Walter Page"
+   ],
+   [
+    272947,
+    "Jack Lesberg"
+   ],
+   [
+    274978,
+    "Eddie Bert"
+   ],
+   [
+    274979,
+    "Roland Hanna"
+   ],
+   [
+    275269,
+    "Al Block"
+   ],
+   [
+    277958,
+    "Art Drelinger"
+   ],
+   [
+    277964,
+    "Bernie Leighton"
+   ],
+   [
+    277968,
+    "Lawrence Stearns"
+   ],
+   [
+    277971,
+    "Reggie Merrill"
+   ],
+   [
+    281335,
+    "Billy Byers"
+   ],
+   [
+    282559,
+    "Howard Collins"
+   ],
+   [
+    292808,
+    "Derek Smith"
+   ],
+   [
+    299939,
+    "Dave Barbour"
+   ],
+   [
+    299941,
+    "Helen Forrest"
+   ],
+   [
+    300036,
+    "Georgie Auld"
+   ],
+   [
+    300037,
+    "Conrad Gozzo"
+   ],
+   [
+    300554,
+    "Cutty Cutshall"
+   ],
+   [
+    301357,
+    "Eddie Lang"
+   ],
+   [
+    301372,
+    "Jack Teagarden"
+   ],
+   [
+    302495,
+    "Al Epstein"
+   ],
+   [
+    302641,
+    "Terry Snyder"
+   ],
+   [
+    304914,
+    "John Murtaugh"
+   ],
+   [
+    306395,
+    "Slam Stewart"
+   ],
+   [
+    306397,
+    "George Van Eps"
+   ],
+   [
+    306398,
+    "Red Norvo"
+   ],
+   [
+    307236,
+    "Manny Klein"
+   ],
+   [
+    307255,
+    "Joe Sullivan"
+   ],
+   [
+    307320,
+    "Stan King"
+   ],
+   [
+    307323,
+    "Fletcher Henderson"
+   ],
+   [
+    307324,
+    "Arthur Schutt"
+   ],
+   [
+    307342,
+    "Charlie Teagarden"
+   ],
+   [
+    307409,
+    "Mildred Bailey"
+   ],
+   [
+    307443,
+    "Artie Bernstein"
+   ],
+   [
+    307445,
+    "Art Karle"
+   ],
+   [
+    307867,
+    "Trummy Young"
+   ],
+   [
+    307885,
+    "Billy Butterfield"
+   ],
+   [
+    309977,
+    "Taft Jordan"
+   ],
+   [
+    312524,
+    "Larry Breen"
+   ],
+   [
+    312526,
+    "Lou McGarity"
+   ],
+   [
+    312531,
+    "Allan Reuss"
+   ],
+   [
+    312536,
+    "Gus Bivona"
+   ],
+   [
+    312544,
+    "Irving Goodman"
+   ],
+   [
+    312545,
+    "Red Ballard"
+   ],
+   [
+    312548,
+    "Stan Fishelson"
+   ],
+   [
+    312553,
+    "Bill Harris"
+   ],
+   [
+    312554,
+    "Harry Babasin"
+   ],
+   [
+    312563,
+    "Hoyt Bohannon"
+   ],
+   [
+    312568,
+    "Nate Kazebier"
+   ],
+   [
+    312971,
+    "Harry Jaeger"
+   ],
+   [
+    312994,
+    "Sid Weiss"
+   ],
+   [
+    312997,
+    "Charlie Christian"
+   ],
+   [
+    313023,
+    "Les Robinson"
+   ],
+   [
+    313039,
+    "Jimmy Maxwell"
+   ],
+   [
+    313040,
+    "Sidney Catlett"
+   ],
+   [
+    313048,
+    "Red Gingler"
+   ],
+   [
+    313054,
+    "Frank Froeba"
+   ],
+   [
+    313059,
+    "Dave Tough"
+   ],
+   [
+    313060,
+    "Joe Bushkin"
+   ],
+   [
+    313064,
+    "Bob Snyder"
+   ],
+   [
+    313088,
+    "Mike Bryan"
+   ],
+   [
+    313096,
+    "Skip Martin"
+   ],
+   [
+    313097,
+    "Harry James"
+   ],
+   [
+    313116,
+    "Gene Traxler"
+   ],
+   [
+    313117,
+    "Harry Geller"
+   ],
+   [
+    313142,
+    "Alec Fila"
+   ],
+   [
+    313150,
+    "Pee Wee Erwin"
+   ],
+   [
+    314412,
+    "Eddie Safranski"
+   ],
+   [
+    314416,
+    "Ernie Caceres"
+   ],
+   [
+    322118,
+    "George Berg"
+   ],
+   [
+    322131,
+    "Clyde Lombardi"
+   ],
+   [
+    324925,
+    "Vernon Brown"
+   ],
+   [
+    324926,
+    "Murray McEachern"
+   ],
+   [
+    325854,
+    "Arvell Shaw"
+   ],
+   [
+    328319,
+    "Johnny Smith"
+   ],
+   [
+    328746,
+    "Nick Fatool"
+   ],
+   [
+    334073,
+    "Marshall Sosson"
+   ],
+   [
+    335471,
+    "Johnny Guarnieri"
+   ],
+   [
+    335487,
+    "Noni Bernardi"
+   ],
+   [
+    335489,
+    "Tony Faso"
+   ],
+   [
+    335501,
+    "Walt Levinsky"
+   ],
+   [
+    335514,
+    "Jack Lacey"
+   ],
+   [
+    335542,
+    "Ralph Muzillo"
+   ],
+   [
+    335551,
+    "Lee Castaldo"
+   ],
+   [
+    335565,
+    "Bob Haggart"
+   ],
+   [
+    335587,
+    "Gene Kinsey"
+   ],
+   [
+    335599,
+    "Ben Heller"
+   ],
+   [
+    335600,
+    "Dick Clark"
+   ],
+   [
+    335617,
+    "Johnny Napton"
+   ],
+   [
+    335630,
+    "Will Bradley"
+   ],
+   [
+    335636,
+    "Jimmy Blake"
+   ],
+   [
+    335652,
+    "Toots Mondello"
+   ],
+   [
+    336325,
+    "Harry Bluestone"
+   ],
+   [
+    336814,
+    "Dan Lube"
+   ],
+   [
+    337651,
+    "Shirley Clay"
+   ],
+   [
+    339676,
+    "Chris Griffin"
+   ],
+   [
+    339677,
+    "Buddy Schutz"
+   ],
+   [
+    345039,
+    "Al De Risi"
+   ],
+   [
+    353291,
+    "Louis Bellson"
+   ],
+   [
+    354649,
+    "Gene Allen"
+   ],
+   [
+    357498,
+    "Cliff Strickland"
+   ],
+   [
+    358127,
+    "Gerald Sanfino"
+   ],
+   [
+    359080,
+    "Jimmy Priddy"
+   ],
+   [
+    359105,
+    "Ralph Collier"
+   ],
+   [
+    366863,
+    "Zeke Zarchy"
+   ],
+   [
+    370710,
+    "Buff Estes"
+   ],
+   [
+    370714,
+    "Arnold Covey"
+   ],
+   [
+    370724,
+    "Alex Cuozzo"
+   ],
+   [
+    370729,
+    "Jimmy Horvath"
+   ],
+   [
+    370730,
+    "Pete Mondello"
+   ],
+   [
+    370739,
+    "Bus Bassey"
+   ],
+   [
+    370743,
+    "Ted Vesely"
+   ],
+   [
+    371787,
+    "Lars Erstrand"
+   ],
+   [
+    372556,
+    "Carl Poole"
+   ],
+   [
+    381506,
+    "John Simmons"
+   ],
+   [
+    381566,
+    "Tony Mottola"
+   ],
+   [
+    388165,
+    "Jack Raines"
+   ],
+   [
+    401400,
+    "William Slapin"
+   ],
+   [
+    401799,
+    "Ward Silloway"
+   ],
+   [
+    401802,
+    "Yank Lawson"
+   ],
+   [
+    416672,
+    "Sol Schlinger"
+   ],
+   [
+    430825,
+    "Stan Freeman"
+   ],
+   [
+    433707,
+    "Bruce Squires"
+   ],
+   [
+    433713,
+    "Joe Harris"
+   ],
+   [
+    435323,
+    "Victor Arno"
+   ],
+   [
+    435325,
+    "Paul Robyn"
+   ],
+   [
+    448769,
+    "Tommy Newsom"
+   ],
+   [
+    450252,
+    "Charles Frankhauser"
+   ],
+   [
+    459681,
+    "Rex Peer"
+   ],
+   [
+    501233,
+    "Al Stewart"
+   ],
+   [
+    510836,
+    "Addison Collins"
+   ],
+   [
+    565349,
+    "John Rotella"
+   ],
+   [
+    567876,
+    "Bobby Byrne"
+   ],
+   [
+    585336,
+    "Joe Lipman"
+   ],
+   [
+    599247,
+    "Morey Feld"
+   ],
+   [
+    635962,
+    "Chauncey Welsch"
+   ],
+   [
+    655640,
+    "Abraham 'Boomie' Richman"
+   ],
+   [
+    704780,
+    "Johnny Martel"
+   ],
+   [
+    743200,
+    "Johnny White"
+   ],
+   [
+    754182,
+    "Milt Yaner"
+   ],
+   [
+    764240,
+    "Sonny Russo"
+   ],
+   [
+    764252,
+    "Mischa Russell"
+   ],
+   [
+    764253,
+    "Cy Bernard"
+   ],
+   [
+    764262,
+    "Arthur Kafton"
+   ],
+   [
+    840894,
+    "Barney Spieler"
+   ],
+   [
+    845514,
+    "Ermet Perry"
+   ],
+   [
+    859111,
+    "Clint Neagley"
+   ],
+   [
+    859122,
+    "Bob Poland"
+   ],
+   [
+    885223,
+    "Frank Beecher"
+   ],
+   [
+    916057,
+    "Bill Shine"
+   ],
+   [
+    916066,
+    "William Pritchard"
+   ],
+   [
+    916070,
+    "Artie Baker"
+   ],
+   [
+    951259,
+    "Tommy Kay"
+   ],
+   [
+    954522,
+    "Edward Cornelius"
+   ],
+   [
+    979765,
+    "Billy Hodges"
+   ],
+   [
+    979766,
+    "Ernie Mauro"
+   ],
+   [
+    982664,
+    "Bill Depew"
+   ],
+   [
+    992386,
+    "Jerry Neary"
+   ],
+   [
+    1004171,
+    "Tom Morgan"
+   ],
+   [
+    1004177,
+    "Sonny Lee"
+   ],
+   [
+    1069942,
+    "Charles Griffin"
+   ],
+   [
+    1142985,
+    "Dick Mains"
+   ],
+   [
+    1165194,
+    "Charlie Queener"
+   ],
+   [
+    1176300,
+    "Jon Walton"
+   ],
+   [
+    1246399,
+    "Earl Collier"
+   ],
+   [
+    1267261,
+    "Art Lund"
+   ],
+   [
+    1273144,
+    "Walter Yost"
+   ],
+   [
+    1281325,
+    "Bud Shiffman"
+   ],
+   [
+    1281326,
+    "Emmett Carls"
+   ],
+   [
+    1281327,
+    "Mitch Goldberg"
+   ],
+   [
+    1281328,
+    "Charlie Castaldo"
+   ],
+   [
+    1281329,
+    "Howard Reich"
+   ],
+   [
+    1281330,
+    "Sol Kane"
+   ],
+   [
+    1281331,
+    "Mickey McMickle"
+   ],
+   [
+    1281332,
+    "Larry Molinelli"
+   ],
+   [
+    1281333,
+    "Howard Davies"
+   ],
+   [
+    1281334,
+    "Dick Lefave"
+   ],
+   [
+    1281335,
+    "Art Ralston"
+   ],
+   [
+    1281336,
+    "Al Davis"
+   ],
+   [
+    1281337,
+    "Angelo Cicalese"
+   ],
+   [
+    1281339,
+    "Cliff Hill"
+   ],
+   [
+    1281342,
+    "George Monte"
+   ],
+   [
+    1340569,
+    "Ethel Ennis"
+   ],
+   [
+    1342930,
+    "Charlie Margulis"
+   ],
+   [
+    1543641,
+    "John Altwerger"
+   ],
+   [
+    1564897,
+    "Eddie Aulino"
+   ],
+   [
+    1564899,
+    "Vince Badale"
+   ],
+   [
+    1613506,
+    "Blake Reynolds"
+   ],
+   [
+    1621268,
+    "Terry Swope"
+   ],
+   [
+    1629413,
+    "Art Sylvester"
+   ],
+   [
+    1777802,
+    "Fern Caron"
+   ],
+   [
+    1799369,
+    "Roy Burns"
+   ],
+   [
+    1968198,
+    "Leon Cox"
+   ],
+   [
+    1987359,
+    "John McLevy"
+   ],
+   [
+    1992194,
+    "Harry Sheppard"
+   ],
+   [
+    2019059,
+    "Les Clarke"
+   ],
+   [
+    2039971,
+    "Sam Shapiro"
+   ],
+   [
+    2147882,
+    "James Sands"
+   ],
+   [
+    2326274,
+    "Art London"
+   ],
+   [
+    2336863,
+    "Cy Baker"
+   ],
+   [
+    2782550,
+    "Marty Blitz"
+   ],
+   [
+    3034066,
+    "Ray Beller"
+   ],
+   [
+    3099711,
+    "Frank Lo Pinto"
+   ],
+   [
+    3158173,
+    "Tommy Reo"
+   ],
+   [
+    3416852,
+    "Leonard Kaye"
+   ],
+   [
+    3471813,
+    "Gish Gilbertson"
+   ],
+   [
+    3471814,
+    "John Prager"
+   ],
+   [
+    3471818,
+    "Hud Davies"
+   ],
+   [
+    3471821,
+    "John Pepper"
+   ],
+   [
+    3998709,
+    "Julie Schwartz"
+   ],
+   [
+    4014872,
+    "Stan Kosow"
+   ],
+   [
+    4796346,
+    "Ann Graham"
+   ],
+   [
+    5515181,
+    "Leonard Sims"
+   ],
+   [
+    5585254,
+    "Eleanora McKay"
+   ],
+   [
+    5593317,
+    "Sy Shaffer"
+   ],
+   [
+    5593502,
+    "Brodie Schroff"
+   ],
+   [
+    5606332,
+    "Benny Baker"
+   ],
+   [
+    7751575,
+    "Dale Schroff"
+   ],
+   [
+    8050041,
+    "Ricky Trent"
+   ],
+   [
+    8107276,
+    "Dave Mathes"
+   ],
+   [
+    8355753,
+    "Harry Finkelman"
+   ],
+   [
+    9582718,
+    "Bob Taylor"
+   ],
+   [
+    17434102,
+    "Tommy DeCarlo"
+   ]
+  ],
+  "g": []
+ },
+ "389157": {
+  "n": "Beth Hart",
+  "m": [],
+  "g": [
+   [
+    3016182,
+    "Beth Hart & the Ocean of Souls"
+   ],
+   [
+    4325226,
+    "Beth Hart Band"
+   ]
+  ]
+ },
  "391170": {
   "n": "Arctic Monkeys",
   "m": [
@@ -3209,6 +10580,11 @@
     "Nick O'Malley"
    ]
   ],
+  "g": []
+ },
+ "397620": {
+  "n": "Georg Solti",
+  "m": [],
   "g": []
  },
  "401031": {
@@ -3257,6 +10633,16 @@
    ]
   ]
  },
+ "407422": {
+  "n": "Mohammed El-Bakkar & His Oriental Ensemble",
+  "m": [
+   [
+    1111663,
+    "Mohammed El-Bakkar"
+   ]
+  ],
+  "g": []
+ },
  "408091": {
   "n": "Alex Turner",
   "m": [],
@@ -3289,6 +10675,73 @@
   "m": [],
   "g": []
  },
+ "455328": {
+  "n": "Zuli",
+  "m": [],
+  "g": []
+ },
+ "464703": {
+  "n": "Mike Gent",
+  "m": [],
+  "g": [
+   [
+    469508,
+    "The Figgs"
+   ],
+   [
+    2600985,
+    "The Gentlemen"
+   ],
+   [
+    5280967,
+    "The Needy Sons"
+   ],
+   [
+    7233912,
+    "Graham Parker And The Latest Clowns"
+   ]
+  ]
+ },
+ "469508": {
+  "n": "The Figgs",
+  "m": [
+   [
+    464703,
+    "Mike Gent"
+   ],
+   [
+    693192,
+    "Pete Hayes"
+   ],
+   [
+    732661,
+    "Pete Donnelly"
+   ],
+   [
+    1151494,
+    "Guy Lyons"
+   ],
+   [
+    2846567,
+    "Scott Janovitz"
+   ]
+  ],
+  "g": []
+ },
+ "509828": {
+  "n": "Akira Inaba",
+  "m": [],
+  "g": [
+   [
+    4817086,
+    "Brothers 5"
+   ],
+   [
+    6947627,
+    "がんばろうニッポン 愛は勝つ シンガーズ"
+   ]
+  ]
+ },
  "515047": {
   "n": "Jorge Renan",
   "m": [],
@@ -3296,6 +10749,78 @@
    [
     4327100,
     "Jorge Renan And His Guitar Combo"
+   ]
+  ]
+ },
+ "517156": {
+  "n": "David Munrow",
+  "m": [],
+  "g": [
+   [
+    271875,
+    "London Philharmonic Orchestra"
+   ],
+   [
+    280052,
+    "The Roundtable"
+   ],
+   [
+    415725,
+    "English Chamber Orchestra"
+   ],
+   [
+    532088,
+    "Menuhin Festival Orchestra"
+   ],
+   [
+    650601,
+    "The Early Music Consort Of London"
+   ],
+   [
+    832962,
+    "The Academy Of St. Martin-in-the-Fields"
+   ],
+   [
+    883381,
+    "The Virtuosi Of England"
+   ],
+   [
+    1419182,
+    "The Morley Consort"
+   ],
+   [
+    1697250,
+    "Musica Reservata"
+   ],
+   [
+    2551854,
+    "David Munrow Recorder Ensemble"
+   ]
+  ]
+ },
+ "550341": {
+  "n": "Leonard Slatkin",
+  "m": [],
+  "g": [
+   [
+    289522,
+    "BBC Symphony Orchestra"
+   ],
+   [
+    472036,
+    "Detroit Symphony Orchestra"
+   ],
+   [
+    834226,
+    "Saint Louis Symphony Orchestra"
+   ],
+   [
+    835190,
+    "Los Angeles Philharmonic Orchestra"
+   ],
+   [
+    915941,
+    "National Symphony Orchestra"
    ]
   ]
  },
@@ -3359,6 +10884,240 @@
   ],
   "g": []
  },
+ "650601": {
+  "n": "The Early Music Consort Of London",
+  "m": [
+   [
+    384925,
+    "James Tyler"
+   ],
+   [
+    517156,
+    "David Munrow"
+   ],
+   [
+    779781,
+    "Christopher Hogwood"
+   ],
+   [
+    833212,
+    "Oliver Brookes"
+   ],
+   [
+    833217,
+    "James Bowman"
+   ],
+   [
+    1000583,
+    "Robert Spencer"
+   ],
+   [
+    1000588,
+    "Mary Remnant"
+   ]
+  ],
+  "g": []
+ },
+ "690708": {
+  "n": "Artie Barsamian & His Orchestra",
+  "m": [
+   [
+    690704,
+    "John Baronian"
+   ],
+   [
+    690705,
+    "Sarkis Sarkisian"
+   ],
+   [
+    690706,
+    "Vaughn Barsamian"
+   ],
+   [
+    690707,
+    "Mal Barsamian"
+   ],
+   [
+    777757,
+    "Artie Barsamian"
+   ]
+  ],
+  "g": []
+ },
+ "704150": {
+  "n": "New Philharmonia Orchestra",
+  "m": [
+   [
+    267764,
+    "Bernard Partridge"
+   ],
+   [
+    307112,
+    "George Robertson"
+   ],
+   [
+    322517,
+    "Alan Civil"
+   ],
+   [
+    322519,
+    "John Wilbraham"
+   ],
+   [
+    322529,
+    "Ray Premru"
+   ],
+   [
+    322537,
+    "Hugh Bean"
+   ],
+   [
+    471944,
+    "Sidney Sutcliffe"
+   ],
+   [
+    497532,
+    "Edward Walker"
+   ],
+   [
+    499269,
+    "Desmond Bradley"
+   ],
+   [
+    515239,
+    "Michael Thompson"
+   ],
+   [
+    517165,
+    "Otto Klemperer"
+   ],
+   [
+    688103,
+    "David Cripps"
+   ],
+   [
+    688137,
+    "Clive Gillinson"
+   ],
+   [
+    688154,
+    "Graham Warren"
+   ],
+   [
+    694863,
+    "Philip Jones"
+   ],
+   [
+    780795,
+    "Leslie Pearson"
+   ],
+   [
+    796607,
+    "Neil Tarlton"
+   ],
+   [
+    838839,
+    "Michael Winfield"
+   ],
+   [
+    841735,
+    "Raymond Clark"
+   ],
+   [
+    871147,
+    "Vernon Elliott"
+   ],
+   [
+    882852,
+    "James Christie"
+   ],
+   [
+    882858,
+    "Herbert Downes"
+   ],
+   [
+    883380,
+    "Arthur Davison"
+   ],
+   [
+    883770,
+    "Harold Lester"
+   ],
+   [
+    895390,
+    "Gareth Morris"
+   ],
+   [
+    903391,
+    "Gordon Hunt"
+   ],
+   [
+    917023,
+    "Bernard Walton"
+   ],
+   [
+    954704,
+    "Emanuel Hurwitz"
+   ],
+   [
+    1017624,
+    "Csaba Erdélyi"
+   ],
+   [
+    1021599,
+    "Michael Harris"
+   ],
+   [
+    1034213,
+    "Denis Blyth"
+   ],
+   [
+    1080401,
+    "George Crozier"
+   ],
+   [
+    1126052,
+    "Nicholas Busch"
+   ],
+   [
+    1142704,
+    "Michael Skinner"
+   ],
+   [
+    1193705,
+    "Arthur Wilson"
+   ],
+   [
+    1831643,
+    "John Jenkins"
+   ],
+   [
+    3574708,
+    "Gerald Drucker"
+   ],
+   [
+    6237262,
+    "Jack Mackintosh"
+   ],
+   [
+    7171695,
+    "Andrew Wickens"
+   ],
+   [
+    8003124,
+    "Ifan Williams"
+   ],
+   [
+    8267818,
+    "Kenneth Moore"
+   ],
+   [
+    9399805,
+    "Gerald Brinnen"
+   ]
+  ],
+  "g": []
+ },
  "724296": {
   "n": "Deerhunter",
   "m": [
@@ -3417,9 +11176,1450 @@
   ],
   "g": []
  },
+ "735323": {
+  "n": "Victor von Halem",
+  "m": [],
+  "g": []
+ },
  "750828": {
   "n": "J. Cole",
   "m": [],
+  "g": []
+ },
+ "754974": {
+  "n": "Wiener Philharmoniker",
+  "m": [
+   [
+    368137,
+    "Claudio Abbado"
+   ],
+   [
+    550878,
+    "Alois Posch"
+   ],
+   [
+    666096,
+    "Robert Tucci"
+   ],
+   [
+    687184,
+    "Members Of The Wiener Philharmoniker"
+   ],
+   [
+    696238,
+    "Willi Boskovsky"
+   ],
+   [
+    754954,
+    "Gerhard Turetschek"
+   ],
+   [
+    754956,
+    "Volker Altmann"
+   ],
+   [
+    754963,
+    "Fritz Faltl"
+   ],
+   [
+    754968,
+    "Peter Schmidl"
+   ],
+   [
+    802533,
+    "Wolfgang Schuster"
+   ],
+   [
+    832916,
+    "Robert Scheiwein"
+   ],
+   [
+    842824,
+    "Johannes Wildner"
+   ],
+   [
+    843305,
+    "Ernst Ottensamer"
+   ],
+   [
+    844419,
+    "Werner Krenn"
+   ],
+   [
+    860696,
+    "Alexander Wunderer"
+   ],
+   [
+    895797,
+    "Thomas Fheodoroff"
+   ],
+   [
+    900820,
+    "Walter Weller"
+   ],
+   [
+    913003,
+    "Karl Heinz Schütz"
+   ],
+   [
+    917606,
+    "Kurt Prihoda"
+   ],
+   [
+    917610,
+    "Roland Altmann"
+   ],
+   [
+    919543,
+    "Wolfgang Herzer"
+   ],
+   [
+    929231,
+    "Herbert Mayr"
+   ],
+   [
+    929234,
+    "Gerhard Marschner"
+   ],
+   [
+    929237,
+    "Martin Kubik"
+   ],
+   [
+    948560,
+    "Anna Lelkes"
+   ],
+   [
+    955239,
+    "Charlotte Balzereit"
+   ],
+   [
+    962491,
+    "Wilhelm Mergl"
+   ],
+   [
+    963968,
+    "Marie Wolf"
+   ],
+   [
+    968296,
+    "Charly Gaudriot"
+   ],
+   [
+    973369,
+    "Hans Fischer"
+   ],
+   [
+    973393,
+    "Karl Gruber"
+   ],
+   [
+    973401,
+    "Gottfried Hechtl"
+   ],
+   [
+    995424,
+    "Johann Krump"
+   ],
+   [
+    995425,
+    "Nikolaus Hübner"
+   ],
+   [
+    995426,
+    "Günther Breitenbach"
+   ],
+   [
+    1030125,
+    "Rudolf Scholz"
+   ],
+   [
+    1043204,
+    "Otto Strasser"
+   ],
+   [
+    1043206,
+    "Rudolf Streng"
+   ],
+   [
+    1062358,
+    "Gerhart Hetzel"
+   ],
+   [
+    1092478,
+    "Josef Staar"
+   ],
+   [
+    1092480,
+    "Erich Binder"
+   ],
+   [
+    1092481,
+    "Friedrich Dolezal"
+   ],
+   [
+    1092482,
+    "Mario Beyer"
+   ],
+   [
+    1100940,
+    "Manfred Honeck"
+   ],
+   [
+    1111133,
+    "Dietfried Gürtler"
+   ],
+   [
+    1145548,
+    "Werner Hink"
+   ],
+   [
+    1156601,
+    "Camillo Wanausek"
+   ],
+   [
+    1177807,
+    "Alfred Planyavsky"
+   ],
+   [
+    1177808,
+    "Wolfgang Poduschka"
+   ],
+   [
+    1177809,
+    "Rudolf Josel"
+   ],
+   [
+    1177810,
+    "Adalbert Skocic"
+   ],
+   [
+    1177811,
+    "Alfred Prinz"
+   ],
+   [
+    1177812,
+    "Paul Guggenberger"
+   ],
+   [
+    1177814,
+    "Peter Götzel"
+   ],
+   [
+    1177858,
+    "Gottfried Martin"
+   ],
+   [
+    1224095,
+    "Wolfgang Schulz"
+   ],
+   [
+    1238738,
+    "Günter Högner"
+   ],
+   [
+    1246661,
+    "Rainer Küchl"
+   ],
+   [
+    1247254,
+    "Werner Tripp"
+   ],
+   [
+    1273958,
+    "Josef Molnar"
+   ],
+   [
+    1332155,
+    "Walter Singer"
+   ],
+   [
+    1336423,
+    "Helmut Weis"
+   ],
+   [
+    1336424,
+    "Alfred Staar"
+   ],
+   [
+    1336425,
+    "Ludwig Beinl"
+   ],
+   [
+    1357456,
+    "Richard Harand"
+   ],
+   [
+    1360088,
+    "Roland Berger"
+   ],
+   [
+    1367249,
+    "Herbert Manhart"
+   ],
+   [
+    1367250,
+    "Dietmar Zeman"
+   ],
+   [
+    1370702,
+    "Hans-Peter Ochsenhofer"
+   ],
+   [
+    1381091,
+    "Helmut Wobisch"
+   ],
+   [
+    1384493,
+    "Günter Pichler"
+   ],
+   [
+    1384495,
+    "Klaus Maetzl"
+   ],
+   [
+    1391914,
+    "Harald Kautzky"
+   ],
+   [
+    1480914,
+    "Emanuel Brabec"
+   ],
+   [
+    1480915,
+    "Josef Sivo"
+   ],
+   [
+    1532292,
+    "Bläservereinigung Der Wiener Philharmoniker"
+   ],
+   [
+    1534403,
+    "Hugo Riesenfeld"
+   ],
+   [
+    1553821,
+    "Hans Gansch"
+   ],
+   [
+    1553961,
+    "Meinhart Niedermayr"
+   ],
+   [
+    1553963,
+    "Peter Pecha"
+   ],
+   [
+    1643321,
+    "Friedrich Gabler"
+   ],
+   [
+    1689643,
+    "Erich Weis"
+   ],
+   [
+    1689646,
+    "Anton Kamper"
+   ],
+   [
+    1691140,
+    "Leopold Wlach"
+   ],
+   [
+    1699924,
+    "Paul Fürst"
+   ],
+   [
+    1717995,
+    "Alfred Boskovsky"
+   ],
+   [
+    1717996,
+    "Anton Fietz"
+   ],
+   [
+    1729479,
+    "Heinrich Koll"
+   ],
+   [
+    1783126,
+    "Walter Lehmayer"
+   ],
+   [
+    1783127,
+    "Franz Bartolomey"
+   ],
+   [
+    1783128,
+    "Michael Werba"
+   ],
+   [
+    1811745,
+    "Lars Michael Stransky"
+   ],
+   [
+    1825735,
+    "Michael Bladerer"
+   ],
+   [
+    1849898,
+    "Alfred Dutka"
+   ],
+   [
+    1851924,
+    "Daniel Gaede"
+   ],
+   [
+    1859325,
+    "Klaus Zauner"
+   ],
+   [
+    1872636,
+    "Franz Kvarda"
+   ],
+   [
+    1872637,
+    "Karl Maria Titze"
+   ],
+   [
+    1875697,
+    "Alfred Rosé"
+   ],
+   [
+    1884681,
+    "Gottfried Boisits"
+   ],
+   [
+    1884687,
+    "Wolfgang Rühm"
+   ],
+   [
+    1905983,
+    "Camillo Oehlberger"
+   ],
+   [
+    1905984,
+    "Günter Lorenz"
+   ],
+   [
+    1905985,
+    "Christian Cubasch"
+   ],
+   [
+    1915381,
+    "Josef Kondor"
+   ],
+   [
+    1915382,
+    "Werner Resel"
+   ],
+   [
+    1941511,
+    "Harald Hörth"
+   ],
+   [
+    1941669,
+    "Rainer Honeck"
+   ],
+   [
+    1941670,
+    "Eckhard Seifert"
+   ],
+   [
+    1941771,
+    "Peter Wächter"
+   ],
+   [
+    1941772,
+    "Wilhelm Hübner"
+   ],
+   [
+    1941775,
+    "Willibald Janezic"
+   ],
+   [
+    1952401,
+    "Clemens Hellsberg"
+   ],
+   [
+    1957749,
+    "Manfred Tachezi"
+   ],
+   [
+    1959161,
+    "Eduard Larysz"
+   ],
+   [
+    1989346,
+    "Eduard Bican"
+   ],
+   [
+    1989349,
+    "Josef Hadraba"
+   ],
+   [
+    1999388,
+    "Thomas Hajek"
+   ],
+   [
+    2003566,
+    "Wolfgang Tomböck"
+   ],
+   [
+    2003567,
+    "Josef Niedermayr"
+   ],
+   [
+    2003568,
+    "Otto Rühm"
+   ],
+   [
+    2003569,
+    "Otto Nitsch"
+   ],
+   [
+    2003572,
+    "Rudolf Jettel"
+   ],
+   [
+    2007797,
+    "Hans Berger"
+   ],
+   [
+    2015943,
+    "Felix Eyle"
+   ],
+   [
+    2023972,
+    "Xavier de Maistre"
+   ],
+   [
+    2054085,
+    "Wolfgang Klos"
+   ],
+   [
+    2054087,
+    "Wilfried Rehm"
+   ],
+   [
+    2054088,
+    "Jan Pospichal"
+   ],
+   [
+    2060133,
+    "Edward Kudlak"
+   ],
+   [
+    2066037,
+    "Christof Huebner"
+   ],
+   [
+    2119241,
+    "Herbert Szabo"
+   ],
+   [
+    2161599,
+    "Rudolf Hanzl"
+   ],
+   [
+    2161600,
+    "Josef Veleba"
+   ],
+   [
+    2161601,
+    "Philipp Matheis"
+   ],
+   [
+    2194402,
+    "Othmar Berger"
+   ],
+   [
+    2198228,
+    "Thomas Jöbstl"
+   ],
+   [
+    2198229,
+    "Wolfgang Koblitz"
+   ],
+   [
+    2198230,
+    "Ronald Janezic"
+   ],
+   [
+    2198231,
+    "Stepan Turnovsky"
+   ],
+   [
+    2198232,
+    "Wolfgang Vladar"
+   ],
+   [
+    2198233,
+    "Martin Gabriel"
+   ],
+   [
+    2198234,
+    "Alexander Öhlberger"
+   ],
+   [
+    2198235,
+    "Andreas Wieser"
+   ],
+   [
+    2220787,
+    "Robert Nagy"
+   ],
+   [
+    2220788,
+    "Dieter Flury"
+   ],
+   [
+    2220789,
+    "Martin Lemberg"
+   ],
+   [
+    2260166,
+    "Karl Stiegler"
+   ],
+   [
+    2274936,
+    "Ian Bousfield"
+   ],
+   [
+    2354651,
+    "Karl Mayrhofer"
+   ],
+   [
+    2479945,
+    "Günter Seifert"
+   ],
+   [
+    2520216,
+    "Tamás Varga"
+   ],
+   [
+    2545048,
+    "Mark Gaal"
+   ],
+   [
+    2608617,
+    "Horst Hajek"
+   ],
+   [
+    2650390,
+    "Walter Barylli"
+   ],
+   [
+    2652175,
+    "Franz Bartosek"
+   ],
+   [
+    2652177,
+    "Hans Kamesch"
+   ],
+   [
+    2697209,
+    "Ludwig Streicher"
+   ],
+   [
+    2729773,
+    "Günter Federsel"
+   ],
+   [
+    2785365,
+    "Péter Somodari"
+   ],
+   [
+    2805962,
+    "Volkhard Steude"
+   ],
+   [
+    2811053,
+    "Erich Schagerl"
+   ],
+   [
+    2857023,
+    "Alfons Egger"
+   ],
+   [
+    2908649,
+    "Reinhold Siegl"
+   ],
+   [
+    2923332,
+    "Hugo Kreisler"
+   ],
+   [
+    2938209,
+    "Friedrich Pfeiffer"
+   ],
+   [
+    2950123,
+    "Daniela Ivanova"
+   ],
+   [
+    2951791,
+    "Gustav Swoboda"
+   ],
+   [
+    2995827,
+    "Erich Graf"
+   ],
+   [
+    3032498,
+    "Anneleen Lenaerts"
+   ],
+   [
+    3034783,
+    "Josef Hell"
+   ],
+   [
+    3034784,
+    "Josef Pomberger"
+   ],
+   [
+    3034785,
+    "Richard Hochrainer"
+   ],
+   [
+    3125445,
+    "Raphael Flieder"
+   ],
+   [
+    3141579,
+    "Gerald Schubert"
+   ],
+   [
+    3204012,
+    "Ferdinand Stangler"
+   ],
+   [
+    3241106,
+    "Shkëlzen Doli"
+   ],
+   [
+    3241107,
+    "René Staar"
+   ],
+   [
+    3241108,
+    "Daniel Ottensamer"
+   ],
+   [
+    3241113,
+    "Tibor Kováč"
+   ],
+   [
+    3241116,
+    "Thilo Fechner"
+   ],
+   [
+    3241117,
+    "Ödön Rácz"
+   ],
+   [
+    3247926,
+    "Adolf Holler"
+   ],
+   [
+    3255037,
+    "Wolfgang Strasser"
+   ],
+   [
+    3269742,
+    "Franz Koch"
+   ],
+   [
+    3287983,
+    "Karl Stumpf"
+   ],
+   [
+    3297095,
+    "Karl Stierhof"
+   ],
+   [
+    3311911,
+    "Burkhard Kräutler"
+   ],
+   [
+    3311912,
+    "Franz Söllner"
+   ],
+   [
+    3402690,
+    "Johannes Tomboeck"
+   ],
+   [
+    3428211,
+    "Franz König"
+   ],
+   [
+    3557826,
+    "Karl Jeitler"
+   ],
+   [
+    3566974,
+    "Karl Rosner"
+   ],
+   [
+    3573467,
+    "Ronald Pisarkiewicz"
+   ],
+   [
+    3583413,
+    "Josef Hell"
+   ],
+   [
+    3583414,
+    "Norbert Täubl"
+   ],
+   [
+    3623631,
+    "Milan Sagat"
+   ],
+   [
+    3644545,
+    "Ernst Pamperl"
+   ],
+   [
+    3644546,
+    "Ferenc Mihaly"
+   ],
+   [
+    3694724,
+    "Ewald Winkler"
+   ],
+   [
+    3711213,
+    "Helmut Zehetner"
+   ],
+   [
+    3717557,
+    "Hans Peter Schuh"
+   ],
+   [
+    3789810,
+    "Hans Reznicek"
+   ],
+   [
+    3794471,
+    "Reinhard Dürrer"
+   ],
+   [
+    3794472,
+    "Franz Zamazal"
+   ],
+   [
+    3816240,
+    "Sebastian Heesch"
+   ],
+   [
+    3856839,
+    "Reinhard Öhlberger"
+   ],
+   [
+    3869018,
+    "Hans Gartner"
+   ],
+   [
+    3908545,
+    "Herbert Reznicek"
+   ],
+   [
+    3958368,
+    "Ursula Wex"
+   ],
+   [
+    3958372,
+    "Martin Zalodek"
+   ],
+   [
+    3958374,
+    "Elmar Landerer"
+   ],
+   [
+    3990220,
+    "Dietmar Küblböck"
+   ],
+   [
+    4093658,
+    "Robert Buschek"
+   ],
+   [
+    4279086,
+    "Clemens Horak"
+   ],
+   [
+    4364835,
+    "Hugo Burghauser"
+   ],
+   [
+    4368921,
+    "Andreas Großbauer"
+   ],
+   [
+    4379740,
+    "Roland Horvath"
+   ],
+   [
+    4388923,
+    "Wolfgang Plank"
+   ],
+   [
+    4402718,
+    "Helmuth Puffler"
+   ],
+   [
+    4402719,
+    "Reinhard Repp"
+   ],
+   [
+    4432758,
+    "Alfred Altenburger"
+   ],
+   [
+    4456625,
+    "Sigismund Bachrich"
+   ],
+   [
+    4469728,
+    "Gustav Schuster"
+   ],
+   [
+    4566192,
+    "Karl Öhlberger"
+   ],
+   [
+    4626166,
+    "Manfred Kuhn"
+   ],
+   [
+    4626167,
+    "Manfred Geyrhalter"
+   ],
+   [
+    4821646,
+    "William McElheney"
+   ],
+   [
+    4844223,
+    "Richard Krotschak"
+   ],
+   [
+    4891420,
+    "Horst Berger"
+   ],
+   [
+    4900137,
+    "Hans Hadamowsky"
+   ],
+   [
+    4904804,
+    "Carl Johannis"
+   ],
+   [
+    4917343,
+    "Hans Hindler"
+   ],
+   [
+    4917344,
+    "Hubert Kroisamer"
+   ],
+   [
+    4925664,
+    "Leopold Kainz"
+   ],
+   [
+    4942665,
+    "Anton Straka"
+   ],
+   [
+    4966196,
+    "Christoph Gigler"
+   ],
+   [
+    4978823,
+    "David Pennetzdorfer"
+   ],
+   [
+    4980867,
+    "Raimund Lissy"
+   ],
+   [
+    4995694,
+    "Gottfried von Freiberg"
+   ],
+   [
+    5108444,
+    "Wilhelm Krause"
+   ],
+   [
+    5118143,
+    "Herbert Frauhauf"
+   ],
+   [
+    5135950,
+    "Gerhard Iberer"
+   ],
+   [
+    5138226,
+    "Antonia Schreiber"
+   ],
+   [
+    5272374,
+    "Josef Lackner"
+   ],
+   [
+    5372324,
+    "Wilfried Hedenborg"
+   ],
+   [
+    5399928,
+    "Dominik Schnaitt"
+   ],
+   [
+    5507404,
+    "Benedikt Dinkhauser"
+   ],
+   [
+    5507436,
+    "Sebastian Bru"
+   ],
+   [
+    5507439,
+    "Holger Groh"
+   ],
+   [
+    5511044,
+    "Bernhard Naoki Hedenborg"
+   ],
+   [
+    5585096,
+    "Matthias Schorn"
+   ],
+   [
+    5585102,
+    "Thomas Lechner"
+   ],
+   [
+    5585107,
+    "Josef Reif"
+   ],
+   [
+    5588320,
+    "Jurek Dybal"
+   ],
+   [
+    5771565,
+    "Hubert Jelinek"
+   ],
+   [
+    5799716,
+    "Christoph Koncz"
+   ],
+   [
+    5823645,
+    "Jun Keller"
+   ],
+   [
+    5864439,
+    "Johannes Köstner"
+   ],
+   [
+    5886379,
+    "Robert Bauerstatter"
+   ],
+   [
+    5925377,
+    "Rudolf Nekvasil"
+   ],
+   [
+    5980729,
+    "Ary van Leeuwen"
+   ],
+   [
+    6007643,
+    "Alfred Spilar"
+   ],
+   [
+    6087542,
+    "Benjamin Schmidinger"
+   ],
+   [
+    6241831,
+    "Martin Unger"
+   ],
+   [
+    6313882,
+    "Manuel Huber"
+   ],
+   [
+    6332905,
+    "Martin Klimek"
+   ],
+   [
+    6336617,
+    "Klaus Peisteiner"
+   ],
+   [
+    6341103,
+    "Siegfried Rumpold"
+   ],
+   [
+    6341104,
+    "August Pioro"
+   ],
+   [
+    6344517,
+    "Otto Schieder"
+   ],
+   [
+    6344519,
+    "Josef Levora"
+   ],
+   [
+    6344522,
+    "Franz Schlaf"
+   ],
+   [
+    6362926,
+    "Oliver Madas"
+   ],
+   [
+    6373990,
+    "Wolfgang Singer"
+   ],
+   [
+    6572214,
+    "Bruno Hartl"
+   ],
+   [
+    6814236,
+    "Andrea Götsch"
+   ],
+   [
+    6865955,
+    "Walter Auer"
+   ],
+   [
+    6942338,
+    "Adela Frasineanu"
+   ],
+   [
+    6971657,
+    "Wolfgang Gürtler"
+   ],
+   [
+    7046224,
+    "Christian Frohn"
+   ],
+   [
+    7122981,
+    "Martin Riener"
+   ],
+   [
+    7185025,
+    "Iztok Hrastnik"
+   ],
+   [
+    7273350,
+    "Günther Szkokan"
+   ],
+   [
+    7445341,
+    "Fritz Leitermeyer"
+   ],
+   [
+    7532348,
+    "Wolfgang Breinschmid"
+   ],
+   [
+    7534162,
+    "Rudolf Schmidinger"
+   ],
+   [
+    7566660,
+    "Manfred Hecking"
+   ],
+   [
+    7698797,
+    "Erich Kaufmann"
+   ],
+   [
+    7698832,
+    "Gerhard Kaufmann"
+   ],
+   [
+    7732787,
+    "Sophie Dervaux"
+   ],
+   [
+    7903536,
+    "Jörgen Fog"
+   ],
+   [
+    7969789,
+    "Jürgen Pöchhacker"
+   ],
+   [
+    7969793,
+    "Wolfgang Lintner"
+   ],
+   [
+    7969798,
+    "Paul Halwax"
+   ],
+   [
+    8072849,
+    "Bernhard Biberauer"
+   ],
+   [
+    8118755,
+    "Tobias Lea"
+   ],
+   [
+    8118756,
+    "Milan Šetena"
+   ],
+   [
+    8184637,
+    "José Maria Blumenschein"
+   ],
+   [
+    8208208,
+    "Walter Blovsky"
+   ],
+   [
+    8340543,
+    "Wolfgang Tomböck"
+   ],
+   [
+    8527215,
+    "Gotthard Eder"
+   ],
+   [
+    8588397,
+    "Hans Hanak"
+   ],
+   [
+    8801998,
+    "Herbert Maderthaner"
+   ],
+   [
+    8828926,
+    "Lara Kusztrich"
+   ],
+   [
+    9266383,
+    "Harald Krumpöck"
+   ],
+   [
+    9269548,
+    "Daniel Froschauer"
+   ],
+   [
+    9553477,
+    "Gregor Hinterreiter"
+   ],
+   [
+    9553504,
+    "Karin Teresa Bonelli"
+   ],
+   [
+    9747541,
+    "Bartosz Sikorski"
+   ],
+   [
+    10441066,
+    "Michal Kostka"
+   ],
+   [
+    10509247,
+    "Georg Straka"
+   ],
+   [
+    10745344,
+    "Eckart Schwarz-Schulz"
+   ],
+   [
+    10753816,
+    "Kirill Kobantschenko"
+   ],
+   [
+    10841008,
+    "Marian Leško"
+   ],
+   [
+    11186465,
+    "Roland Baar"
+   ],
+   [
+    12207685,
+    "Barnaba Poprawski"
+   ],
+   [
+    12486025,
+    "Ekaterina Frolova"
+   ],
+   [
+    12640295,
+    "Heinz Hanke"
+   ],
+   [
+    12646256,
+    "Csaba Bornemisza"
+   ],
+   [
+    12646259,
+    "Alexander Steinberger"
+   ],
+   [
+    12837518,
+    "Enzo Turriziani"
+   ],
+   [
+    12901805,
+    "Martina Miedl"
+   ],
+   [
+    12991110,
+    "Maxim Brilinsky"
+   ],
+   [
+    13017441,
+    "Sebastian Mayr"
+   ],
+   [
+    13809970,
+    "Erhard Litschauer"
+   ],
+   [
+    13880668,
+    "Kelton Koch"
+   ],
+   [
+    13937170,
+    "Stefan Haimel"
+   ],
+   [
+    14027263,
+    "Moritz Kässmayer"
+   ],
+   [
+    14027980,
+    "Victor Polatschek"
+   ],
+   [
+    14243770,
+    "Helmut Skalar"
+   ],
+   [
+    14391887,
+    "Josef Koller"
+   ],
+   [
+    14707729,
+    "Christoph Wimmer"
+   ],
+   [
+    14796434,
+    "Martin Rainer"
+   ],
+   [
+    16077474,
+    "Michael Strasser"
+   ],
+   [
+    16077525,
+    "Wolfgang Härtel"
+   ],
+   [
+    16612241,
+    "Jacques van Lier"
+   ],
+   [
+    16612268,
+    "Jaques Van Lier"
+   ],
+   [
+    17098222,
+    "Sebastian Breit"
+   ],
+   [
+    17248594,
+    "Harald Mueller"
+   ],
+   [
+    17661798,
+    "Walter Panhofer"
+   ]
+  ],
+  "g": []
+ },
+ "760706": {
+  "n": "Bruce Springsteen & The E-Street Band",
+  "m": [
+   [
+    154229,
+    "Clarence Clemons"
+   ],
+   [
+    219986,
+    "Bruce Springsteen"
+   ],
+   [
+    233933,
+    "Steve Van Zandt"
+   ],
+   [
+    254874,
+    "Garry Tallent"
+   ],
+   [
+    254876,
+    "Max Weinberg"
+   ],
+   [
+    254877,
+    "Danny Federici"
+   ],
+   [
+    254878,
+    "Roy Bittan"
+   ],
+   [
+    287860,
+    "Charlie Giordano"
+   ],
+   [
+    289023,
+    "David Sancious"
+   ],
+   [
+    312673,
+    "Nils Lofgren"
+   ],
+   [
+    314510,
+    "Patti Scialfa"
+   ],
+   [
+    314514,
+    "Soozie Tyrell"
+   ],
+   [
+    341185,
+    "Ernest Carter"
+   ],
+   [
+    1184410,
+    "Tzruya Lahav"
+   ],
+   [
+    2587375,
+    "Jake Clemons"
+   ]
+  ],
   "g": []
  },
  "766818": {
@@ -3433,6 +12633,2220 @@
    [
     7090431,
     "Harabose"
+   ]
+  ]
+ },
+ "801103": {
+  "n": "Mississippi Sheiks",
+  "m": [
+   [
+    636818,
+    "Bo Carter"
+   ],
+   [
+    739952,
+    "Bo Chatman"
+   ],
+   [
+    1012068,
+    "Sam Chatmon"
+   ],
+   [
+    1218396,
+    "Lonnie Chatmon"
+   ],
+   [
+    1858913,
+    "Walter Vinson"
+   ]
+  ],
+  "g": []
+ },
+ "809856": {
+  "n": "Eugene Ormandy",
+  "m": [],
+  "g": []
+ },
+ "833163": {
+  "n": "José van Dam",
+  "m": [],
+  "g": []
+ },
+ "833315": {
+  "n": "Bedřich Smetana",
+  "m": [],
+  "g": []
+ },
+ "834226": {
+  "n": "Saint Louis Symphony Orchestra",
+  "m": [
+   [
+    363972,
+    "Linda Moss"
+   ],
+   [
+    396368,
+    "Alvin Score"
+   ],
+   [
+    398628,
+    "Douglas Davis"
+   ],
+   [
+    420273,
+    "Richard Sher"
+   ],
+   [
+    448161,
+    "Rich O'Donnell"
+   ],
+   [
+    454276,
+    "Barbara Herr Orland"
+   ],
+   [
+    550341,
+    "Leonard Slatkin"
+   ],
+   [
+    602829,
+    "Jennifer Kummer"
+   ],
+   [
+    731586,
+    "Paul Silver"
+   ],
+   [
+    748430,
+    "Beth Guterman"
+   ],
+   [
+    750469,
+    "Yurika Mok"
+   ],
+   [
+    750641,
+    "Gail Kruvand-Moye"
+   ],
+   [
+    764226,
+    "James Stagliano"
+   ],
+   [
+    783597,
+    "Peter Bowman"
+   ],
+   [
+    823328,
+    "Brant Taylor"
+   ],
+   [
+    841437,
+    "Lazar Gosman"
+   ],
+   [
+    859452,
+    "Vladimir Golschmann"
+   ],
+   [
+    897903,
+    "Anne Fagerburg"
+   ],
+   [
+    925929,
+    "Gene Pokorny"
+   ],
+   [
+    942978,
+    "Florin Parvulescu"
+   ],
+   [
+    1025144,
+    "Shannon Wood"
+   ],
+   [
+    1025199,
+    "Marilyn Park"
+   ],
+   [
+    1025222,
+    "Isabel Trautwein"
+   ],
+   [
+    1047626,
+    "John Kasica"
+   ],
+   [
+    1057602,
+    "George Silfies"
+   ],
+   [
+    1129727,
+    "Helen Kim"
+   ],
+   [
+    1131071,
+    "Yuan Tung"
+   ],
+   [
+    1131072,
+    "John Korman"
+   ],
+   [
+    1131077,
+    "Susan Slaughter"
+   ],
+   [
+    1150483,
+    "Alvin McCall"
+   ],
+   [
+    1154254,
+    "Xi Zhang"
+   ],
+   [
+    1327228,
+    "Alfred Genovese"
+   ],
+   [
+    1452129,
+    "John Zirbel"
+   ],
+   [
+    1500874,
+    "Thomas A. Dumm"
+   ],
+   [
+    1528199,
+    "Frances Tietov"
+   ],
+   [
+    1528201,
+    "Jacques Israelievitch"
+   ],
+   [
+    1528202,
+    "John Sant'Ambrogio"
+   ],
+   [
+    1582535,
+    "Barbara Liberman"
+   ],
+   [
+    1756469,
+    "Nurit Bar-Josef"
+   ],
+   [
+    1766671,
+    "Kevin Cobb"
+   ],
+   [
+    1766686,
+    "Irene Breslaw"
+   ],
+   [
+    1970426,
+    "Seymour Rosenfeld"
+   ],
+   [
+    2006950,
+    "Stephen Balderston"
+   ],
+   [
+    2045439,
+    "Jelena Dirks"
+   ],
+   [
+    2079175,
+    "Mark Sparks"
+   ],
+   [
+    2166367,
+    "Kauko Kahila"
+   ],
+   [
+    2176139,
+    "Christian Woehr"
+   ],
+   [
+    2320878,
+    "Steve Freeman"
+   ],
+   [
+    2328561,
+    "Scott Andrews"
+   ],
+   [
+    2345455,
+    "Peter Henderson"
+   ],
+   [
+    2345458,
+    "Jonathan Reycraft"
+   ],
+   [
+    2346731,
+    "Ellen DePasquale"
+   ],
+   [
+    2392570,
+    "Michel Gusikoff"
+   ],
+   [
+    2511184,
+    "Andrew Cuneo"
+   ],
+   [
+    2778415,
+    "Jisun Yang"
+   ],
+   [
+    2962586,
+    "Samuel Krauss"
+   ],
+   [
+    3061746,
+    "Jan Gippo"
+   ],
+   [
+    3174044,
+    "Daniel Lee"
+   ],
+   [
+    3174058,
+    "Gerard Pagano"
+   ],
+   [
+    3174059,
+    "Shawn Weil"
+   ],
+   [
+    3174060,
+    "Melissa Brooks"
+   ],
+   [
+    3174061,
+    "Elizabeth Dziekonski"
+   ],
+   [
+    3174062,
+    "Gregory Roosa"
+   ],
+   [
+    3174063,
+    "Catherine Lehr"
+   ],
+   [
+    3174065,
+    "Tina Ward"
+   ],
+   [
+    3174066,
+    "Manuel Ramos"
+   ],
+   [
+    3174067,
+    "Ling Ling Guan"
+   ],
+   [
+    3174069,
+    "Darwyn Apple"
+   ],
+   [
+    3174070,
+    "Takaoki Sugitani"
+   ],
+   [
+    3174071,
+    "Carolyn White"
+   ],
+   [
+    3174072,
+    "Shannon Farrell Williams"
+   ],
+   [
+    3174074,
+    "Richard Holmes"
+   ],
+   [
+    3174075,
+    "Warren Goldberg"
+   ],
+   [
+    3174077,
+    "Sarah Hogan"
+   ],
+   [
+    3174079,
+    "James Meyer"
+   ],
+   [
+    3174080,
+    "Sébastien Gingras"
+   ],
+   [
+    3174081,
+    "David Kim"
+   ],
+   [
+    3174082,
+    "Wendy Plank Rosen"
+   ],
+   [
+    3174083,
+    "Leonid Gotman"
+   ],
+   [
+    3174084,
+    "Emily Ho"
+   ],
+   [
+    3174085,
+    "Andrew Gott"
+   ],
+   [
+    3174086,
+    "Joo Kim"
+   ],
+   [
+    3174087,
+    "Jooyeon Kong"
+   ],
+   [
+    3174093,
+    "Susan Gordon"
+   ],
+   [
+    3174094,
+    "Charlene Clark"
+   ],
+   [
+    3174095,
+    "Jenny Lind Jones"
+   ],
+   [
+    3174096,
+    "Joshua Maccluer"
+   ],
+   [
+    3174097,
+    "Chris Tantillo"
+   ],
+   [
+    3174098,
+    "John Macfarlane"
+   ],
+   [
+    3174100,
+    "Kristin Ahlstrom"
+   ],
+   [
+    3174101,
+    "Erik Harris"
+   ],
+   [
+    3174102,
+    "Heidi Harris"
+   ],
+   [
+    3174103,
+    "Christopher Carson"
+   ],
+   [
+    3174104,
+    "Alison Harney"
+   ],
+   [
+    3174107,
+    "Thomas Stubbs"
+   ],
+   [
+    3174108,
+    "Stephen Lange"
+   ],
+   [
+    3174110,
+    "Nicolae Bica"
+   ],
+   [
+    3174111,
+    "Justin Berrie"
+   ],
+   [
+    3174112,
+    "Dana Edson Myers"
+   ],
+   [
+    3174113,
+    "James Czyzewski"
+   ],
+   [
+    3174114,
+    "Carolyn Banham"
+   ],
+   [
+    3174116,
+    "Kyle Lombard"
+   ],
+   [
+    3174119,
+    "Haruka Watanabe"
+   ],
+   [
+    3174122,
+    "Ronald Moberly"
+   ],
+   [
+    3174123,
+    "Angie Smart"
+   ],
+   [
+    3174124,
+    "Hiroko Yoshida"
+   ],
+   [
+    3174125,
+    "Gerald Fleminger"
+   ],
+   [
+    3174126,
+    "Donald Martin"
+   ],
+   [
+    3174127,
+    "Kathleen Mattis"
+   ],
+   [
+    3174128,
+    "Erin Schreiber"
+   ],
+   [
+    3174129,
+    "Felicia Foland"
+   ],
+   [
+    3174130,
+    "Richard Brewer"
+   ],
+   [
+    3174131,
+    "Jennifer Nitchman"
+   ],
+   [
+    3174132,
+    "Eva Kozma"
+   ],
+   [
+    3174134,
+    "Celeste Golden"
+   ],
+   [
+    3174138,
+    "Morris Jacob"
+   ],
+   [
+    3174139,
+    "Robert Silverman"
+   ],
+   [
+    3174140,
+    "Silvian Iticovici"
+   ],
+   [
+    3174141,
+    "Jessica Valeri"
+   ],
+   [
+    3174142,
+    "Diana Haskell"
+   ],
+   [
+    3174143,
+    "Lisa Chong"
+   ],
+   [
+    3174144,
+    "Timothy Myers"
+   ],
+   [
+    3174145,
+    "Michael Walk"
+   ],
+   [
+    3174147,
+    "Bjorn Ranheim"
+   ],
+   [
+    3174148,
+    "James Wehrman"
+   ],
+   [
+    3174149,
+    "Jonathan Vinocour"
+   ],
+   [
+    3174150,
+    "Thomas Drake"
+   ],
+   [
+    3174151,
+    "Deborah Bloom"
+   ],
+   [
+    3174153,
+    "Barbara Orland"
+   ],
+   [
+    3174154,
+    "Lynn Hague"
+   ],
+   [
+    3174155,
+    "David Halen"
+   ],
+   [
+    3174156,
+    "Bradford Buckley"
+   ],
+   [
+    3174157,
+    "Michael Sanders"
+   ],
+   [
+    3174159,
+    "Asako Kuboki"
+   ],
+   [
+    3174160,
+    "Andrea Kaplan"
+   ],
+   [
+    3174161,
+    "David Deriso"
+   ],
+   [
+    3174162,
+    "Mike Chen"
+   ],
+   [
+    3174163,
+    "Philip Ross"
+   ],
+   [
+    3174164,
+    "Lawrence Strieby"
+   ],
+   [
+    3174165,
+    "George Berry"
+   ],
+   [
+    3174166,
+    "Tod Bowermaster"
+   ],
+   [
+    3174167,
+    "Ken Kulosa"
+   ],
+   [
+    3174168,
+    "Lorraine Glass-Harris"
+   ],
+   [
+    3177106,
+    "Oscar Zimmerman"
+   ],
+   [
+    3208336,
+    "Ann Choomack"
+   ],
+   [
+    3230035,
+    "Edward Ormond"
+   ],
+   [
+    3495744,
+    "Melvyn Jernigan"
+   ],
+   [
+    3689743,
+    "Albert Tipton"
+   ],
+   [
+    3779126,
+    "Roger Kaza"
+   ],
+   [
+    3865722,
+    "Jacob Berg"
+   ],
+   [
+    3882585,
+    "William James"
+   ],
+   [
+    3882684,
+    "Rebecca Boyer Hall"
+   ],
+   [
+    3882852,
+    "Caroline Schafer"
+   ],
+   [
+    3882853,
+    "Timothy Zavadil"
+   ],
+   [
+    3882856,
+    "Thomas Jöstlein"
+   ],
+   [
+    3882857,
+    "Michelle Duskey"
+   ],
+   [
+    3882858,
+    "Di Shi"
+   ],
+   [
+    3882859,
+    "Eva Stern"
+   ],
+   [
+    3882860,
+    "Jessica Cheng"
+   ],
+   [
+    3882861,
+    "Ann Fink"
+   ],
+   [
+    3882863,
+    "Alan Stewart"
+   ],
+   [
+    3882865,
+    "Allegra Lilly"
+   ],
+   [
+    3882866,
+    "Andrew Thompson"
+   ],
+   [
+    3882869,
+    "Elizabeth Chung"
+   ],
+   [
+    3882870,
+    "Anna Spina"
+   ],
+   [
+    3882872,
+    "Melody Lee"
+   ],
+   [
+    3882874,
+    "Davin Rubicz"
+   ],
+   [
+    3882875,
+    "Cecilia Belcher"
+   ],
+   [
+    3882876,
+    "Xiaoxiao Qiang"
+   ],
+   [
+    3882877,
+    "Julia Erdmann"
+   ],
+   [
+    3882878,
+    "Karin Bliznik"
+   ],
+   [
+    3946842,
+    "James Moffitt"
+   ],
+   [
+    4145897,
+    "Marissa Regni"
+   ],
+   [
+    4200374,
+    "Lois Wann"
+   ],
+   [
+    4439319,
+    "Roland Pandolfi"
+   ],
+   [
+    4512401,
+    "Gary Smith"
+   ],
+   [
+    4571473,
+    "Eugene Espino"
+   ],
+   [
+    4696415,
+    "Amanda Stewart"
+   ],
+   [
+    5294030,
+    "Andrea Jarrett"
+   ],
+   [
+    5294063,
+    "Tzuying Huang"
+   ],
+   [
+    5294064,
+    "Jeffrey Strong"
+   ],
+   [
+    5294065,
+    "Christopher Dwyer"
+   ],
+   [
+    5475392,
+    "Stacy Simpson"
+   ],
+   [
+    5583142,
+    "Jessica Blackwell"
+   ],
+   [
+    5672737,
+    "Robert Coleman"
+   ],
+   [
+    5672738,
+    "Roger Grossheider"
+   ],
+   [
+    6182201,
+    "Beverly Schiebler"
+   ],
+   [
+    6301906,
+    "Yin Xiong"
+   ],
+   [
+    6328655,
+    "Tage Larsen"
+   ],
+   [
+    6584104,
+    "John McGrosso"
+   ],
+   [
+    7055836,
+    "Miran Viher"
+   ],
+   [
+    7055838,
+    "Joseph Kleeman"
+   ],
+   [
+    7250248,
+    "Marc Gordon"
+   ],
+   [
+    7282971,
+    "Julie Thayer"
+   ],
+   [
+    7282994,
+    "Peter Otto"
+   ],
+   [
+    7549734,
+    "Brendan Fitzgerald"
+   ],
+   [
+    7549758,
+    "Elisa Barston"
+   ],
+   [
+    7677790,
+    "Dana Lawson"
+   ],
+   [
+    8042745,
+    "Roger Davenport"
+   ],
+   [
+    8273328,
+    "Aleck Belcher"
+   ],
+   [
+    9254419,
+    "Robert Lauver"
+   ],
+   [
+    9799867,
+    "Jonathan Randazzo"
+   ],
+   [
+    12730361,
+    "George Goad"
+   ],
+   [
+    14027995,
+    "William Gebhardt"
+   ],
+   [
+    15181508,
+    "Xiomara Mass"
+   ],
+   [
+    15300984,
+    "Jane Carl"
+   ],
+   [
+    15844532,
+    "Steven Franklin"
+   ],
+   [
+    16013328,
+    "Leonid Plashinov-Johnson"
+   ],
+   [
+    16291357,
+    "Richard Muehlmann"
+   ],
+   [
+    16291360,
+    "Janice Coleman"
+   ],
+   [
+    16291363,
+    "Janice Smith"
+   ],
+   [
+    16291366,
+    "Frances Ti"
+   ],
+   [
+    16291369,
+    "Roland Pandol"
+   ],
+   [
+    16291372,
+    "Thomas Parkes"
+   ],
+   [
+    16291384,
+    "Lee Gronemeyer"
+   ],
+   [
+    16291387,
+    "Margaret Salomon"
+   ],
+   [
+    16291390,
+    "Susan Kier"
+   ],
+   [
+    16291393,
+    "William Martin"
+   ],
+   [
+    16291396,
+    "Eiko Kataoka"
+   ],
+   [
+    16291399,
+    "Helen Shklar"
+   ],
+   [
+    16291402,
+    "John Lippi"
+   ],
+   [
+    16291405,
+    "Judith Riediger"
+   ],
+   [
+    16291408,
+    "M. Louise Grossheider"
+   ],
+   [
+    16291411,
+    "Ilya Fink"
+   ],
+   [
+    16291414,
+    "Masayoshi Kataoka"
+   ],
+   [
+    16291417,
+    "Savely Schuster"
+   ],
+   [
+    16291468,
+    "Louis Kampouris"
+   ],
+   [
+    16291513,
+    "Robert Mottl"
+   ],
+   [
+    17007526,
+    "Mindy H. Park"
+   ]
+  ],
+  "g": []
+ },
+ "834578": {
+  "n": "Sviatoslav Richter",
+  "m": [],
+  "g": []
+ },
+ "837498": {
+  "n": "Kurt Moll",
+  "m": [],
+  "g": [
+   [
+    835740,
+    "Chorus Of St Martin In The Fields"
+   ]
+  ]
+ },
+ "837562": {
+  "n": "Chicago Symphony Orchestra",
+  "m": [
+   [
+    234407,
+    "Nathan Cole"
+   ],
+   [
+    293988,
+    "Richard Lottridge"
+   ],
+   [
+    299092,
+    "Fred Spector"
+   ],
+   [
+    334577,
+    "Robert La Marchina"
+   ],
+   [
+    344970,
+    "David Greenbaum"
+   ],
+   [
+    366922,
+    "Bruce Grainger"
+   ],
+   [
+    372568,
+    "Joseph Golan"
+   ],
+   [
+    372570,
+    "William Faldner"
+   ],
+   [
+    372571,
+    "Leonard Chausow"
+   ],
+   [
+    372574,
+    "Edward Druzinsky"
+   ],
+   [
+    372576,
+    "Jerry Sabransky"
+   ],
+   [
+    372579,
+    "Theodore Silavin"
+   ],
+   [
+    396009,
+    "Philip Blum"
+   ],
+   [
+    396013,
+    "William Schoen"
+   ],
+   [
+    402109,
+    "Florence Schwartz"
+   ],
+   [
+    406283,
+    "Fritz Reiner"
+   ],
+   [
+    423096,
+    "Joseph Sciacchitano"
+   ],
+   [
+    423100,
+    "Samuel Magad"
+   ],
+   [
+    424575,
+    "Robert Kassinger"
+   ],
+   [
+    424586,
+    "Larry Combs"
+   ],
+   [
+    464110,
+    "Franklyn D'Antonio"
+   ],
+   [
+    469186,
+    "Dale Clevenger"
+   ],
+   [
+    469199,
+    "Karl Fruh"
+   ],
+   [
+    474485,
+    "Harold D. Klatz"
+   ],
+   [
+    552012,
+    "Herman Clebanoff"
+   ],
+   [
+    640637,
+    "Akiko Tarumoto"
+   ],
+   [
+    644985,
+    "Theodore Ratzer"
+   ],
+   [
+    645086,
+    "Gail Williams"
+   ],
+   [
+    645092,
+    "Samuel Thaviu"
+   ],
+   [
+    710380,
+    "George Palermo"
+   ],
+   [
+    719163,
+    "Tim Cobb"
+   ],
+   [
+    768601,
+    "Peter Ellefson"
+   ],
+   [
+    778285,
+    "Wayne Barrington"
+   ],
+   [
+    806272,
+    "Laura Hamilton"
+   ],
+   [
+    812391,
+    "Thomas Howell"
+   ],
+   [
+    823328,
+    "Brant Taylor"
+   ],
+   [
+    837636,
+    "Ray Still"
+   ],
+   [
+    859780,
+    "Janos Starker"
+   ],
+   [
+    865617,
+    "Frank Kaderabek"
+   ],
+   [
+    871112,
+    "Adolph Herseth"
+   ],
+   [
+    890339,
+    "Samuel Feinzimer"
+   ],
+   [
+    890345,
+    "Edgar Muenzer"
+   ],
+   [
+    890346,
+    "Richard Ferrin"
+   ],
+   [
+    890350,
+    "Charles Pikler"
+   ],
+   [
+    890351,
+    "Frank Fiatarone"
+   ],
+   [
+    890352,
+    "Adrian Da Prato"
+   ],
+   [
+    890355,
+    "Robert Swan"
+   ],
+   [
+    890359,
+    "Joyce Noh"
+   ],
+   [
+    890361,
+    "Richard Oldberg"
+   ],
+   [
+    905685,
+    "Sidney Harth"
+   ],
+   [
+    912006,
+    "Mary Sauer"
+   ],
+   [
+    925929,
+    "Gene Pokorny"
+   ],
+   [
+    933903,
+    "Roberta Freier"
+   ],
+   [
+    937390,
+    "Victor Aitay"
+   ],
+   [
+    942776,
+    "Mitchell Lurie"
+   ],
+   [
+    942997,
+    "Craig Morris"
+   ],
+   [
+    943012,
+    "Eugene Izotov"
+   ],
+   [
+    943019,
+    "David Herbert"
+   ],
+   [
+    946948,
+    "Alfred Wallenstein"
+   ],
+   [
+    956001,
+    "Julius Baker"
+   ],
+   [
+    956663,
+    "Jerry Grossman"
+   ],
+   [
+    959952,
+    "Frederick Stock"
+   ],
+   [
+    969402,
+    "Harold Siegel"
+   ],
+   [
+    980231,
+    "Sherman Walt"
+   ],
+   [
+    997509,
+    "Lawrence Neuman"
+   ],
+   [
+    997510,
+    "Fox Fehling"
+   ],
+   [
+    997511,
+    "Qing Hou"
+   ],
+   [
+    997512,
+    "Ronald Satkiewicz"
+   ],
+   [
+    997513,
+    "Baird Dodge"
+   ],
+   [
+    997515,
+    "Karen Dirks"
+   ],
+   [
+    997516,
+    "Katinka Kleijn"
+   ],
+   [
+    997517,
+    "Lee Lane"
+   ],
+   [
+    997520,
+    "Lei Hou"
+   ],
+   [
+    1025214,
+    "Susanna Drake"
+   ],
+   [
+    1025548,
+    "Frank Miller"
+   ],
+   [
+    1025653,
+    "Jorja Fleezanis"
+   ],
+   [
+    1026197,
+    "Laurence Thorstenberg"
+   ],
+   [
+    1049477,
+    "Paul Phillips"
+   ],
+   [
+    1057609,
+    "John Swallow"
+   ],
+   [
+    1060931,
+    "Oscar Chausow"
+   ],
+   [
+    1092564,
+    "Jonathan Pegis"
+   ],
+   [
+    1175335,
+    "Carl Racine"
+   ],
+   [
+    1188255,
+    "Norman Schweikert"
+   ],
+   [
+    1232030,
+    "Edwin Barker"
+   ],
+   [
+    1244806,
+    "Joseph Stepansky"
+   ],
+   [
+    1274961,
+    "John Weicher"
+   ],
+   [
+    1335218,
+    "George Schick"
+   ],
+   [
+    1335219,
+    "Allan Graham"
+   ],
+   [
+    1335220,
+    "Irwin Fischer"
+   ],
+   [
+    1335221,
+    "Edward Metzenger"
+   ],
+   [
+    1335223,
+    "Thomas Glenecke"
+   ],
+   [
+    1335224,
+    "Lionel Sayers"
+   ],
+   [
+    1358909,
+    "Clark Brody"
+   ],
+   [
+    1404053,
+    "David Schrader"
+   ],
+   [
+    1404060,
+    "Jennie Wagner"
+   ],
+   [
+    1404063,
+    "Charles Vernon"
+   ],
+   [
+    1404066,
+    "George Vosburgh"
+   ],
+   [
+    1477973,
+    "Francis Akos"
+   ],
+   [
+    1500871,
+    "Milan Yancich"
+   ],
+   [
+    1507176,
+    "Edmund Schuëcker"
+   ],
+   [
+    1514516,
+    "Tom Hall"
+   ],
+   [
+    1518733,
+    "Irving Ilmer"
+   ],
+   [
+    1518736,
+    "Leonard Sorkin"
+   ],
+   [
+    1518738,
+    "George Sopkin"
+   ],
+   [
+    1528201,
+    "Jacques Israelievitch"
+   ],
+   [
+    1542639,
+    "Floyd Cooley"
+   ],
+   [
+    1572940,
+    "Arthur Krehbiel"
+   ],
+   [
+    1582480,
+    "Frank Brouk"
+   ],
+   [
+    1583078,
+    "Pavel Vinnitsky"
+   ],
+   [
+    1591757,
+    "Joseph Guastafeste"
+   ],
+   [
+    1591760,
+    "Joseph Di Bello"
+   ],
+   [
+    1591764,
+    "Charles Geyer"
+   ],
+   [
+    1591768,
+    "Charlie Schuchat"
+   ],
+   [
+    1591771,
+    "Stephen Lester"
+   ],
+   [
+    1614064,
+    "Oto Carrillo"
+   ],
+   [
+    1614068,
+    "John Hagstrom"
+   ],
+   [
+    1614073,
+    "Mark Ridenour"
+   ],
+   [
+    1671673,
+    "Alfred Frankenstein"
+   ],
+   [
+    1687849,
+    "Leonard Sharrow"
+   ],
+   [
+    1691173,
+    "Sheppard Lehnhoff"
+   ],
+   [
+    1712842,
+    "Nisanne Howell"
+   ],
+   [
+    1731588,
+    "David Filerman"
+   ],
+   [
+    1773940,
+    "Harry Brabec"
+   ],
+   [
+    1797020,
+    "Yuan Qing Yu"
+   ],
+   [
+    1834975,
+    "Stuart Knussen"
+   ],
+   [
+    1902934,
+    "Sam Denov"
+   ],
+   [
+    1926955,
+    "Tauno Hannikainen"
+   ],
+   [
+    1933735,
+    "Alex Klein"
+   ],
+   [
+    1942969,
+    "Byron Peebles"
+   ],
+   [
+    1987856,
+    "David Van Vactor"
+   ],
+   [
+    2006949,
+    "Li-Kuo Chang"
+   ],
+   [
+    2006950,
+    "Stephen Balderston"
+   ],
+   [
+    2007130,
+    "John Sharp"
+   ],
+   [
+    2007131,
+    "Rubén González"
+   ],
+   [
+    2009181,
+    "Samuel Gardner"
+   ],
+   [
+    2079154,
+    "Donald Peck"
+   ],
+   [
+    2092647,
+    "Jay Friedman"
+   ],
+   [
+    2092649,
+    "Glenn Dodson"
+   ],
+   [
+    2092651,
+    "Frank Crisafulli"
+   ],
+   [
+    2092653,
+    "Vincent Cichowicz"
+   ],
+   [
+    2092655,
+    "Arnold Jacobs"
+   ],
+   [
+    2111330,
+    "Michael Mulcahy"
+   ],
+   [
+    2116127,
+    "David McGill"
+   ],
+   [
+    2135220,
+    "Catherine Brubaker"
+   ],
+   [
+    2135223,
+    "Melanie Kupchynsky"
+   ],
+   [
+    2135228,
+    "Richard Hirschl"
+   ],
+   [
+    2135231,
+    "Mihaela Ionescu"
+   ],
+   [
+    2135650,
+    "Matthew Comerford"
+   ],
+   [
+    2156429,
+    "Gordon Peters"
+   ],
+   [
+    2177546,
+    "Susan Synnestvedt"
+   ],
+   [
+    2177548,
+    "Russell Hershow"
+   ],
+   [
+    2177551,
+    "David Taylor"
+   ],
+   [
+    2230788,
+    "David Inmon"
+   ],
+   [
+    2284751,
+    "Donald Moline"
+   ],
+   [
+    2312300,
+    "Wilhelm Middelschulte"
+   ],
+   [
+    2314245,
+    "Mischa Mischakoff"
+   ],
+   [
+    2329011,
+    "Otakar Sroubek"
+   ],
+   [
+    2329014,
+    "Gary Stucka"
+   ],
+   [
+    2329015,
+    "James Smelser"
+   ],
+   [
+    2329016,
+    "Blair Milton"
+   ],
+   [
+    2333550,
+    "Milton Preves"
+   ],
+   [
+    2361229,
+    "Lois Schaefer"
+   ],
+   [
+    2363516,
+    "Edmund Kurtz"
+   ],
+   [
+    2392551,
+    "Daniel Saidenberg"
+   ],
+   [
+    2452860,
+    "Rachel Goldstein"
+   ],
+   [
+    2456613,
+    "Burl Lane"
+   ],
+   [
+    2473395,
+    "Isadore Zverow"
+   ],
+   [
+    2473396,
+    "Perry Crafton"
+   ],
+   [
+    2474056,
+    "Loren Brown"
+   ],
+   [
+    2474057,
+    "Lawrie Bloom"
+   ],
+   [
+    2477476,
+    "Chicago Symphony Winds"
+   ],
+   [
+    2479226,
+    "David Chickering"
+   ],
+   [
+    2531830,
+    "Harold Newton"
+   ],
+   [
+    2563553,
+    "Michael Krasnopolsky"
+   ],
+   [
+    2575777,
+    "Grover Schiltz"
+   ],
+   [
+    2649967,
+    "John Bartholomew"
+   ],
+   [
+    2737508,
+    "William Hector"
+   ],
+   [
+    2756613,
+    "John Bruce Yeh"
+   ],
+   [
+    2767585,
+    "Mark Kraemer"
+   ],
+   [
+    2907477,
+    "Gina DiBello"
+   ],
+   [
+    2927980,
+    "Carol Baum"
+   ],
+   [
+    3029985,
+    "Mihaly Virizlay"
+   ],
+   [
+    3048255,
+    "Wendell Hoss"
+   ],
+   [
+    3071844,
+    "Chicago Symphony Strings"
+   ],
+   [
+    3119651,
+    "Ernst Friedlander"
+   ],
+   [
+    3128282,
+    "Carroll Martin"
+   ],
+   [
+    3162769,
+    "Stephen Williamson"
+   ],
+   [
+    3162770,
+    "Robert Chen"
+   ],
+   [
+    3162771,
+    "Daniel Gingrich"
+   ],
+   [
+    3174073,
+    "Karin Ursin"
+   ],
+   [
+    3174101,
+    "Erik Harris"
+   ],
+   [
+    3218030,
+    "Adolph Weiss"
+   ],
+   [
+    3287520,
+    "Barbara Fraser"
+   ],
+   [
+    3287521,
+    "Roger Cline"
+   ],
+   [
+    3365793,
+    "Jocelyn Davis-Beck"
+   ],
+   [
+    3372889,
+    "Hermine Gagné"
+   ],
+   [
+    3416599,
+    "Royal Johnson"
+   ],
+   [
+    3416600,
+    "Paul Kahn"
+   ],
+   [
+    3498163,
+    "Kimberly Wright"
+   ],
+   [
+    3516614,
+    "Sidney Weiss"
+   ],
+   [
+    3580229,
+    "Clarke Kessler"
+   ],
+   [
+    3599586,
+    "Richard Graef"
+   ],
+   [
+    3599587,
+    "Alison Dalton"
+   ],
+   [
+    3599589,
+    "Patricia Dash"
+   ],
+   [
+    3704372,
+    "Albert Igolnikov"
+   ],
+   [
+    3704374,
+    "Willard Elliot"
+   ],
+   [
+    3704376,
+    "Donald Koss"
+   ],
+   [
+    3749359,
+    "Edward Atkatz"
+   ],
+   [
+    3894175,
+    "Hui Liu"
+   ],
+   [
+    3945409,
+    "Alice Lawrence Baker"
+   ],
+   [
+    4003035,
+    "Sando Shia"
+   ],
+   [
+    4003036,
+    "Heidi Turner"
+   ],
+   [
+    4003037,
+    "Cornelius Chiu"
+   ],
+   [
+    4003038,
+    "Ella Braker"
+   ],
+   [
+    4003613,
+    "Maxwell Raimi"
+   ],
+   [
+    4003614,
+    "Diane Mues"
+   ],
+   [
+    4003615,
+    "Thomas Wright"
+   ],
+   [
+    4003616,
+    "Eric Wicks"
+   ],
+   [
+    4003617,
+    "Daniel Orbach"
+   ],
+   [
+    4003618,
+    "Nancy Park"
+   ],
+   [
+    4003619,
+    "Arnold Brostoff"
+   ],
+   [
+    4003709,
+    "Michael Hovnanian"
+   ],
+   [
+    4003711,
+    "Bradley Opland"
+   ],
+   [
+    4003874,
+    "Richard Kanter"
+   ],
+   [
+    4003875,
+    "Michael Henoch"
+   ],
+   [
+    4003877,
+    "David Griffin"
+   ],
+   [
+    4003879,
+    "William Buchman"
+   ],
+   [
+    4003881,
+    "Louise Dixon"
+   ],
+   [
+    4003884,
+    "Sarah Bullen"
+   ],
+   [
+    4003890,
+    "Lynne Turner"
+   ],
+   [
+    4003893,
+    "Walfrid Kujala"
+   ],
+   [
+    4004061,
+    "James Gilbertsen"
+   ],
+   [
+    4004062,
+    "James Ross"
+   ],
+   [
+    4023771,
+    "Jerry Sirucek"
+   ],
+   [
+    4120268,
+    "Gil Breines"
+   ],
+   [
+    4148933,
+    "Donald Evans"
+   ],
+   [
+    4262571,
+    "Betty Lambert"
+   ],
+   [
+    4262572,
+    "William Scarlett"
+   ],
+   [
+    4262574,
+    "Albert Payson"
+   ],
+   [
+    4262576,
+    "Gregory Smith"
+   ],
+   [
+    4262577,
+    "Raymond Niwa"
+   ],
+   [
+    4262578,
+    "Timothy Kent"
+   ],
+   [
+    4262579,
+    "David Sanders"
+   ],
+   [
+    4350733,
+    "Renold Schilke"
+   ],
+   [
+    4350744,
+    "Hugh A. Cowden"
+   ],
+   [
+    4420760,
+    "Louis Lowenstein"
+   ],
+   [
+    4512063,
+    "Christopher Leuba"
+   ],
+   [
+    4612001,
+    "Wilbur Simpson"
+   ],
+   [
+    4651300,
+    "Edward Kleinhammer"
+   ],
+   [
+    4807865,
+    "Karen Basrak"
+   ],
+   [
+    5047892,
+    "Mathieu Dufour"
+   ],
+   [
+    5144610,
+    "Philip Farkas"
+   ],
+   [
+    5900534,
+    "David Gauger II"
+   ],
+   [
+    6165528,
+    "Benjamin Wright"
+   ],
+   [
+    6328651,
+    "Cynthia Yeh"
+   ],
+   [
+    6328652,
+    "Vadim Karpinos"
+   ],
+   [
+    6328655,
+    "Tage Larsen"
+   ],
+   [
+    6328657,
+    "Christopher Martin"
+   ],
+   [
+    6369860,
+    "Jennifer Gunn"
+   ],
+   [
+    6870698,
+    "Yukiko Ogura"
+   ],
+   [
+    7378547,
+    "Robert Mayer"
+   ],
+   [
+    7416453,
+    "Dennis Michel"
+   ],
+   [
+    7416456,
+    "William Welter"
+   ],
+   [
+    7476639,
+    "Max Pottag"
+   ],
+   [
+    8136239,
+    "Wayne Balmer"
+   ],
+   [
+    8136240,
+    "Leonore Glazer"
+   ],
+   [
+    8258139,
+    "David Cooper"
+   ],
+   [
+    8920807,
+    "Daniel Armstrong"
+   ],
+   [
+    9237562,
+    "Weijing Wang"
+   ],
+   [
+    9237565,
+    "Ni Mei"
+   ],
+   [
+    9573181,
+    "Jeanette Bittar"
+   ],
+   [
+    9583015,
+    "Youming Chen"
+   ],
+   [
+    9753061,
+    "Daniel Katz"
+   ],
+   [
+    9753064,
+    "Kenneth Olsen"
+   ],
+   [
+    9753067,
+    "Scott Hostetler"
+   ],
+   [
+    9753088,
+    "Lora Schaefer"
+   ],
+   [
+    9753094,
+    "Kozue Funakoshi"
+   ],
+   [
+    9753097,
+    "Rong-Yan Tang"
+   ],
+   [
+    9753100,
+    "Wendy Koons Meir"
+   ],
+   [
+    9753103,
+    "Stephanie Jeong"
+   ],
+   [
+    9937654,
+    "Alexander Hanna"
+   ],
+   [
+    10157608,
+    "Yevgeny Faniuk"
+   ],
+   [
+    10854175,
+    "Mark Almond"
+   ],
+   [
+    11760323,
+    "De Vere Moore"
+   ],
+   [
+    13820065,
+    "Sunghee Choi"
+   ],
+   [
+    14081545,
+    "Matous Michal"
+   ],
+   [
+    14081548,
+    "Simon Michal"
+   ],
+   [
+    14081551,
+    "So Young Bae"
+   ],
+   [
+    14081554,
+    "Sylvia Kim Kilcullen"
+   ],
+   [
+    14081653,
+    "Aiko Noda"
+   ],
+   [
+    14081698,
+    "Danny Lai"
+   ],
+   [
+    14081701,
+    "Wei-Ting Kuo"
+   ],
+   [
+    14081770,
+    "Miles Maner"
+   ],
+   [
+    14081773,
+    "Keith Buncke"
+   ],
+   [
+    14084767,
+    "Stefán Ragnar Höskuldsson"
+   ],
+   [
+    14596742,
+    "Jerome Stowell"
+   ],
+   [
+    16044648,
+    "Beatrice Chen"
+   ],
+   [
+    16999906,
+    "Ralph Johnson"
+   ]
+  ],
+  "g": []
+ },
+ "842888": {
+  "n": "Rafael Kubelik",
+  "m": [],
+  "g": [
+   [
+    435555,
+    "The Czech Philharmonic Orchestra"
+   ]
+  ]
+ },
+ "850906": {
+  "n": "Chor der Deutschen Oper Berlin",
+  "m": [
+   [
+    537235,
+    "Barbara Kindermann"
+   ],
+   [
+    833756,
+    "Irene Maas"
+   ],
+   [
+    4523898,
+    "Dirk Lorenz"
+   ]
+  ],
+  "g": []
+ },
+ "855032": {
+  "n": "Siegmund Nimsgern",
+  "m": [],
+  "g": [
+   [
+    882758,
+    "La Petite Bande"
    ]
   ]
  },
@@ -3461,6 +14875,60 @@
    ]
   ],
   "g": []
+ },
+ "880957": {
+  "n": "Rafael Frühbeck De Burgos",
+  "m": [],
+  "g": [
+   [
+    796211,
+    "Rundfunk-Sinfonieorchester Berlin"
+   ],
+   [
+    834227,
+    "Cincinnati Symphony Orchestra"
+   ],
+   [
+    841431,
+    "Orchester Der Deutschen Oper Berlin"
+   ],
+   [
+    854918,
+    "Dresdner Philharmonie"
+   ],
+   [
+    875118,
+    "Yomiuri Nippon Symphony Orchestra"
+   ],
+   [
+    931253,
+    "Orchestre symphonique de Montréal"
+   ],
+   [
+    1210960,
+    "Sociedad Coral De Bilbao"
+   ],
+   [
+    1275956,
+    "Orquesta Nacional De España"
+   ],
+   [
+    1642158,
+    "Orchestra Sinfonica Nazionale Della RAI"
+   ],
+   [
+    4046023,
+    "Düsseldorfer Symphoniker"
+   ],
+   [
+    5389250,
+    "Orquesta Sinfonica De Bilbao"
+   ],
+   [
+    5597960,
+    "DR SymfoniOrkestret"
+   ]
+  ]
  },
  "918364": {
   "n": "The Bacao Rhythm & Steel Band",
@@ -3529,6 +14997,16 @@
    [
     5233129,
     "Simon O'Connor"
+   ]
+  ],
+  "g": []
+ },
+ "1001725": {
+  "n": "Morton Gould And His Orchestra",
+  "m": [
+   [
+    884545,
+    "Morton Gould"
    ]
   ],
   "g": []
@@ -3602,6 +15080,44 @@
    ]
   ]
  },
+ "1198083": {
+  "n": "Joy Of Cooking",
+  "m": [
+   [
+    224840,
+    "Fritz Kasten"
+   ],
+   [
+    466660,
+    "Terry Garthwaite"
+   ],
+   [
+    836077,
+    "Toni Brown"
+   ],
+   [
+    1043018,
+    "Ron Wilson"
+   ],
+   [
+    1260352,
+    "David Garthwaite"
+   ],
+   [
+    3478751,
+    "Happy Smith"
+   ],
+   [
+    3507825,
+    "Stevie Roseman"
+   ],
+   [
+    5346019,
+    "Steve Roseman"
+   ]
+  ],
+  "g": []
+ },
  "1205840": {
   "n": "Future Islands",
   "m": [
@@ -3635,6 +15151,36 @@
    ]
   ],
   "g": []
+ },
+ "1210904": {
+  "n": "Waldren \"Frog\" Joseph",
+  "m": [],
+  "g": [
+   [
+    350224,
+    "Paul Barbarin And His Jazz Band"
+   ],
+   [
+    2687598,
+    "Thomas Jefferson And His Creole Jazz Band"
+   ],
+   [
+    2758238,
+    "Waldren \"Frog\" Joseph And His New Orleans Jazz Band"
+   ],
+   [
+    2879398,
+    "Louis Cottrell And His New Orleans Jazz Band"
+   ],
+   [
+    3795842,
+    "Original Camellia Jazz Band"
+   ],
+   [
+    6431012,
+    "Bob French's Storyville Jazz Band"
+   ]
+  ]
  },
  "1213263": {
   "n": "Cage The Elephant",
@@ -3698,6 +15244,11 @@
     "Cameron Avery"
    ]
   ],
+  "g": []
+ },
+ "1335859": {
+  "n": "Farid El Atrache",
+  "m": [],
   "g": []
  },
  "1353050": {
@@ -3829,9 +15380,58 @@
   "m": [],
   "g": []
  },
+ "1589813": {
+  "n": "Amsterdam Philharmonic Orchestra",
+  "m": [
+   [
+    846507,
+    "Jan Harshagen"
+   ],
+   [
+    1025230,
+    "Jaap Spigt"
+   ],
+   [
+    1586431,
+    "Abbie de Quant"
+   ],
+   [
+    2643466,
+    "Peter Steinmann"
+   ],
+   [
+    14561104,
+    "Ronald Masin"
+   ]
+  ],
+  "g": []
+ },
+ "1622576": {
+  "n": "Tarik Bulut",
+  "m": [],
+  "g": []
+ },
  "1638200": {
   "n": "Freddie Gibbs",
   "m": [],
+  "g": []
+ },
+ "1690672": {
+  "n": "The Megaphonic Thrift",
+  "m": [
+   [
+    1474956,
+    "Njål Clementsen"
+   ],
+   [
+    1474957,
+    "Linn Frøkedal"
+   ],
+   [
+    1690671,
+    "Richard Myklebust"
+   ]
+  ],
   "g": []
  },
  "1720433": {
@@ -3881,6 +15481,58 @@
  "1778977": {
   "n": "Kendrick Lamar",
   "m": [],
+  "g": []
+ },
+ "1787270": {
+  "n": "Naif Agby & His Orchestra",
+  "m": [
+   [
+    2156952,
+    "Naif Agby"
+   ]
+  ],
+  "g": []
+ },
+ "1790847": {
+  "n": "H. Aram Gulezyan And His Instrumental Group",
+  "m": [
+   [
+    2286006,
+    "H. Aram Gulezyan"
+   ],
+   [
+    2587898,
+    "Vance Koenig"
+   ],
+   [
+    3597105,
+    "Juma Dreeha"
+   ],
+   [
+    3597108,
+    "Jack Doyle"
+   ],
+   [
+    4568633,
+    "Gerard Sheehan"
+   ],
+   [
+    4568634,
+    "Darrell Williams"
+   ],
+   [
+    4568635,
+    "Alexandro Mancini"
+   ],
+   [
+    4568636,
+    "Alan Struck"
+   ],
+   [
+    4568637,
+    "Michael Lieberman"
+   ]
+  ],
   "g": []
  },
  "1795818": {
@@ -4028,9 +15680,46 @@
   "m": [],
   "g": []
  },
+ "2013868": {
+  "n": "Frank Ocean",
+  "m": [],
+  "g": []
+ },
+ "2068607": {
+  "n": "New York Chamber Symphony",
+  "m": [
+   [
+    1935139,
+    "Syoko Aki"
+   ]
+  ],
+  "g": []
+ },
  "2077383": {
   "n": "Big K.R.I.T.",
   "m": [],
+  "g": []
+ },
+ "2090845": {
+  "n": "The Freeks",
+  "m": [
+   [
+    309212,
+    "Ruben Romano"
+   ],
+   [
+    880246,
+    "Tom Davies"
+   ],
+   [
+    889673,
+    "Jonathan Hall"
+   ],
+   [
+    1518510,
+    "Hari Hassin"
+   ]
+  ],
   "g": []
  },
  "2102143": {
@@ -4102,6 +15791,11 @@
   ],
   "g": []
  },
+ "2326363": {
+  "n": "Hugo Grautz",
+  "m": [],
+  "g": []
+ },
  "2330068": {
   "n": "Disclosure",
   "m": [
@@ -4118,6 +15812,11 @@
  },
  "2353545": {
   "n": "Schoolboy Q",
+  "m": [],
+  "g": []
+ },
+ "2402172": {
+  "n": "Dunja Vejzović",
   "m": [],
   "g": []
  },
@@ -4213,6 +15912,40 @@
   "m": [],
   "g": []
  },
+ "2532180": {
+  "n": "King Gizzard And The Lizard Wizard",
+  "m": [
+   [
+    2532176,
+    "Ambrose Kenny-Smith"
+   ],
+   [
+    2532177,
+    "Eric Moore"
+   ],
+   [
+    2532178,
+    "Stu Mackenzie"
+   ],
+   [
+    2532183,
+    "Joe Walker"
+   ],
+   [
+    2532184,
+    "Lucas Skinner"
+   ],
+   [
+    2648761,
+    "Cook Craig"
+   ],
+   [
+    2859720,
+    "Michael Cavanagh"
+   ]
+  ],
+  "g": []
+ },
  "2568722": {
   "n": "Mac Demarco",
   "m": [],
@@ -4295,6 +16028,11 @@
   "m": [],
   "g": []
  },
+ "2999722": {
+  "n": "Elle King",
+  "m": [],
+  "g": []
+ },
  "3136672": {
   "n": "Chicano Batman",
   "m": [
@@ -4337,6 +16075,24 @@
    [
     3255293,
     "David Goldfine"
+   ]
+  ],
+  "g": []
+ },
+ "3268025": {
+  "n": "The Last Internationale",
+  "m": [
+   [
+    332379,
+    "Brad Wilk"
+   ],
+   [
+    2667981,
+    "Delila Paz"
+   ],
+   [
+    4579781,
+    "Edgey Pires"
    ]
   ],
   "g": []
@@ -4414,6 +16170,11 @@
     "Majid Al Maskati"
    ]
   ],
+  "g": []
+ },
+ "3435050": {
+  "n": "Golden Suits",
+  "m": [],
   "g": []
  },
  "3565949": {
@@ -4592,6 +16353,36 @@
   "m": [],
   "g": []
  },
+ "4684016": {
+  "n": "Session Americana",
+  "m": [
+   [
+    278720,
+    "Billy Beard"
+   ],
+   [
+    444257,
+    "Jim Fitting"
+   ],
+   [
+    2818627,
+    "Dinty Child"
+   ],
+   [
+    4656561,
+    "Ry Cavanaugh"
+   ],
+   [
+    4699680,
+    "John Bistline"
+   ],
+   [
+    6679966,
+    "Adam Moss"
+   ]
+  ],
+  "g": []
+ },
  "4828919": {
   "n": "Bas",
   "m": [],
@@ -4719,6 +16510,20 @@
    [
     4894935,
     "Steve Okonski"
+   ]
+  ],
+  "g": []
+ },
+ "6527227": {
+  "n": "Kids See Ghosts",
+  "m": [
+   [
+    1283794,
+    "Scott Mescudi"
+   ],
+   [
+    11470286,
+    "Ye"
    ]
   ],
   "g": []
@@ -4893,6 +16698,28 @@
    [
     17279269,
     "Klek De Poitrine"
+   ]
+  ],
+  "g": []
+ },
+ "14850070": {
+  "n": "Font",
+  "m": [
+   [
+    14847640,
+    "Roman Parnell"
+   ],
+   [
+    14847643,
+    "Anthony Laurence"
+   ],
+   [
+    14847649,
+    "Thom Waddill"
+   ],
+   [
+    14850154,
+    "Jack Owens"
    ]
   ],
   "g": []
