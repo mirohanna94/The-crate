@@ -63221,6 +63221,113 @@
    }
   ]
  },
+ "8652386": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   1068043
+  ],
+  "studios": [],
+  "title": "こんな静かな夜 / 南こうせつアルバム5",
+  "artists": [
+   {
+    "name": "Kosetsu Minami",
+    "anv": "南こうせつ"
+   }
+  ],
+  "year": 1978,
+  "released": "1978-11-25",
+  "country": "Japan",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "1",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Stereo"
+    ]
+   }
+  ],
+  "labels": [
+   {
+    "name": "Panam"
+   }
+  ],
+  "genres": [
+   "Rock",
+   "Pop",
+   "Folk, World, & Country"
+  ],
+  "styles": [
+   "Kayōkyoku",
+   "Soft Rock",
+   "Folk Rock",
+   "City Pop"
+  ],
+  "master_id": 1772871,
+  "thumb": "https://i.discogs.com/hDrIHA7Csyh92qCYX1adsQMgXSpf5iFZcKG3mW3K0cQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2NTIz/ODYtMTQ4OTQ4MzYz/OS05MjkxLmpwZWc.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/1Jzh6jIWBhMh04CCwQD7d1DB-894VC-i38R2iAZNigM/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2NTIz/ODYtMTQ4OTQ4MzYz/OS05MjkxLmpwZWc.jpeg"
+   }
+  ],
+  "extraartists": [],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "オハイオの月",
+    "duration": "4:11"
+   },
+   {
+    "position": "A2",
+    "title": "冬仕度",
+    "duration": "3:14"
+   },
+   {
+    "position": "A3",
+    "title": "こんな静かな夜",
+    "duration": "3:57"
+   },
+   {
+    "position": "A4",
+    "title": "流れ星",
+    "duration": "4:27"
+   },
+   {
+    "position": "A5",
+    "title": "少年と海",
+    "duration": "4:18"
+   },
+   {
+    "position": "B1",
+    "title": "夢一夜",
+    "duration": "4:15"
+   },
+   {
+    "position": "B2",
+    "title": "つぶやき",
+    "duration": "3:48"
+   },
+   {
+    "position": "B3",
+    "title": "春の月",
+    "duration": "4:27"
+   },
+   {
+    "position": "B4",
+    "title": "君といっしょなら",
+    "duration": "3:55"
+   },
+   {
+    "position": "B5",
+    "title": "時は流れて風が吹く",
+    "duration": "5:10"
+   }
+  ]
+ },
  "8668071": {
   "v2": 1,
   "v3": 1,
