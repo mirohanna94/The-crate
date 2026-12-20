@@ -614,6 +614,8 @@ const COLS=[
 const CLEAR=/clear|transparent|translucent|crystal|frost|natural|coke bottle|milky|seaglass|summer sky|lightning/;
 function look(r){
   const t=r.note.toLowerCase().replace(/pink labels|white cover|black star|labels?/g,'');
+  // Black vinyl with stars printed on it (Discogs calls the Black Star reissue a two-tone picture disc).
+  if(/two tone black star|\bstars\b/i.test(r.note)) return {kind:'stars',name:'Black with stars',cols:['#121212']};
   if(/picture disc/.test(r.fmt.toLowerCase()+t)) return {kind:'picture',name:'Picture disc',cols:['#222']};
   if(/random colou?r/.test(t)) return {kind:'mystery',name:'Random colour',cols:['#c26ad8','#3fb8cc','#f4d23c']};
   if(/desert dawn/.test(t)) return {kind:'marble',name:'Desert Dawn variant',cols:['#e8b07c','#f6dcae','#c98552']};
@@ -739,6 +741,8 @@ function faceBg(r,L=r.look,k=0){
   const c=L.cols,R=rng(r.id+k*7919),a=L.trans?(L.frost?.62:.48):1,col=i=>hexA(c[i%c.length],a);
   if(L.kind==='picture')return `center/cover url("${r.img}"),#222`;
   if(L.kind==='black')return 'radial-gradient(circle,#1d1d1f 0 30%,#0c0c0d 70%,#151517)';
+  if(L.kind==='stars'){const st=[];for(let i=0;i<46;i++){const ang=R()*6.283,rad=22+R()*26,x=50+Math.cos(ang)*rad,y=50+Math.sin(ang)*rad,s=.35+R()*(i<8?1.4:.7),g=i%3?'rgba(220,220,214,.9)':'rgba(150,150,146,.85)';
+    st.push(`radial-gradient(circle at ${x}% ${y}%,${g} 0 ${s}%,transparent ${s+.5}%)`)}return [...st,'radial-gradient(circle,#1d1d1f 0 30%,#0c0c0d 70%,#151517)'].join(',')}
   const base=`radial-gradient(circle,${hexA(c[0],Math.min(1,a+.15))} 0 30%,${col(0)} 75%)`;
   let layers=[];
   if(L.glitter){for(let i=0;i<60;i++){const x=R()*100,y=R()*100;layers.push(`radial-gradient(circle at ${x}% ${y}%,rgba(255,255,255,.85) 0 .7px,transparent 1.2px)`)}}
