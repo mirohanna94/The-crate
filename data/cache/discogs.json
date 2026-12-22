@@ -76840,6 +76840,682 @@
    }
   ]
  },
+ "10090232": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   3057476
+  ],
+  "studios": [],
+  "title": "All-Amerikkkan Bada$$",
+  "artists": [
+   {
+    "name": "Joey Bada$$",
+    "anv": ""
+   }
+  ],
+  "year": 2017,
+  "released": "2017-04-07",
+  "country": "USA & Europe",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album"
+    ]
+   }
+  ],
+  "labels": [
+   {
+    "name": "Pro Era"
+   }
+  ],
+  "genres": [
+   "Hip Hop"
+  ],
+  "styles": [
+   "Conscious"
+  ],
+  "master_id": 1160934,
+  "thumb": "https://i.discogs.com/yAmZ31UD8D1wN6M__mZzn27uBgKcqYGxfJL-Cl2UJQI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDkw/MjMyLTE3NDM2MTc3/NzktMjY0MS5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/MjrRsZJrJTbX_cXDkmP1TpdSVW0yPlkBaHg30OG0LYk/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDkw/MjMyLTE3NDM2MTc3/NzktMjY0MS5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "John Gratton",
+    "role": "Engineer [Assistant]",
+    "id": 5247475,
+    "pn": "John Gratton"
+   },
+   {
+    "name": "@Nasteeluvzyou",
+    "role": "Engineer [Recording and Production]",
+    "id": 256903,
+    "pn": "Nastee"
+   },
+   {
+    "name": "Joey Badass",
+    "role": "Executive-Producer",
+    "id": 3057476,
+    "pn": "Joey Bada$$"
+   },
+   {
+    "name": "Jonny Shipes",
+    "role": "Executive-Producer",
+    "id": 3479327,
+    "pn": "Jonny Shipes"
+   },
+   {
+    "name": "Kr",
+    "role": "Lacquer Cut By",
+    "id": 716158,
+    "pn": "Daniel Krieger"
+   },
+   {
+    "name": "Tatsuya Sato",
+    "role": "Mastered By",
+    "id": 376920,
+    "pn": "Tatsuya Sato"
+   },
+   {
+    "name": "Rob Kinelski",
+    "role": "Mixed By",
+    "id": 595965,
+    "pn": "Rob Kinelski"
+   },
+   {
+    "name": "Jordon Silva",
+    "role": "Mixed By [Mix Assistant]",
+    "id": 1967115,
+    "pn": "Jordan Silva"
+   },
+   {
+    "name": "1-900",
+    "role": "Producer [Associate]",
+    "id": 5682154,
+    "pn": "1-900"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Good Morning Amerikkka",
+    "duration": "1:38",
+    "extraartists": [
+     {
+      "name": "DJ Khalil",
+      "role": "Producer",
+      "id": 192940,
+      "pn": "DJ Khalil"
+     },
+     {
+      "name": "Dan Seff",
+      "role": "Written-By",
+      "id": 361572,
+      "pn": "Daniel Seeff"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Khalil Abdul Rahman",
+      "role": "Written-By",
+      "id": 640084,
+      "pn": "Khalil Abdul-Rahman"
+     },
+     {
+      "name": "Sam Barsh",
+      "role": "Written-By",
+      "id": 304731,
+      "pn": "Sam Barsh"
+     }
+    ]
+   },
+   {
+    "position": "A2",
+    "title": "For My People",
+    "duration": "3:53",
+    "extraartists": [
+     {
+      "name": "1-900",
+      "role": "Co-producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "DJ Khalil",
+      "role": "Producer",
+      "id": 192940,
+      "pn": "DJ Khalil"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Dan Seff",
+      "role": "Written-By",
+      "id": 361572,
+      "pn": "Daniel Seeff"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Khalil Abdul Rahman",
+      "role": "Written-By",
+      "id": 640084,
+      "pn": "Khalil Abdul-Rahman"
+     },
+     {
+      "name": "Sam Barsh",
+      "role": "Written-By",
+      "id": 304731,
+      "pn": "Sam Barsh"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Temptation",
+    "duration": "4:04",
+    "extraartists": [
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Kirk Knight",
+      "role": "Producer",
+      "id": 3057474,
+      "pn": "Kirk Knight"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Kirian Labarrie",
+      "role": "Written-By",
+      "id": 6229648,
+      "pn": "Kirian Labarrie"
+     }
+    ]
+   },
+   {
+    "position": "B1",
+    "title": "Land Of The Free",
+    "duration": "4:44",
+    "extraartists": [
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Kirk Knight",
+      "role": "Producer",
+      "id": 3057474,
+      "pn": "Kirk Knight"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Kirian Labarrie",
+      "role": "Written-By",
+      "id": 6229648,
+      "pn": "Kirian Labarrie"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Devastated",
+    "duration": "3:27",
+    "extraartists": [
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Kirk Knight",
+      "role": "Producer",
+      "id": 3057474,
+      "pn": "Kirk Knight"
+     },
+     {
+      "name": "Powers Pleasant",
+      "role": "Producer",
+      "id": 3870834,
+      "pn": "Powers Pleasant"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Kirian Labarrie",
+      "role": "Written-By",
+      "id": 6229648,
+      "pn": "Kirian Labarrie"
+     },
+     {
+      "name": "Powers Pleasant",
+      "role": "Written-By",
+      "id": 3870834,
+      "pn": "Powers Pleasant"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "Y U Don't Love Me? (Miss Amerikkka)",
+    "duration": "3:19",
+    "extraartists": [
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Powers Pleasant",
+      "role": "Producer",
+      "id": 3870834,
+      "pn": "Powers Pleasant"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Powers Pleasant",
+      "role": "Written-By",
+      "id": 3870834,
+      "pn": "Powers Pleasant"
+     }
+    ]
+   },
+   {
+    "position": "C1",
+    "title": "Rockabye Baby",
+    "duration": "3:44",
+    "extraartists": [
+     {
+      "name": "Schoolboy Q",
+      "role": "Featuring",
+      "id": 2353545,
+      "pn": "Schoolboy Q"
+     },
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Chuck Strangers",
+      "role": "Producer",
+      "id": 3057481,
+      "pn": "Chuck Strangers"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Che Jessamy",
+      "role": "Written-By",
+      "id": 4833049,
+      "pn": "Chuck Jessamy"
+     },
+     {
+      "name": "Janko Nilovic",
+      "role": "Written-By",
+      "id": 166986,
+      "pn": "Janko Nilovic"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Quincy Hanley",
+      "role": "Written-By",
+      "id": 2962723,
+      "pn": "Quincy Matthew Hanley"
+     }
+    ]
+   },
+   {
+    "position": "C2",
+    "title": "Ring The Alarm",
+    "duration": "4:20",
+    "extraartists": [
+     {
+      "name": "Kirk Knight",
+      "role": "Featuring",
+      "id": 3057474,
+      "pn": "Kirk Knight"
+     },
+     {
+      "name": "Meechy Darko Of Flatbush Zombies",
+      "role": "Featuring",
+      "id": 3607430,
+      "pn": "Meechy Darko"
+     },
+     {
+      "name": "Nyck Caution",
+      "role": "Featuring",
+      "id": 3057472,
+      "pn": "Nyck Caution"
+     },
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Kirk Knight",
+      "role": "Producer",
+      "id": 3057474,
+      "pn": "Kirk Knight"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "Demetri \"Meechy Darko\" Simms",
+      "role": "Written-By",
+      "id": 6229649,
+      "pn": "Demetri Simms"
+     },
+     {
+      "name": "Jesse Cordasco",
+      "role": "Written-By",
+      "id": 6229650,
+      "pn": "Jesse Cordasco"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Kirian Labarrie",
+      "role": "Written-By",
+      "id": 6229648,
+      "pn": "Kirian Labarrie"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "Super Predator",
+    "duration": "4:12",
+    "extraartists": [
+     {
+      "name": "Brady Watt",
+      "role": "Bass",
+      "id": 1917761,
+      "pn": "Brady Watt"
+     },
+     {
+      "name": "Styles P",
+      "role": "Featuring",
+      "id": 126072,
+      "pn": "Styles P"
+     },
+     {
+      "name": "1-900",
+      "role": "Keyboards",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Statik Selektah",
+      "role": "Producer",
+      "id": 349655,
+      "pn": "Statik Selektah"
+     },
+     {
+      "name": "Utril Rhaburn",
+      "role": "Saxophone",
+      "id": 6018228,
+      "pn": "Utril Rhaburn"
+     },
+     {
+      "name": "D. Styles",
+      "role": "Written-By",
+      "id": 645357,
+      "pn": "David Styles"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Patrick Baril",
+      "role": "Written-By",
+      "id": 2513865,
+      "pn": "Patrick Baril"
+     }
+    ]
+   },
+   {
+    "position": "D1",
+    "title": "Babylon",
+    "duration": "5:36",
+    "extraartists": [
+     {
+      "name": "Chronixx",
+      "role": "Featuring",
+      "id": 2616778,
+      "pn": "Chronixx"
+     },
+     {
+      "name": "1-900",
+      "role": "Producer",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Like Of Pac Div",
+      "role": "Producer",
+      "id": 1719596,
+      "pn": "Like"
+     },
+     {
+      "name": "Adam B Pallin",
+      "role": "Written-By",
+      "id": 1165063,
+      "pn": "Adam Pallin"
+     },
+     {
+      "name": "G. Stevenson",
+      "role": "Written-By",
+      "id": 2983568,
+      "pn": "Gabriel Stevenson"
+     },
+     {
+      "name": "Jamar McMoughton",
+      "role": "Written-By",
+      "id": 3762754,
+      "pn": "Jamar McNaughton"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     }
+    ]
+   },
+   {
+    "position": "D2",
+    "title": "Legendary ",
+    "duration": "4:38",
+    "extraartists": [
+     {
+      "name": "J. Cole",
+      "role": "Featuring",
+      "id": 750828,
+      "pn": "J. Cole"
+     },
+     {
+      "name": "1-900",
+      "role": "Guitar, Keyboards",
+      "id": 5682154,
+      "pn": "1-900"
+     },
+     {
+      "name": "Statik Selektah",
+      "role": "Producer",
+      "id": 349655,
+      "pn": "Statik Selektah"
+     },
+     {
+      "name": "Cas Weinbren",
+      "role": "Synth [Additional]",
+      "id": 2467995,
+      "pn": "Cas Weinbren"
+     },
+     {
+      "name": "Andile Yenana",
+      "role": "Written-By",
+      "id": 2050487,
+      "pn": "Andile Yenana"
+     },
+     {
+      "name": "Jermaine Cole",
+      "role": "Written-By",
+      "id": 2265982,
+      "pn": "Jermaine Cole"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Patrick Baril",
+      "role": "Written-By",
+      "id": 2513865,
+      "pn": "Patrick Baril"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "Amerikkkan Idol",
+    "duration": "6:12",
+    "extraartists": [
+     {
+      "name": "DJ Khalil",
+      "role": "Producer",
+      "id": 192940,
+      "pn": "DJ Khalil"
+     },
+     {
+      "name": "Dan Seff",
+      "role": "Written-By",
+      "id": 361572,
+      "pn": "Daniel Seeff"
+     },
+     {
+      "name": "Jo-Vaughn Virginie",
+      "role": "Written-By",
+      "id": 3116197,
+      "pn": "Jo-Vaughn Scott"
+     },
+     {
+      "name": "Khalil Abdul Rahman",
+      "role": "Written-By",
+      "id": 640084,
+      "pn": "Khalil Abdul-Rahman"
+     },
+     {
+      "name": "Pranam Injeti",
+      "role": "Written-By",
+      "id": 1639779,
+      "pn": "Pranam Injeti"
+     },
+     {
+      "name": "Sam Barsh",
+      "role": "Written-By",
+      "id": 304731,
+      "pn": "Sam Barsh"
+     }
+    ]
+   }
+  ]
+ },
  "10123912": {
   "v2": 1,
   "v3": 1,
@@ -120374,6 +121050,1899 @@
       "role": "Written-By",
       "id": 102834,
       "pn": "Simon Raymonde"
+     }
+    ]
+   }
+  ]
+ },
+ "22384477": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   4619349
+  ],
+  "studios": [
+   "Angelic Studios",
+   "Real World Studios",
+   "Cadenza Studio",
+   "Wendyhouse Studios",
+   "Studio West, San Diego",
+   "Strongroom"
+  ],
+  "title": "Reason To Smile",
+  "artists": [
+   {
+    "name": "Kojey Radical",
+    "anv": ""
+   }
+  ],
+  "year": 2022,
+  "released": "2022-03-04",
+  "country": "Europe",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album"
+    ]
+   }
+  ],
+  "labels": [
+   {
+    "name": "Atlantic"
+   }
+  ],
+  "genres": [
+   "Hip Hop"
+  ],
+  "styles": [
+   "Jazzy Hip-Hop",
+   "Conscious"
+  ],
+  "master_id": 2537554,
+  "thumb": "https://i.discogs.com/4Iaz1z8X5IVWz7pDk4wBdHVnuIzrnfMbaf1AnN_Z_SE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzg0/NDc3LTE2NDY0MDk1/MzktNTczMi5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/hCqDXowdJdPQM8NTWVqrSf3ok-wJcCw21VMfZJ2Ktl0/rs:fit/g:sm/q:90/h:600/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzg0/NDc3LTE2NDY0MDk1/MzktNTczMi5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Nwaka Okparaeke",
+    "role": "Artwork [Image]",
+    "id": 8021655,
+    "pn": "Nwaka Okparaeke"
+   },
+   {
+    "name": "Ejiro Dafe",
+    "role": "Creative Director",
+    "id": 11666408,
+    "pn": "Ejiro Dafe"
+   },
+   {
+    "name": "Kojey Radical",
+    "role": "Creative Director",
+    "id": 4619349,
+    "pn": "Kojey Radical"
+   },
+   {
+    "name": "Phil Lee",
+    "role": "Creative Director",
+    "id": 1833022,
+    "pn": "Phil Lee"
+   },
+   {
+    "name": "Phil Lee",
+    "role": "Design",
+    "id": 1833022,
+    "pn": "Phil Lee"
+   },
+   {
+    "name": "Rachel Bungey",
+    "role": "Design",
+    "id": 5597499,
+    "pn": "Rachel Bungey"
+   },
+   {
+    "name": "Stu.",
+    "role": "Lacquer Cut By",
+    "id": 300468,
+    "pn": "Stuart Hawkes"
+   },
+   {
+    "name": "Stuart Hawkes",
+    "role": "Mastered By",
+    "id": 300468,
+    "pn": "Stuart Hawkes"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Reason To Smile",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Dayna Fisher",
+      "role": "Bass Guitar",
+      "id": 6452021,
+      "pn": "Dayna Fisher"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "O. Koleoso",
+      "role": "Drums [Live]",
+      "id": 5431490,
+      "pn": "Femi Koleoso"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Tiana Major9",
+      "role": "Featuring",
+      "id": 6121461,
+      "pn": "Tiana Major9"
+     },
+     {
+      "name": "Benjamin Totten",
+      "role": "Guitar",
+      "id": 6937951,
+      "pn": "Benjamin Totten"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Piano",
+      "id": 1146752,
+      "pn": "Kwame Kwei-Armah"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Tyrell Paul",
+      "role": "Producer",
+      "id": 6269635,
+      "pn": "Tyrell Paul"
+     },
+     {
+      "name": "Venna",
+      "role": "Producer [Add Prod By]",
+      "id": 1566621,
+      "pn": "Venna"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Trumpet",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinnsaa",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Emmanuel Isong",
+      "role": "Written-By",
+      "id": 8042213,
+      "pn": "Emmanuel Isong"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Written-By",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Tiana Thomas Ambersley",
+      "role": "Written-By",
+      "id": 10924150,
+      "pn": "Tiana Thomas-Ambersley"
+     }
+    ]
+   },
+   {
+    "position": "A2",
+    "title": "Together",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Drum Programming",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Electric Piano [Rhodes]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Nathan Flute Box Lee",
+      "role": "Flute",
+      "id": 947824,
+      "pn": "Nathan Lee"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Guitar",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Keyboards [Synth Keys]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Synth Bass",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Trumpet",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Ayanna Christie Brown",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 11966624,
+      "pn": "Ayanna Christie Brown"
+     },
+     {
+      "name": "Emmavie",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 5181394,
+      "pn": "Emmavie"
+     },
+     {
+      "name": "Michael Stafford",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 2459201,
+      "pn": "Michael Stafford"
+     },
+     {
+      "name": "Ayanna Christie Brown",
+      "role": "Written-By",
+      "id": 11966624,
+      "pn": "Ayanna Christie Brown"
+     },
+     {
+      "name": "Emmavie Adeteju Mbongo",
+      "role": "Written-By",
+      "id": 5181394,
+      "pn": "Emmavie"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Michael Stafford",
+      "role": "Written-By",
+      "id": 2459201,
+      "pn": "Michael Stafford"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Nappy",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Oliver Rodigan",
+      "role": "Engineer",
+      "id": 2012866,
+      "pn": "Oliver Rodigan"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Oliver Rodigan",
+      "role": "Producer",
+      "id": 2012866,
+      "pn": "Oliver Rodigan"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer [Add Prod By]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Trumpet",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "Silk",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Namali Kwaten",
+      "role": "Drums, Drum Programming, Percussion, Sound Designer",
+      "id": 10641850,
+      "pn": "Namali Kwaten"
+     },
+     {
+      "name": "Blue Lab Beats",
+      "role": "Engineer",
+      "id": 7370190,
+      "pn": "Blue Lab Beats"
+     },
+     {
+      "name": "Masego",
+      "role": "Featuring",
+      "id": 4879388,
+      "pn": "Masego"
+     },
+     {
+      "name": "David Mrakpor",
+      "role": "Keyboards, Synth Bass, Guitar",
+      "id": 6471653,
+      "pn": "David Mrakpor"
+     },
+     {
+      "name": "Blue Lab Beats",
+      "role": "Producer",
+      "id": 7370190,
+      "pn": "Blue Lab Beats"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer [Add Prod By]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Trumpet, Flugelhorn",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Christina Matovu",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6585270,
+      "pn": "Christina Matovu"
+     },
+     {
+      "name": "Mundu",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 18097353,
+      "pn": "Mundu"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Micah Davies",
+      "role": "Written-By",
+      "id": 7722205,
+      "pn": "Micah Davis"
+     }
+    ]
+   },
+   {
+    "position": "B1",
+    "title": "Pressure",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "O. Koleoso",
+      "role": "Drums [Live]",
+      "id": 5431490,
+      "pn": "Femi Koleoso"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Shaé Universe",
+      "role": "Featuring",
+      "id": 10890178,
+      "pn": "Shaé Universe"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Flugelhorn",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Keyboards",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Piano",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Emil Larbi",
+      "role": "Producer",
+      "id": 12870254,
+      "pn": "Emil Larbi"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Programmed By",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Emil",
+      "role": "Programmed By",
+      "id": 12870254,
+      "pn": "Emil Larbi"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Synth Bass",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Sharon Ogo-Uzodike",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 18097356,
+      "pn": "Sharon Ogo-Uzodike"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Sharon Ogo-Uzodike",
+      "role": "Written-By",
+      "id": 18097356,
+      "pn": "Sharon Ogo-Uzodike"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Born",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Dayna Fisher",
+      "role": "Bass Guitar",
+      "id": 6452021,
+      "pn": "Dayna Fisher"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Drum Programming",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cashh",
+      "role": "Featuring",
+      "id": 6899443,
+      "pn": "Cashh"
+     },
+     {
+      "name": "Rashaan Brown",
+      "role": "Guitar",
+      "id": 7063794,
+      "pn": "Rashaan Brown"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer [Add Prod By]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Bobii Lewis",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 3643373,
+      "pn": "Bobii Lewis"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cashief Nichols",
+      "role": "Written-By",
+      "id": 16230115,
+      "pn": "Cashief Nichols"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Rayan El-Hussein 'Rayo' Goufar",
+      "role": "Written-By",
+      "id": 14141599,
+      "pn": "Rayan El-Hussein Rayo Goufar"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "Pusher Man: BWI",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Dayna Fisher",
+      "role": "Bass Guitar",
+      "id": 6452021,
+      "pn": "Dayna Fisher"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Piano",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Adrian Francis",
+      "role": "Producer",
+      "id": 9948136,
+      "pn": "Adrian Francis"
+     },
+     {
+      "name": "Curtis Antony James",
+      "role": "Producer",
+      "id": 9948139,
+      "pn": "Curtis James"
+     },
+     {
+      "name": "Emil Larbi",
+      "role": "Producer",
+      "id": 12870254,
+      "pn": "Emil Larbi"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer [Add Prod By]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Producer [Add Prod By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone, Sousaphone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Christina Matovu",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6585270,
+      "pn": "Christina Matovu"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "C1",
+    "title": "Talkin",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Bass",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Drum Programming",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Kelis",
+      "role": "Featuring",
+      "id": 8285,
+      "pn": "Kelis"
+     },
+     {
+      "name": "Tiana Major9",
+      "role": "Featuring",
+      "id": 6121461,
+      "pn": "Tiana Major9"
+     },
+     {
+      "name": "Greg Mathews",
+      "role": "Guitar",
+      "id": 18097359,
+      "pn": "Greg Mathews"
+     },
+     {
+      "name": "Kwame Kwei Armah",
+      "role": "Guitar",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Organ, Piano, Electric Piano [Rhodes], Synth [Lead]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Jermaine Sinclaire Scott",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 2161747,
+      "pn": "Jermaine Scott"
+     },
+     {
+      "name": "Kelis Rogers",
+      "role": "Written-By",
+      "id": 202726,
+      "pn": "Kelis Rogers"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Tiana Thomas Ambersley",
+      "role": "Written-By",
+      "id": 10924150,
+      "pn": "Tiana Thomas-Ambersley"
+     }
+    ]
+   },
+   {
+    "position": "C2",
+    "title": "War Outside",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Cameron Palmer",
+      "role": "Drum Programming",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Keyboard Mike Keys",
+      "role": "Drum Programming",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Lex Amor",
+      "role": "Featuring",
+      "id": 6284161,
+      "pn": "Lex Amor"
+     },
+     {
+      "name": "Mike Keys",
+      "role": "Keyboards",
+      "id": 18097362,
+      "pn": "Mike Keys"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Synth Bass",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Ego Ella May",
+      "role": "Vocals [Additional Vocals]",
+      "id": 3807577,
+      "pn": "Ego Ella May"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Whistle",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Alexis Adimora",
+      "role": "Written-By",
+      "id": 11496473,
+      "pn": "Alexis Adaobi O Adimora"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "Payback",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Cameron Palmer",
+      "role": "Drum Programming",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Knucks",
+      "role": "Featuring",
+      "id": 4989731,
+      "pn": "Knucks"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Guitar",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Keyboards",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Synth Bass",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone, Sousaphone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Trumpet",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Ayanna Christie Brown",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 11966624,
+      "pn": "Ayanna Christie Brown"
+     },
+     {
+      "name": "Emmavie",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 5181394,
+      "pn": "Emmavie"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Michael Stafford",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 2459201,
+      "pn": "Michael Stafford"
+     },
+     {
+      "name": "Ashley Nwachukwu",
+      "role": "Written-By",
+      "id": 6943468,
+      "pn": "Ashley Nwachukwu"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "C4",
+    "title": "Fubu",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Dayna Fisher",
+      "role": "Bass Guitar",
+      "id": 6452021,
+      "pn": "Dayna Fisher"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Electric Piano [Wurlitzer]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Flugelhorn",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Benjamin Totten",
+      "role": "Guitar",
+      "id": 6937951,
+      "pn": "Benjamin Totten"
+     },
+     {
+      "name": "Jay Weathers",
+      "role": "Producer",
+      "id": 2586840,
+      "pn": "Jay Weathers"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer [Add Prod By]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Vocals [Additional Vocals]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Karriem Riggins",
+      "role": "Written-By",
+      "id": 80688,
+      "pn": "Karriem Riggins"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "D1",
+    "title": "Beautiful",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Kwame 'KZ' Kwel-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Shakka",
+      "role": "Featuring",
+      "id": 215079,
+      "pn": "Shakka"
+     },
+     {
+      "name": "Wretch 32",
+      "role": "Featuring",
+      "id": 583090,
+      "pn": "Wretch 32"
+     },
+     {
+      "name": "Ayodele Oyadare",
+      "role": "Producer",
+      "id": 7900524,
+      "pn": "Ayodele Oyadare"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer [Add Prod By]",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer [Add Prod By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Christina Matovu",
+      "role": "Vocals [Additional Vocals By]",
+      "id": 6585270,
+      "pn": "Christina Matovu"
+     },
+     {
+      "name": "Jermaine Sinclaire Scott",
+      "role": "Written-By",
+      "id": 2161747,
+      "pn": "Jermaine Scott"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     },
+     {
+      "name": "Shakka Philip",
+      "role": "Written-By",
+      "id": 4219244,
+      "pn": "Shakka Philip"
+     }
+    ]
+   },
+   {
+    "position": "D2",
+    "title": "Anywhere",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Arranged By [Vocal Arrangement]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Drum Programming",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Owen Cutts",
+      "role": "Drum Programming",
+      "id": 3263588,
+      "pn": "Owen Cutts"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Ego Ella May",
+      "role": "Featuring",
+      "id": 3807577,
+      "pn": "Ego Ella May"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Keyboards",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Mike Keys",
+      "role": "Piano, Soloist",
+      "id": 18097362,
+      "pn": "Mike Keys"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Owen Cutts",
+      "role": "Producer",
+      "id": 3263588,
+      "pn": "Owen Cutts"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer [Add Prod By]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Mike Keys",
+      "role": "Synth Bass",
+      "id": 18097362,
+      "pn": "Mike Keys"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Synth [Lead]",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone, Bass Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Ego Ella May",
+      "role": "Written-By",
+      "id": 3807577,
+      "pn": "Ego Ella May"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "Solo",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Jazon Kawu-Eugenio",
+      "role": "Engineer",
+      "id": 18097365,
+      "pn": "Jazon Kawu-Eugenio"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Rexx Life Raj",
+      "role": "Featuring",
+      "id": 5327633,
+      "pn": "Rexx Life Raj"
+     },
+     {
+      "name": "Jazon Kawu-Eugenio",
+      "role": "Producer",
+      "id": 18097365,
+      "pn": "Jazon Kawu-Eugenio"
+     },
+     {
+      "name": "Mundu",
+      "role": "Vocals [Additional Vocals]",
+      "id": 18097353,
+      "pn": "Mundu"
+     },
+     {
+      "name": "Faraji Wright",
+      "role": "Written-By",
+      "id": 15071273,
+      "pn": "Faraji Wright"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
+     }
+    ]
+   },
+   {
+    "position": "D4",
+    "title": "Gangsta",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Neil Waters",
+      "role": "Arranged By [String Arrangement]",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Dayna Fisher",
+      "role": "Bass Guitar",
+      "id": 6452021,
+      "pn": "Dayna Fisher"
+     },
+     {
+      "name": "Wayne Urquhart",
+      "role": "Cello [1]",
+      "id": 331316,
+      "pn": "Wayne Urquhart"
+     },
+     {
+      "name": "Ezme Gaze",
+      "role": "Cello [2]",
+      "id": 1102651,
+      "pn": "Ezme Gaze"
+     },
+     {
+      "name": "Jay Weathers",
+      "role": "Drum Programming",
+      "id": 2586840,
+      "pn": "Jay Weathers"
+     },
+     {
+      "name": "O. Koleoso",
+      "role": "Drums [Live]",
+      "id": 5431490,
+      "pn": "Femi Koleoso"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Engineer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Kwame Kwei-Armah",
+      "role": "Engineer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Ed Thomas",
+      "role": "Piano",
+      "id": 2494674,
+      "pn": "Ed Thomas"
+     },
+     {
+      "name": "Cameron Palmer",
+      "role": "Producer",
+      "id": 6943384,
+      "pn": "Cameron Palmer"
+     },
+     {
+      "name": "Ed Thomas",
+      "role": "Producer",
+      "id": 2494674,
+      "pn": "Ed Thomas"
+     },
+     {
+      "name": "Jay Weathers",
+      "role": "Producer",
+      "id": 2586840,
+      "pn": "Jay Weathers"
+     },
+     {
+      "name": "Kwame 'KZ' Kwei-Armah",
+      "role": "Producer",
+      "id": 6780001,
+      "pn": "Kwame Kwei-Armah, Jr."
+     },
+     {
+      "name": "Trevor Mires",
+      "role": "Trombone",
+      "id": 260630,
+      "pn": "Trevor Mires"
+     },
+     {
+      "name": "Neil Waters",
+      "role": "Trumpet",
+      "id": 378255,
+      "pn": "Neil Waters"
+     },
+     {
+      "name": "Stella Page",
+      "role": "Viola [1]",
+      "id": 229659,
+      "pn": "Stella Page"
+     },
+     {
+      "name": "Charlie Stock",
+      "role": "Viola [2]",
+      "id": 1164682,
+      "pn": "Charlie Stock"
+     },
+     {
+      "name": "Emma Blanco",
+      "role": "Violin [1]",
+      "id": 1357970,
+      "pn": "Emma Blanco"
+     },
+     {
+      "name": "Antonia Pagulatos",
+      "role": "Violin [2]",
+      "id": 387483,
+      "pn": "Antonia Pagulatos"
+     },
+     {
+      "name": "Sam Kennedy",
+      "role": "Violin [3]",
+      "id": 2375060,
+      "pn": "Sam Kennedy"
+     },
+     {
+      "name": "Marsha Skinns",
+      "role": "Violin [4]",
+      "id": 651820,
+      "pn": "Marsha Skinns"
+     },
+     {
+      "name": "Christina Matovu",
+      "role": "Vocals [Additional Vocals]",
+      "id": 6585270,
+      "pn": "Christina Matovu"
+     },
+     {
+      "name": "Kwadwo Adu Genfi Amponsah",
+      "role": "Written-By",
+      "id": 6943470,
+      "pn": "Kwadwo Adu Genfi Amponsah"
      }
     ]
    }
@@ -176546,6 +179115,225 @@
    }
   ]
  },
+ "33676206": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   3755139
+  ],
+  "studios": [],
+  "title": "Bears Like This Too Much",
+  "artists": [
+   {
+    "name": "Spillage Village",
+    "anv": ""
+   }
+  ],
+  "year": 2025,
+  "released": "2025-04-12",
+  "country": "USA & Europe",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "1",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Record Store Day",
+     "Limited Edition",
+     "Reissue",
+     "Stereo"
+    ],
+    "text": "Blue & Brown Splatter"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Empire"
+   }
+  ],
+  "genres": [
+   "Hip Hop",
+   "Non-Music"
+  ],
+  "styles": [
+   "Cloud Rap",
+   "Pop Rap"
+  ],
+  "master_id": 3821784,
+  "thumb": "https://i.discogs.com/uhxHXoMMK19tI6wsaMf_apBlB7ZjRhm7gTKvARg5RXo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNjc2/MjA2LTE3OTI2MDE1/MDUtMTI4NS5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/OcPc1btx2coBNZjoMhQHl8Df_pC418pXQoBmMGLAlHg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNjc2/MjA2LTE3OTI2MDE1/MDUtMTI4NS5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Intro",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "Can't Call It",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Bas",
+      "role": "Featuring",
+      "id": 4828919,
+      "pn": "Bas"
+     },
+     {
+      "name": "EarthGang",
+      "role": "Featuring",
+      "id": 3672765,
+      "pn": "EarthGang"
+     },
+     {
+      "name": "J. Cole",
+      "role": "Featuring",
+      "id": 750828,
+      "pn": "J. Cole"
+     },
+     {
+      "name": "J.I.D",
+      "role": "Featuring",
+      "id": 7246829,
+      "pn": "J.I.D"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Yellow Snow Freestyle",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "J.I.D",
+      "role": "Featuring",
+      "id": 7246829,
+      "pn": "J.I.D"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "VooDoo",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "EarthGang",
+      "role": "Featuring",
+      "id": 3672765,
+      "pn": "EarthGang"
+     }
+    ]
+   },
+   {
+    "position": "A5",
+    "title": "Hands (Skit)",
+    "duration": ""
+   },
+   {
+    "position": "A6",
+    "title": "Outside",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Jordxn Bryant",
+      "role": "Featuring",
+      "id": 3755138,
+      "pn": "Jordxn Bryant"
+     }
+    ]
+   },
+   {
+    "position": "B7",
+    "title": "Rounds",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "EarthGang",
+      "role": "Featuring",
+      "id": 3672765,
+      "pn": "EarthGang"
+     }
+    ]
+   },
+   {
+    "position": "B8",
+    "title": "Snake (Skit)",
+    "duration": ""
+   },
+   {
+    "position": "B9",
+    "title": "M.O.M",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "J.I.D",
+      "role": "Featuring",
+      "id": 7246829,
+      "pn": "J.I.D"
+     },
+     {
+      "name": "Quentin Miller",
+      "role": "Featuring",
+      "id": 3257025,
+      "pn": "Quentin Miller"
+     }
+    ]
+   },
+   {
+    "position": "B10",
+    "title": "Old S**t",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "EarthGang",
+      "role": "Featuring",
+      "id": 3672765,
+      "pn": "EarthGang"
+     }
+    ]
+   },
+   {
+    "position": "B11",
+    "title": "Willow Tree",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "EarthGang",
+      "role": "Featuring",
+      "id": 3672765,
+      "pn": "EarthGang"
+     },
+     {
+      "name": "Hollywood JB",
+      "role": "Featuring",
+      "id": 3672760,
+      "pn": "Hollywood JB"
+     },
+     {
+      "name": "J.I.D",
+      "role": "Featuring",
+      "id": 7246829,
+      "pn": "J.I.D"
+     },
+     {
+      "name": "Jordxn Bryant",
+      "role": "Featuring",
+      "id": 3755138,
+      "pn": "Jordxn Bryant"
+     }
+    ]
+   }
+  ]
+ },
  "33710475": {
   "v2": 1,
   "v3": 1,
@@ -178169,6 +180957,213 @@
       "pn": "Mike LeSirge"
      }
     ]
+   }
+  ]
+ },
+ "34630930": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   1638200,
+   169508
+  ],
+  "studios": [
+   "Mount Kane",
+   "Shangri-La, Malibu, CA",
+   "ALC Studios"
+  ],
+  "title": "Alfredo II",
+  "artists": [
+   {
+    "name": "Freddie Gibbs",
+    "anv": ""
+   },
+   {
+    "name": "Alchemist",
+    "anv": "The Alchemist"
+   }
+  ],
+  "year": 2025,
+  "released": "2025-07-25",
+  "country": "Worldwide",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album"
+    ]
+   }
+  ],
+  "labels": [
+   {
+    "name": "ESGN"
+   }
+  ],
+  "genres": [
+   "Hip Hop"
+  ],
+  "styles": [],
+  "master_id": 3918271,
+  "thumb": "https://i.discogs.com/pzLFIeaPloph8PEXEnYTzdavRAOQhUyuguxR8Yp1KRE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NjMw/OTMwLTE3NTMzNzk5/NTYtMjMzOS5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/6lESES8U4yI1NjatOldMNZm8XsuYE1DcH3q4QVGblr4/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NjMw/OTMwLTE3NTMzNzk5/NTYtMjMzOS5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [
+   {
+    "name": "Matthew Draeger",
+    "role": "Art Direction",
+    "id": 13175715,
+    "pn": "Matthew Draeger"
+   },
+   {
+    "name": "Ben \"Lambo\" Lambert",
+    "role": "Creative Director, A&R",
+    "id": 3635756,
+    "pn": "Ben \"Lambo\" Lambert"
+   },
+   {
+    "name": "Mike \"Deadly Mike\" Del Mundo",
+    "role": "Illustration",
+    "id": 7282120,
+    "pn": "Mike Del Mundo"
+   },
+   {
+    "name": "Joe LaPorta",
+    "role": "Mastered By",
+    "id": 600237,
+    "pn": "Joe LaPorta"
+   },
+   {
+    "name": "Eddie Sancho",
+    "role": "Mixed By",
+    "id": 168213,
+    "pn": "Eddie Sancho"
+   },
+   {
+    "name": "Nick Walker",
+    "role": "Photography By",
+    "id": 2372107,
+    "pn": "Nick Walker"
+   },
+   {
+    "name": "The Alchemist",
+    "role": "Producer",
+    "id": 169508,
+    "pn": "Alchemist"
+   },
+   {
+    "name": "Freddie Gibbs",
+    "role": "Rap",
+    "id": 1638200,
+    "pn": "Freddie Gibbs"
+   },
+   {
+    "name": "Thurston \"Thurst Mgurst\" McCrea",
+    "role": "Recorded By",
+    "id": 1911783,
+    "pn": "Thurston McCrea"
+   }
+  ],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "1995",
+    "duration": "4:49"
+   },
+   {
+    "position": "A2",
+    "title": "Mar-A-Lago",
+    "duration": "2:59"
+   },
+   {
+    "position": "A3",
+    "title": "Lemon Pepper Steppers",
+    "duration": "2:46"
+   },
+   {
+    "position": "B1",
+    "title": "Ensalada",
+    "duration": "3:46",
+    "extraartists": [
+     {
+      "name": "Anderson .Paak",
+      "role": "Featuring",
+      "id": 4003501,
+      "pn": "Anderson .Paak"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Empanadas",
+    "duration": "3:08"
+   },
+   {
+    "position": "B3",
+    "title": "Skiny Suge II",
+    "duration": "3:11"
+   },
+   {
+    "position": "B4",
+    "title": "Feeling",
+    "duration": "3:55",
+    "extraartists": [
+     {
+      "name": "Larry June",
+      "role": "Featuring",
+      "id": 4498456,
+      "pn": "Larry June"
+     }
+    ]
+   },
+   {
+    "position": "C1",
+    "title": "I Still Love H.E.R.",
+    "duration": "2:52"
+   },
+   {
+    "position": "C2",
+    "title": "Shangri La",
+    "duration": "3:02"
+   },
+   {
+    "position": "C3",
+    "title": "Gas Station Sushi",
+    "duration": "3:29"
+   },
+   {
+    "position": "C4",
+    "title": "Lavish Habits",
+    "duration": "2:57"
+   },
+   {
+    "position": "D1",
+    "title": "Gold Feet",
+    "duration": "3:41",
+    "extraartists": [
+     {
+      "name": "J.I.D",
+      "role": "Featuring",
+      "id": 7246829,
+      "pn": "J.I.D"
+     }
+    ]
+   },
+   {
+    "position": "D2",
+    "title": "Jean Claude",
+    "duration": "3:04"
+   },
+   {
+    "position": "D3",
+    "title": "A Thousand Mountains",
+    "duration": "4:05"
    }
   ]
  },
