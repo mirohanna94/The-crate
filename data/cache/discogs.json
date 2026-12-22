@@ -87670,6 +87670,292 @@
    }
   ]
  },
+ "12359292": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   4239466,
+   3744029
+  ],
+  "studios": [],
+  "title": "Surf",
+  "artists": [
+   {
+    "name": "Donnie Trumpet",
+    "anv": ""
+   },
+   {
+    "name": "The Social Experiment",
+    "anv": ""
+   }
+  ],
+  "year": 2018,
+  "released": "2018",
+  "country": "Czech Republic",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Limited Edition",
+     "Unofficial Release"
+    ],
+    "text": "Random Color"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Sunday Candy"
+   }
+  ],
+  "genres": [
+   "Hip Hop",
+   "Jazz",
+   "Funk / Soul"
+  ],
+  "styles": [
+   "Neo Soul"
+  ],
+  "master_id": 1237825,
+  "thumb": "https://i.discogs.com/EVrPHaMYp_qMP4BObLiHR9HcG5lRxSBRy6w6SMjrXnU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMzU5/MjkyLTE1MzM2NTQ0/ODktMzEwNS5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/cpnczFviXy_-I0usjUZamhb1rLodr7a9exkmaqy1dds/rs:fit/g:sm/q:90/h:372/w:364/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMzU5/MjkyLTE1MzM2NTQ0/ODktMzEwNS5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Miracle",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "Slip Slide",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Ady Suleiman",
+      "role": "Featuring",
+      "id": 4476966,
+      "pn": "Ady Suleiman"
+     },
+     {
+      "name": "B.O.B",
+      "role": "Featuring",
+      "id": 901031,
+      "pn": "B.O.B"
+     },
+     {
+      "name": "BJ The Chicago Kid",
+      "role": "Featuring",
+      "id": 1641822,
+      "pn": "BJ The Chicago Kid"
+     },
+     {
+      "name": "Busta Rhymes",
+      "role": "Featuring",
+      "id": 37906,
+      "pn": "Busta Rhymes"
+     },
+     {
+      "name": "Janelle Monae",
+      "role": "Featuring",
+      "id": 445868,
+      "pn": "Janelle Monae"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Warm Enough",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "J. Cole",
+      "role": "Featuring",
+      "id": 750828,
+      "pn": "J. Cole"
+     },
+     {
+      "name": "NoName Gypsy",
+      "role": "Featuring",
+      "id": 3747378,
+      "pn": "NoName Gypsy"
+     }
+    ]
+   },
+   {
+    "position": "A4",
+    "title": "Nothing Came To Me",
+    "duration": ""
+   },
+   {
+    "position": "B1",
+    "title": "Wanna Be Cool ",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Big Sean",
+      "role": "Featuring",
+      "id": 1201210,
+      "pn": "Big Sean"
+     },
+     {
+      "name": "Jeremih",
+      "role": "Featuring",
+      "id": 1502171,
+      "pn": "Jeremih"
+     },
+     {
+      "name": "Kyle",
+      "role": "Featuring",
+      "id": 5681167,
+      "pn": "Kyle"
+     }
+    ]
+   },
+   {
+    "position": "B2",
+    "title": "Windows",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "BJ The Chicago Kid",
+      "role": "Featuring",
+      "id": 1641822,
+      "pn": "BJ The Chicago Kid"
+     },
+     {
+      "name": "Raury",
+      "role": "Featuring",
+      "id": 3848233,
+      "pn": "Raury"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "Caretaker",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "D.R.A.M.",
+      "role": "Featuring",
+      "id": 4440880,
+      "pn": "D.R.A.M."
+     }
+    ]
+   },
+   {
+    "position": "B4",
+    "title": "Just Wait ",
+    "duration": ""
+   },
+   {
+    "position": "C1",
+    "title": "Familiar ",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "King Louie",
+      "role": "Featuring",
+      "id": 2809824,
+      "pn": "King Louie"
+     },
+     {
+      "name": "Quavo",
+      "role": "Featuring",
+      "id": 3755115,
+      "pn": "Quavo"
+     }
+    ]
+   },
+   {
+    "position": "C2",
+    "title": "SmthnthtIwnt",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Saba",
+      "role": "Featuring",
+      "id": 3270638,
+      "pn": "Saba"
+     }
+    ]
+   },
+   {
+    "position": "C3",
+    "title": "Go",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Jesse Boykins III",
+      "role": "Featuring",
+      "id": 793051,
+      "pn": "Jesse Boykins III"
+     },
+     {
+      "name": "Joey Purp",
+      "role": "Featuring",
+      "id": 3496254,
+      "pn": "Joey Purp"
+     }
+    ]
+   },
+   {
+    "position": "C4",
+    "title": "Questions",
+    "duration": ""
+   },
+   {
+    "position": "D1",
+    "title": "Something Came To Me",
+    "duration": ""
+   },
+   {
+    "position": "D2",
+    "title": "Rememory ",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Ady Suleiman",
+      "role": "Featuring",
+      "id": 4476966,
+      "pn": "Ady Suleiman"
+     },
+     {
+      "name": "Erykah Badu",
+      "role": "Featuring",
+      "id": 10995,
+      "pn": "Erykah Badu"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "Sunday Candy ",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Jamila Woods",
+      "role": "Featuring",
+      "id": 4440881,
+      "pn": "Jamila Woods"
+     }
+    ]
+   },
+   {
+    "position": "D4",
+    "title": "Pass The Vibes ",
+    "duration": ""
+   }
+  ]
+ },
  "12363807": {
   "v2": 1,
   "v3": 1,
@@ -115294,6 +115580,151 @@
     "position": "D2",
     "title": "Take The Veil Cerpin Taxt",
     "duration": "8:42"
+   }
+  ]
+ },
+ "19526365": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   3672765
+  ],
+  "studios": [],
+  "title": "Strays With Rabies",
+  "artists": [
+   {
+    "name": "EarthGang",
+    "anv": ""
+   }
+  ],
+  "year": 2021,
+  "released": "2021-07-17",
+  "country": "US",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Record Store Day",
+     "Limited Edition",
+     "Reissue"
+    ],
+    "text": "Clear / Cobalt / Neon Coral"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Empire"
+   }
+  ],
+  "genres": [
+   "Hip Hop"
+  ],
+  "styles": [],
+  "master_id": 2217652,
+  "thumb": "https://i.discogs.com/KoLG_EK_6J_UurQ__KKdco2Gp7AMcpWVG9MQPx5YtDI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NTI2/MzY1LTE2ODE0Mjkz/NDUtNzk5My5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/vm4rp7LLPFCsyDZpUEQFJZ1_qNGBGFfGFoA4nCq1mf4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NTI2/MzY1LTE2ODE0Mjkz/NDUtNzk5My5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "...And On The 8th Day\t",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "Momma Told Me\t",
+    "duration": ""
+   },
+   {
+    "position": "A3",
+    "title": "Ain't No Take Backs\t",
+    "duration": ""
+   },
+   {
+    "position": "A4",
+    "title": "Missed Calls\t",
+    "duration": ""
+   },
+   {
+    "position": "B1",
+    "title": "Diamonds\t",
+    "duration": ""
+   },
+   {
+    "position": "B2",
+    "title": "Liquor Sto'\t",
+    "duration": ""
+   },
+   {
+    "position": "B3",
+    "title": "Masturpeace",
+    "duration": ""
+   },
+   {
+    "position": "C1",
+    "title": "New Negro Spiritual\t",
+    "duration": ""
+   },
+   {
+    "position": "C2",
+    "title": "Lady Nectarine\t",
+    "duration": ""
+   },
+   {
+    "position": "C3",
+    "title": "N*?!A Wake Up\t",
+    "duration": ""
+   },
+   {
+    "position": "C4",
+    "title": "AWOL",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Royce Music Group",
+      "role": "Co-producer",
+      "id": 3285327,
+      "pn": "Royce Music Group"
+     },
+     {
+      "name": "J.U.S.T.I.C.E. League",
+      "role": "Producer",
+      "id": 471711,
+      "pn": "J.U.S.T.I.C.E. League"
+     }
+    ]
+   },
+   {
+    "position": "D1",
+    "title": "Solar Lilly\t",
+    "duration": ""
+   },
+   {
+    "position": "D2",
+    "title": "Punchanella\t",
+    "duration": "",
+    "extraartists": [
+     {
+      "name": "Drewsthatdude",
+      "role": "Producer",
+      "id": 8505453,
+      "pn": "Drewsthatdude"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "Simba",
+    "duration": ""
    }
   ]
  },
