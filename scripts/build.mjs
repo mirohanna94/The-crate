@@ -6,6 +6,7 @@ import { songKey, songTitle, norm } from './genius-key.mjs';
 const root = new URL('../', import.meta.url).pathname;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(root + 'data/' + f, 'utf8')); } catch { return d; } };
 const OWNER = 'mirohanna94', USER = (process.env.CRATE_USER || OWNER).toLowerCase();
+if (!/^[a-z0-9][a-z0-9._-]{0,39}$/.test(USER)) throw new Error('Not a usable username: ' + USER);
 const collection = read(USER === OWNER ? 'collection.json' : `users/${USER}/collection.json`, []);
 const OUT = root + `site/u/${USER}/`;
 const ov = read('overrides.json', {});
@@ -65,7 +66,9 @@ const rows = collection.map(r => {
   const img = o.cover || (ownCover(rr) ? '' : apple[r.id]?.art || sa?.i) || r.thumb || b?.images?.[0]?.uri || '';
   if (!img) missing++;
   return [r.id, o.title || r.title, o.artist || r.artist, r.press, r.fmt, o.note ?? r.note, r.label, img, year,
-    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', dt ? '' : ov.spotify?.[r.id] || spotify[r.id] || '', (o.discs?.length > 1 ? o.discs : discNotes(r, b, o.note ?? r.note)), ...(o.fileAs ? [o.fileAs] : [])];
+    o.g || group(b), o.style || b?.styles?.[0] || b?.genres?.[0] || '', dt ? '' : ov.spotify?.[r.id] || spotify[r.id] || '', (o.discs?.length > 1 ? o.discs : discNotes(r, b, o.note ?? r.note)), o.fileAs || '',
+    // When it joined the collection: Discogs' Date Added, and the owner's own date if set (2019, 2019-06 or 2019-06-14).
+    r.added || '', USER === OWNER ? o.got || '' : ''];
 });
 const SHORT = { 'United States': 'USA', 'United Kingdom': 'UK' };
 const PLACES = { ...Object.fromEntries(Object.entries(ov.releases || {}).filter(([, o]) => o.place).map(([id, o]) => ['#' + id, o.place])), ...Object.fromEntries(Object.entries(places).filter(([, v]) => v).map(([k, v]) => [k, [v[0], SHORT[v[1]] || v[1], ...v.slice(2)]])), ...ov.artists };

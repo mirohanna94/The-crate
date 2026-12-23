@@ -13,6 +13,8 @@ import fs from 'node:fs';
 import { songKey, songTitle, norm as gnorm } from './genius-key.mjs';
 
 const OWNER = 'mirohanna94', USER = process.env.DISCOGS_USER || OWNER;
+// A username becomes a folder name below, so only plain ones are allowed (never '.' or '..').
+if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(USER)) { console.log('Not a usable username: ' + USER); process.exit(1); }
 // The owner's list lives in data/collection.json; everyone else's in data/users/<name>/collection.json.
 const COLL = USER.toLowerCase() === OWNER ? 'collection.json' : `users/${USER.toLowerCase()}/collection.json`;
 const TOKEN = process.env.DISCOGS_TOKEN || '';
@@ -72,7 +74,7 @@ async function viaApi() {
   const out = [];
   for (let page = 1; ; page++) {
     const d = await dget(`/users/${USER}/collection/folders/0/releases?per_page=100&page=${page}&sort=added&sort_order=desc`);
-    for (const it of d.releases) out.push(fromRelease(it.id, it.basic_information));
+    for (const it of d.releases) out.push({ ...fromRelease(it.id, it.basic_information), added: String(it.date_added || '').slice(0, 10) });
     if (page >= d.pagination.pages) break;
     await sleep(DISCOGS_GAP);
   }
@@ -110,7 +112,7 @@ function viaCsv() {
   const head = rows.shift().map(h => h.trim().toLowerCase()), at = k => head.indexOf(k);
   const list = rows.filter(r => r[at('release_id')]).map(r => ({ id: +r[at('release_id')], added: r[at('date added')] || '' }));
   list.sort((a, b) => b.added.localeCompare(a.added));
-  return list.map(({ id }) => ({ id }));
+  return list.map(({ id, added }) => ({ id, added: added.slice(0, 10) }));
 }
 
 let list = null, source = '';
@@ -120,25 +122,36 @@ for (const [name, fn] of [['Discogs API', viaApi], ['public collection page', vi
 }
 if (!list) { list = last.map(r => ({ id: r.id })); source = 'last saved list (nothing new could be read)'; }
 log(`Collection: ${list.length} records from ${source}`);
-// Stopped for time (a big new collection can take longer than one run): save everything found so far,
-// so the next run carries on instead of starting over.
-process.on('SIGTERM', () => {
-  for (const [f, v] of Object.entries(OPEN)) write(f, v);
-  fs.mkdirSync(D + COLL.replace(/[^/]+$/, ''), { recursive: true });
-  write(COLL, list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
-  log('Stopped for time; progress saved, the next run continues.');
-  process.exit(0);
-});
+// The date each record went into the Discogs collection ("Date Added"), kept from the last run when this run's source doesn't give it.
+const lastAdded = new Map(last.map(r => [r.id, r.added]));
+const slim = () => list.map(({ id, title, artist, press, fmt, note, label, thumb, added }) => ({ id, title, artist, press, fmt, note, label, thumb, added: added || lastAdded.get(id) || '' }));
+// Stopped for time (a big new collection can take longer than one run), or stopped by an error nobody caught:
+// save everything found so far, so the next run carries on instead of starting over.
+let saving = false;
+function saveProgress(why, code) {
+  if (saving) return; saving = true;
+  try {
+    for (const [f, v] of Object.entries(OPEN)) write(f, v);
+    fs.mkdirSync(D + COLL.replace(/[^/]+$/, ''), { recursive: true });
+    if (list.every(r => r.title)) write(COLL, slim());
+    log(why);
+  } catch (e) { log('Could not save progress: ' + e.message); }
+  process.exit(code);
+}
+process.on('SIGTERM', () => saveProgress('Stopped for time; progress saved, the next run continues.', 0));
+process.on('uncaughtException', e => saveProgress(`Stopped by an error (${e.message}); progress saved, the next run retries.`, 1));
+process.on('unhandledRejection', e => saveProgress(`Stopped by an error (${e?.message || e}); progress saved, the next run retries.`, 1));
 
 /* ---------- 2. details for each record ---------- */
 const prev = new Map(last.map(r => [r.id, r]));
+const gone = read('cache/gone.json', {}); // release id -> when Discogs last said it no longer exists
 let fresh = 0;
 for (const item of list) {
   if (item.title) continue;                       // the API already gave full details
   if (prev.has(item.id)) { Object.assign(item, prev.get(item.id)); continue; }
   if (!discogs[item.id]) {
     log(`  new record ${item.id}: fetching from Discogs`);
-    discogs[item.id] = await dget('/releases/' + item.id); fresh++;
+    try { discogs[item.id] = await dget('/releases/' + item.id); fresh++; } catch (e) { log(`  ${item.id}: Discogs kept refusing, skipped this run`); }
     await sleep(DISCOGS_GAP);
   }
   const b = discogs[item.id];
@@ -146,10 +159,15 @@ for (const item of list) {
 }
 // Full release details (genres, styles, tracklist, credits) for every record, and the original year.
 for (const r of list) {
-  if (!discogs[r.id] || !discogs[r.id].v2 || (r.artist === 'Various' && !discogs[r.id].v3) || (STUDIO_ON && !discogs[r.id].v4) || !discogs[r.id].v5) { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1, v5: 1 }; fresh++; await sleep(DISCOGS_GAP); }
+  // A release Discogs has removed (null) is asked about again only once a month.
+  const old = discogs[r.id];
+  if (old === null ? !(gone[r.id] && Date.now() - gone[r.id] < 30 * 864e5) : (!old || !old.v2 || (r.artist === 'Various' && !old.v3) || (STUDIO_ON && !old.v4) || !old.v5)) {
+    try { const b = await dget('/releases/' + r.id); discogs[r.id] = b && { ...b, v2: 1, v3: 1, v4: 1, v5: 1 }; if (b) delete gone[r.id]; else gone[r.id] = Date.now(); fresh++; }
+    catch (e) { log(`  ${r.id}: Discogs kept refusing, skipped this run`); }
+    await sleep(DISCOGS_GAP); }
   if (overrides.releases?.[r.id]?.year) continue;
   const m = discogs[r.id]?.master_id;
-  if (m && masters[m] === undefined) { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; await sleep(DISCOGS_GAP); }
+  if (m && masters[m] === undefined) { try { masters[m] = (await dget('/masters/' + m))?.year || null; fresh++; } catch (e) { log(`  master ${m}: skipped this run`); } await sleep(DISCOGS_GAP); }
 }
 log(`Discogs: ${fresh} new lookups`);
 
@@ -163,7 +181,7 @@ const dgArtists = read('cache/dg-artists.json', {}); // Discogs artist id -> { n
   for (const aid of ids) {
     if (aid in dgArtists || aid === 194) continue; // 194 = "Various"
     if (Date.now() > until) break;
-    const a = await dget('/artists/' + aid);
+    let a; try { a = await dget('/artists/' + aid); } catch (e) { continue; }
     if (!a) continue;
     await sleep(DISCOGS_GAP);
     dgArtists[aid] = { n: cleanName(a.name), m: (a.members || []).map(x => [x.id, cleanName(x.name)]), g: (a.groups || []).map(x => [x.id, cleanName(x.name)]) };
@@ -547,7 +565,7 @@ const wiki = read('cache/wiki.json', {}); // release id -> { p: page title, x: s
 
 /* ---------- save ---------- */
 fs.mkdirSync(D + COLL.replace(/[^/]+$/, ''), { recursive: true });
-write(COLL, list.map(({ id, title, artist, press, fmt, note, label, thumb }) => ({ id, title, artist, press, fmt, note, label, thumb })));
+write(COLL, slim());
 // Credits keep Discogs' id for each person, so the People page can tell two "RJ"s apart and join one person's spellings.
 const crew = xs => (xs || []).map(a => ({ name: cleanName(a.anv || a.name), role: a.role, ...(a.tracks ? { tracks: a.tracks } : {}), ...(a.id ? { id: a.id, pn: cleanName(a.name) } : {}) }));
 write('cache/discogs.json', Object.fromEntries(Object.entries(discogs).map(([k, b]) => [k, b && { v2: b.v2, v3: b.v3, v4: b.v4, v5: b.v5, artistIds: b.artistIds || (b.artists || []).map(a => a.id).filter(Boolean), studios: recAt(b), title: b.title, artists: b.artists?.map(a => ({ name: a.name, anv: a.anv })), year: b.year, released: b.released, country: b.country, formats: b.formats, labels: b.labels?.slice(0, 1).map(l => ({ name: l.name })), genres: b.genres, styles: b.styles, master_id: b.master_id, thumb: b.thumb, images: b.images?.slice(0, 1).map(i => ({ uri: i.uri })),
@@ -559,4 +577,5 @@ write('cache/places.json', places);
 write('cache/spotify.json', spotify);
 write('cache/genius.json', genius);
 write('cache/spotify-tracks.json', spTracks);
+write('cache/gone.json', gone);
 log('Saved.');

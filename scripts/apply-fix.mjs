@@ -13,7 +13,8 @@ const issues = (await (await api('/issues?state=open&per_page=50')).json()).filt
 const UF = new URL('../data/users.json', import.meta.url).pathname;
 const users = (() => { try { return JSON.parse(fs.readFileSync(UF, 'utf8')); } catch { return []; } })();
 let usersChanged = false;
-const NAME = /^[A-Za-z0-9._-]{1,40}$/;
+const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/; // never '.' or '..': names become folder names
+const MAX_MEMBERS = 25;
 const out = m => { fs.appendFileSync(process.env.GITHUB_OUTPUT || '/dev/null', m + '\n'); };
 const reply = (n, text, ok) => api(`/issues/${n}/comments`, { method: 'POST', body: JSON.stringify({ body: text }) })
   .then(() => api(`/issues/${n}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed', state_reason: ok ? 'completed' : 'not_planned' }) }));
@@ -45,6 +46,7 @@ if (fix.place && fix.place.release && short(fix.place.city) && short(fix.place.c
 }
 if ('wiki' in fix) { if (fix.wiki === null) { if (ov.wiki) delete ov.wiki[id]; done.push('Wikipedia link reset'); } else if (/^https:\/\/(en\.)?(m\.)?wikipedia\.org\/wiki\/[^\s"'<>]+$/.test(fix.wiki)) { (ov.wiki ||= {})[id] = fix.wiki.replace('//en.m.', '//en.'); done.push('Wikipedia link'); } }
 if ('fileAs' in fix) { if (fix.fileAs === null || fix.fileAs === '') { delete rel().fileAs; done.push('filing reset'); } else if (short(fix.fileAs)) { rel().fileAs = fix.fileAs; done.push('filed under ' + fix.fileAs); } }
+if ('got' in fix) { if (fix.got === null || fix.got === '') { delete rel().got; done.push('date reset to Discogs'); } else if (/^(19[5-9]\d|20\d\d)(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(fix.got)) { rel().got = fix.got; done.push('got it ' + fix.got); } }
 if (ov.releases?.[id] && !Object.keys(ov.releases[id]).length) delete ov.releases[id];
 
 return done;
@@ -55,12 +57,13 @@ for (const is of issues) {
   if (/^Crate signup:/.test(is.title)) {
     const name = is.title.replace(/^Crate signup:\s*/, '').trim().toLowerCase();
     if (!NAME.test(name) || name === owner.toLowerCase()) { await reply(is.number, 'Not a usable Discogs username.', false); continue; }
+    if (!users.some(u => u.name === name) && users.length >= MAX_MEMBERS) { await reply(is.number, `The Crate is full (${MAX_MEMBERS} members).`, false); continue; }
     if (!users.some(u => u.name === name)) { users.push({ name, added: new Date().toISOString().slice(0, 10) }); usersChanged = true; }
     console.log(`#${is.number}: sign-up ${name}`); await reply(is.number, `Added ${name}. Their crate builds in this run.`, true); continue;
   }
   const m = (is.body || '').match(/```json\s*([\s\S]*?)```/);
   let done = []; try { const fx = JSON.parse(m[1]);
-    if (fx.removeUser) { const k = users.findIndex(u => u.name === String(fx.removeUser).toLowerCase()); if (k > -1) { users.splice(k, 1); usersChanged = true; fs.rmSync(new URL(`../data/users/${fx.removeUser.toLowerCase()}`, import.meta.url).pathname, { recursive: true, force: true }); done = ['removed ' + fx.removeUser]; } }
+    if (fx.removeUser) { const k = users.findIndex(u => u.name === String(fx.removeUser).toLowerCase()); if (k > -1 && NAME.test(users[k].name)) { users.splice(k, 1); usersChanged = true; fs.rmSync(new URL(`../data/users/${users[k].name}`, import.meta.url).pathname, { recursive: true, force: true }); done = ['removed ' + fx.removeUser]; } }
     else done = applyOne(fx); } catch {}
   if (done.length) { any = true; console.log(`#${is.number}: ${done.join(', ')}`); await reply(is.number, `Done: ${done.join(', ')}. The site updates in a minute or two.`, true); }
   else { console.log(`#${is.number}: nothing usable`); await reply(is.number, "I couldn't read a fix in this issue, so nothing changed.", false); }

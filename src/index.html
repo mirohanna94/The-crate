@@ -690,6 +690,7 @@ async function openEdit(r){const OWN=USER===OWNER&&!GUEST;try{DET??=await fetch(
    <details class="eds"><summary><b>Spotify album</b><span>If the wrong album plays</span></summary><label class="edl">Spotify album link<input id="edSp" placeholder="https://open.spotify.com/album/…" inputmode="url" autocomplete="off"></label>${OWN?`<label class="edc"><input type="checkbox" id="edTr"> Use Discogs’ tracklist instead (for compilations Spotify gets wrong)</label>`:''}</details>
    ${`<details class="eds"><summary><b>${r.artist==='Various'?'Origin':'Hometown'}</b><span>${r.city?esc(r.city+', '+r.country):'Not on the map yet'}</span></summary><label class="edl">${r.artist==='Various'?'Where this compilation is from':'Where '+esc(r.artist.split(' / ')[0])+' is from'}<span class="edrow"><input id="edCity" placeholder="City, country" autocomplete="off"><button class="chip" data-findcity>Find</button></span></label><p class="vhint" id="edCityOut">${r.artist==='Various'?'Puts this record on the map.':'Moves the pin for every record by this artist.'}</p></details>`}
    <details class="eds"><summary><b>Sorting</b><span>${r.fileAs?'Sort artist: '+esc(r.fileAs):'Where it sits in A–Z'}</span></summary><label class="edl">Sort artist<input id="edFile" placeholder="${esc(r.artist)}" value="${esc(r.fileAs||'')}" autocomplete="off"></label><p class="vhint">Like iTunes’ Sort Artist: the record still shows its own artist, but sorts as this one. Leave empty to sort by its own artist.</p></details>
+   <details class="eds"><summary><b>Date added</b><span>${r.got?'Your date: '+esc(fmtWhen(r.got)):r.dAdded?'Discogs: '+esc(fmtWhen(r.dAdded)):'When it joined your crate'}</span></summary><label class="edl">When you got it<input id="edGot" placeholder="2019, 2019-06 or 2019-06-14" value="${esc(r.got||'')}" inputmode="numeric" autocomplete="off"></label><p class="vhint">For records logged late. A year or month is fine if you’re not sure. It only changes where the record sits in Newest. Leave empty to use Discogs’ date${r.dAdded?' ('+esc(fmtWhen(r.dAdded))+')':''}.</p></details>
    ${OWN?`<details class="eds"><summary><b>About</b><span>If the Wikipedia info is missing or wrong</span></summary><label class="edl">Wikipedia article link<input id="edWi" placeholder="https://en.wikipedia.org/wiki/…" inputmode="url" autocomplete="off"></label></details>`:''}
    ${OWN?`<details class="eds"><summary><b>Lyrics</b><span>If lyrics are missing or wrong</span></summary><label class="edl">Genius album link<input id="edGe" placeholder="https://genius.com/albums/…" inputmode="url" autocomplete="off"></label><p class="vhint">Open the album on genius.com, copy the link, paste it here. A song link from the album works too.</p></details>`:''}
    <p class="ederr" id="edErr"></p>
@@ -712,8 +713,9 @@ async function openEdit(r){const OWN=USER===OWNER&&!GUEST;try{DET??=await fetch(
     if($('#edTr')?.checked)e.tracks='discogs';
     if(draft.place)e.place=draft.place;
     const fa=$('#edFile').value.trim();if(fa!==(r.fileAs||'')){if(fa.length>80){$('#edErr').textContent='That name is too long.';return null}e.fileAs=fa||null}
+    const gt=($('#edGot')?.value||'').trim();if(gt!==(r.got||'')){if(gt&&!GOTRX.test(gt)){$('#edErr').textContent='Write the date like 2019, 2019-06 or 2019-06-14.';return null}e.got=gt||null}
     return e};
-  const local=e=>{if(e.place){const pl=e.place,v=[pl.city,pl.country,pl.lat,pl.lon,1];store.set(pl.release?'rplace:'+pl.release:'place:'+pl.artist,v);R.forEach(x=>{if(pl.release?x.id===pl.release:x.artist.split(' / ')[0]===pl.artist)Object.assign(x,{city:v[0],country:v[1],lat:v[2],lon:v[3],sure:1})});if(M&&M.svg)drawMap()}if(e.cover)setCover(r,e.cover);if('discs' in e){store.set('vin:'+r.id,e.discs);applyVin(r)}if(e.spotify)store.set('sp:'+r.id,e.spotify);if('fileAs' in e){store.set('file:'+r.id,e.fileAs);r.fileAs=e.fileAs||'';r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'')}};
+  const local=e=>{if('got' in e){store.set('got:'+r.id,e.got);r.got=e.got||'';setWhen(r);if(SORT==='added')render()}if(e.place){const pl=e.place,v=[pl.city,pl.country,pl.lat,pl.lon,1];store.set(pl.release?'rplace:'+pl.release:'place:'+pl.artist,v);R.forEach(x=>{if(pl.release?x.id===pl.release:x.artist.split(' / ')[0]===pl.artist)Object.assign(x,{city:v[0],country:v[1],lat:v[2],lon:v[3],sure:1})});if(M&&M.svg)drawMap()}if(e.cover)setCover(r,e.cover);if('discs' in e){store.set('vin:'+r.id,e.discs);applyVin(r)}if(e.spotify)store.set('sp:'+r.id,e.spotify);if('fileAs' in e){store.set('file:'+r.id,e.fileAs);r.fileAs=e.fileAs||'';r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'')}};
   ed.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if('edx' in b.dataset)return ed.close();
     if(b.dataset.cover){draft.cover=b.dataset.cover;ed.querySelectorAll('[data-cover]').forEach(x=>x.classList.toggle('on',x===b));return}
@@ -765,13 +767,18 @@ function faceBg(r,L=r.look,k=0){
 function disc(r,cls='',i=0){const lbl=r.img?`background-image:url("${r.img}")`:'';
   return `<div class="disc ${cls}" style="--i:${i}"><div class="spin"><div class="face" style='background:${faceBg(r,(r.looks&&r.looks[i])||r.look,i)}'></div><div class="grooves"></div><div class="lbl" style='${lbl}'></div></div><div class="sheen"></div></div>`}
 
+// When a record joined the collection: your own date if set (2019, 2019-06 or 2019-06-14), else Discogs' Date Added.
+// A year alone sorts as mid-year, a month as mid-month. Only used for the Newest order.
+const GOTRX=/^(19[5-9]\d|20\d\d)(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
+function setWhen(r){const w=r.got||r.dAdded||'';r.whenK=w.length===4?w+'-07-01':w.length===7?w+'-15':w}
+function fmtWhen(w){if(!w)return'';const[y,m,d]=w.split('-');if(!m)return y;const dt=new Date(+y,+m-1,+(d||1));return dt.toLocaleDateString(undefined,d?{day:'numeric',month:'short',year:'numeric'}:{month:'long',year:'numeric'})}
 /* ---------- data ---------- */
 const cleanA=a=>{const m=a.match(/\(([^)]+)\)$/);return m&&/[^\x00-\x7f]/.test(a)?m[1]:a};
 const R=RAW.map((a,i)=>{
   const primary=a[2].split(' / ')[0];const p=store.get('rplace:'+a[0])||PLACES['#'+a[0]]||store.get('place:'+primary)||PLACES[primary]||null;
   const pm=a[3].match(/^(\d{4})/);const r={id:a[0],title:a[1],artist:a[2],press:a[3],fmt:a[4],note:a[5],label:a[6],img:a[7]?(/^(https?:|covers\/)/.test(a[7])?a[7]:'https://i.discogs.com/'+a[7].replace('~',IMGP)):'',sp:a[11]||'',year:a[8],g:a[9],style:a[10],added:i,
     city:p?p[0]:'',country:p?p[1]:'',lat:p?p[2]:null,lon:p?p[3]:null,sure:p?p[4]:1,pressYear:pm?+pm[1]:null,pressWhere:a[3].replace(/^\d{4}( – )?/,'')};
-  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.fileAs=store.get('file:'+r.id)||a[13]||'';r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.orig={look:r.look,looks:r.looks};applyVin(r);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
+  {const pc=store.get('cover:'+r.id);if(pc)r.img=pc}r.fileAs=store.get('file:'+r.id)||a[13]||'';r.dAdded=a[14]||'';{const lg=store.get('got:'+r.id);r.got=lg!=null?lg:a[15]||''}setWhen(r);r.sortName=(r.fileAs||r.artist).replace(/^(the|a|an|les|le|la|los|las|el|il|die|der|das)\s+/i,'').replace(/^l'/i,'');r.look=look(r);r.nd=a[12]?a[12].length:1;r.looks=a[12]?a[12].map(n=>look({note:n,fmt:''})):null;if(r.looks&&r.looks.every(L=>L.kind==='black')&&r.look.kind!=='black')r.looks=null;r.orig={look:r.look,looks:r.looks};applyVin(r);r.hay=(r.title+' '+r.artist+' '+r.city+' '+r.country+' '+r.label+' '+r.style+' '+r.note+' '+GEN[r.g][0]).toLowerCase();return r});
 const byId=new Map(R.map(r=>[r.id,r]));
 const dupKey=r=>(r.title.replace(/\s*\(.*?\)\s*/g,'')+'|'+r.artist).toLowerCase();
 const COPIES={};R.forEach(r=>(COPIES[dupKey(r)]??=[]).push(r));
@@ -806,7 +813,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c
 /* ---------- cover flow ---------- */
 let FL=[],fi=0;const cf=$('#cf');
 let SORT=store.get('sort')||'artist';
-const sorters={added:(a,b)=>a.added-b.added,artist:(a,b)=>a.sortName.localeCompare(b.sortName,undefined,{sensitivity:'base'})||a.year-b.year,year:(a,b)=>a.year-b.year||a.artist.localeCompare(b.artist),genre:(a,b)=>GEN[a.g][0].localeCompare(GEN[b.g][0])||a.artist.localeCompare(b.artist),place:(a,b)=>(a.country+a.city).localeCompare(b.country+b.city)};
+const sorters={added:(a,b)=>b.whenK.localeCompare(a.whenK)||a.added-b.added,artist:(a,b)=>a.sortName.localeCompare(b.sortName,undefined,{sensitivity:'base'})||a.year-b.year,year:(a,b)=>a.year-b.year||a.artist.localeCompare(b.artist),genre:(a,b)=>GEN[a.g][0].localeCompare(GEN[b.g][0])||a.artist.localeCompare(b.artist),place:(a,b)=>(a.country+a.city).localeCompare(b.country+b.city)};
 function buildFlow(){const cur=FL[fi];FL=filtered().sort(sorters[SORT]);fi=Math.max(0,FL.indexOf(cur));$('#cfr').max=Math.max(0,FL.length-1);drawFlow()}
 function drawFlow(){
   if(!FL.length){cf.innerHTML='<p class="empty">No records match these filters.</p>';$('#cfcap').innerHTML='';return}

@@ -10,7 +10,8 @@
 //   REPO          mirohanna94/The-crate
 //   SITE          https://mirohanna94.github.io/The-crate
 
-const NAME = /^[A-Za-z0-9._-]{1,40}$/;
+const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/; // never '.' or '..': names become folder names
+const MAX_MEMBERS = 25;
 
 function group(g = [], st = []) {
   const s = st.join(' ');
@@ -55,7 +56,9 @@ export default {
       const GH = { Authorization: 'Bearer ' + env.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'TheCrate', 'Content-Type': 'application/json' };
       const open = await fetch(`https://api.github.com/repos/${env.REPO}/issues?state=open&per_page=100`, { headers: GH }).then(r => r.json()).catch(() => []);
       const members = await fetch(`${env.SITE}/users.json?v=${Date.now()}`).then(r => r.json()).catch(() => []);
-      if (!(Array.isArray(open) && open.some(i => i.title === title)) && !(Array.isArray(members) && members.some(m => m.name === name))) {
+      const known = Array.isArray(members) && members.some(m => m.name === name);
+      if (!known && Array.isArray(members) && members.length >= MAX_MEMBERS) return out({ error: 'The Crate is full for now. Ask Yousef to make room.' }, 403);
+      if (!(Array.isArray(open) && open.some(i => i.title === title)) && !known) {
         const r = await fetch(`https://api.github.com/repos/${env.REPO}/issues`, { method: 'POST', headers: GH, body: JSON.stringify({ title, body: `Signed up on The Crate${count ? `: ${count} records` : ''}.` }) });
         if (!r.ok) { console.log('GitHub answered', r.status, (await r.text()).slice(0, 200)); return out({ error: `Couldn’t start your crate (GitHub said ${r.status}). Try again later.` }, 502); }
       }
