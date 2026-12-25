@@ -192714,5 +192714,205 @@
     "duration": "3:54"
    }
   ]
+ },
+ "39397696": {
+  "v2": 1,
+  "v3": 1,
+  "v4": 1,
+  "v5": 1,
+  "artistIds": [
+   10995,
+   169508
+  ],
+  "studios": [],
+  "title": "Before The World Blows",
+  "artists": [
+   {
+    "name": "Erykah Badu",
+    "anv": ""
+   },
+   {
+    "name": "Alchemist",
+    "anv": "The Alchemist"
+   }
+  ],
+  "year": 2026,
+  "released": "2026",
+  "country": "Worldwide",
+  "formats": [
+   {
+    "name": "Vinyl",
+    "qty": "2",
+    "descriptions": [
+     "LP",
+     "Album",
+     "Limited Edition"
+    ],
+    "text": "Transparent Yellow, Obi"
+   }
+  ],
+  "labels": [
+   {
+    "name": "Control Freaq Records"
+   }
+  ],
+  "genres": [
+   "Hip Hop",
+   "Jazz",
+   "Funk / Soul"
+  ],
+  "styles": [],
+  "master_id": 4331121,
+  "thumb": "https://i.discogs.com/nXo8p2qOeIgInPcvn50_1fd3IFCGBZHbXfMqNuTYwd0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mzk3/Njk2LTE3OTcwMzM2/NjUtODIyOC5qcGVn.jpeg",
+  "images": [
+   {
+    "uri": "https://i.discogs.com/VhLeqkfcwR7wqGsOfdCr1N8LhrS0FeH2p8h_4MG7Uy4/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mzk3/Njk2LTE3OTcwMzM2/NjUtODIyOC5qcGVn.jpeg"
+   }
+  ],
+  "extraartists": [],
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Echos",
+    "duration": "7:22"
+   },
+   {
+    "position": "A2",
+    "title": "I Just Play A Part",
+    "duration": "4:22",
+    "extraartists": [
+     {
+      "name": "DJ Creole Princess",
+      "role": "Featuring",
+      "id": 18204192,
+      "pn": "DJ Creole Princess"
+     },
+     {
+      "name": "Westside Gunn",
+      "role": "Featuring",
+      "id": 5314285,
+      "pn": "Westside Gunn"
+     }
+    ]
+   },
+   {
+    "position": "A3",
+    "title": "Crossfade",
+    "duration": "5:33"
+   },
+   {
+    "position": "B1",
+    "title": "Witch Doctor",
+    "duration": "6:26"
+   },
+   {
+    "position": "B2",
+    "title": "Valentine",
+    "duration": "2:28",
+    "extraartists": [
+     {
+      "name": "DRAM",
+      "role": "Featuring",
+      "id": 4440880,
+      "pn": "DRAM"
+     }
+    ]
+   },
+   {
+    "position": "B3",
+    "title": "Next 2 U",
+    "duration": "2:58"
+   },
+   {
+    "position": "B4",
+    "title": "Love Me Not",
+    "duration": "4:13"
+   },
+   {
+    "position": "C1",
+    "title": "Breezy",
+    "duration": "3:22"
+   },
+   {
+    "position": "C2",
+    "title": "Abracadabra",
+    "duration": "1:03"
+   },
+   {
+    "position": "C3",
+    "title": "To The Moon (Plan C)",
+    "duration": "4:16",
+    "extraartists": [
+     {
+      "name": "Steve Lacy",
+      "role": "Featuring",
+      "id": 4740695,
+      "pn": "Steve Lacy"
+     }
+    ]
+   },
+   {
+    "position": "C4",
+    "title": "They Ain't You",
+    "duration": "4:49",
+    "extraartists": [
+     {
+      "name": "Thundercat",
+      "role": "Featuring",
+      "id": 1800656,
+      "pn": "Thundercat"
+     }
+    ]
+   },
+   {
+    "position": "C5",
+    "title": "What The People Say (Apostle 1)",
+    "duration": "2:32"
+   },
+   {
+    "position": "D1",
+    "title": "Hot BiBi (Apostle 2)",
+    "duration": "2:05"
+   },
+   {
+    "position": "D2",
+    "title": "No I.D.",
+    "duration": "3:52",
+    "extraartists": [
+     {
+      "name": "Westside Gunn",
+      "role": "Featuring",
+      "id": 5314285,
+      "pn": "Westside Gunn"
+     }
+    ]
+   },
+   {
+    "position": "D3",
+    "title": "I Know That Man",
+    "duration": "3:15",
+    "extraartists": [
+     {
+      "name": "Earl Sweatshirt",
+      "role": "Featuring",
+      "id": 1967265,
+      "pn": "Earl Sweatshirt"
+     }
+    ]
+   },
+   {
+    "position": "D4",
+    "title": "Black Box",
+    "duration": "4:16",
+    "extraartists": [
+     {
+      "name": "Kamasi Washington",
+      "role": "Featuring",
+      "id": 324293,
+      "pn": "Kamasi Washington"
+     }
+    ]
+   }
+  ]
  }
 }
